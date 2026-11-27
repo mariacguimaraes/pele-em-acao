@@ -1,9 +1,10 @@
 /*
-  js/view/dialogo-view.js — o componente "Caixa de diálogo".
+  js/view/dialogo-view.js — o componente "Balão de fala".
+  De cima para baixo: o retrato de quem fala, a etiqueta com o nome (sobre a borda superior da caixa)
+  e a caixa branca com o texto e o botão de avançar (quadrado laranja com seta).
   A caixa tem SEMPRE o mesmo tamanho e a mesma posição (definidos em css/tokens.css).
-  Se o texto não cabe, ele é dividido em páginas: o botão "Continuar" mostra a próxima página
+  Se o texto não cabe, ele é dividido em páginas: o botão de avançar mostra a próxima página
   e, na última, passa para a próxima fala. A caixa nunca cresce e não empurra nada.
-  O avatar de quem fala faz parte deste componente (fica na camada 4, na frente da caixa).
 */
 window.PA = window.PA || {};
 
@@ -36,6 +37,9 @@ PA.dialogoView = (function () {
     return resultado.length ? resultado : [""];
   }
 
+  /* Seta do botão de avançar (desenhada em SVG, herda a cor do botão) */
+  const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   function desenhar(camada, fala) {
     if (!fala) { chaveAtual = null; return null; }
     const falante = R().falantes[fala.quem] || R().falantes.narrador;
@@ -43,17 +47,17 @@ PA.dialogoView = (function () {
 
     const caixa = document.createElement("section");
     caixa.className = "dialogo";
-    caixa.setAttribute("aria-label", "Diálogo");
+    caixa.setAttribute("aria-label", falante.nome ? "Fala de " + falante.nome : "Diálogo");
     if (fala.tom) caixa.dataset.tom = fala.tom;
 
-    const quem = document.createElement("p");
-    quem.className = "quem";
-    quem.textContent = falante.nome;
+    const etiqueta = document.createElement("p");
+    etiqueta.className = "etiqueta";
+    etiqueta.textContent = falante.nome;
     if (fala.tom) {
       const tom = document.createElement("span");
       tom.className = "tom";
-      tom.textContent = R().ui.tons[fala.tom] || "";
-      quem.append(tom);
+      tom.textContent = "· " + (R().ui.tons[fala.tom] || "");
+      etiqueta.append(tom);
     }
 
     const texto = document.createElement("p");
@@ -65,14 +69,20 @@ PA.dialogoView = (function () {
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "btn branco continuar";
+    btn.className = "avancar";
     btn.dataset.id = "dialogo-continuar";
-    btn.textContent = R().ui.continuar + " ›";
+    btn.setAttribute("aria-label", R().ui.continuar);
+    btn.title = R().ui.continuar;
+    btn.innerHTML = SETA;
 
-    caixa.append(quem, texto, num, btn);
+    if (falante.nome) caixa.append(etiqueta);
+    caixa.append(texto, num, btn);
 
-    if (falante.avatar) frag.append(PA.assetsView.criar(falante.avatar, null, { decorativo: true }));
-    if (falante.avatar) frag.lastChild.className = "asset dialogo-avatar";
+    if (falante.avatar) {
+      const retrato = PA.assetsView.criar(falante.avatar, null, { decorativo: true });
+      retrato.className = "asset dialogo-retrato";
+      frag.append(retrato);
+    }
     frag.append(caixa);
     camada.append(frag);
 

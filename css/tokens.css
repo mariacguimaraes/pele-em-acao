@@ -66,18 +66,28 @@
   --palco-largura: 1440px;
   --palco-altura: 810px;
 
-  /* ---------- Caixa de diálogo: tamanho e posição FIXOS ----------
-     Nunca muda com o texto. Texto longo é paginado ("Continuar"). */
+  /* ---------- Balão de fala: tamanho e posição FIXOS ----------
+     De cima para baixo: retrato → etiqueta com o nome (sobre a borda da caixa) → caixa.
+     Nunca muda com o texto. Texto longo é paginado (botão de avançar). */
   --dlg-x: 101px;
   --dlg-y: 600px;
   --dlg-largura: 1238px;
   --dlg-altura: 186px;
-  --dlg-recuo-avatar: 230px;     /* espaço reservado à esquerda para o avatar */
+  --dlg-recuo-esq: 40px;         /* margem do texto à esquerda */
+  --dlg-recuo-dir: 120px;        /* espaço reservado à direita para o botão de avançar */
+  --dlg-recuo-topo: 34px;        /* abaixo da etiqueta */
   --dlg-linhas: 4;               /* quantas linhas cabem por página */
-  --avatar-x: 30px;
-  --avatar-y: 510px;
-  --avatar-largura: 190px;
-  --avatar-altura: 260px;
+  --retrato-x: 131px;           /* alinhado à etiqueta (dlg-x + etiqueta-recuo) */
+  --retrato-y: 362px;
+  --retrato-largura: 190px;
+  --retrato-altura: 228px;
+  --etiqueta-recuo: 30px;        /* distância da etiqueta até a borda esquerda da caixa */
+  --etiqueta-altura: 40px;
+  --cor-etiqueta: var(--cor-acao);          /* fundo laranja + texto escuro = 5,6:1 */
+  --cor-etiqueta-texto: var(--cor-texto);
+  --avancar-tamanho: 64px;
+  --cor-avancar: var(--cor-acao);
+  --cor-avancar-icone: #ffffff;  /* seta branca no laranja = 3,0:1 (mínimo para ícone) */
 
   /* ---------- Ordem das camadas (ZStack) ---------- */
   --z-cenario: 1;

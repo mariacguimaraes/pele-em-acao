@@ -42,3 +42,7 @@ _(preenchidas durante a leva)_
 **G01 · Nomes dos assets**
 - O arquivo `docs/modelo-nomeacao-assets.md` com o padrão `familia_objeto_variacao_estado` **não existia** no repositório (só `assets/modelo-nomeacao-assets.md`, com o padrão antigo `cen-quarto-cima`). Proposta aplicada: movi o arquivo para `docs/`, reescrevi com o padrão novo e renomeei todos os IDs derivando do exemplo `bg_quarto`. Confirmar as famílias `per`, `obj`, `ui`, `ico`, `ilu` e os nomes da tabela de troca.
 - `per-camila-avatar` virou `per_camila_retrato` (o G03 chama a imagem de "retrato"). `obj-lixo` virou `obj_lixeira`. Confirmar.
+
+**G03 · Balão de fala**
+- O retrato agora fica **acima** da caixa (antes ficava ao lado do texto). Para não cobrir a tabela do gabarito (Bloco 1, Cena 1.1), o painel do gabarito foi deslocado para a direita (x 350, largura 1040). Confirmar se o retrato deve ter outro tamanho (hoje 190×228).
+- Cor da etiqueta: proposta laranja de ação com texto escuro (5,6:1). A seta branca do botão de avançar no laranja tem 3,0:1 (mínimo para ícones). Confirmar com o DS.

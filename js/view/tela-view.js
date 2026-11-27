@@ -316,7 +316,7 @@ PA.telaView = (function () {
     if (pausado) {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       CAM.dialogo.querySelector(".dialogo")?.setAttribute("inert", "");
-      CAM.dialogo.querySelector(".dialogo-avatar")?.setAttribute("inert", "");
+      CAM.dialogo.querySelector(".dialogo-retrato")?.setAttribute("inert", "");
     }
 
     /* Foco: (1) pedido pela cena, (2) Continuar da fala, (3) o mesmo elemento de antes, (4) o primeiro disponível */

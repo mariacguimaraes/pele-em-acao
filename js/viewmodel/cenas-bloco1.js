@@ -82,7 +82,7 @@
       if (p.fase === "comparar" && p.resultado) {
         const G = T().gabarito, b = e.bloco1;
         d.painel = {
-          tipo: "gabarito", x: 160, y: 40, w: 1120, h: 440, semVeu: true,
+          tipo: "gabarito", x: 350, y: 40, w: 1040, h: 440, semVeu: true,   /* à direita do retrato do balão */
           titulo: G.titulo,
           resumo: G.resumo(p.resultado.acertos, p.resultado.erros, p.resultado.pontosPerdidos),
           colunas: [G.suaColuna(RB.somaJogador()), G.gabaritoColuna(RB.somaGabarito())],

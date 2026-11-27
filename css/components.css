@@ -219,49 +219,69 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 }
 
 /* =========================================================
-   Caixa de diálogo — camada 4
+   Balão de fala — camada 4
    TAMANHO E POSIÇÃO FIXOS. O texto é paginado, a caixa nunca cresce.
+   Variantes (como "Variant" de um componente no Figma): data-tipo="fala" | "status".
    ========================================================= */
 .dialogo {
   position: absolute;
   left: var(--dlg-x); top: var(--dlg-y);
   width: var(--dlg-largura); height: var(--dlg-altura);
-  padding: 16px 190px 16px var(--dlg-recuo-avatar);
+  padding: var(--dlg-recuo-topo) var(--dlg-recuo-dir) 16px var(--dlg-recuo-esq);
   background: var(--cor-painel);
   border-radius: var(--raio-g);
   box-shadow: 0 6px 24px var(--cor-sombra);
-  overflow: hidden;
+  text-align: left;
 }
 .dialogo[data-tom="erro"] { box-shadow: inset 0 0 0 4px var(--cor-alerta), 0 6px 24px var(--cor-sombra); }
 .dialogo[data-tom="crit"] { box-shadow: inset 0 0 0 4px var(--cor-critico), 0 6px 24px var(--cor-sombra); }
 .dialogo[data-tom="ok"]   { box-shadow: inset 0 0 0 4px var(--cor-ok), 0 6px 24px var(--cor-sombra); }
 
-.dialogo .quem {
-  height: 24px; margin: 0;
-  font-size: 16px; font-weight: 700; color: var(--cor-texto-suave);
+/* Etiqueta com o nome: sobreposta à borda superior da caixa, à esquerda */
+.dialogo .etiqueta {
+  position: absolute;
+  left: var(--etiqueta-recuo); top: calc(var(--etiqueta-altura) / -2);
+  height: var(--etiqueta-altura);
+  margin: 0; padding: 0 var(--esp-4);
+  display: flex; align-items: center; gap: var(--esp-2);
+  background: var(--cor-etiqueta); color: var(--cor-etiqueta-texto);
+  border-radius: var(--raio-pilula);
+  font-size: 18px; font-weight: 700;
+  box-shadow: 0 2px 6px var(--cor-sombra);
 }
-.dialogo .quem .tom { margin-left: var(--esp-2); }
+.dialogo .etiqueta .tom { font-weight: 600; }
 .dialogo .texto {
   height: calc(var(--tam-dialogo) * var(--linha-dialogo) * var(--dlg-linhas));
-  margin: 4px 0 0;
+  margin: 0;
   overflow: hidden;
   font-size: var(--tam-dialogo);
   line-height: var(--linha-dialogo);
 }
-.dialogo .continuar {
-  position: absolute; right: 20px; bottom: 18px;
-  height: 52px; min-width: 150px;
-}
 .dialogo .pagina {
-  position: absolute; right: 24px; top: 16px;
+  position: absolute; right: 24px; top: 14px;
   font-size: var(--tam-pequeno); color: var(--cor-texto-suave); font-variant-numeric: tabular-nums;
 }
 
-/* Avatar de quem fala: faz parte do componente diálogo, por isso fica na camada 4 */
-.dialogo-avatar {
+/* Botão de avançar: quadrado laranja com seta, no canto inferior direito */
+.dialogo .avancar {
+  position: absolute; right: 22px; bottom: 22px;
+  width: var(--avancar-tamanho); height: var(--avancar-tamanho);
+  display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: var(--raio-m);
+  background: var(--cor-avancar); color: var(--cor-avancar-icone);
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgb(0 0 0 / .25);
+  transition: transform var(--duracao), box-shadow var(--duracao);
+}
+.dialogo .avancar svg { width: 34px; height: 34px; }
+.dialogo .avancar:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgb(0 0 0 / .25); }
+.dialogo .avancar:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .25); }
+
+/* Retrato de quem fala: faz parte do componente balão, por isso fica na camada 4, acima da etiqueta */
+.dialogo-retrato {
   position: absolute;
-  left: var(--avatar-x); top: var(--avatar-y);
-  width: var(--avatar-largura); height: var(--avatar-altura);
+  left: var(--retrato-x); top: var(--retrato-y);
+  width: var(--retrato-largura); height: var(--retrato-altura);
 }
 
 /* =========================================================
@@ -337,5 +357,6 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 .proto-barra .grupo { display: flex; gap: var(--esp-2); align-items: center; flex-wrap: wrap; }
 .proto-barra button { width: auto; }
 @media (max-width: 640px) { .proto-barra .so-largo { display: none; } }
-/* Rótulo do placeholder de pessoa no alto, para não ficar atrás da caixa de diálogo */
+/* Rótulo do placeholder de pessoa no alto */
 .ph[data-forma="pessoa"] { place-items: start center; padding-top: 48px; }
+.dialogo-retrato .ph[data-forma="pessoa"] { padding-top: 70px; }
