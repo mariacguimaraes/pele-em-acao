@@ -38,3 +38,18 @@ Corrigir o layout (caixa de diálogo fixa, tela em camadas que escala inteira) e
 
 ### Pendências
 Ver `docs/logica-e-fluxo.md` → Perguntas em aberto e Pendências.
+
+## 27/11/2026 — Leva 1 de ajustes: Abertura, Menu e Bloco 1
+
+**Branch:** `feat/ajustes-leva1` (a partir de `feat/reestrutura-abertura-menu-bloco1`) · **Status:** aguardando aprovação, sem merge.
+
+| Decisão | Motivo | Impacto |
+|---|---|---|
+| Ajustes feitos nos componentes (balão, botão, Voltar, painel), e não tela a tela | Uma mudança vale para todas as telas e não deixa variações soltas | Todas as falas e todos os "voltar" ficaram iguais de uma vez |
+| Balão com propriedade `tipo` ("fala" ou "status") | Narração não é fala de personagem e não precisa de retrato | As pistas do leito e da Braden ficaram mais limpas |
+| Sombra da fala abaixo do que precisa continuar visível (o "Pular" e o gabarito) | O gabarito é comentado pela fala, e escurecê-lo atrapalharia a leitura | Foco no balão sem perder o contexto |
+| Seleção de caso virou um corredor com parallax em 3 camadas (0,5 · 1 · 1,4) | Pedido do layout novo; profundidade com pouco custo | Cada caso novo é um item a mais em `js/data/casos.js` |
+| Nomes de assets no padrão `familia_objeto_variacao_estado` | Alinhar a exportação do Figma ao código | A troca do placeholder pela arte continua automática, com os nomes novos |
+| Cores do Voltar como tokens provisórios, mesmo abaixo do contraste mínimo | Seguir o pedido sem perder o registro do problema | Fica pendente comparar com o DS |
+
+Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
