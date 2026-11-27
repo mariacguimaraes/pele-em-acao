@@ -38,6 +38,17 @@
     }
   });
 
+  /* Configurações (G08): o painel é um componente do sistema (PA.jogo.painelConfiguracoes),
+     o mesmo que a pausa abre. Aqui ele aparece por cima da tela inicial. */
+  J.registrar("configuracoes", {
+    grupo: "Abertura", nome: "Configurações",
+    montar() {
+      const d = J.montarCena("inicio");
+      d.painel = J.painelConfiguracoes(() => J.ir("inicio", { foco: "configuracoes" }));
+      return d;
+    }
+  });
+
   J.registrar("abertura-falas", {
     grupo: "Abertura", nome: "Boas-vindas (3 falas)",
     entrar() { J.falar(R.abertura.falas, () => J.ir("selecao")); },
