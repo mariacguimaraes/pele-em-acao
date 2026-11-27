@@ -50,6 +50,9 @@ body {
   pointer-events: none;
 }
 .camada > * { pointer-events: auto; }
+/* Um grupo transparente dentro de uma camada (ex.: as escolhas da camada 4) também
+   não pega cliques — senão ele cobre o palco todo e bloqueia HUD e hotspots. */
+.camada > .camada { pointer-events: none; }
 .camada-cenario > *, .camada-objetos > .asset { pointer-events: none; }
 
 .camada-cenario { z-index: var(--z-cenario); }
