@@ -129,12 +129,12 @@
       const D = T().digito, s = M.CONFIG.segundosDigito;
       const d = CN.sacro();
       if (p.resultado) {
-        d.objetos.push({ asset: p.resultado === "branqueia" ? "obj-sacro-branqueia" : "obj-sacro-lp1", x: 620, y: 230, w: 200, h: 200 });
+        d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 620, y: 230, w: 200, h: 200 });
       }
       d.hud = hudBloco(D.titulo, D.instrucao(s).texto);
       d.digito = {
         id: "digito", x: 660, y: 280, w: 120, h: 240, centroX: 720, centroY: 330,
-        asset: "obj-mao-luva", rotulo: D.rotuloBotao(s), segundos: s,
+        asset: "obj_mao_luva", rotulo: D.rotuloBotao(s), segundos: s,
         desativado: !!p.resultado,
         aoSoltar: seg => {
           const r = RB.avaliarDigito(seg);
@@ -157,11 +157,11 @@
     montar(e) {
       const P = T().peleNegra;
       const d = CN.sacro();
-      if (e.bloco1.resultadoDigito) d.objetos.push({ asset: e.bloco1.resultadoDigito === "branqueia" ? "obj-sacro-branqueia" : "obj-sacro-lp1", x: 620, y: 230, w: 200, h: 200 });
+      if (e.bloco1.resultadoDigito) d.objetos.push({ asset: e.bloco1.resultadoDigito === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 620, y: 230, w: 200, h: 200 });
       d.hud = hudBloco(T().digito.titulo);
       d.painel = {
         tipo: "simples", x: 120, y: 60, w: 1200, h: 690, titulo: P.titulo,
-        imagem: { asset: "ilu-pele-negra-comparativo", w: 460, h: 420 },
+        imagem: { asset: "ilu_pele_negra_comparativo", w: 460, h: 420 },
         paragrafos: P.paragrafos, referencia: P.referencia,
         acoes: [{ id: "pele-negra-ciente", rotulo: P.ciente, classe: "destaque", acao: () => { M.marcarFeito("b1"); J.ir("priorizacao"); } }]
       };

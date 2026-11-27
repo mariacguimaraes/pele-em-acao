@@ -12,8 +12,8 @@ PA.roteiro = PA.roteiro || {};
 PA.fala = (texto, tom) => ({ quem: "camila", texto, tom });
 
 PA.roteiro.falantes = {
-  camila: { nome: "Enfa. Camila", avatar: "per-camila-avatar" },
-  joao: { nome: "Sr. João", avatar: "per-joao-avatar" },
+  camila: { nome: "Enfa. Camila", avatar: "per_camila_retrato" },
+  joao: { nome: "Sr. João", avatar: "per_joao_retrato" },
   narrador: { nome: "", avatar: null },
   prototipo: { nome: "Aviso do protótipo", avatar: null }
 };

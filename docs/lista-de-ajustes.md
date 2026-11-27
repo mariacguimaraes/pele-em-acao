@@ -38,3 +38,7 @@ Tudo jogável só com teclado e com foco visível; nada transmitido só por cor;
 
 ### Perguntas em aberto
 _(preenchidas durante a leva)_
+
+**G01 · Nomes dos assets**
+- O arquivo `docs/modelo-nomeacao-assets.md` com o padrão `familia_objeto_variacao_estado` **não existia** no repositório (só `assets/modelo-nomeacao-assets.md`, com o padrão antigo `cen-quarto-cima`). Proposta aplicada: movi o arquivo para `docs/`, reescrevi com o padrão novo e renomeei todos os IDs derivando do exemplo `bg_quarto`. Confirmar as famílias `per`, `obj`, `ui`, `ico`, `ilu` e os nomes da tabela de troca.
+- `per-camila-avatar` virou `per_camila_retrato` (o G03 chama a imagem de "retrato"). `obj-lixo` virou `obj_lixeira`. Confirmar.

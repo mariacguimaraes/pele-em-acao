@@ -10,20 +10,20 @@ PA.cenarios = {
   cheio: id => ({ asset: id, x: 0, y: 0, w: 1440, h: 810 }),
 
   quartoAbertura() {
-    return { cenario: [PA.cenarios.cheio("cen-quarto-abertura")], objetos: [] };
+    return { cenario: [PA.cenarios.cheio("bg_quarto")], objetos: [] };
   },
 
   /* Quarto do Sr. João visto de cima, com os móveis e o paciente */
   leito() {
     return {
-      cenario: [PA.cenarios.cheio("cen-quarto-cima")],
+      cenario: [PA.cenarios.cheio("bg_quarto_cima")],
       objetos: [
-        { asset: "obj-regua-gases", x: 575, y: 60, w: 290, h: 46 },
-        { asset: "obj-lixo", x: 320, y: 300, w: 56, h: 80 },
-        { asset: "obj-mesa-cabeceira-e", x: 0, y: 430, w: 300, h: 180 },
-        { asset: "obj-mesa-cabeceira-d", x: 1140, y: 430, w: 300, h: 180 },
-        { asset: "obj-bandeja-copo", x: 1170, y: 330, w: 230, h: 70 },
-        { asset: "per-joao-dorsal", x: 560, y: 120, w: 320, h: 690 }
+        { asset: "obj_regua_gases", x: 575, y: 60, w: 290, h: 46 },
+        { asset: "obj_lixeira", x: 320, y: 300, w: 56, h: 80 },
+        { asset: "obj_mesa_cabeceira_esquerda", x: 0, y: 430, w: 300, h: 180 },
+        { asset: "obj_mesa_cabeceira_direita", x: 1140, y: 430, w: 300, h: 180 },
+        { asset: "obj_bandeja_copo", x: 1170, y: 330, w: 230, h: 70 },
+        { asset: "per_joao_dorsal", x: 560, y: 120, w: 320, h: 690 }
       ]
     };
   },
@@ -31,8 +31,8 @@ PA.cenarios = {
   /* Close da região sacral (dígito-pressão) */
   sacro() {
     return {
-      cenario: [PA.cenarios.cheio("cen-sacro-close")],
-      objetos: [{ asset: "obj-mancha-sacro", x: 620, y: 230, w: 200, h: 200 }]
+      cenario: [PA.cenarios.cheio("bg_sacro_close")],
+      objetos: [{ asset: "obj_sacro_mancha", x: 620, y: 230, w: 200, h: 200 }]
     };
   }
 };

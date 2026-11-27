@@ -9,130 +9,130 @@
   Como trocar um placeholder pela arte final: salve o arquivo com o MESMO caminho de "arquivo".
   Na próxima vez que a página abrir, a imagem aparece sozinha. Não precisa mexer no código.
   Formas de placeholder: retangulo, circulo, pessoa, pele, texto, fundo.
-  Regra de nomes: ver assets/modelo-nomeacao-assets.md.
+  Regra de nomes: ver docs/modelo-nomeacao-assets.md (padrão familia_objeto_variacao_estado).
 */
 window.PA = window.PA || {};
 
 PA.assets = {
   /* ---------- Cenários (camada 1) ---------- */
-  "cen-quarto-abertura": {
-    arquivo: "assets/img/cenarios/cen-quarto-abertura.png",
+  "bg_quarto": {
+    arquivo: "assets/img/cenarios/bg_quarto.png",
     alt: "Quarto hospitalar claro, em tons de azul-claro e branco.",
     tela: "Abertura, Seleção de caso",
-    placeholder: { forma: "fundo", rotulo: "cen-quarto-abertura · Fundo do quarto hospitalar" }
+    placeholder: { forma: "fundo", rotulo: "bg_quarto · Fundo do quarto hospitalar" }
   },
-  "cen-quarto-cima": {
-    arquivo: "assets/img/cenarios/cen-quarto-cima.png",
+  "bg_quarto_cima": {
+    arquivo: "assets/img/cenarios/bg_quarto_cima.png",
     alt: "Quarto do Sr. João visto de cima, com o leito no centro.",
     tela: "Leito, Priorização, Bloco 1",
-    placeholder: { forma: "fundo", rotulo: "cen-quarto-cima · Quarto visto de cima" }
+    placeholder: { forma: "fundo", rotulo: "bg_quarto_cima · Quarto visto de cima" }
   },
-  "cen-sacro-close": {
-    arquivo: "assets/img/cenarios/cen-sacro-close.png",
+  "bg_sacro_close": {
+    arquivo: "assets/img/cenarios/bg_sacro_close.png",
     alt: "Close da região sacral do Sr. João.",
     tela: "Bloco 1 · Dígito-pressão",
-    placeholder: { forma: "fundo", rotulo: "cen-sacro-close · Close da região sacral" }
+    placeholder: { forma: "fundo", rotulo: "bg_sacro_close · Close da região sacral" }
   },
 
   /* ---------- Personagens (camadas 2 e 4) ---------- */
-  "per-camila-avatar": {
-    arquivo: "assets/img/personagens/per-camila-avatar.png",
+  "per_camila_retrato": {
+    arquivo: "assets/img/personagens/per_camila_retrato.png",
     alt: "Enfermeira Camila, guia do plantão, sorrindo.",
     tela: "Todas as falas da Enfa. Camila",
-    placeholder: { forma: "pessoa", rotulo: "per-camila-avatar · Enfa. Camila" }
+    placeholder: { forma: "pessoa", rotulo: "per_camila_retrato · Enfa. Camila" }
   },
-  "per-joao-avatar": {
-    arquivo: "assets/img/personagens/per-joao-avatar.png",
+  "per_joao_retrato": {
+    arquivo: "assets/img/personagens/per_joao_retrato.png",
     alt: "Sr. João, idoso de cabelos brancos.",
     tela: "Falas do Sr. João",
-    placeholder: { forma: "pessoa", rotulo: "per-joao-avatar · Sr. João" }
+    placeholder: { forma: "pessoa", rotulo: "per_joao_retrato · Sr. João" }
   },
-  "per-joao-dorsal": {
-    arquivo: "assets/img/personagens/per-joao-dorsal.png",
+  "per_joao_dorsal": {
+    arquivo: "assets/img/personagens/per_joao_dorsal.png",
     alt: "Sr. João deitado de costas no leito, emagrecido, com fralda à mostra.",
     tela: "Leito, Priorização, Bloco 1",
-    placeholder: { forma: "pessoa", rotulo: "per-joao-dorsal · Sr. João em decúbito dorsal (fralda)" }
+    placeholder: { forma: "pessoa", rotulo: "per_joao_dorsal · Sr. João em decúbito dorsal (fralda)" }
   },
 
   /* ---------- Objetos (camada 2) ---------- */
-  "obj-regua-gases": {
-    arquivo: "assets/img/objetos/obj-regua-gases.png",
+  "obj_regua_gases": {
+    arquivo: "assets/img/objetos/obj_regua_gases.png",
     alt: "Régua de gases na parede, acima da cabeceira.",
     tela: "Leito, Bloco 1",
-    placeholder: { forma: "retangulo", rotulo: "obj-regua-gases" }
+    placeholder: { forma: "retangulo", rotulo: "obj_regua_gases" }
   },
-  "obj-lixo": {
-    arquivo: "assets/img/objetos/obj-lixo.png",
+  "obj_lixeira": {
+    arquivo: "assets/img/objetos/obj_lixeira.png",
     alt: "Lixeira.",
     tela: "Leito, Bloco 1",
-    placeholder: { forma: "retangulo", rotulo: "obj-lixo" }
+    placeholder: { forma: "retangulo", rotulo: "obj_lixeira" }
   },
-  "obj-mesa-cabeceira-e": {
-    arquivo: "assets/img/objetos/obj-mesa-cabeceira-e.png",
+  "obj_mesa_cabeceira_esquerda": {
+    arquivo: "assets/img/objetos/obj_mesa_cabeceira_esquerda.png",
     alt: "Mesa de cabeceira à esquerda do leito.",
     tela: "Leito, Bloco 1",
-    placeholder: { forma: "retangulo", rotulo: "obj-mesa-cabeceira-e" }
+    placeholder: { forma: "retangulo", rotulo: "obj_mesa_cabeceira_esquerda" }
   },
-  "obj-mesa-cabeceira-d": {
-    arquivo: "assets/img/objetos/obj-mesa-cabeceira-d.png",
+  "obj_mesa_cabeceira_direita": {
+    arquivo: "assets/img/objetos/obj_mesa_cabeceira_direita.png",
     alt: "Mesa de cabeceira à direita do leito.",
     tela: "Leito, Bloco 1",
-    placeholder: { forma: "retangulo", rotulo: "obj-mesa-cabeceira-d" }
+    placeholder: { forma: "retangulo", rotulo: "obj_mesa_cabeceira_direita" }
   },
-  "obj-bandeja-copo": {
-    arquivo: "assets/img/objetos/obj-bandeja-copo.png",
+  "obj_bandeja_copo": {
+    arquivo: "assets/img/objetos/obj_bandeja_copo.png",
     alt: "Bandeja com a refeição quase intacta e um copo de água cheio.",
     tela: "Leito, Bloco 1",
-    placeholder: { forma: "retangulo", rotulo: "obj-bandeja-copo" }
+    placeholder: { forma: "retangulo", rotulo: "obj_bandeja_copo" }
   },
-  "obj-mancha-sacro": {
-    arquivo: "assets/img/objetos/obj-mancha-sacro.png",
+  "obj_sacro_mancha": {
+    arquivo: "assets/img/objetos/obj_sacro_mancha.png",
     alt: "Mancha avermelhada na região sacral.",
     tela: "Bloco 1 · Dígito-pressão",
-    placeholder: { forma: "pele", rotulo: "obj-mancha-sacro · Mancha avermelhada" }
+    placeholder: { forma: "pele", rotulo: "obj_sacro_mancha · Mancha avermelhada" }
   },
-  "obj-sacro-branqueia": {
-    arquivo: "assets/img/objetos/obj-sacro-branqueia.png",
+  "obj_sacro_mancha_branqueia": {
+    arquivo: "assets/img/objetos/obj_sacro_mancha_branqueia.png",
     alt: "A mancha fica pálida ao soltar: hiperemia reativa.",
     tela: "Bloco 1 · Dígito-pressão (resultado A)",
-    placeholder: { forma: "circulo", rotulo: "obj-sacro-branqueia · Pele branqueia (hiperemia reativa)" }
+    placeholder: { forma: "circulo", rotulo: "obj_sacro_mancha_branqueia · Pele branqueia (hiperemia reativa)" }
   },
-  "obj-sacro-lp1": {
-    arquivo: "assets/img/objetos/obj-sacro-lp1.png",
+  "obj_sacro_mancha_lp1": {
+    arquivo: "assets/img/objetos/obj_sacro_mancha_lp1.png",
     alt: "A mancha continua vermelha ao soltar: lesão por pressão estágio 1.",
     tela: "Bloco 1 · Dígito-pressão (resultado B)",
-    placeholder: { forma: "circulo", rotulo: "obj-sacro-lp1 · Pele NÃO branqueia (LP estágio 1)" }
+    placeholder: { forma: "circulo", rotulo: "obj_sacro_mancha_lp1 · Pele NÃO branqueia (LP estágio 1)" }
   },
-  "obj-mao-luva": {
-    arquivo: "assets/img/objetos/obj-mao-luva.png",
+  "obj_mao_luva": {
+    arquivo: "assets/img/objetos/obj_mao_luva.png",
     alt: "Mão com luva e dedo indicador estendido.",
     tela: "Bloco 1 · Dígito-pressão",
-    placeholder: { forma: "pessoa", rotulo: "obj-mao-luva · Mão com luva (segurar)" }
+    placeholder: { forma: "pessoa", rotulo: "obj_mao_luva · Mão com luva (segurar)" }
   },
 
   /* ---------- Interface e ilustrações ---------- */
-  "ui-logo": {
-    arquivo: "assets/img/ui/ui-logo.png",
+  "ui_logo": {
+    arquivo: "assets/img/ui/ui_logo.png",
     alt: "Pele em Ação",
     tela: "Abertura",
     placeholder: { forma: "texto", rotulo: "Pele em Ação" }
   },
-  "ui-miniatura-caso-joao": {
-    arquivo: "assets/img/ui/ui-miniatura-caso-joao.png",
+  "ui_miniatura_joao": {
+    arquivo: "assets/img/ui/ui_miniatura_joao.png",
     alt: "Miniatura: Sr. João deitado no leito, com expressão cansada.",
     tela: "Seleção de caso",
-    placeholder: { forma: "retangulo", rotulo: "ui-miniatura-caso-joao" }
+    placeholder: { forma: "retangulo", rotulo: "ui_miniatura_joao" }
   },
-  "ui-miniatura-caso-bloqueado": {
-    arquivo: "assets/img/ui/ui-miniatura-caso-bloqueado.png",
+  "ui_miniatura_bloqueado": {
+    arquivo: "assets/img/ui/ui_miniatura_bloqueado.png",
     alt: "Caso bloqueado.",
     tela: "Seleção de caso",
-    placeholder: { forma: "retangulo", rotulo: "ui-miniatura-caso-bloqueado" }
+    placeholder: { forma: "retangulo", rotulo: "ui_miniatura_bloqueado" }
   },
-  "ilu-pele-negra-comparativo": {
-    arquivo: "assets/img/ilustracoes/ilu-pele-negra-comparativo.png",
+  "ilu_pele_negra_comparativo": {
+    arquivo: "assets/img/ilustracoes/ilu_pele_negra_comparativo.png",
     alt: "Comparação da lesão por pressão estágio 1 na pele clara e na pele escura.",
     tela: "Bloco 1 · Pele negra",
-    placeholder: { forma: "retangulo", rotulo: "ilu-pele-negra-comparativo · LP estágio 1: pele clara × pele escura" }
+    placeholder: { forma: "retangulo", rotulo: "ilu_pele_negra_comparativo · LP estágio 1: pele clara × pele escura" }
   }
 };

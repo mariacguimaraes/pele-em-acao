@@ -54,7 +54,7 @@ pele-em-acao/
 │   └── main.js                 # liga tudo e dá a partida
 ├── assets/
 │   ├── manifest.js             # lista única de assets (ID, caminho, alt, placeholder)
-│   ├── modelo-nomeacao-assets.md
+│   (regra de nomes em docs/modelo-nomeacao-assets.md)
 │   └── img/                    # arquivos finais (cenarios, personagens, objetos, ui, ilustracoes)
 ├── docs/                       # lógica e fluxo, comparativo, diário de processo, roteiro de teste
 ├── legado/                     # a versão anterior completa (Blocos 1–4), roda em /legado/

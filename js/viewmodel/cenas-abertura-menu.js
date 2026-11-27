@@ -16,7 +16,7 @@
       const base = CN.quartoAbertura();
       return {
         cenario: base.cenario,
-        objetos: [{ asset: "ui-logo", x: 370, y: 190, w: 700, h: 150 }],
+        objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
         escolhas: [
           { id: "iniciar", rotulo: R.inicio.iniciar, x: 590, y: 410, w: 260, h: 68, classe: "destaque", acao: () => J.ir("abertura-falas") },
           { id: "sobre", rotulo: R.inicio.sobre, x: 1180, y: 726, w: 220, h: 52, classe: "branco", acao: () => J.ir("sobre") }
@@ -45,7 +45,7 @@
       const base = CN.quartoAbertura();
       return {
         cenario: base.cenario,
-        objetos: [{ asset: "ui-logo", x: 370, y: 190, w: 700, h: 150 }],
+        objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
         escolhas: [{ id: "pular", rotulo: R.abertura.pular, x: 1180, y: 40, w: 220, h: 48, classe: "branco", acao: () => J.ir("selecao") }],
         escolhasDuranteFala: true   /* "Pular abertura" funciona mesmo com a fala aberta */
       };
@@ -63,7 +63,7 @@
         id: "caso-" + c.id, tipo: "card",
         x: 240 + i * 330, y: 150, w: 300, h: 330,
         card: {
-          asset: c.bloqueado ? "ui-miniatura-caso-bloqueado" : "ui-miniatura-caso-joao",
+          asset: c.bloqueado ? "ui_miniatura_bloqueado" : "ui_miniatura_joao",
           nome: c.nome, descricao: c.descricao, estado: c.estado, bloqueado: c.bloqueado
         },
         selecionado: !c.bloqueado && !!p.escolhido,
