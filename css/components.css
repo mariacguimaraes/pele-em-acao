@@ -69,6 +69,25 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 .btn.feito::after { content: "✓"; color: var(--cor-ok); }
 .btn.estatico { position: static; }
 
+/* Variante TERCIÁRIA: sem borda nem fundo, opacidade reduzida no estado padrão.
+   Hover e foco do teclado devolvem a cor normal (como os estados "default / hover / focus" de um componente). */
+.btn.terciario {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: var(--opacidade-terciario);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity var(--duracao), background-color var(--duracao);
+}
+.btn.terciario:hover:not(:disabled),
+.btn.terciario:focus-visible {
+  opacity: 1;
+  background: var(--cor-painel);
+  border-color: var(--cor-borda);
+  box-shadow: none;
+}
+
 /* Card de caso clínico (tela de seleção) */
 .card-caso {
   position: absolute;

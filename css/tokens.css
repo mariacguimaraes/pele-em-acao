@@ -24,6 +24,10 @@
   --cor-veu: rgb(0 0 0 / .45);   /* escurecer o fundo atrás de painéis */
   --cor-sombra: rgb(0 0 0 / .2);
 
+  /* Botão terciário (ex.: "Pular abertura"): discreto até receber hover ou foco.
+     .7 mantém o texto acima de 4,5:1 no fundo do palco (≈5,9:1). */
+  --opacidade-terciario: .7;
+
   /* Placeholders (assets que ainda não chegaram) */
   --cor-ph-fundo: #dcdcde;
   --cor-ph-linha: #8d8e92;

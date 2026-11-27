@@ -46,7 +46,7 @@
       return {
         cenario: base.cenario,
         objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
-        escolhas: [{ id: "pular", rotulo: R.abertura.pular, x: 1180, y: 40, w: 220, h: 48, classe: "branco", acao: () => J.ir("selecao") }],
+        escolhas: [{ id: "pular", rotulo: R.abertura.pular, x: 1180, y: 40, w: 220, h: 48, classe: "terciario", acao: () => J.ir("selecao") }],
         escolhasDuranteFala: true   /* "Pular abertura" funciona mesmo com a fala aberta */
       };
     }
