@@ -76,7 +76,12 @@
      p.quarto = em que quarto a câmera está (0 = primeiro). Os dados vêm de js/data/casos.js. */
   J.registrar("selecao", {
     grupo: "Menu", nome: "Seleção de caso (corredor)",
-    entrar(e, p) { p.quarto = p.quarto || 0; if (!p.semFala) J.falar([R.selecao.fala]); },
+    entrar(e, p) {
+      p.quarto = p.quarto || 0;
+      /* Depois da fala, o foco vai para a ação principal ("Iniciar atendimento") */
+      if (!p.semFala) J.falar([R.selecao.fala], () => J.atualizar({ foco: "iniciar-atendimento" }));
+      else p.foco = "iniciar-atendimento";
+    },
     montar(e, p) {
       const S = R.selecao, casos = PA.casos, n = casos.length;
       const q = Math.max(0, Math.min(n - 1, p.quarto || 0));
