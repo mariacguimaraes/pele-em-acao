@@ -133,20 +133,90 @@ PA.telaView = (function () {
 
   /* ---------- Corredor (seleção de caso) · camadas 1 e 2 ----------
      Cada camada do corredor vira um "trilho" comprido que anda para o lado.
-     O deslocamento do trilho = quarto atual × 1440 × velocidade da camada. */
+     O deslocamento do trilho = posição da câmera × velocidade da camada.
+     Como as camadas têm velocidades diferentes (0,5 · 1 · 1,4), surge o parallax.
+     Troca de quarto: seta (camada 4), setas ← → do teclado ou arrastar para o lado.
+     Com prefers-reduced-motion a troca é instantânea, sem parallax. */
+  let corredorVisual = null;     /* onde a câmera está desenhada agora (px, na velocidade 1) */
+  let anuncioAnterior = null;
+  const DURACAO_TROCA = 650, LIMIAR_ARRASTO = 120;
+  const tx = px => `translateX(${-px}px)`;
+
+  function moverTrilhos(trilhos, de, para, animar) {
+    trilhos.forEach(tr => {
+      const v = Number(tr.dataset.velocidade);
+      tr.style.transform = tx(para * v);
+      if (animar && de !== para) tr.animate([{ transform: tx(de * v) }, { transform: tx(para * v) }], { duration: DURACAO_TROCA, easing: "cubic-bezier(.25,.8,.25,1)" });
+    });
+  }
+
   function desenharCorredor(c) {
-    if (!c) return;
+    if (!c) { corredorVisual = null; anuncioAnterior = null; return; }
     const alvo = c.atual * c.larguraQuarto;
-    c.camadas.forEach(cam => {
+    const max = (c.total - 1) * c.larguraQuarto;
+    const trilhos = c.camadas.map(cam => {
       const trilho = document.createElement("div");
       trilho.className = "corredor-trilho corredor-" + cam.id;
       trilho.dataset.velocidade = cam.velocidade;
       trilho.setAttribute("aria-hidden", "true");
       desenharAssets(trilho, cam.itens);
-      trilho.style.transform = `translateX(${-alvo * cam.velocidade}px)`;
       CAM[cam.camada].append(trilho);
+      return trilho;
     });
+    moverTrilhos(trilhos, corredorVisual ?? alvo, alvo, !reduzirMovimento.matches);
+    corredorVisual = alvo;
+
+    /* Leitor de tela: anuncia o quarto quando ele muda (na chegada, quem fala é a Enfa. Camila) */
+    if (anuncioAnterior !== null && c.anuncio !== anuncioAnterior) document.getElementById("anuncio-palco").textContent = c.anuncio;
+    anuncioAnterior = c.anuncio;
+
+    /* Superfície de arrasto: cobre o corredor, abaixo do HUD e do painel */
+    const sup = document.createElement("div");
+    sup.className = "corredor-arrasto";
+    sup.setAttribute("aria-hidden", "true");
+    sup.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      const x0 = e.clientX;
+      let dx = 0;
+      try { sup.setPointerCapture(e.pointerId); } catch {}
+      sup.classList.add("arrastando");
+      const mover = ev => {
+        dx = (ev.clientX - x0) / PA.palco.escala();
+        if (reduzirMovimento.matches) return;                 /* sem movimento: só conta o gesto */
+        let d = alvo - dx;
+        if (d < 0) d /= 3; else if (d > max) d = max + (d - max) / 3;   /* resistência nas pontas */
+        moverTrilhos(trilhos, d, d, false);
+        corredorVisual = d;
+      };
+      const soltar = () => {
+        sup.removeEventListener("pointermove", mover);
+        sup.removeEventListener("pointerup", soltar);
+        sup.removeEventListener("pointercancel", soltar);
+        sup.classList.remove("arrastando");
+        if (dx < -LIMIAR_ARRASTO && c.atual < c.total - 1) c.irPara(c.atual + 1);
+        else if (dx > LIMIAR_ARRASTO && c.atual > 0) c.irPara(c.atual - 1);
+        else { moverTrilhos(trilhos, corredorVisual, alvo, !reduzirMovimento.matches); corredorVisual = alvo; }   /* volta ao lugar */
+      };
+      sup.addEventListener("pointermove", mover);
+      sup.addEventListener("pointerup", soltar);
+      sup.addEventListener("pointercancel", soltar);
+    });
+    CAM.objetos.append(sup);
   }
+
+  /* Setas ← → do teclado trocam de quarto (fora de campos, do menu do protótipo e de áreas com rolagem) */
+  document.addEventListener("keydown", e => {
+    const d = ultimaDescricao;
+    if (!d || !d.corredor || d.dialogo || d.pausado) return;
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest("select, input, textarea, .proto-menu, .rolagem")) return;
+    const c = d.corredor, i = c.atual + (e.key === "ArrowRight" ? 1 : -1);
+    if (i < 0 || i >= c.total) return;
+    e.preventDefault();
+    c.irPara(i);
+  });
+  let ultimaDescricao = null;
 
   /* Painel do caso (à direita da seleção): título em pílula, características com ícone e "Iniciar atendimento" */
   function desenharCaso(camada, c) {
@@ -388,6 +458,7 @@ PA.telaView = (function () {
   /* ---------- Desenho completo ---------- */
   function desenhar() {
     const d = J.descricao();
+    ultimaDescricao = d;
     const ativo = document.activeElement;
     const focoAntes = ativo && PA.palco.elemento.contains(ativo) ? ativo.dataset.id : null;
 

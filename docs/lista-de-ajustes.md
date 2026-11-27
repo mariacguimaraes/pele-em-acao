@@ -72,3 +72,18 @@ _(preenchidas durante a leva)_
 - O painel mostra o nome do caso ("Sr. João") acima das características. No 2º quarto aparece "Quarto 2", porque a paciente ainda não tem nome no roteiro. Confirmar.
 - "Iniciar atendimento" usa uma variante nova, **primário laranja** (fundo `--cor-acao`, texto escuro, base mais escura `--cor-acao-base`). Desativado: cinza, com o aviso "Caso disponível em breve" ligado ao botão para o leitor de tela (não depende só da cor).
 - A seta grande é laranja com contorno escuro, para ter contraste em qualquer fundo.
+
+**L1-05 · Corredor com parallax**
+- **IDs propostos para o corredor** (todos com placeholder). A correspondência com as referências antigas é um palpite, confirmar:
+
+  | ID proposto | Referência antiga | O que é |
+  |---|---|---|
+  | `bg_corredor` | CEN-11 | parede/fundo do corredor (camada que anda mais devagar). Largura: 1440 + 720 px por quarto extra (2160 px com 2 quartos) |
+  | `obj_porta_quarto_aberta` | CEN-09-1 | porta aberta do quarto do Sr. João |
+  | `per_joao_leito` | CEN-09-1 | Sr. João no leito, visto pela porta |
+  | `obj_porta_quarto_fechada` | CEN-09-2 | porta fechada com janela opaca |
+  | `per_paciente2_leito` | A04 | a outra paciente, vista pela janela opaca |
+  | `obj_corredor_pilar` | — (novo) | pilar em primeiro plano, a camada mais rápida do parallax |
+  | `ico_caso_idade`, `ico_caso_cirurgia`, `ico_caso_alimentacao`, `ico_caso_hipoativo` | — (novos) | ícones do painel do caso |
+- Velocidades propostas: fundo 0,5 · portas 1 · primeiro plano 1,4. Troca de quarto em 650 ms. Arrasto: passou de 120 px, troca de quarto; menos que isso, volta ao lugar. Nas pontas o corredor "resiste" (anda 1/3).
+- A janela opaca da porta fechada é um efeito de vidro fosco feito em CSS sobre a imagem da paciente. Se a arte final já vier com a janela opaca, dá para tirar.

@@ -26,6 +26,9 @@
     <div class="camada camada-objetos"    id="camada-objetos"    data-camada="2"></div>
     <div class="camada camada-hud"        id="camada-hud"        data-camada="3"></div>
     <div class="camada camada-dialogo"    id="camada-dialogo"    data-camada="4"></div>
+    <!-- Avisos para leitor de tela (ex.: em que quarto do corredor a pessoa está). Fica fora das camadas
+         porque não pode ser recriado a cada desenho, senão o anúncio se perde. -->
+    <p id="anuncio-palco" class="so-leitor" aria-live="polite" aria-atomic="true"></p>
   </div>
 </main>
 

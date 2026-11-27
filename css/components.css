@@ -137,6 +137,11 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
     repeating-linear-gradient(90deg, var(--cor-palco) 0 236px, var(--cor-ph-fundo) 236px 240px);
 }
 html.sem-placeholders .corredor-fundo { background: none; }
+.corredor-arrasto {
+  position: absolute; inset: 0;
+  cursor: grab; touch-action: pan-y;         /* arrastar na horizontal troca de quarto */
+}
+.corredor-arrasto.arrastando { cursor: grabbing; }
 .corredor-janela {                         /* vidro opaco da porta fechada */
   position: absolute;
   background: rgb(255 255 255 / .55);
