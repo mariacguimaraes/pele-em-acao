@@ -46,3 +46,7 @@ _(preenchidas durante a leva)_
 **G03 · Balão de fala**
 - O retrato agora fica **acima** da caixa (antes ficava ao lado do texto). Para não cobrir a tabela do gabarito (Bloco 1, Cena 1.1), o painel do gabarito foi deslocado para a direita (x 350, largura 1040). Confirmar se o retrato deve ter outro tamanho (hoje 190×228).
 - Cor da etiqueta: proposta laranja de ação com texto escuro (5,6:1). A seta branca do botão de avançar no laranja tem 3,0:1 (mínimo para ícones). Confirmar com o DS.
+
+**G04 · Sombra da fala**
+- Proposta: sombra preta a 45% (`--cor-sombra-fala`). Ela fica **abaixo** de quem precisa continuar visível durante a fala: o botão "Pular abertura" e o painel do gabarito (que a fala da Camila comenta). Na pausa ela também fica abaixo, porque a pausa já tem véu próprio. Confirmar a opacidade e essas exceções.
+- Contraste do texto do balão: preto `#1c1d1f` no branco = 16:1; etiqueta = 5,6:1.

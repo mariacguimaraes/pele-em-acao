@@ -22,6 +22,7 @@
   --cor-critico: #b3352f;        /* erro crítico */
   --cor-foco: #0b57d0;           /* anel de foco do teclado (5,6:1 no fundo do palco) */
   --cor-veu: rgb(0 0 0 / .45);   /* escurecer o fundo atrás de painéis */
+  --cor-sombra-fala: rgb(0 0 0 / .45); /* camada entre a cena e o balão de fala (G04) */
   --cor-sombra: rgb(0 0 0 / .2);
 
   /* Botão terciário (ex.: "Pular abertura"): discreto até receber hover ou foco.

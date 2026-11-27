@@ -86,7 +86,7 @@ PA.jogo = (function () {
         const linha = dialogo.linhas[dialogo.i];
         d.dialogo = Object.assign({ chave: dialogo.id + "-" + dialogo.i }, linha);
       }
-      if (pausado) d.painel = jogo.painelPausa();
+      if (pausado) { d.painel = jogo.painelPausa(); d.pausado = true; }
       return d;
     },
 

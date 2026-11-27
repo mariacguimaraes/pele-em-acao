@@ -305,10 +305,22 @@ PA.telaView = (function () {
     desenharEscolhas(grupo, d.escolhas);
     desenharPainel(grupo, d.painel);
     CAM.dialogo.append(grupo);
+
+    /* Sombra da fala (G04): entre a cena e o balão. Fica ACIMA do grupo, a não ser que a cena
+       peça para o grupo continuar em destaque (botão que funciona durante a fala, painel que a fala comenta)
+       ou que o jogo esteja em pausa (o painel da pausa já tem o próprio véu). */
+    const pausadoAgora = !!d.pausado;
+    if (d.dialogo) {
+      const sombra = document.createElement("div");
+      sombra.className = "dialogo-sombra";
+      sombra.setAttribute("aria-hidden", "true");
+      if (d.escolhasDuranteFala || d.destaqueDuranteFala || pausadoAgora) CAM.dialogo.insertBefore(sombra, grupo);
+      else CAM.dialogo.append(sombra);
+    }
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);
 
     /* Com fala aberta (e sem pausa), o resto da tela espera */
-    const pausado = d.painel && d.painel.acoes && d.painel.acoes.some(a => a.id === "pausa-continuar");
+    const pausado = pausadoAgora;
     if (continuar && !pausado) {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       if (!d.escolhasDuranteFala) grupo.inert = true;

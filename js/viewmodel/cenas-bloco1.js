@@ -81,6 +81,7 @@
       d.hud = hudBloco(T().titulo);
       if (p.fase === "comparar" && p.resultado) {
         const G = T().gabarito, b = e.bloco1;
+        d.destaqueDuranteFala = true;   /* a fala comenta o gabarito: ele fica fora da sombra */
         d.painel = {
           tipo: "gabarito", x: 350, y: 40, w: 1040, h: 440, semVeu: true,   /* à direita do retrato do balão */
           titulo: G.titulo,

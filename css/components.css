@@ -277,6 +277,14 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 .dialogo .avancar:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgb(0 0 0 / .25); }
 .dialogo .avancar:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .25); }
 
+/* Sombra da fala: camada de escurecimento entre a cena e o balão (como uma camada a mais na ZStack).
+   Não pega cliques: quem pode ser clicado durante a fala fica acima dela (ex.: "Pular abertura"). */
+.dialogo-sombra {
+  position: absolute; inset: 0;
+  background: var(--cor-sombra-fala);
+  pointer-events: none !important;
+}
+
 /* Retrato de quem fala: faz parte do componente balão, por isso fica na camada 4, acima da etiqueta */
 .dialogo-retrato {
   position: absolute;
