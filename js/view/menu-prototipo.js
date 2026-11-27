@@ -100,7 +100,7 @@ PA.menuPrototipo = (function () {
     painel.querySelector("#proto-b1").addEventListener("change", e => { M.definirBloco1Primeiro(e.target.checked); atualizarEstado(); });
 
     barra.innerHTML = `
-      <div class="grupo"><b>Pele em Ação · protótipo</b><span class="so-largo">branch feat/reestrutura-abertura-menu-bloco1</span></div>
+      <div class="grupo"><b>Pele em Ação · protótipo</b><span class="so-largo">branch feat/ajustes-leva1</span></div>
       <div class="grupo">
         <span id="proto-ias" role="status"></span>
         <button type="button" id="proto-abrir" aria-controls="proto-menu" aria-expanded="false">☰ Menu do protótipo (M)</button>
