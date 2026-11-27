@@ -1,0 +1,40 @@
+# Lista de ajustes — Pele em Ação (web)
+
+Cada leva de ajustes entra neste arquivo, com um ID por item.
+**Status:** Feito · Parcial (funciona, com ressalva) · Bloqueado (não deu para fazer + motivo) · A fazer.
+Cada ajuste tem um commit próprio que começa pelo ID (ex.: `G02: botão Pular vira terciário`).
+
+---
+
+## Leva 1 — Abertura, Menu e Bloco 1
+
+Branch: `feat/ajustes-leva1` (criada a partir de `feat/reestrutura-abertura-menu-bloco1`) · Início: 27/11/2026.
+
+### Ajustes globais (componentes do sistema)
+
+| ID | Ajuste | Status |
+|---|---|---|
+| G01 | Manifesto de assets: IDs no padrão `familia_objeto_variacao_estado` (ex.: `cen-quarto-abertura` → `bg_quarto`). | A fazer |
+| G02 | Botão "Pular": vira botão terciário (opacidade reduzida no padrão; cor normal no hover e no foco do teclado). | A fazer |
+| G03 | Balão de fala: retrato → etiqueta com o nome (sobre a borda superior, à esquerda) → caixa branca arredondada, texto à esquerda, botão de avançar (quadrado laranja com seta) no canto inferior direito. Tamanho e posição fixos. | A fazer |
+| G04 | Sombra da fala: camada de escurecimento entre a cena e o balão; texto do balão com contraste ≥ 4,5:1. | A fazer |
+| G05 | Variante "status" do balão: sem retrato e sem nome, texto centralizado, mantém o botão de avançar (`tipo: "fala" \| "status"`). | A fazer |
+| G06 | Botão Voltar: componente único (círculo + seta curva + base mais escura). Padrão 50% de opacidade; hover e foco 100%. Tokens provisórios. `aria-label="Voltar"`. | A fazer |
+| G07 | Menu de pausa: Continuar, Controles, Configurações, Sair para o menu (empilhados). "Controles" lista os comandos de teclado e mouse. | A fazer |
+| G08 | Configurações: tela-componente aberta pela tela inicial e pela pausa (título, Voltar e aviso "Em breve: mapeamento de botões e configurações gerais"). | A fazer |
+
+### Ajustes do bloco
+
+| ID | Ajuste | Status |
+|---|---|---|
+| L1-01 | Tela inicial: "Iniciar o jogo", "Sobre o jogo" e "Configurações". | A fazer |
+| L1-02 | Sobre o jogo: sem "Fechar"; Voltar (G06) à esquerda; título centralizado. | A fazer |
+| L1-03 | Créditos no Sobre: rolagem vertical automática e lenta quando o texto passa da área visível; pausa com mouse em cima ou foco; aceita rolagem manual; desligada com `prefers-reduced-motion`. | A fazer |
+| L1-04 | Seleção de caso (layout novo): corredor com a porta aberta do Sr. João, seta laranja para o próximo quarto, título em pílula branca, painel de características com ícones, "Iniciar atendimento" e Voltar (G06). Dados dos casos num arquivo de dados. | A fazer |
+| L1-05 | Corredor com parallax: quartos lado a lado; arrastar, clicar na seta ou usar ← → leva ao próximo quarto; 2º quarto com porta fechada e "Caso disponível em breve"; seta de voltar a partir do 2º quarto; sem parallax com `prefers-reduced-motion`; quarto anunciado com `aria-live`. | A fazer |
+
+### Acessibilidade (vale para tudo)
+Tudo jogável só com teclado e com foco visível; nada transmitido só por cor; rótulos para leitor de tela; legível com zoom de 200%; respeitar `prefers-reduced-motion`.
+
+### Perguntas em aberto
+_(preenchidas durante a leva)_
