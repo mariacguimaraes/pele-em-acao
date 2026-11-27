@@ -88,6 +88,29 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   box-shadow: none;
 }
 
+/* =========================================================
+   Botão Voltar (G06) — componente único, usado em todas as telas
+   ========================================================= */
+.btn-voltar {
+  position: absolute;
+  width: var(--voltar-tamanho); height: var(--voltar-tamanho);
+  display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 50%;
+  background: var(--voltar-fundo); color: var(--voltar-icone);
+  box-shadow: 0 var(--voltar-altura-base) 0 var(--voltar-base);
+  opacity: var(--voltar-opacidade-padrao);
+  cursor: pointer;
+  transition: opacity var(--duracao), transform var(--duracao), box-shadow var(--duracao);
+}
+.btn-voltar svg { width: 48%; height: 48%; }
+.btn-voltar:hover, .btn-voltar:focus-visible { opacity: 1; }
+.btn-voltar:active {
+  transform: translateY(calc(var(--voltar-altura-base) - 2px));
+  box-shadow: 0 2px 0 var(--voltar-base);
+}
+.btn-voltar.no-fluxo { position: relative; flex: none; }
+.hud-voltar { left: 37px; top: 50px; }
+
 /* Card de caso clínico (tela de seleção) */
 .card-caso {
   position: absolute;

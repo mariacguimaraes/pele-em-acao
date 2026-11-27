@@ -53,3 +53,7 @@ _(preenchidas durante a leva)_
 
 **G05 · Variante status**
 - Quem usa a variante status hoje: o narrador (pistas do leito e da Escala de Braden) e os avisos do protótipo (que perderam a etiqueta "Aviso do protótipo"). Confirmar se os avisos do protótipo devem continuar como status.
+
+**G06 · Botão Voltar**
+- **Contraste:** a seta branca no `#87C1C0` tem **2,0:1**, abaixo do mínimo de 3:1 para ícones (WCAG 1.4.11), e no estado padrão (50% de opacidade) fica ainda mais fraca. Mantive as cores pedidas como tokens provisórios. Sugestão para comparar com o DS: escurecer o fundo (ex.: `#3F7F80` dá 4,6:1 com branco) ou usar a seta em `#1C1D1F`.
+- O Voltar substituiu o antigo botão "↩" em todas as telas (leito, investigação, priorização, seleção de caso, Sobre, Controles e Configurações). O botão de pausa (❚❚) continua igual.

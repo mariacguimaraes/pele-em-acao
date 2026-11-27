@@ -142,8 +142,8 @@ PA.telaView = (function () {
       b.className = "hud-icone";
       camada.append(b);
     } else if (hud.voltar) {
-      const b = botao({ id: "hud-voltar", rotulo: "↩", rotuloAria: R.leito.voltar, acao: hud.voltar });
-      b.className = "hud-icone";
+      const b = PA.componentes.voltar({ id: "hud-voltar", acao: hud.voltar, x: 37, y: 50 });
+      b.classList.add("hud-voltar");
       camada.append(b);
     }
     if (hud.contador) {

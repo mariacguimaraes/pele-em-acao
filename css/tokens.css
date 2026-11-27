@@ -29,6 +29,14 @@
      .7 mantém o texto acima de 4,5:1 no fundo do palco (≈5,9:1). */
   --opacidade-terciario: .7;
 
+  /* Botão Voltar (G06) — provisório, comparar com o DS */
+  --voltar-fundo: #87C1C0;       /* provisório, comparar com o DS */
+  --voltar-base: #569798;        /* provisório, comparar com o DS */
+  --voltar-icone: #FFFFFF;       /* provisório, comparar com o DS */
+  --voltar-tamanho: 88px;
+  --voltar-altura-base: 8px;     /* a "base mais escura" que dá volume */
+  --voltar-opacidade-padrao: .5;
+
   /* Placeholders (assets que ainda não chegaram) */
   --cor-ph-fundo: #dcdcde;
   --cor-ph-linha: #8d8e92;
