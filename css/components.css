@@ -347,6 +347,33 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 .painel .ref { font-size: 13px; color: var(--cor-texto-suave); }
 .painel .acoes { display: flex; gap: var(--esp-3); }
 .painel .acoes .btn { height: 56px; flex: 1; }
+.painel .acoes.vertical { flex-direction: column; }          /* menu de pausa: botões empilhados */
+.painel .acoes.vertical .btn { flex: none; height: 60px; }
+.painel-corpo { display: grid; gap: var(--esp-3); align-content: start; min-height: 0; }
+.painel-conteudo { display: grid; gap: var(--esp-3); align-content: start; }
+
+/* Cabeçalho com Voltar à esquerda e título centralizado (Sobre, Controles, Configurações) */
+.painel-cabecalho {
+  display: grid; grid-template-columns: var(--voltar-tamanho) 1fr var(--voltar-tamanho);
+  align-items: center; gap: var(--esp-4);
+  padding-bottom: var(--voltar-altura-base);
+}
+.painel-cabecalho h2 { text-align: center; }
+.painel h3 { margin: var(--esp-2) 0 0; font-size: 18px; }
+.painel .aviso {
+  padding: var(--esp-4); border-radius: var(--raio-m);
+  background: var(--cor-acao-clara); font-weight: 600; text-align: center;
+}
+
+/* Lista de comandos (tela Controles) */
+.comandos { width: 100%; border-collapse: collapse; font-size: 16px; }
+.comandos th, .comandos td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #c9cacd; vertical-align: middle; }
+.comandos th { width: 260px; font-weight: 400; }
+.comandos kbd {
+  display: inline-block; padding: 2px 10px;
+  font: 600 15px var(--fonte);
+  background: var(--cor-palco); border: 1px solid var(--cor-borda); border-bottom-width: 3px; border-radius: var(--raio-p);
+}
 
 .gabarito { width: 100%; border-collapse: collapse; font-size: 15px; }
 .gabarito th, .gabarito td { border: 1px solid #b5b6ba; padding: 5px 8px; text-align: left; vertical-align: top; }

@@ -106,8 +106,35 @@ PA.roteiro.priorizacao = {
 PA.roteiro.pausa = {
   titulo: "Pausado",
   continuar: "Continuar",
-  menu: "Voltar ao menu (reinicia)",
+  controles: "Controles",
+  configuracoes: "Configurações",
+  menu: "Sair para o menu",
   botao: "Pausar"
+};
+
+/* ---------- Controles (aberto pela pausa) ---------- */
+PA.roteiro.controles = {
+  titulo: "Controles",
+  grupos: [
+    { titulo: "Teclado", itens: [
+      ["Tab / Shift + Tab", "Ir para o próximo botão / voltar ao anterior"],
+      ["Enter ou Espaço", "Ativar o botão em foco e avançar a fala"],
+      ["← →", "Trocar de quarto no corredor (seleção de caso)"],
+      ["Segurar Espaço ou Enter", "Dígito-pressão: segurar pelo tempo pedido"],
+      ["M", "Abrir o menu do protótipo (só nesta versão de teste)"]
+    ] },
+    { titulo: "Mouse ou toque", itens: [
+      ["Clique", "Ativar botões e pontos do cenário"],
+      ["Arrastar para o lado", "Trocar de quarto no corredor"],
+      ["Segurar o clique", "Dígito-pressão"]
+    ] }
+  ]
+};
+
+/* ---------- Configurações (aberta pela tela inicial e pela pausa) ---------- */
+PA.roteiro.configuracoes = {
+  titulo: "Configurações",
+  aviso: "Em breve: mapeamento de botões e configurações gerais"
 };
 
 /* ---------- Rótulos gerais da interface ---------- */

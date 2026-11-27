@@ -16,7 +16,8 @@ PA.jogo = (function () {
   let cenaId = null;
   let params = {};           /* variáveis da cena atual (ex.: qual botão está selecionado) */
   let dialogo = null;        /* { linhas, i, aoFim, id } */
-  let pausado = false;
+  let pausado = false;       /* false | "menu" | "controles" | "configuracoes" */
+  let focoPausa = "pausa-continuar";
   let contadorFalas = 0;
   const ouvintes = [];
   let agendado = false;
@@ -72,8 +73,10 @@ PA.jogo = (function () {
 
     temFala() { return !!dialogo; },
 
-    pausar() { pausado = true; notificar(); },
+    pausar() { pausado = "menu"; focoPausa = "pausa-continuar"; notificar(); },
     continuar() { pausado = false; notificar(); },
+    /* Navega dentro da pausa: "menu", "controles" ou "configuracoes" */
+    telaPausa(tela, foco) { pausado = tela; if (foco) focoPausa = foco; notificar(); },
 
     /* Monta a descrição completa da tela atual (cena + diálogo + pausa) */
     descricao() {
@@ -93,15 +96,32 @@ PA.jogo = (function () {
     /* Monta outra cena sem ir até ela (para reaproveitar um visual) */
     montarCena(id) { return cenas[id].montar(PA.modelo.estado, params) || {}; },
 
+    /* Menu de pausa (G07): botões empilhados. "Controles" e "Configurações" abrem dentro da pausa. */
     painelPausa() {
+      if (pausado === "controles") return jogo.painelControles(() => jogo.telaPausa("menu", "pausa-controles"));
+      if (pausado === "configuracoes") return jogo.painelConfiguracoes(() => jogo.telaPausa("menu", "pausa-configuracoes"));
       const R = PA.roteiro.pausa;
       return {
-        tipo: "simples", titulo: R.titulo, x: 460, y: 220, w: 520, h: 300,
+        tipo: "simples", titulo: R.titulo, x: 520, y: 140, w: 400, vertical: true, foco: focoPausa,
         acoes: [
-          { id: "pausa-continuar", rotulo: R.continuar, classe: "branco", acao: jogo.continuar },
-          { id: "pausa-menu", rotulo: R.menu, acao: () => { PA.modelo.reiniciar(); jogo.ir("inicio"); } }
+          { id: "pausa-continuar", rotulo: R.continuar, classe: "destaque", acao: jogo.continuar },
+          { id: "pausa-controles", rotulo: R.controles, classe: "branco", acao: () => jogo.telaPausa("controles") },
+          { id: "pausa-configuracoes", rotulo: R.configuracoes, classe: "branco", acao: () => jogo.telaPausa("configuracoes") },
+          { id: "pausa-menu", rotulo: R.menu, classe: "branco", acao: () => { PA.modelo.reiniciar(); jogo.ir("inicio"); } }
         ]
       };
+    },
+
+    /* Tela de Controles: lista os comandos de teclado e mouse */
+    painelControles(aoVoltar) {
+      const R = PA.roteiro.controles;
+      return { tipo: "simples", titulo: R.titulo, x: 300, y: 70, w: 840, voltar: aoVoltar, foco: "painel-voltar", grupos: R.grupos };
+    },
+
+    /* Configurações (G08): componente do sistema, aberto pela tela inicial e pela pausa */
+    painelConfiguracoes(aoVoltar) {
+      const R = PA.roteiro.configuracoes;
+      return { tipo: "simples", titulo: R.titulo, x: 370, y: 180, w: 700, voltar: aoVoltar, foco: "painel-voltar", aviso: R.aviso };
     }
   };
 

@@ -264,14 +264,36 @@ PA.telaView = (function () {
     const h = document.createElement("h2");
     h.textContent = p.titulo;
     const corpo = document.createElement("div");
-    corpo.style.cssText = "display:grid;gap:12px;align-content:start";
-    corpo.append(h);
-    (p.paragrafos || []).forEach(t => corpo.insertAdjacentHTML("beforeend", `<p>${t}</p>`));
-    if (p.referencia) corpo.insertAdjacentHTML("beforeend", `<p class="ref">${p.referencia}</p>`);
-    const acoes = document.createElement("div");
-    acoes.className = "acoes";
-    (p.acoes || []).forEach(a => acoes.append(botao(Object.assign({}, a, { classe: (a.classe || "") + " estatico" }))));
-    corpo.append(acoes);
+    corpo.className = "painel-corpo";
+
+    /* Cabeçalho: com "voltar", o botão Voltar (G06) fica à esquerda e o título no centro */
+    if (p.voltar) {
+      const cab = document.createElement("div");
+      cab.className = "painel-cabecalho";
+      const espaco = document.createElement("span");
+      espaco.setAttribute("aria-hidden", "true");
+      cab.append(PA.componentes.voltar({ id: "painel-voltar", acao: p.voltar }), h, espaco);
+      corpo.append(cab);
+    } else corpo.append(h);
+
+    const conteudo = document.createElement("div");
+    conteudo.className = "painel-conteudo";
+    (p.paragrafos || []).forEach(t => conteudo.insertAdjacentHTML("beforeend", `<p>${t}</p>`));
+    if (p.referencia) conteudo.insertAdjacentHTML("beforeend", `<p class="ref">${p.referencia}</p>`);
+    if (p.aviso) conteudo.insertAdjacentHTML("beforeend", `<p class="aviso">${p.aviso}</p>`);
+    (p.grupos || []).forEach(g => {
+      conteudo.insertAdjacentHTML("beforeend", `<h3>${g.titulo}</h3><table class="comandos"><tbody>${
+        g.itens.map(([tecla, faz]) => `<tr><th scope="row"><kbd>${tecla}</kbd></th><td>${faz}</td></tr>`).join("")
+      }</tbody></table>`);
+    });
+    if (conteudo.childElementCount) corpo.append(conteudo);
+
+    if (p.acoes && p.acoes.length) {
+      const acoes = document.createElement("div");
+      acoes.className = "acoes" + (p.vertical ? " vertical" : "");
+      p.acoes.forEach(a => acoes.append(botao(Object.assign({}, a, { classe: (a.classe || "") + " estatico" }))));
+      corpo.append(acoes);
+    }
 
     if (p.imagem) {
       el.style.gridTemplateColumns = `${p.imagem.w}px 1fr`;
@@ -303,21 +325,29 @@ PA.telaView = (function () {
     grupo.className = "camada";
     grupo.style.position = "absolute";
     desenharEscolhas(grupo, d.escolhas);
-    desenharPainel(grupo, d.painel);
+    if (!d.pausado) desenharPainel(grupo, d.painel);
     CAM.dialogo.append(grupo);
 
     /* Sombra da fala (G04): entre a cena e o balão. Fica ACIMA do grupo, a não ser que a cena
-       peça para o grupo continuar em destaque (botão que funciona durante a fala, painel que a fala comenta)
-       ou que o jogo esteja em pausa (o painel da pausa já tem o próprio véu). */
+       peça para o grupo continuar em destaque (botão que funciona durante a fala, painel que a fala comenta). */
     const pausadoAgora = !!d.pausado;
     if (d.dialogo) {
       const sombra = document.createElement("div");
       sombra.className = "dialogo-sombra";
       sombra.setAttribute("aria-hidden", "true");
-      if (d.escolhasDuranteFala || d.destaqueDuranteFala || pausadoAgora) CAM.dialogo.insertBefore(sombra, grupo);
+      if (d.escolhasDuranteFala || d.destaqueDuranteFala) CAM.dialogo.insertBefore(sombra, grupo);
       else CAM.dialogo.append(sombra);
     }
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);
+
+    /* A pausa fica por cima de tudo na camada 4, inclusive do balão de fala */
+    if (d.pausado) {
+      const grupoPausa = document.createElement("div");
+      grupoPausa.className = "camada";
+      grupoPausa.style.position = "absolute";
+      desenharPainel(grupoPausa, d.painel);
+      CAM.dialogo.append(grupoPausa);
+    }
 
     /* Com fala aberta (e sem pausa), o resto da tela espera */
     const pausado = pausadoAgora;
@@ -327,6 +357,7 @@ PA.telaView = (function () {
     }
     if (pausado) {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
+      grupo.inert = true;
       CAM.dialogo.querySelector(".dialogo")?.setAttribute("inert", "");
       CAM.dialogo.querySelector(".dialogo-retrato")?.setAttribute("inert", "");
     }
@@ -335,10 +366,11 @@ PA.telaView = (function () {
     const params = J.parametros();
     const achar = id => id && PA.palco.elemento.querySelector(`[data-id="${CSS.escape(id)}"]:not(:disabled)`);
     let alvo = null;
-    if (pausado) alvo = achar("pausa-continuar");
+    if (pausado) alvo = achar(d.painel.foco || "pausa-continuar");
     else if (continuar) alvo = continuar;
     else if (params.foco && achar(params.foco)) { alvo = achar(params.foco); delete params.foco; }
-    else if (focoAntes) alvo = achar(focoAntes);
+    else if (focoAntes && achar(focoAntes)) alvo = achar(focoAntes);
+    else if (d.painel && d.painel.foco) alvo = achar(d.painel.foco);
     const focoPerdido = focoAntes || document.activeElement === document.body || !document.activeElement;
     if (!alvo && focoPerdido) {
       /* Prefere as escolhas da cena (camada 4); depois o resto */
