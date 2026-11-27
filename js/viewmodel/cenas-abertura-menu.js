@@ -33,8 +33,8 @@
       const d = J.montarCena("inicio");
       d.painel = {
         tipo: "simples", titulo: R.sobre.titulo, x: 220, y: 90, w: 1000, h: 500,
-        paragrafos: R.sobre.itens.map(([rot, txt]) => `<b>${rot}:</b> ${txt}`),
-        acoes: [{ id: "sobre-fechar", rotulo: R.sobre.fechar, classe: "branco", acao: () => J.ir("inicio", { foco: "sobre" }) }]
+        voltar: () => J.ir("inicio", { foco: "sobre" }),   /* sem "Fechar": o Voltar (G06) fica à esquerda do título */
+        paragrafos: R.sobre.itens.map(([rot, txt]) => `<b>${rot}:</b> ${txt}`)
       };
       return d;
     }

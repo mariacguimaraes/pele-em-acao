@@ -36,8 +36,7 @@ PA.roteiro.sobre = {
     ["Origem acadêmica", "produto tecnológico da dissertação de Mestrado de Camila Lemos Guimarães, PPG em Enfermagem da EEAN/UFRJ."],
     ["Nota técnica", "linguagem simplificada para a dinâmica do jogo, com termos técnicos preservados."],
     ["Pontuação", "cada bloco começa com 100 pontos; priorizar a avaliação dá +50. Máximo de 450 no Índice de Aproveitamento Simulado (IAS)."]
-  ],
-  fechar: "Fechar"
+  ]
 };
 
 /* ---------- Abertura (3 falas de boas-vindas) ---------- */
