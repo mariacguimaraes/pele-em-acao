@@ -14,30 +14,41 @@ Branch: `feat/ajustes-leva1` (criada a partir de `feat/reestrutura-abertura-menu
 
 | ID | Ajuste | Status |
 |---|---|---|
-| G01 | Manifesto de assets: IDs no padrão `familia_objeto_variacao_estado` (ex.: `cen-quarto-abertura` → `bg_quarto`). | A fazer |
-| G02 | Botão "Pular": vira botão terciário (opacidade reduzida no padrão; cor normal no hover e no foco do teclado). | A fazer |
-| G03 | Balão de fala: retrato → etiqueta com o nome (sobre a borda superior, à esquerda) → caixa branca arredondada, texto à esquerda, botão de avançar (quadrado laranja com seta) no canto inferior direito. Tamanho e posição fixos. | A fazer |
-| G04 | Sombra da fala: camada de escurecimento entre a cena e o balão; texto do balão com contraste ≥ 4,5:1. | A fazer |
-| G05 | Variante "status" do balão: sem retrato e sem nome, texto centralizado, mantém o botão de avançar (`tipo: "fala" \| "status"`). | A fazer |
-| G06 | Botão Voltar: componente único (círculo + seta curva + base mais escura). Padrão 50% de opacidade; hover e foco 100%. Tokens provisórios. `aria-label="Voltar"`. | A fazer |
-| G07 | Menu de pausa: Continuar, Controles, Configurações, Sair para o menu (empilhados). "Controles" lista os comandos de teclado e mouse. | A fazer |
-| G08 | Configurações: tela-componente aberta pela tela inicial e pela pausa (título, Voltar e aviso "Em breve: mapeamento de botões e configurações gerais"). | A fazer |
+| G01 | Manifesto de assets: IDs no padrão `familia_objeto_variacao_estado` (ex.: `cen-quarto-abertura` → `bg_quarto`). | Parcial: todos os IDs renomeados; as famílias além de `bg` são proposta (o modelo pedido não existia no repo) |
+| G02 | Botão "Pular": vira botão terciário (opacidade reduzida no padrão; cor normal no hover e no foco do teclado). | Feito |
+| G03 | Balão de fala: retrato → etiqueta com o nome (sobre a borda superior, à esquerda) → caixa branca arredondada, texto à esquerda, botão de avançar (quadrado laranja com seta) no canto inferior direito. Tamanho e posição fixos. | Feito |
+| G04 | Sombra da fala: camada de escurecimento entre a cena e o balão; texto do balão com contraste ≥ 4,5:1. | Feito |
+| G05 | Variante "status" do balão: sem retrato e sem nome, texto centralizado, mantém o botão de avançar (`tipo: "fala" \| "status"`). | Feito |
+| G06 | Botão Voltar: componente único (círculo + seta curva + base mais escura). Padrão 50% de opacidade; hover e foco 100%. Tokens provisórios. `aria-label="Voltar"`. | Parcial: componente pronto; as cores provisórias não atingem 3:1 para o ícone (ver perguntas) |
+| G07 | Menu de pausa: Continuar, Controles, Configurações, Sair para o menu (empilhados). "Controles" lista os comandos de teclado e mouse. | Feito |
+| G08 | Configurações: tela-componente aberta pela tela inicial e pela pausa (título, Voltar e aviso "Em breve: mapeamento de botões e configurações gerais"). | Feito |
 
 ### Ajustes do bloco
 
 | ID | Ajuste | Status |
 |---|---|---|
-| L1-01 | Tela inicial: "Iniciar o jogo", "Sobre o jogo" e "Configurações". | A fazer |
-| L1-02 | Sobre o jogo: sem "Fechar"; Voltar (G06) à esquerda; título centralizado. | A fazer |
-| L1-03 | Créditos no Sobre: rolagem vertical automática e lenta quando o texto passa da área visível; pausa com mouse em cima ou foco; aceita rolagem manual; desligada com `prefers-reduced-motion`. | A fazer |
-| L1-04 | Seleção de caso (layout novo): corredor com a porta aberta do Sr. João, seta laranja para o próximo quarto, título em pílula branca, painel de características com ícones, "Iniciar atendimento" e Voltar (G06). Dados dos casos num arquivo de dados. | A fazer |
-| L1-05 | Corredor com parallax: quartos lado a lado; arrastar, clicar na seta ou usar ← → leva ao próximo quarto; 2º quarto com porta fechada e "Caso disponível em breve"; seta de voltar a partir do 2º quarto; sem parallax com `prefers-reduced-motion`; quarto anunciado com `aria-live`. | A fazer |
+| L1-01 | Tela inicial: "Iniciar o jogo", "Sobre o jogo" e "Configurações". | Feito |
+| L1-02 | Sobre o jogo: sem "Fechar"; Voltar (G06) à esquerda; título centralizado. | Feito |
+| L1-03 | Créditos no Sobre: rolagem vertical automática e lenta quando o texto passa da área visível; pausa com mouse em cima ou foco; aceita rolagem manual; desligada com `prefers-reduced-motion`. | Parcial: rolagem pronta; os créditos têm nomes "[a confirmar]" |
+| L1-04 | Seleção de caso (layout novo): corredor com a porta aberta do Sr. João, seta laranja para o próximo quarto, título em pílula branca, painel de características com ícones, "Iniciar atendimento" e Voltar (G06). Dados dos casos num arquivo de dados. | Feito (assets com placeholder) |
+| L1-05 | Corredor com parallax: quartos lado a lado; arrastar, clicar na seta ou usar ← → leva ao próximo quarto; 2º quarto com porta fechada e "Caso disponível em breve"; seta de voltar a partir do 2º quarto; sem parallax com `prefers-reduced-motion`; quarto anunciado com `aria-live`. | Feito (assets com placeholder e IDs propostos) |
 
 ### Acessibilidade (vale para tudo)
 Tudo jogável só com teclado e com foco visível; nada transmitido só por cor; rótulos para leitor de tela; legível com zoom de 200%; respeitar `prefers-reduced-motion`.
 
+| Critério | Status |
+|---|---|
+| Só teclado + foco visível | Feito: fluxo da tela inicial à priorização testado só com o foco do teclado; ← → no corredor; anel de foco azul em todos os botões novos |
+| Nada só por cor | Feito: caso bloqueado tem texto "Caso disponível em breve" e cadeado; tons do balão têm rótulo |
+| Rótulos para leitor de tela | Feito: `aria-label` no Voltar, no avançar e nas setas; quarto anunciado com `aria-live` |
+| Zoom de 200% | Parcial: o texto continua legível, mas **não aumenta**, porque o palco 1440×810 escala para caber na janela (decisão da branch base). Pergunta em aberto abaixo |
+| `prefers-reduced-motion` | Feito: sem parallax, sem rolagem automática, transições em 0 ms |
+
 ### Perguntas em aberto
-_(preenchidas durante a leva)_
+Cada item abaixo foi resolvido com uma proposta, para o trabalho não parar. Basta confirmar ou corrigir.
+
+**Geral · Zoom de 200%**
+- O palco escala inteiro para caber na janela, então o zoom do navegador não aumenta o texto (só a barra do protótipo cresce). Para atender o zoom de verdade, uma opção é uma configuração "Tamanho do texto" dentro do jogo, que cabe na tela de Configurações (G08). Confirmar se entra numa próxima leva.
 
 **G01 · Nomes dos assets**
 - O arquivo `docs/modelo-nomeacao-assets.md` com o padrão `familia_objeto_variacao_estado` **não existia** no repositório (só `assets/modelo-nomeacao-assets.md`, com o padrão antigo `cen-quarto-cima`). Proposta aplicada: movi o arquivo para `docs/`, reescrevi com o padrão novo e renomeei todos os IDs derivando do exemplo `bg_quarto`. Confirmar as famílias `per`, `obj`, `ui`, `ico`, `ilu` e os nomes da tabela de troca.
@@ -87,3 +98,25 @@ _(preenchidas durante a leva)_
   | `ico_caso_idade`, `ico_caso_cirurgia`, `ico_caso_alimentacao`, `ico_caso_hipoativo` | — (novos) | ícones do painel do caso |
 - Velocidades propostas: fundo 0,5 · portas 1 · primeiro plano 1,4. Troca de quarto em 650 ms. Arrasto: passou de 120 px, troca de quarto; menos que isso, volta ao lugar. Nas pontas o corredor "resiste" (anda 1/3).
 - A janela opaca da porta fechada é um efeito de vidro fosco feito em CSS sobre a imagem da paciente. Se a arte final já vier com a janela opaca, dá para tirar.
+
+
+### Como testar (Leva 1)
+Abra `index.html?cena=<id>` para ir direto à tela. A tecla **M** abre o menu do protótipo.
+
+| ID | Como testar |
+|---|---|
+| G01 | Os rótulos dos placeholders mostram os nomes novos (ex.: `bg_quarto`). Tabela de troca em `docs/modelo-nomeacao-assets.md`. |
+| G02 | `?cena=abertura-falas`: "Pular abertura" aparece discreto; passe o mouse ou chegue com Tab e ele fica nítido. |
+| G03 | `?cena=leito`: retrato em cima, etiqueta laranja com o nome sobre a borda, botão laranja com seta no canto. |
+| G04 | Qualquer fala: a cena atrás escurece. No `?cena=abertura-falas` o "Pular" continua claro e clicável. |
+| G05 | `?cena=investigacao` → clique numa pista: balão sem retrato e sem nome, texto centralizado. |
+| G06 | Leito, seleção, Sobre: o Voltar fica a 50% e vai a 100% no hover ou no Tab. |
+| G07 | `?cena=b1-intro` → ❚❚: quatro botões empilhados; "Controles" lista os comandos e o Voltar devolve à pausa. |
+| G08 | Tela inicial → Configurações, e Pausa → Configurações: mesmo painel, com Voltar e o aviso "Em breve". |
+| L1-01 | `?cena=inicio`: três botões. |
+| L1-02 | `?cena=sobre`: sem "Fechar", Voltar à esquerda, título centralizado. O Voltar devolve o foco a "Sobre o jogo". |
+| L1-03 | `?cena=sobre`: espere 2 s e o texto desce sozinho; pare com o mouse em cima ou com o Tab no texto; role com a roda. Com "Reduzir movimento" ligado no sistema, nada se mexe sozinho. |
+| L1-04 | `?cena=selecao`: corredor, seta laranja, pílula com o título, painel com quatro características e "Iniciar atendimento" (leva ao leito). |
+| L1-05 | Na seleção: clique na seta, arraste o corredor para o lado ou use → e ←. O 2º quarto tem porta fechada, "Caso disponível em breve" e o botão desativado; aparece a seta de voltar. Com leitor de tela, o quarto é anunciado. Com "Reduzir movimento", a troca é instantânea. |
+
+Capturas antes/depois (1280 e 1920 px): [`docs/comparativo-leva1/`](comparativo-leva1/).
