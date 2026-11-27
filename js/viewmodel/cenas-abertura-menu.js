@@ -34,7 +34,12 @@
       d.painel = {
         tipo: "simples", titulo: R.sobre.titulo, x: 220, y: 90, w: 1000, h: 500,
         voltar: () => J.ir("inicio", { foco: "sobre" }),   /* sem "Fechar": o Voltar (G06) fica à esquerda do título */
-        paragrafos: R.sobre.itens.map(([rot, txt]) => `<b>${rot}:</b> ${txt}`)
+        paragrafos: [
+          ...R.sobre.itens.map(([rot, txt]) => `<b>${rot}:</b> ${txt}`),
+          `<span class="subtitulo">${R.sobre.creditosTitulo}</span>`,
+          ...R.sobre.creditos.map(([rot, txt]) => `<b>${rot}:</b> ${txt}`)
+        ],
+        rolagemAutomatica: R.sobre.rotuloRolagem   /* L1-03: o texto rola sozinho se passar da área visível */
       };
       return d;
     }

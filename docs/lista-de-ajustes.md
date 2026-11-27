@@ -60,3 +60,8 @@ _(preenchidas durante a leva)_
 
 **L1-01 · Tela inicial**
 - Proposta de layout: os três botões empilhados no centro, abaixo do logo ("Iniciar o jogo" em destaque; "Sobre o jogo" e "Configurações" brancos). Antes, "Sobre o jogo" ficava no canto inferior direito. Confirmar a posição.
+
+**L1-03 · Créditos**
+- O roteiro não tem a lista de créditos. Proposta: uma seção "Créditos" no fim do Sobre, com **"[a confirmar]"** em "Orientação" e em "Design, ilustração e desenvolvimento". Os textos ficam em `js/data/roteiro-abertura-menu.js` (`PA.roteiro.sobre.creditos`). Preciso dos nomes certos.
+- Velocidade proposta: 18 px/s, 2 s de espera antes de começar, 3 s parada no fim e recomeça do topo. Depois de uma rolagem manual, a automática volta 2,5 s depois, de onde a pessoa parou.
+- De quebra: com um painel modal aberto (Sobre, Configurações), os botões que ficam atrás do véu não recebem mais foco do teclado (na base, o foco caía em "Iniciar o jogo", atrás do painel).

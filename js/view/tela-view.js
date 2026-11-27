@@ -239,6 +239,40 @@ PA.telaView = (function () {
     return pos(b, e);
   }
 
+  /* Rolagem automática (L1-03): desce devagar quando o texto passa da área visível.
+     Pausa com o mouse em cima ou com foco; a rolagem manual (roda, arrastar, teclado) continua funcionando
+     e a automática volta 2,5 s depois, de onde a pessoa parou. No fim, espera e recomeça do topo.
+     Com prefers-reduced-motion ela fica desligada. */
+  const reduzirMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+  function rolagemAutomatica(el) {
+    const VELOCIDADE = 18;                      /* px do palco por segundo */
+    let posicao = 0, anterior = null, esperarAte = performance.now() + 2000, emCima = false;
+    const pausarPor = ms => { esperarAte = performance.now() + ms; };
+    el.addEventListener("pointerenter", () => { emCima = true; });
+    el.addEventListener("pointerleave", () => { emCima = false; pausarPor(1000); });
+    el.addEventListener("scroll", () => {      /* mexeram na rolagem com a mão: segue de onde pararam */
+      if (Math.abs(el.scrollTop - posicao) > 2) { posicao = el.scrollTop; pausarPor(2500); }
+    });
+    const quadro = agora => {
+      if (!el.isConnected) return;               /* a tela foi redesenhada: este laço termina */
+      const dt = anterior == null ? 0 : (agora - anterior) / 1000;
+      anterior = agora;
+      const sobra = el.scrollHeight - el.clientHeight;
+      const parado = reduzirMovimento.matches || emCima || el.matches(":focus-within") || agora < esperarAte || sobra <= 2;
+      if (!parado) {
+        if (posicao >= sobra - 1) {              /* chegou ao fim: espera e volta ao topo */
+          posicao = 0; el.scrollTop = 0; pausarPor(3000);
+        } else {
+          posicao = Math.min(sobra, posicao + VELOCIDADE * dt);
+          el.scrollTop = posicao;
+          if (posicao >= sobra - 1) pausarPor(3000);
+        }
+      }
+      requestAnimationFrame(quadro);
+    };
+    requestAnimationFrame(quadro);
+  }
+
   function desenharPainel(camada, p) {
     if (!p) return;
     if (!p.semVeu) {
@@ -287,6 +321,14 @@ PA.telaView = (function () {
       }</tbody></table>`);
     });
     if (conteudo.childElementCount) corpo.append(conteudo);
+    if (p.rolagemAutomatica) {
+      el.classList.add("com-rolagem");
+      conteudo.classList.add("rolagem");
+      conteudo.tabIndex = 0;                     /* dá para focar e rolar com as setas do teclado */
+      conteudo.setAttribute("role", "region");
+      conteudo.setAttribute("aria-label", p.rolagemAutomatica);
+      rolagemAutomatica(conteudo);
+    }
 
     if (p.acoes && p.acoes.length) {
       const acoes = document.createElement("div");
@@ -325,6 +367,8 @@ PA.telaView = (function () {
     grupo.className = "camada";
     grupo.style.position = "absolute";
     desenharEscolhas(grupo, d.escolhas);
+    /* Painel com véu (Sobre, Configurações...) é modal: o que ficou atrás dele não recebe foco nem clique */
+    if (d.painel && !d.painel.semVeu && !d.pausado) [...grupo.children].forEach(el => { el.inert = true; });
     if (!d.pausado) desenharPainel(grupo, d.painel);
     CAM.dialogo.append(grupo);
 

@@ -365,6 +365,18 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   background: var(--cor-acao-clara); font-weight: 600; text-align: center;
 }
 
+/* Painel com rolagem (Sobre o jogo · L1-03): cabeçalho fixo, texto rola na área de baixo */
+.painel.com-rolagem { grid-template-rows: 100%; }
+.painel.com-rolagem .painel-corpo { grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+.painel .rolagem {
+  overflow-y: auto;
+  padding-right: var(--esp-3);
+  scrollbar-gutter: stable;
+  border-radius: var(--raio-p);
+}
+.painel .rolagem:focus-visible { outline-offset: 2px; }
+.painel .subtitulo { display: block; margin-top: var(--esp-3); font-size: 20px; font-weight: 700; }
+
 /* Lista de comandos (tela Controles) */
 .comandos { width: 100%; border-collapse: collapse; font-size: 16px; }
 .comandos th, .comandos td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #c9cacd; vertical-align: middle; }
