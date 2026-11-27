@@ -17,9 +17,11 @@
       return {
         cenario: base.cenario,
         objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
+        /* Três botões empilhados no centro: o principal em destaque, os outros dois brancos */
         escolhas: [
-          { id: "iniciar", rotulo: R.inicio.iniciar, x: 590, y: 410, w: 260, h: 68, classe: "destaque", acao: () => J.ir("abertura-falas") },
-          { id: "sobre", rotulo: R.inicio.sobre, x: 1180, y: 726, w: 220, h: 52, classe: "branco", acao: () => J.ir("sobre") }
+          { id: "iniciar", rotulo: R.inicio.iniciar, x: 570, y: 400, w: 300, h: 68, classe: "destaque", acao: () => J.ir("abertura-falas") },
+          { id: "sobre", rotulo: R.inicio.sobre, x: 570, y: 488, w: 300, h: 56, classe: "branco", acao: () => J.ir("sobre") },
+          { id: "configuracoes", rotulo: R.inicio.configuracoes, x: 570, y: 564, w: 300, h: 56, classe: "branco", acao: () => J.ir("configuracoes") }
         ]
       };
     }

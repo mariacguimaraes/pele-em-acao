@@ -25,7 +25,8 @@ PA.roteiro.falantes = {
 /* ---------- Tela 1 · Inicial ---------- */
 PA.roteiro.inicio = {
   iniciar: "Iniciar o jogo",
-  sobre: "Sobre o jogo"
+  sobre: "Sobre o jogo",
+  configuracoes: "Configurações"
 };
 
 PA.roteiro.sobre = {

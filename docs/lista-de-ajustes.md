@@ -57,3 +57,6 @@ _(preenchidas durante a leva)_
 **G06 · Botão Voltar**
 - **Contraste:** a seta branca no `#87C1C0` tem **2,0:1**, abaixo do mínimo de 3:1 para ícones (WCAG 1.4.11), e no estado padrão (50% de opacidade) fica ainda mais fraca. Mantive as cores pedidas como tokens provisórios. Sugestão para comparar com o DS: escurecer o fundo (ex.: `#3F7F80` dá 4,6:1 com branco) ou usar a seta em `#1C1D1F`.
 - O Voltar substituiu o antigo botão "↩" em todas as telas (leito, investigação, priorização, seleção de caso, Sobre, Controles e Configurações). O botão de pausa (❚❚) continua igual.
+
+**L1-01 · Tela inicial**
+- Proposta de layout: os três botões empilhados no centro, abaixo do logo ("Iniciar o jogo" em destaque; "Sobre o jogo" e "Configurações" brancos). Antes, "Sobre o jogo" ficava no canto inferior direito. Confirmar a posição.
