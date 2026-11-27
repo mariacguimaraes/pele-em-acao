@@ -72,34 +72,46 @@
 
   /* ---------------- MENU ---------------- */
 
+  /* Seleção de caso (L1-04/L1-05): um corredor com um quarto por caso.
+     p.quarto = em que quarto a câmera está (0 = primeiro). Os dados vêm de js/data/casos.js. */
   J.registrar("selecao", {
-    grupo: "Menu", nome: "Seleção de caso",
-    entrar(e, p) { if (!p.escolhido) J.falar([R.selecao.fala]); },
+    grupo: "Menu", nome: "Seleção de caso (corredor)",
+    entrar(e, p) { p.quarto = p.quarto || 0; if (!p.semFala) J.falar([R.selecao.fala]); },
     montar(e, p) {
-      const S = R.selecao;
-      const cards = S.casos.map((c, i) => ({
-        id: "caso-" + c.id, tipo: "card",
-        x: 240 + i * 330, y: 150, w: 300, h: 330,
-        card: {
-          asset: c.bloqueado ? "ui_miniatura_bloqueado" : "ui_miniatura_joao",
-          nome: c.nome, descricao: c.descricao, estado: c.estado, bloqueado: c.bloqueado
-        },
-        selecionado: !c.bloqueado && !!p.escolhido,
-        desativado: c.bloqueado,
-        acao: c.bloqueado ? null : () => J.atualizar({ escolhido: c.id, foco: "iniciar-atendimento" })
-      }));
+      const S = R.selecao, casos = PA.casos, n = casos.length;
+      const q = Math.max(0, Math.min(n - 1, p.quarto || 0));
+      const caso = casos[q];
+      const irPara = (i, foco) => J.atualizar({ quarto: Math.max(0, Math.min(n - 1, i)), foco });
+      const SETA = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 24h28V10l24 22-24 22V40H6z" fill="var(--cor-acao)" stroke="var(--cor-texto)" stroke-width="3" stroke-linejoin="round"/></svg>';
+
       return {
-        cenario: CN.quartoAbertura().cenario,
-        hud: { titulo: S.titulo },
+        cenario: [],
+        corredor: {
+          atual: q, total: n, larguraQuarto: CN.LARGURA_QUARTO,
+          camadas: CN.corredor(casos),
+          anuncio: S.anuncio(q + 1, n, caso),
+          irPara
+        },
+        hud: { voltar: () => J.ir("inicio", { foco: "iniciar" }) },
         escolhas: [
-          { id: "caso-anterior", rotulo: "‹", rotuloAria: S.anterior, x: 160, y: 287, w: 56, h: 56, desativado: true },
-          ...cards,
-          { id: "caso-proximo", rotulo: "›", rotuloAria: S.proximo, x: 1224, y: 287, w: 56, h: 56, desativado: true },
-          ...(p.escolhido ? [{
-            id: "iniciar-atendimento", rotulo: S.iniciar, x: 540, y: 520, w: 360, h: 68, classe: "destaque",
-            acao: () => { M.estado.caso = p.escolhido; J.ir("leito"); }
-          }] : [])
-        ]
+          /* Seta laranja grande entre a porta e o painel: próximo quarto */
+          ...(q < n - 1 ? [{ id: "corredor-proximo", rotulo: SETA, rotuloAria: S.proximo, classe: "seta-corredor", x: 556, y: 360, w: 140, h: 140,
+            acao: () => irPara(q + 1, q + 1 === n - 1 ? "corredor-anterior" : "corredor-proximo") }] : []),
+          /* A partir do 2º quarto: seta para voltar (a mesma seta, espelhada) */
+          ...(q > 0 ? [{ id: "corredor-anterior", rotulo: SETA, rotuloAria: S.anterior, classe: "seta-corredor espelhada", x: 20, y: 380, w: 110, h: 110,
+            acao: () => irPara(q - 1, q - 1 === 0 ? "corredor-proximo" : "corredor-anterior") }] : [])
+        ],
+        caso: {
+          titulo: S.titulo,
+          nome: caso.nome,
+          rotuloLista: S.rotuloLista(caso.nome),
+          itens: caso.caracteristicas,
+          aviso: caso.disponivel ? null : S.emBreve,
+          iniciar: {
+            id: "iniciar-atendimento", rotulo: S.iniciar, classe: "primario", desativado: !caso.disponivel,
+            acao: caso.disponivel ? () => { M.estado.caso = caso.id; J.ir("leito"); } : null
+          }
+        }
       };
     }
   });
@@ -109,7 +121,7 @@
     entrar() { J.falar(R.leito.falas, () => J.ir("investigacao")); },
     montar() {
       const d = CN.leito();
-      d.hud = { voltar: () => J.ir("selecao", { escolhido: "joao" }) };
+      d.hud = { voltar: () => J.ir("selecao", { semFala: true }) };
       return d;
     }
   });

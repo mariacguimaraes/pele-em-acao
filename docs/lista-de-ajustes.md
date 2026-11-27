@@ -65,3 +65,10 @@ _(preenchidas durante a leva)_
 - O roteiro não tem a lista de créditos. Proposta: uma seção "Créditos" no fim do Sobre, com **"[a confirmar]"** em "Orientação" e em "Design, ilustração e desenvolvimento". Os textos ficam em `js/data/roteiro-abertura-menu.js` (`PA.roteiro.sobre.creditos`). Preciso dos nomes certos.
 - Velocidade proposta: 18 px/s, 2 s de espera antes de começar, 3 s parada no fim e recomeça do topo. Depois de uma rolagem manual, a automática volta 2,5 s depois, de onde a pessoa parou.
 - De quebra: com um painel modal aberto (Sobre, Configurações), os botões que ficam atrás do véu não recebem mais foco do teclado (na base, o foco caía em "Iniciar o jogo", atrás do painel).
+
+**L1-04 · Seleção de caso**
+- Os dados dos casos saíram do roteiro e foram para `js/data/casos.js` (nome, características com ícone, porta aberta/fechada, disponível ou não). Os textos da tela continuam em `js/data/roteiro-abertura-menu.js`.
+- Os cards antigos (com `ui_miniatura_joao` e `ui_miniatura_bloqueado`) saíram do jogo e do manifesto. Confirmar se essas miniaturas ainda serão usadas em outro lugar.
+- O painel mostra o nome do caso ("Sr. João") acima das características. No 2º quarto aparece "Quarto 2", porque a paciente ainda não tem nome no roteiro. Confirmar.
+- "Iniciar atendimento" usa uma variante nova, **primário laranja** (fundo `--cor-acao`, texto escuro, base mais escura `--cor-acao-base`). Desativado: cinza, com o aviso "Caso disponível em breve" ligado ao botão para o leitor de tela (não depende só da cor).
+- A seta grande é laranja com contorno escuro, para ter contraste em qualquer fundo.

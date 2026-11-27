@@ -8,7 +8,7 @@
     placeholder → como desenhar enquanto o arquivo não existe (forma + rótulo)
   Como trocar um placeholder pela arte final: salve o arquivo com o MESMO caminho de "arquivo".
   Na próxima vez que a página abrir, a imagem aparece sozinha. Não precisa mexer no código.
-  Formas de placeholder: retangulo, circulo, pessoa, pele, texto, fundo.
+  Formas de placeholder: retangulo, circulo, pessoa, pele, texto, fundo, icone.
   Regra de nomes: ver docs/modelo-nomeacao-assets.md (padrão familia_objeto_variacao_estado).
 */
 window.PA = window.PA || {};
@@ -34,6 +34,16 @@ PA.assets = {
     placeholder: { forma: "fundo", rotulo: "bg_sacro_close · Close da região sacral" }
   },
 
+  /* Corredor da seleção de caso (L1-05). Ele é mais largo que o palco: 1440 + 720 px por quarto extra,
+     porque a camada do fundo anda na metade da velocidade das portas (parallax).
+     IDs propostos; referências antigas entre parênteses (ver Perguntas em aberto). */
+  "bg_corredor": {
+    arquivo: "assets/img/cenarios/bg_corredor.png",
+    alt: "Corredor do hospital, com portas de quartos lado a lado.",
+    tela: "Seleção de caso (camada de fundo do corredor)",
+    placeholder: { forma: "fundo", rotulo: "bg_corredor · Corredor do hospital (ref. CEN-11)" }
+  },
+
   /* ---------- Personagens (camadas 2 e 4) ---------- */
   "per_camila_retrato": {
     arquivo: "assets/img/personagens/per_camila_retrato.png",
@@ -54,7 +64,38 @@ PA.assets = {
     placeholder: { forma: "pessoa", rotulo: "per_joao_dorsal · Sr. João em decúbito dorsal (fralda)" }
   },
 
+  "per_joao_leito": {
+    arquivo: "assets/img/personagens/per_joao_leito.png",
+    alt: "Sr. João deitado no leito, visto pela porta aberta.",
+    tela: "Seleção de caso (quarto 1)",
+    placeholder: { forma: "pessoa", rotulo: "per_joao_leito · Sr. João no leito (ref. CEN-09-1)" }
+  },
+  "per_paciente2_leito": {
+    arquivo: "assets/img/personagens/per_paciente2_leito.png",
+    alt: "Outra paciente no leito, vista através da janela opaca da porta.",
+    tela: "Seleção de caso (quarto 2)",
+    placeholder: { forma: "pessoa", rotulo: "per_paciente2_leito · Paciente 2 (ref. A04)" }
+  },
+
   /* ---------- Objetos (camada 2) ---------- */
+  "obj_porta_quarto_aberta": {
+    arquivo: "assets/img/objetos/obj_porta_quarto_aberta.png",
+    alt: "Porta aberta do quarto.",
+    tela: "Seleção de caso (quarto do caso disponível)",
+    placeholder: { forma: "retangulo", rotulo: "obj_porta_quarto_aberta · Porta aberta (ref. CEN-09-1)" }
+  },
+  "obj_porta_quarto_fechada": {
+    arquivo: "assets/img/objetos/obj_porta_quarto_fechada.png",
+    alt: "Porta fechada do quarto, com janela opaca.",
+    tela: "Seleção de caso (quarto bloqueado)",
+    placeholder: { forma: "retangulo", rotulo: "obj_porta_quarto_fechada · Porta fechada com janela opaca (ref. CEN-09-2)" }
+  },
+  "obj_corredor_pilar": {
+    arquivo: "assets/img/objetos/obj_corredor_pilar.png",
+    alt: "Pilar do corredor em primeiro plano.",
+    tela: "Seleção de caso (camada da frente do parallax)",
+    placeholder: { forma: "retangulo", rotulo: "obj_corredor_pilar · Primeiro plano" }
+  },
   "obj_regua_gases": {
     arquivo: "assets/img/objetos/obj_regua_gases.png",
     alt: "Régua de gases na parede, acima da cabeceira.",
@@ -110,24 +151,30 @@ PA.assets = {
     placeholder: { forma: "pessoa", rotulo: "obj_mao_luva · Mão com luva (segurar)" }
   },
 
+  /* ---------- Ícones do painel do caso (seleção de caso) ---------- */
+  "ico_caso_idade": {
+    arquivo: "assets/img/ui/ico_caso_idade.png", alt: "", tela: "Seleção de caso",
+    placeholder: { forma: "icone", rotulo: "ico" }
+  },
+  "ico_caso_cirurgia": {
+    arquivo: "assets/img/ui/ico_caso_cirurgia.png", alt: "", tela: "Seleção de caso",
+    placeholder: { forma: "icone", rotulo: "ico" }
+  },
+  "ico_caso_alimentacao": {
+    arquivo: "assets/img/ui/ico_caso_alimentacao.png", alt: "", tela: "Seleção de caso",
+    placeholder: { forma: "icone", rotulo: "ico" }
+  },
+  "ico_caso_hipoativo": {
+    arquivo: "assets/img/ui/ico_caso_hipoativo.png", alt: "", tela: "Seleção de caso",
+    placeholder: { forma: "icone", rotulo: "ico" }
+  },
+
   /* ---------- Interface e ilustrações ---------- */
   "ui_logo": {
     arquivo: "assets/img/ui/ui_logo.png",
     alt: "Pele em Ação",
     tela: "Abertura",
     placeholder: { forma: "texto", rotulo: "Pele em Ação" }
-  },
-  "ui_miniatura_joao": {
-    arquivo: "assets/img/ui/ui_miniatura_joao.png",
-    alt: "Miniatura: Sr. João deitado no leito, com expressão cansada.",
-    tela: "Seleção de caso",
-    placeholder: { forma: "retangulo", rotulo: "ui_miniatura_joao" }
-  },
-  "ui_miniatura_bloqueado": {
-    arquivo: "assets/img/ui/ui_miniatura_bloqueado.png",
-    alt: "Caso bloqueado.",
-    tela: "Seleção de caso",
-    placeholder: { forma: "retangulo", rotulo: "ui_miniatura_bloqueado" }
   },
   "ilu_pele_negra_comparativo": {
     arquivo: "assets/img/ilustracoes/ilu_pele_negra_comparativo.png",

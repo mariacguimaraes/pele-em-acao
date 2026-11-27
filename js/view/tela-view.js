@@ -47,6 +47,11 @@ PA.telaView = (function () {
         v.append(Object.assign(document.createElement("div"), { className: "ph" }));
         v.firstChild.dataset.forma = "veu";
         camada.append(pos(v, o));
+      } else if (o.janela) {
+        const j = document.createElement("div");      /* vidro opaco (porta fechada do corredor) */
+        j.className = "corredor-janela";
+        j.setAttribute("aria-hidden", "true");
+        camada.append(pos(j, o));
       } else camada.append(AV.criar(o.asset, o, { decorativo: o.decorativo }));
     });
   }
@@ -124,6 +129,55 @@ PA.telaView = (function () {
     b.addEventListener("blur", terminar);
 
     camada.append(b, anel, rot, barra);
+  }
+
+  /* ---------- Corredor (seleção de caso) · camadas 1 e 2 ----------
+     Cada camada do corredor vira um "trilho" comprido que anda para o lado.
+     O deslocamento do trilho = quarto atual × 1440 × velocidade da camada. */
+  function desenharCorredor(c) {
+    if (!c) return;
+    const alvo = c.atual * c.larguraQuarto;
+    c.camadas.forEach(cam => {
+      const trilho = document.createElement("div");
+      trilho.className = "corredor-trilho corredor-" + cam.id;
+      trilho.dataset.velocidade = cam.velocidade;
+      trilho.setAttribute("aria-hidden", "true");
+      desenharAssets(trilho, cam.itens);
+      trilho.style.transform = `translateX(${-alvo * cam.velocidade}px)`;
+      CAM[cam.camada].append(trilho);
+    });
+  }
+
+  /* Painel do caso (à direita da seleção): título em pílula, características com ícone e "Iniciar atendimento" */
+  function desenharCaso(camada, c) {
+    if (!c) return;
+    const el = document.createElement("section");
+    el.className = "caso-painel";
+    el.setAttribute("aria-labelledby", "caso-titulo");
+    el.innerHTML = `<h1 class="caso-titulo" id="caso-titulo">${c.titulo}</h1>`;
+    const cartao = document.createElement("div");
+    cartao.className = "caso-cartao";
+    cartao.innerHTML = `<h2 class="caso-nome">${c.nome}</h2>`;
+    if (c.itens.length) {
+      const ul = document.createElement("ul");
+      ul.className = "caso-lista";
+      ul.setAttribute("aria-label", c.rotuloLista);
+      c.itens.forEach(it => {
+        const li = document.createElement("li");
+        const ic = AV.criar(it.icone, null, { decorativo: true });
+        ic.className = "asset caso-icone";
+        const tx = document.createElement("span");
+        tx.textContent = it.texto;
+        li.append(ic, tx);
+        ul.append(li);
+      });
+      cartao.append(ul);
+    }
+    if (c.aviso) cartao.insertAdjacentHTML("beforeend", `<p class="caso-aviso" id="caso-aviso"><span aria-hidden="true">🔒</span> ${c.aviso}</p>`);
+    const b = botao(Object.assign({}, c.iniciar, { classe: (c.iniciar.classe || "") + " estatico caso-iniciar" }));
+    if (c.aviso) b.setAttribute("aria-describedby", "caso-aviso");
+    el.append(cartao, b);
+    camada.append(el);
   }
 
   /* ---------- Camada 3 · HUD ---------- */
@@ -219,24 +273,7 @@ PA.telaView = (function () {
 
   /* ---------- Camada 4 · escolhas e painéis ---------- */
   function desenharEscolhas(camada, lista = []) {
-    lista.forEach(e => {
-      if (e.tipo === "card") return camada.append(card(e));
-      camada.append(botao(e, e));
-    });
-  }
-
-  function card(e) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "card-caso" + (e.selecionado ? " sel" : "");
-    b.dataset.id = e.id;
-    if (e.desativado) b.setAttribute("aria-disabled", "true");
-    if (e.selecionado) b.setAttribute("aria-pressed", "true");
-    b.append(AV.criar(e.card.asset, null, { decorativo: true }));
-    b.insertAdjacentHTML("beforeend", `<b>${e.card.nome}</b><span>${e.card.descricao}</span><span class="estado">${e.card.estado}</span>`);
-    if (e.card.bloqueado) b.insertAdjacentHTML("beforeend", `<span class="cadeado" aria-hidden="true">🔒</span>`);
-    if (e.acao) b.addEventListener("click", e.acao);
-    return pos(b, e);
+    lista.forEach(e => camada.append(botao(e, e)));
   }
 
   /* Rolagem automática (L1-03): desce devagar quando o texto passa da área visível.
@@ -357,6 +394,7 @@ PA.telaView = (function () {
     Object.values(CAM).forEach(c => { c.replaceChildren(); c.inert = false; });
 
     desenharAssets(CAM.cenario, d.cenario);
+    desenharCorredor(d.corredor);
     desenharAssets(CAM.objetos, d.objetos);
     desenharHotspots(CAM.objetos, d.hotspots);
     desenharDigito(CAM.objetos, d.digito);
@@ -367,6 +405,7 @@ PA.telaView = (function () {
     grupo.className = "camada";
     grupo.style.position = "absolute";
     desenharEscolhas(grupo, d.escolhas);
+    desenharCaso(grupo, d.caso);
     /* Painel com véu (Sobre, Configurações...) é modal: o que ficou atrás dele não recebe foco nem clique */
     if (d.painel && !d.painel.semVeu && !d.pausado) [...grupo.children].forEach(el => { el.inert = true; });
     if (!d.pausado) desenharPainel(grupo, d.painel);

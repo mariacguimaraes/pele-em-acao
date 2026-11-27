@@ -58,18 +58,18 @@ PA.roteiro.abertura = {
   ]
 };
 
-/* ---------- Tela 2 · Seleção de caso ---------- */
+/* ---------- Tela 2 · Seleção de caso (corredor) ----------
+   Os dados de cada caso (nome, características, se está disponível) ficam em js/data/casos.js. */
 PA.roteiro.selecao = {
   titulo: "Selecione o caso clínico",
   fala: PA.fala("Para começarmos, qual caso clínico você deseja estudar hoje?"),
-  casos: [
-    { id: "joao", nome: "Sr. João (75 anos)", descricao: "Pós-operatório de Fêmur. Hipoativo e com baixa ingesta alimentar.", estado: "Disponível", bloqueado: false },
-    { id: "breve1", nome: "Em breve", descricao: "Caso bloqueado nesta versão.", estado: "Bloqueado", bloqueado: true },
-    { id: "breve2", nome: "Em breve", descricao: "Caso bloqueado nesta versão.", estado: "Bloqueado", bloqueado: true }
-  ],
-  anterior: "Caso anterior",
-  proximo: "Próximo caso",
-  iniciar: "Iniciar atendimento"
+  emBreve: "Caso disponível em breve",
+  rotuloLista: nome => `Características do caso: ${nome}`,
+  anterior: "Quarto anterior",
+  proximo: "Próximo quarto",
+  iniciar: "Iniciar atendimento",
+  /* Texto que o leitor de tela anuncia ao trocar de quarto */
+  anuncio: (i, total, caso) => `Quarto ${i} de ${total}: ${caso.disponivel ? caso.nome + ". " + caso.caracteristicas.map(c => c.texto).join(", ") + "." : "caso disponível em breve."}`
 };
 
 /* ---------- Tela 3 · O leito do Sr. João ---------- */

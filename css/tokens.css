@@ -17,6 +17,7 @@
   --cor-borda: #7c7d82;          /* contorno de botões (3,9:1 — contorno, não texto) */
   --cor-acao: #e8742c;           /* laranja de ação: brilho/hover/selecionado (não usar como cor de texto) */
   --cor-acao-clara: #fbe3d3;     /* fundo de item selecionado */
+  --cor-acao-base: #b4561b;      /* "base" mais escura do botão laranja (volume) */
   --cor-ok: #2f7a45;             /* acerto */
   --cor-alerta: #a76a00;         /* erro leve */
   --cor-critico: #b3352f;        /* erro crítico */
