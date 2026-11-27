@@ -50,3 +50,6 @@ _(preenchidas durante a leva)_
 **G04 · Sombra da fala**
 - Proposta: sombra preta a 45% (`--cor-sombra-fala`). Ela fica **abaixo** de quem precisa continuar visível durante a fala: o botão "Pular abertura" e o painel do gabarito (que a fala da Camila comenta). Na pausa ela também fica abaixo, porque a pausa já tem véu próprio. Confirmar a opacidade e essas exceções.
 - Contraste do texto do balão: preto `#1c1d1f` no branco = 16:1; etiqueta = 5,6:1.
+
+**G05 · Variante status**
+- Quem usa a variante status hoje: o narrador (pistas do leito e da Escala de Braden) e os avisos do protótipo (que perderam a etiqueta "Aviso do protótipo"). Confirmar se os avisos do protótipo devem continuar como status.

@@ -2,6 +2,9 @@
   js/view/dialogo-view.js — o componente "Balão de fala".
   De cima para baixo: o retrato de quem fala, a etiqueta com o nome (sobre a borda superior da caixa)
   e a caixa branca com o texto e o botão de avançar (quadrado laranja com seta).
+  Duas variantes (como as "variants" de um componente no Figma), escolhidas por "tipo":
+    "fala"   → com retrato e etiqueta, texto à esquerda (personagem falando);
+    "status" → sem retrato e sem nome, texto centralizado (narração, status, aviso). O botão de avançar continua.
   A caixa tem SEMPRE o mesmo tamanho e a mesma posição (definidos em css/tokens.css).
   Se o texto não cabe, ele é dividido em páginas: o botão de avançar mostra a próxima página
   e, na última, passa para a próxima fala. A caixa nunca cresce e não empurra nada.
@@ -45,9 +48,13 @@ PA.dialogoView = (function () {
     const falante = R().falantes[fala.quem] || R().falantes.narrador;
     const frag = document.createDocumentFragment();
 
+    const tipo = fala.tipo || falante.tipo || (falante.avatar ? "fala" : "status");
+    const ehFala = tipo === "fala";
+
     const caixa = document.createElement("section");
     caixa.className = "dialogo";
-    caixa.setAttribute("aria-label", falante.nome ? "Fala de " + falante.nome : "Diálogo");
+    caixa.dataset.tipo = tipo;
+    caixa.setAttribute("aria-label", ehFala && falante.nome ? "Fala de " + falante.nome : (falante.nome || "Mensagem"));
     if (fala.tom) caixa.dataset.tom = fala.tom;
 
     const etiqueta = document.createElement("p");
@@ -75,10 +82,17 @@ PA.dialogoView = (function () {
     btn.title = R().ui.continuar;
     btn.innerHTML = SETA;
 
-    if (falante.nome) caixa.append(etiqueta);
+    if (ehFala && falante.nome) caixa.append(etiqueta);
+    else if (fala.tom) {
+      /* Na variante status não há nome: o tom (acerto/atenção/alerta) vira uma linha centralizada */
+      const tomStatus = document.createElement("p");
+      tomStatus.className = "tom-status";
+      tomStatus.textContent = R().ui.tons[fala.tom] || "";
+      caixa.append(tomStatus);
+    }
     caixa.append(texto, num, btn);
 
-    if (falante.avatar) {
+    if (ehFala && falante.avatar) {
       const retrato = PA.assetsView.criar(falante.avatar, null, { decorativo: true });
       retrato.className = "asset dialogo-retrato";
       frag.append(retrato);

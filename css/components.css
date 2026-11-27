@@ -262,6 +262,21 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   font-size: var(--tam-pequeno); color: var(--cor-texto-suave); font-variant-numeric: tabular-nums;
 }
 
+/* Variante STATUS: sem retrato e sem etiqueta, texto centralizado.
+   O recuo é igual dos dois lados para o texto ficar no centro da caixa, e não ao lado do botão. */
+.dialogo[data-tipo="status"] {
+  padding: 20px var(--dlg-recuo-dir);
+  text-align: center;
+}
+.dialogo[data-tipo="status"] .texto {
+  height: calc(var(--dlg-altura) - 40px);
+  display: grid; align-content: center;
+}
+.dialogo .tom-status {
+  position: absolute; left: 0; right: 0; top: 12px;
+  margin: 0; font-size: 16px; font-weight: 700; color: var(--cor-texto-suave);
+}
+
 /* Botão de avançar: quadrado laranja com seta, no canto inferior direito */
 .dialogo .avancar {
   position: absolute; right: 22px; bottom: 22px;

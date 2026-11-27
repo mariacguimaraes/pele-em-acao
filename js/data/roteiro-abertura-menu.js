@@ -11,11 +11,15 @@ PA.roteiro = PA.roteiro || {};
 /* Atalho para escrever falas da Enfa. Camila */
 PA.fala = (texto, tom) => ({ quem: "camila", texto, tom });
 
+/* Quem fala e em qual variante do balão:
+   tipo "fala"   → retrato + etiqueta com o nome + texto à esquerda
+   tipo "status" → sem retrato e sem nome, texto centralizado (narração, status, avisos)
+   Uma fala também pode escolher a variante sozinha: { quem: "camila", tipo: "status", texto: "..." } */
 PA.roteiro.falantes = {
-  camila: { nome: "Enfa. Camila", avatar: "per_camila_retrato" },
-  joao: { nome: "Sr. João", avatar: "per_joao_retrato" },
-  narrador: { nome: "", avatar: null },
-  prototipo: { nome: "Aviso do protótipo", avatar: null }
+  camila: { nome: "Enfa. Camila", avatar: "per_camila_retrato", tipo: "fala" },
+  joao: { nome: "Sr. João", avatar: "per_joao_retrato", tipo: "fala" },
+  narrador: { nome: "", avatar: null, tipo: "status" },
+  prototipo: { nome: "Aviso do protótipo", avatar: null, tipo: "status" }
 };
 
 /* ---------- Tela 1 · Inicial ---------- */
