@@ -80,12 +80,12 @@ PA.roteiro.bloco1 = {
   inspecao: {
     titulo: "Teste de dígito-pressão",
     info: "Inspecione as proeminências ósseas. O sacro (ponto C) exige o teste de dígito-pressão.",
+    /* Pontos de inspeção. Ombros e calcanhares são PARES: os dois lados formam um único alvo
+       (um ponto de avaliação no Model). O sacro é um alvo sozinho. */
     pontos: {
-      a: { rotulo: "Ponto A · ombro esquerdo", fala: N("Pele íntegra, sem alterações térmicas ou de cor.") },
-      a2: { rotulo: "Ponto A · ombro direito", fala: N("Pele íntegra, sem alterações térmicas ou de cor.") },
-      b: { rotulo: "Ponto B · calcanhar esquerdo", fala: N("Pele íntegra. Nota-se leve ressecamento, mas sem hiperemia.") },
-      b2: { rotulo: "Ponto B · calcanhar direito", fala: N("Pele íntegra. Nota-se leve ressecamento, mas sem hiperemia.") },
-      c: { rotulo: "Ponto C · sacro", fala: N("Há uma mancha avermelhada visível na região sacral. Use a ferramenta de dígito-pressão.") }
+      ombros: { rotulo: "Ponto A · ombros (direito e esquerdo)", fala: N("Pele íntegra, sem alterações térmicas ou de cor.") },
+      calcanhares: { rotulo: "Ponto B · calcanhares (direito e esquerdo)", fala: N("Pele íntegra. Nota-se leve ressecamento, mas sem hiperemia.") },
+      sacro: { rotulo: "Ponto C · sacro", fala: N("Há uma mancha avermelhada visível na região sacral. Use a ferramenta de dígito-pressão.") }
     },
     ferramenta: "Dígito-pressão"
   },

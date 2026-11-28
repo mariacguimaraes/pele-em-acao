@@ -30,7 +30,7 @@ PA.modelo = (function () {
         braden: ["", "", "", "", "", ""], /* resposta do jogador em cada item */
         bradenEnviada: false,
         bradenErros: [],                  /* true/false por item, depois de enviar */
-        inspecaoVistos: [],               /* pontos A, A2, B, B2, C */
+        inspecaoVistos: [],               /* alvos vistos: "ombros", "calcanhares", "sacro" (cada par = 1 ponto) */
         tentativasDigito: 0,
         resultadoDigito: null             /* "branqueia" | "nao-branqueia" */
       }

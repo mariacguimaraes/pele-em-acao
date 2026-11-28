@@ -56,15 +56,33 @@ PA.telaView = (function () {
     });
   }
 
+  /* Pontos de interação. Com "partes", vários círculos formam UM alvo (ex.: os dois ombros):
+     um único botão que envolve os círculos; hover e foco acendem todos juntos. */
   function desenharHotspots(camada, lista = []) {
     lista.forEach(h => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "hotspot" + (h.visto ? " visto" : "");
       b.dataset.id = h.id;
       b.setAttribute("aria-label", h.rotulo + (h.visto ? " (visto)" : ""));
       b.addEventListener("click", h.acao);
-      camada.append(pos(b, h));
+      if (!h.partes) {
+        b.className = "hotspot" + (h.visto ? " visto" : "");
+        camada.append(pos(b, h));
+        return;
+      }
+      /* Caixa que envolve todas as partes (coordenadas das partes são o centro, como nos hotspots simples) */
+      const x0 = Math.min(...h.partes.map(p => p.x - p.w / 2)), y0 = Math.min(...h.partes.map(p => p.y - p.h / 2));
+      const x1 = Math.max(...h.partes.map(p => p.x + p.w / 2)), y1 = Math.max(...h.partes.map(p => p.y + p.h / 2));
+      b.className = "hotspot-grupo" + (h.visto ? " visto" : "");
+      pos(b, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+      h.partes.forEach(p => {
+        const c = document.createElement("span");
+        c.className = "hotspot-parte";
+        c.setAttribute("aria-hidden", "true");
+        pos(c, { x: p.x - p.w / 2 - x0, y: p.y - p.h / 2 - y0, w: p.w, h: p.h });
+        b.append(c);
+      });
+      camada.append(b);
     });
   }
 

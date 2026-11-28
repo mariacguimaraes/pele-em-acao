@@ -280,6 +280,22 @@ html.sem-placeholders .corredor-fundo { background: none; }
 .hotspot:hover, .hotspot:focus-visible { background: rgb(232 116 44 / .35); border-color: var(--cor-acao); }
 .hotspot.visto { border-style: dashed; background: rgb(47 122 69 / .2); }
 
+/* Alvo em PAR (ombros, calcanhares): o botão é a caixa que envolve os círculos.
+   Só os círculos pegam o mouse; o estado (hover, foco, visto) acende os dois juntos. */
+.hotspot-grupo {
+  position: absolute; padding: 0; border: 0; background: none;
+  border-radius: 40px; cursor: pointer;
+  pointer-events: none !important;
+}
+.hotspot-grupo .hotspot-parte {
+  position: absolute; pointer-events: auto;
+  border: 3px solid var(--cor-texto); border-radius: 50%;
+  background: rgb(255 255 255 / .4);
+}
+.hotspot-grupo:hover .hotspot-parte,
+.hotspot-grupo:focus-visible .hotspot-parte { background: rgb(232 116 44 / .35); border-color: var(--cor-acao); }
+.hotspot-grupo.visto .hotspot-parte { border-style: dashed; background: rgb(47 122 69 / .2); }
+
 /* Dígito-pressão: botão de segurar + anel de progresso */
 .digito { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 60px 60px var(--raio-m) var(--raio-m); }
 .digito:disabled { cursor: default; }

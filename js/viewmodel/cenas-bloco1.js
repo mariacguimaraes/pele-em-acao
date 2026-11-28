@@ -100,20 +100,27 @@
     }
   });
 
-  /* ---------- Cena 2 · Inspeção das proeminências ósseas ---------- */
-  const PONTOS_INSPECAO = { a: [660, 230, 80, 80], a2: [780, 230, 80, 80], b: [680, 740, 70, 70], b2: [760, 740, 70, 70], c: [720, 470, 160, 70] };
+  /* ---------- Cena 2 · Inspeção das proeminências ósseas ----------
+     Cada alvo tem uma ou mais "partes" (os círculos desenhados). Um par = um alvo só:
+     hover, foco, clique e "visto" valem para os dois círculos juntos. */
+  const PONTOS_INSPECAO = {
+    ombros: [[660, 230, 80, 80], [780, 230, 80, 80]],
+    calcanhares: [[680, 740, 70, 70], [760, 740, 70, 70]],
+    sacro: [[720, 470, 160, 70]]
+  };
 
   J.registrar("b1-inspecao", {
     grupo: "Bloco 1", nome: "Cena 2 · Inspeção da pele",
     montar(e) {
       const I = T().inspecao, vistos = e.bloco1.inspecaoVistos;
       const d = CN.leito();
-      d.hotspots = Object.entries(PONTOS_INSPECAO).map(([k, [x, y, w, h]]) => ({
-        id: "inspecao-" + k, x, y, w, h, rotulo: I.pontos[k].rotulo, visto: vistos.includes(k),
+      d.hotspots = Object.entries(PONTOS_INSPECAO).map(([k, partes]) => ({
+        id: "inspecao-" + k, partes: partes.map(([x, y, w, h]) => ({ x, y, w, h })),
+        rotulo: I.pontos[k].rotulo, visto: vistos.includes(k),
         acao: () => { if (!vistos.includes(k)) vistos.push(k); J.falar([I.pontos[k].fala]); }
       }));
       d.hud = hudBloco(I.titulo, I.info);
-      if (vistos.includes("c")) d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, acao: () => J.ir("b1-digito") }];
+      if (vistos.includes("sacro")) d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, acao: () => J.ir("b1-digito") }];
       return d;
     }
   });
