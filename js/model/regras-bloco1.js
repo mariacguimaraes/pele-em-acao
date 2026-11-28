@@ -27,18 +27,42 @@ PA.regrasBloco1 = (function () {
     somaJogador() { return M.estado.bloco1.braden.reduce((s, v) => s + Number(v || 0), 0); },
     somaGabarito() { return itens().reduce((s, i) => s + i.gabarito, 0); },
 
-    /* Corrige a ficha. A penalidade só é aplicada uma vez, no primeiro envio. */
+    /*
+      Corrige a ficha, indicador por indicador. Função "pura": não muda o estado, só compara.
+      A resposta guardada é a PONTUAÇÃO escolhida (1, 2, 3...), e o gabarito também é pontuação.
+      Devolve um resultado por indicador, para todo feedback poder dizer acerto/erro de cada um:
+        porIndicador: [{ indicador, resposta, gabarito, acertou }]
+    */
+    corrigirBraden(respostas = M.estado.bloco1.braden) {
+      const porIndicador = itens().map((it, i) => {
+        const r = Number(respostas[i]);
+        const valida = Number.isInteger(r) && r >= 1 && r <= it.opcoes.length;
+        return { indicador: it.item, resposta: valida ? r : null, gabarito: it.gabarito, acertou: valida && r === it.gabarito };
+      });
+      const erros = porIndicador.filter(x => !x.acertou).length;
+      return {
+        porIndicador,
+        acertos: porIndicador.length - erros,
+        erros,
+        soma: porIndicador.reduce((s, x) => s + (x.resposta || 0), 0),
+        somaGabarito: itens().reduce((s, it) => s + it.gabarito, 0),
+        pontosPerdidos: erros * M.CONFIG.penalidadeBraden
+      };
+    },
+
+    /* Envia a ficha. A correção é SEMPRE refeita com as respostas atuais
+       (antes ela ficava presa no primeiro envio: o bug da revisão de 27/11).
+       A penalidade nos pontos só vale uma vez, no primeiro envio. */
     enviarBraden() {
       const b = M.estado.bloco1;
+      const r = PA.regrasBloco1.corrigirBraden();
+      b.bradenErros = r.porIndicador.map(x => !x.acertou);
       if (!b.bradenEnviada) {
-        b.bradenErros = itens().map((it, i) => Number(b.braden[i]) !== it.gabarito);
-        const n = b.bradenErros.filter(Boolean).length;
-        M.penalizar("b1", M.CONFIG.penalidadeBraden * n);
-        if (n) M.estado.selos.aguia = false;
+        M.penalizar("b1", r.pontosPerdidos);
+        if (r.erros) M.estado.selos.aguia = false;
         b.bradenEnviada = true;
       }
-      const erros = b.bradenErros.filter(Boolean).length;
-      return { erros, acertos: itens().length - erros, pontosPerdidos: erros * M.CONFIG.penalidadeBraden };
+      return r;
     },
 
     /* Para testes: preenche a ficha com um exemplo que tem 2 erros */
