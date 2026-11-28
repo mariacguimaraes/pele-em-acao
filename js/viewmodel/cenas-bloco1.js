@@ -141,6 +141,8 @@
       const d = CN.sacro();
       if (p.resultado) {
         d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 620, y: 230, w: 200, h: 200 });
+        /* Teste concluído: close na região avaliada enquanto a Enfermeira Camila explica o resultado */
+        if (!p.fase) d.spotlight = { x: 590, y: 200, w: 260, h: 260, raio: 24 };
       }
       d.hud = hudBloco(D.titulo, D.instrucao(s).texto);
       d.digito = {

@@ -532,9 +532,10 @@ PA.telaView = (function () {
     /* Sombra da fala (G04): entre a cena e o balão. Fica ACIMA do grupo, a não ser que a cena
        peça para o grupo continuar em destaque (botão que funciona durante a fala, painel que a fala comenta). */
     const pausadoAgora = !!d.pausado;
-    if (d.dialogo) {
-      const sombra = document.createElement("div");
-      sombra.className = "dialogo-sombra";
+    if (d.dialogo || d.spotlight) {
+      /* Com d.spotlight, a sombra ganha uma janela recortada (componente spotlight-frame) */
+      const sombra = d.spotlight ? PA.componentes.spotlightFrame(d.spotlight) : document.createElement("div");
+      if (!d.spotlight) sombra.className = "dialogo-sombra";
       sombra.setAttribute("aria-hidden", "true");
       if (d.escolhasDuranteFala || d.destaqueDuranteFala) CAM.dialogo.insertBefore(sombra, grupo);
       else CAM.dialogo.append(sombra);

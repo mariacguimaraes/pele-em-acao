@@ -7,6 +7,12 @@
     Estados: padrão = 50% de opacidade · hover e foco do teclado = 100% · pressionado = afunda na base.
     Cores nos tokens --voltar-fundo, --voltar-base e --voltar-icone (css/tokens.css).
     Sem x/y ele entra no fluxo do pai (ex.: no cabeçalho de um painel).
+
+  spotlightFrame({ x, y, w, h, raio, moldura })
+    "Close/foco": uma janela retangular aberta na sombra da fala (G04). Fora da janela, a cena escurece;
+    dentro, a imagem de trás aparece sem sombra (efeito máscara), com uma moldura branca.
+    Posição e tamanho em px do palco 1440×810. raio = cantos (padrão 18), moldura = false tira a borda.
+    Na descrição de uma cena: d.spotlight = { x, y, w, h } (ver docs/logica-e-fluxo.md).
 */
 window.PA = window.PA || {};
 
@@ -31,5 +37,13 @@ PA.componentes = (function () {
     return b;
   }
 
-  return { voltar };
+  function spotlightFrame({ x, y, w, h, raio = 18, moldura = true }) {
+    const el = document.createElement("div");
+    el.className = "spotlight-frame" + (moldura ? " com-moldura" : "");
+    el.setAttribute("aria-hidden", "true");
+    Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", borderRadius: raio + "px" });
+    return el;
+  }
+
+  return { voltar, spotlightFrame };
 })();

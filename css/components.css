@@ -405,6 +405,16 @@ html.sem-placeholders .corredor-fundo { background: none; }
   pointer-events: none !important;
 }
 
+/* Spotlight-frame (close/foco): a sombra da fala com uma janela recortada.
+   Truque: a própria janela é transparente e projeta uma sombra enorme para fora (box-shadow),
+   então tudo escurece MENOS o retângulo. Substitui a .dialogo-sombra quando a cena pede um foco. */
+.spotlight-frame {
+  position: absolute;
+  box-shadow: 0 0 0 3000px var(--cor-sombra-fala);
+  pointer-events: none !important;
+}
+.spotlight-frame.com-moldura { outline: 6px solid var(--cor-painel); outline-offset: 0; }
+
 /* Retrato de quem fala: faz parte do componente balão, por isso fica na camada 4, acima da etiqueta */
 .dialogo-retrato {
   position: absolute;

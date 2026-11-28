@@ -43,6 +43,24 @@ Enquanto há fala na caixa, as camadas 1–3 (e as escolhas) ficam `inert`: não
 
 ---
 
+### Componente spotlight-frame (close/foco)
+
+Uma janela retangular aberta na **sombra da fala** (a camada escura entre a cena e o balão). Fora da janela a cena escurece; dentro, a imagem de trás aparece sem sombra, com uma moldura branca, como um retrato. Ele substitui a sombra comum enquanto estiver ativo.
+
+**Como usar numa cena** (no `montar` do ViewModel, em `js/viewmodel/`):
+
+```js
+d.spotlight = { x: 590, y: 200, w: 260, h: 260 };          // posição e tamanho em px do palco 1440×810
+d.spotlight = { x: 590, y: 200, w: 260, h: 260, raio: 24 }; // cantos mais redondos (padrão: 18)
+d.spotlight = { x: 590, y: 200, w: 260, h: 260, moldura: false }; // sem a borda branca
+```
+
+- Aparece junto com a fala (ou sozinho, se a cena não tiver fala). Para tirar, basta não mandar `d.spotlight`.
+- É decorativo (`aria-hidden`): o que está em foco precisa ser dito também na fala, para quem usa leitor de tela.
+- Não pega cliques. O que fica dentro da janela continua inativo enquanto a fala está aberta.
+- Código: `PA.componentes.spotlightFrame()` em `js/view/componentes.js`; visual em `.spotlight-frame` (`css/components.css`); cor da sombra no token `--cor-sombra-fala`.
+- Uso atual: Bloco 1, dígito-pressão: close na mancha do sacro enquanto a Enfermeira Camila explica o resultado do teste.
+
 ## 2. Fluxo
 
 ```
