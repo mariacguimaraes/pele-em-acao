@@ -104,7 +104,26 @@ PA.roteiro.blocos = {
 
 PA.roteiro.priorizacao = {
   titulo: "Priorização das ações assistenciais",
-  escolher: "Escolher prioridade",
+  confirmar: "Confirmar prioridades",
+  /* Instrução de cada variante da tela (A, B, C) */
+  instrucao: {
+    a: "Marque a prioridade de cada ação: Alta, Média ou Baixa.",
+    b: "Ordene da mais para a menos prioritária: arraste ou use as setas.",
+    c: "Coloque as fichas 1, 2 e 3 nas ações que você faria primeiro."
+  },
+  niveis: [
+    { valor: 1, rotulo: "Alta", icone: "⬆" },
+    { valor: 2, rotulo: "Média", icone: "➡" },
+    { valor: 3, rotulo: "Baixa", icone: "⬇" }
+  ],
+  subir: rotulo => `Subir: ${rotulo}`,
+  descer: rotulo => `Descer: ${rotulo}`,
+  posicao: (rotulo, i, n) => `${rotulo}: posição ${i} de ${n}`,
+  ficha: n => `Ficha ${n}`,
+  fichaNaAcao: (n, rotulo) => `Ficha ${n} colocada em: ${rotulo}`,
+  slotVazio: rotulo => `Sem ficha: ${rotulo}. Escolha uma ficha e ative para colocar aqui.`,
+  slotCom: (n, rotulo) => `Ficha ${n} em: ${rotulo}. Ative para tirar.`,
+  feito: "feito",
   fala: PA.fala("Para garantir a segurança do Sr. João e evitar que a pele dele sofra danos, precisamos agir. Por qual dessas tarefas você vai começar o seu cuidado?"),
   /* Avisos do protótipo (não são falas do jogo) */
   foraDoEscopo: nome => ({ quem: "prototipo", texto: `O bloco “${nome}” ainda não foi migrado para esta versão. Ele foi marcado como concluído para você poder testar a ordem de prioridade. A versão completa continua em /legado/.` }),

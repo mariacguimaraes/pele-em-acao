@@ -19,7 +19,8 @@ PA.modelo = (function () {
   function criarEstado() {
     return {
       caso: null,                         /* "joao" quando o caso é escolhido */
-      ordem: [],                          /* ordem em que os blocos foram escolhidos, ex.: ["b1","b3"] */
+      ordem: [],                          /* ordem em que os blocos serão/foram feitos, ex.: ["b1","b3","b2","b4"] */
+      prioridades: null,                  /* resposta da priorização: { b1: 1, b2: 3, ... } (1 = mais prioritária) */
       feito: { b1: false, b2: false, b3: false, b4: false },
       pontos: { prioridade: 0, b1: 100, b2: 100, b3: 100, b4: 100 },
       selos: { aguia: true, mao: true, mestre: true, esp: true, humaniza: true },
@@ -59,6 +60,23 @@ PA.modelo = (function () {
       const e = modelo.estado;
       if (!e.ordem.includes(bloco)) e.ordem.push(bloco);
       if (e.ordem[0] === "b1") e.pontos.prioridade = CONFIG.bonusPrioridade;
+    },
+
+    /*
+      Resposta da tela de Priorização (o MESMO formato nas 3 variantes da tela):
+        valores = { b1: número, b2: número, b3: número, b4: número }, em que 1 = mais prioritária.
+          Variante A (selos):   Alta = 1 · Média = 2 · Baixa = 3 (pode repetir)
+          Variante B (ranking): posição 1, 2, 3, 4 (não repete)
+          Variante C (fichas):  ficha 1, 2 ou 3; a ação sem ficha vale 4
+        exibicao = a ordem em que as ações aparecem na tela (desempata valores iguais).
+      Define a ordem dos blocos e o bônus de começar pelo Bloco 1.
+    */
+    definirPrioridades(valores, exibicao) {
+      const e = modelo.estado;
+      e.prioridades = Object.assign({}, valores);
+      e.ordem = exibicao.slice().sort((a, b) => (valores[a] - valores[b]) || (exibicao.indexOf(a) - exibicao.indexOf(b)));
+      e.pontos.prioridade = e.ordem[0] === "b1" ? CONFIG.bonusPrioridade : 0;
+      return e.ordem;
     },
 
     marcarFeito(bloco) { modelo.estado.feito[bloco] = true; },

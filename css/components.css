@@ -277,6 +277,71 @@ html.sem-placeholders .corredor-fundo { background: none; }
 .hud-ficha .rodape .btn { height: 48px; }
 
 /* =========================================================
+   Priorização das ações assistenciais — lista em 3 variantes (A selos · B ranking · C fichas)
+   ========================================================= */
+.prior {
+  position: absolute; left: 220px; top: 140px; width: 1000px;
+  display: grid; gap: 12px;
+}
+.prior-linha {
+  min-height: 92px; margin: 0;
+  display: flex; align-items: center; gap: var(--esp-4);
+  padding: var(--esp-3) var(--esp-5);
+  background: var(--cor-painel); border: 2px solid var(--cor-borda); border-radius: var(--raio-m);
+}
+.prior-rotulo { flex: 1; font-size: 21px; font-weight: 700; padding: 0; float: left; }
+.prior-feito { font-size: 15px; color: var(--cor-ok); margin-left: var(--esp-2); }
+
+/* A · selos: legend como rótulo da linha; 3 selos com cor + ícone + texto */
+.prior-a .prior-linha { display: grid; grid-template-columns: 1fr auto; }
+.prior-a legend.prior-rotulo { float: left; width: auto; }
+.prior-selos { display: flex; gap: var(--esp-3); }
+.prior-selo {
+  position: relative; width: 150px; height: 64px;
+  display: flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  border: 3px solid var(--cor-borda); border-radius: var(--raio-pilula);
+  background: var(--cor-palco); color: var(--cor-texto);
+  font-size: 19px; font-weight: 700; cursor: pointer;
+  transition: transform var(--duracao);
+}
+.prior-selo input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.prior-selo-icone { font-size: 22px; }
+.prior-selo:hover { transform: scale(1.04); }
+.prior-selo:has(input:focus-visible) { outline: 4px solid var(--cor-foco); outline-offset: 3px; }
+.prior-selo[data-nivel="1"]:has(input:checked) { background: #f6d6d4; border-color: var(--cor-critico); }
+.prior-selo[data-nivel="2"]:has(input:checked) { background: #fbe8c8; border-color: var(--cor-alerta); }
+.prior-selo[data-nivel="3"]:has(input:checked) { background: #d8eedc; border-color: var(--cor-ok); }
+.prior-selo:has(input:checked)::after { content: "✓"; position: absolute; right: 12px; font-size: 16px; }
+
+/* B · ranking: número grande da posição, alça de arrastar e setas ↑ ↓ */
+.prior-ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.prior-item { cursor: grab; touch-action: none; user-select: none; }
+.prior-item.arrastando { cursor: grabbing; position: relative; z-index: 2; box-shadow: 0 10px 30px var(--cor-sombra); border-color: var(--cor-acao); }
+.prior-numero { width: 64px; font-size: 48px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; color: var(--cor-acao-base); }
+.prior-alca { font-size: 28px; color: var(--cor-texto-suave); }
+.prior-setas { display: flex; gap: var(--esp-2); }
+.prior-seta { width: 56px; height: 56px; font-size: 24px; padding: 0; }
+
+/* C · fichas: bandeja com 3 fichas; cada ação tem um espaço (slot) para uma ficha */
+.prior-bandeja {
+  justify-self: center; display: flex; gap: var(--esp-5);
+  padding: var(--esp-2) var(--esp-6) 14px;
+  background: var(--cor-painel); border: 2px solid var(--cor-borda); border-radius: var(--raio-pilula);
+}
+.prior-ficha, .prior-slot {
+  width: 64px; height: 64px; border-radius: 50%;
+  font: 800 28px var(--fonte); color: var(--cor-texto); cursor: pointer;
+}
+.prior-ficha { border: 3px solid var(--cor-acao-base); background: var(--cor-acao); box-shadow: 0 5px 0 var(--cor-acao-base); }
+.prior-ficha.usada { opacity: .45; }
+.prior-ficha[aria-pressed="true"] { opacity: 1; transform: translateY(-4px); outline: 4px solid var(--cor-texto); outline-offset: 3px; }
+.prior-slot { flex: none; border: 3px dashed var(--cor-borda); background: var(--cor-palco); }
+.prior-slot.ocupado { border: 3px solid var(--cor-acao-base); background: var(--cor-acao); box-shadow: 0 5px 0 var(--cor-acao-base); }
+.prior-slot:hover:not(:disabled) { border-color: var(--cor-acao); }
+.prior-c { top: 116px; gap: 8px; }
+.prior-c .prior-linha { min-height: 76px; padding-block: var(--esp-2); }
+
+/* =========================================================
    Hotspot (ponto de interação) — camada 2
    ========================================================= */
 .hotspot {
