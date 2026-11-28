@@ -75,13 +75,18 @@ Tela inicial ─┬─ Sobre o jogo (painel) ─┐
                     ↓
            Investigação clínica (3 pistas opcionais) → Encerrar investigação
                     ↓
-           Priorização (4 blocos) ──┬── Bloco 1 ──→ Cena 1 → 1.1 → 2 → Pele negra ──┐
-                    ↑               └── Bloco 2/3/4 → aviso "fora do escopo" ────────┤
-                    └────────────────────────────────────────────────────────────────┘
+           Priorização (lista: o jogador dá uma prioridade a cada uma das 4 ações → Confirmar)
+                    ↓  o jogo segue a ordem escolhida
+                    ├── Bloco 1 ──→ Cena 1 → 1.1 → 2 (inspeção → dígito-pressão) → Concluir avaliação ─┐
+                    └── Bloco 2/3/4 → aviso "fora do escopo" → próximo da ordem ─────────────────────────┤
+                    ↑──────────────────────────────────────────────────────────────────────────────────┘
                   (com os 4 feitos → aviso → volta à Tela inicial)
+
+  Consulta "Pele negra": botão fixo na inspeção e na dígito-pressão. Abre por cima e fecha de volta,
+  sem mexer no estado da cena (não é mais uma etapa do fluxo).
 ```
 
-Regra-chave do Bloco 1: se ele foi escolhido em **1º lugar**, a dígito-pressão mostra **hiperemia reativa** (a mancha branqueia) e o jogador ganha **+50** de prioridade. Se foi escolhido depois de outro bloco, a mancha **não branqueia**: LP estágio 1, evento crítico.
+Regra-chave do Bloco 1: se ele ficou em **1º lugar** na ordem (a ação com a prioridade mais alta; empate desempata pela ordem da tela), a dígito-pressão mostra **hiperemia reativa** (a mancha branqueia) e o jogador ganha **+50** de prioridade. Se foi escolhido depois de outro bloco, a mancha **não branqueia**: LP estágio 1, evento crítico.
 
 ---
 
@@ -97,13 +102,13 @@ Legenda: **R** = `js/data/…` (textos) · **VM** = `js/viewmodel/…` · **M** 
 | Tela 2 · Seleção de caso | `selecao` | `PA.roteiro.selecao` | `registrar("selecao")` | `estado.caso` |
 | Tela 3 · O leito do Sr. João (falas) | `leito` | `PA.roteiro.leito.falas` | `registrar("leito")` · `cenarios.js → leito()` | — |
 | Tela 3 · Interação de avanço (pistas) | `investigacao` | `PA.roteiro.investigacao` | `registrar("investigacao")` | `estado.investigacao.vistos` |
-| Tela 4 · Priorização | `priorizacao` | `PA.roteiro.priorizacao`, `PA.roteiro.blocos` | `registrar("priorizacao")` · `iniciarBloco()` | `estado.js → registrarPrioridade()`, `marcarFeito()`, `todosFeitos()` |
+| Tela 4 · Priorização (lista, variantes A/B/C) | `priorizacao` | `PA.roteiro.priorizacao`, `PA.roteiro.blocos` | `registrar("priorizacao")` · `seguirOrdem()` · View: `js/view/priorizacao-view.js` | `estado.js → definirPrioridades()`, `marcarFeito()`, `todosFeitos()` |
 | Bloco 1 · Cena 1 · fala de abertura | `b1-intro` | `roteiro-bloco1.js → intro` | `cenas-bloco1.js → registrar("b1-intro")` | `regras-bloco1.js → reiniciarBloco()` |
 | Bloco 1 · Cena 1 · 6 pontos + Ficha Braden | `b1-braden` | `pistas`, `braden`, `ficha` | `registrar("b1-braden")` | `estado.bloco1.braden`, `fichaCompleta()` |
-| Bloco 1 · Cena 1.1 · Feedback, painel de comparação, penalidades, fechamento | `b1-gabarito` | `envio`, `gabarito`, `feedbackErro`, `feedbackAcerto`, `fechamento` | `registrar("b1-gabarito")` | `enviarBraden()` (−25 por erro, selo Olhar de Águia) |
-| Bloco 1 · Cena 2 · Inspeção (pontos A, B, C) | `b1-inspecao` | `inspecao` | `registrar("b1-inspecao")` | `estado.bloco1.inspecaoVistos` |
-| Bloco 1 · Cena 2 · Dígito-pressão + Prevenção × Dano + feedback A/B + humanização | `b1-digito` | `digito` | `registrar("b1-digito")` · `tela-view.js → desenharDigito()` | `avaliarDigito()` (tempo, selo Mão Leve, resultado pela ordem) |
-| Pele negra (vem do roteiro "Corrigido"; não está no 2.0) | `b1-pele-negra` | `peleNegra` | `registrar("b1-pele-negra")` | `marcarFeito("b1")` |
+| Bloco 1 · Cena 1.1 · Feedback, painel de comparação, penalidades, fechamento | `b1-gabarito` | `envio`, `gabarito`, `feedbackErro`, `feedbackAcerto`, `fechamento` | `registrar("b1-gabarito")` | `corrigirBraden()` (resultado por indicador) · `enviarBraden()` (−25 por erro, só no 1º envio; selo Olhar de Águia) · teste: `tests/braden.test.js` |
+| Bloco 1 · Cena 2 · Inspeção (A ombros · B calcanhares · C sacro; cada par = 1 alvo) | `b1-inspecao` | `inspecao` | `registrar("b1-inspecao")` | `estado.bloco1.inspecaoVistos` (`ombros`, `calcanhares`, `sacro`) |
+| Bloco 1 · Cena 2 · Dígito-pressão (15 s, 3 esferas) + feedback A/B + humanização + spotlight | `b1-digito` | `digito` | `registrar("b1-digito")` · `tela-view.js → desenharDigito()` | `avaliarDigito()` (tempo, selo Mão Leve, resultado pela ordem) |
+| Pele negra (consulta; vem do roteiro "Corrigido") | — (por cima da cena) | `peleNegra` | `jogo.js → abrirConsulta()`, `fecharConsulta()`, `painelConsulta()` | — (não muda o estado) |
 | Pausa (todas as cenas do bloco) | — | `PA.roteiro.pausa` | `jogo.js → pausar()`, `painelPausa()` | `reiniciar()` |
 
 Infraestrutura comum:
@@ -116,7 +121,9 @@ Infraestrutura comum:
 | Escala do palco | `js/view/palco.js → ajustar()` |
 | Asset ou placeholder | `js/view/assets-view.js → criar()` + `assets/manifest.js` |
 | Menu do protótipo | `js/view/menu-prototipo.js → pular()`, `prepararPara()` |
-| Abrir cena pelo endereço | `js/main.js` (`?cena=…`, `?placeholders=0`, `?menu=1`) |
+| Abrir cena pelo endereço | `js/main.js` (`?cena=…`, `?placeholders=0`, `?menu=1`, `?prior=a\|b\|c`) |
+| Close/foco na sombra da fala | `js/view/componentes.js → spotlightFrame()` (ver seção 1) |
+| Testes rápidos (Model) | `node tests/braden.test.js` · `node tests/priorizacao.test.js` |
 
 ---
 
@@ -147,6 +154,26 @@ Modo automático: em cada dúvida escolhi a opção mais razoável, segui em fre
 | 19 | "Cronômetro oculto" (Tela 3) e "Cronômetro de vulnerabilidade tecidual" (Cena 1.1) do roteiro 2.0. | Não implementados (a main também não tinha). | Dependem de regras dos Blocos 2–4. Pendência. |
 | 20 | Subtítulo do título na inspeção (a main mostrava "Ombros"/"Calcanhares" conforme a contagem, de forma inconsistente). | Removido; o título fica só "Teste de dígito-pressão". | O comportamento antigo não seguia o ponto clicado. |
 | 21 | Preview da Vercel protegido por login (Vercel Authentication). | Mantido como está. | Mudar a proteção é uma configuração de conta: é decisão sua. |
+
+### Revisão de 27/11/2026 (branch `ajustes/revisao-27-11`)
+
+Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a escolha está marcada para você confirmar.
+
+| # | Dúvida | O que ficou implementado | Para decidir |
+|---|---|---|---|
+| 22 | Braden: ao **reenviar** a ficha, a penalidade deve valer de novo? | A correção é refeita a cada envio; a penalidade (−25 por erro) vale só no **1º envio**. O resumo mostra a correção atual. | Hoje, reenviar só acontece pelo menu do protótipo. Se um dia houver "tentar de novo" no jogo, definir a regra de pontos. |
+| 23 | Item 2b: "o botão de fazer a dígito-pressão" é a **ferramenta** da inspeção (o dock embaixo) ou a **mão de segurar** no close do sacro? | Mudei os **dois** para a esquerda: a ferramenta na inspeção (x 24, y 250) e a mão no close (x 170, y 230). | Confirmar a posição de cada um. |
+| 24 | Item 2d: "quando o teste der positivo" quer dizer o teste **concluído** (15 s) ou só o resultado **"não branqueia"** (LP estágio 1)? | O spotlight abre nos **dois** resultados, durante as falas do resultado, na região do sacro (x 590, y 200, 260×260). | Se for só no "não branqueia", é uma linha em `cenas-bloco1.js`. |
+| 25 | 15 s substitui de vez os 5 s ("Corrigido") e os 3 s (roteiro 2.0)? | `CONFIG.segundosDigito = 15`. As falas usam o número automaticamente. | Confirmar com a Camila (ver também a pergunta 14, sobre segurar). |
+| 26 | Pele negra: em **quais cenas** o botão de consulta aparece? | Na **inspeção** e na **dígito-pressão** (avaliação da pele). | Incluir também a Escala de Braden? |
+| 27 | Sem a etapa da pele negra, como o Bloco 1 termina? | Botão **"Concluir avaliação"** depois das falas do resultado (texto novo, não está no roteiro). | Confirmar o rótulo. A última fala ("Abra a ficha para entender...") continua e agora aponta para o botão de consulta. |
+| 28 | Consulta: fechar com **Voltar** (G06) ou com um botão **"Fechar consulta"**? | "Fechar consulta" (+ Esc), porque o Voltar ficou reservado ao menu. | Confirmar. |
+| 29 | Priorização C: as fichas **1, 2 e 3** para **4** ações. | Cada ficha é única; a ação que fica sem ficha vale **4** (última). | Confirmar, ou usar fichas 1–4. |
+| 30 | Priorização A: empate (ex.: duas ações em "Alta"). | Pode repetir; o empate segue a ordem em que as ações aparecem na tela. | Isso decide quem é "1º" (bônus e resultado da dígito-pressão). Confirmar, ou exigir uma só "Alta". |
+| 31 | Priorização: depois de confirmar, o jogador volta à lista entre um bloco e outro? | Não: o jogo segue a ordem confirmada sozinho. A lista só aparece de novo travada, ao fundo. | Confirmar. |
+| 32 | Cores dos selos (Alta/Média/Baixa) e ícones (⬆ ➡ ⬇). | Fundos claros das cores de estado já existentes (crítico, alerta, ok) + ícone + texto. | Comparar com o DS. |
+| 33 | Ao **reenviar** a priorização pelo menu do protótipo, o estado é mantido. | Para refazer, use "Reiniciar o jogo" no menu do protótipo. | — |
+
 
 ---
 
