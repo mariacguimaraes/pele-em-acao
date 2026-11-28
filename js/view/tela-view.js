@@ -60,7 +60,7 @@ PA.telaView = (function () {
     lista.forEach(h => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "hotspot " + (h.visto ? "visto" : "pulsar");
+      b.className = "hotspot" + (h.visto ? " visto" : "");
       b.dataset.id = h.id;
       b.setAttribute("aria-label", h.rotulo + (h.visto ? " (visto)" : ""));
       b.addEventListener("click", h.acao);

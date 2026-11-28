@@ -275,11 +275,10 @@ html.sem-placeholders .corredor-fundo { background: none; }
   border: 3px solid var(--cor-texto); border-radius: 50%;
   background: rgb(255 255 255 / .4); cursor: pointer;
 }
-.hotspot:hover { background: rgb(232 116 44 / .35); border-color: var(--cor-acao); }
+/* Estados: padrão · hover (laranja) · foco do teclado (o mesmo laranja + anel azul global) · visto (tracejado).
+   Sem animação de piscar (revisão de 27/11). */
+.hotspot:hover, .hotspot:focus-visible { background: rgb(232 116 44 / .35); border-color: var(--cor-acao); }
 .hotspot.visto { border-style: dashed; background: rgb(47 122 69 / .2); }
-.hotspot.pulsar { animation: pulsar 1.4s infinite; }
-@keyframes pulsar { 50% { box-shadow: 0 0 0 10px rgb(232 116 44 / .35); } }
-@media (prefers-reduced-motion: reduce) { .hotspot.pulsar { animation: none; box-shadow: 0 0 0 4px rgb(232 116 44 / .5); } }
 
 /* Dígito-pressão: botão de segurar + anel de progresso */
 .digito { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 60px 60px var(--raio-m) var(--raio-m); }
