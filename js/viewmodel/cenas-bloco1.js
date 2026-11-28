@@ -120,7 +120,10 @@
         acao: () => { if (!vistos.includes(k)) vistos.push(k); J.falar([I.pontos[k].fala]); }
       }));
       d.hud = hudBloco(I.titulo, I.info);
-      if (vistos.includes("sacro")) d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, acao: () => J.ir("b1-digito") }];
+      if (vistos.includes("sacro")) {
+        d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, acao: () => J.ir("b1-digito") }];
+        d.hud.dockLado = "esquerda";   /* fora do centro, para não cobrir o paciente */
+      }
       return d;
     }
   });
@@ -141,7 +144,8 @@
       }
       d.hud = hudBloco(D.titulo, D.instrucao(s).texto);
       d.digito = {
-        id: "digito", x: 660, y: 280, w: 120, h: 240, centroX: 720, centroY: 330,
+        /* Botão de segurar à ESQUERDA (fora do centro), para a mancha no sacro ficar visível */
+        id: "digito", x: 170, y: 230, w: 120, h: 240, esferasX: 230, esferasY: 520,
         asset: "obj_mao_luva", rotulo: D.rotuloBotao(s), segundos: s,
         desativado: !!p.resultado,
         aoSoltar: seg => {

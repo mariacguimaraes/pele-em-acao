@@ -314,7 +314,7 @@ PA.telaView = (function () {
     if (hud.ficha) camada.append(ficha(hud.ficha));
     if (hud.dock) {
       const dock = document.createElement("nav");
-      dock.className = "hud-dock";
+      dock.className = "hud-dock" + (hud.dockLado === "esquerda" ? " esquerda" : "");
       dock.setAttribute("aria-label", "Ferramentas");
       hud.dock.forEach(i => {
         const b = document.createElement("button");
