@@ -18,6 +18,7 @@ PA.jogo = (function () {
   let dialogo = null;        /* { linhas, i, aoFim, id } */
   let pausado = false;       /* false | "menu" | "controles" | "configuracoes" */
   let focoPausa = "pausa-continuar";
+  let consulta = null;       /* id do conteúdo de consulta aberto por cima da cena (ex.: "pele-negra") */
   let contadorFalas = 0;
   const ouvintes = [];
   let agendado = false;
@@ -44,6 +45,7 @@ PA.jogo = (function () {
       params = Object.assign({}, p);
       dialogo = null;
       pausado = false;
+      consulta = null;
       const c = cenas[id];
       if (c.entrar) c.entrar(PA.modelo.estado, params);
       notificar();
@@ -73,6 +75,16 @@ PA.jogo = (function () {
 
     temFala() { return !!dialogo; },
 
+    /* Consulta: abre um conteúdo por cima da cena e fecha de volta SEM mexer no estado da cena
+       (a cena não é reiniciada; os parâmetros e a fala continuam onde estavam). */
+    abrirConsulta(id) { consulta = id; notificar(); },
+    fecharConsulta() {
+      const id = consulta;
+      consulta = null;
+      params.foco = "consulta-" + id;   /* o foco volta para o botão que abriu */
+      notificar();
+    },
+
     pausar() { pausado = "menu"; focoPausa = "pausa-continuar"; notificar(); },
     continuar() { pausado = false; notificar(); },
     /* Navega dentro da pausa: "menu", "controles" ou "configuracoes" */
@@ -90,6 +102,7 @@ PA.jogo = (function () {
         d.dialogo = Object.assign({ chave: dialogo.id + "-" + dialogo.i }, linha);
       }
       if (pausado) { d.painel = jogo.painelPausa(); d.pausado = true; }
+      else if (consulta) { d.painel = jogo.painelConsulta(consulta); d.consulta = consulta; }
       return d;
     },
 
@@ -111,6 +124,21 @@ PA.jogo = (function () {
         ]
       };
     },
+
+    /* Conteúdo de consulta (componente fixo, aberto por um botão do HUD). Esc também fecha. */
+    painelConsulta(id) {
+      if (id === "pele-negra") {
+        const P = PA.roteiro.bloco1.peleNegra;
+        return {
+          tipo: "simples", x: 120, y: 60, w: 1200, h: 690, titulo: P.titulo,
+          imagem: { asset: "ilu_pele_negra_comparativo", w: 460, h: 420 },
+          paragrafos: P.paragrafos, referencia: P.referencia, foco: "consulta-fechar",
+          acoes: [{ id: "consulta-fechar", rotulo: P.fechar, classe: "destaque", acao: jogo.fecharConsulta }]
+        };
+      }
+      return null;
+    },
+    consultaAberta() { return consulta; },
 
     /* Tela de Controles: lista os comandos de teclado e mouse */
     painelControles(aoVoltar) {

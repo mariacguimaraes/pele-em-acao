@@ -265,6 +265,11 @@ PA.telaView = (function () {
   });
   let ultimaDescricao = null;
 
+  /* Esc fecha a consulta aberta (o foco volta ao botão que a abriu) */
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && ultimaDescricao && ultimaDescricao.consulta && !document.getElementById("proto-menu").contains(e.target)) J.fecharConsulta();
+  });
+
   /* Painel do caso (à direita da seleção): título em pílula, características com ícone e "Iniciar atendimento" */
   function desenharCaso(camada, c) {
     if (!c) return;
@@ -334,6 +339,19 @@ PA.telaView = (function () {
       b.addEventListener("click", () => J.falar([PA.fala(hud.info)]));
       camada.append(b);
     }
+    /* Botões fixos de consulta (ex.: "Pele negra"): abrem um conteúdo por cima e fecham de volta */
+    (hud.consultas || []).forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "hud-info hud-consulta";
+      b.style.top = (270 + i * 110) + "px";
+      b.dataset.id = c.id;
+      b.setAttribute("aria-label", c.rotuloAria);
+      b.setAttribute("aria-haspopup", "dialog");
+      b.innerHTML = `<span aria-hidden="true">◐</span>${c.rotulo}`;
+      b.addEventListener("click", c.acao);
+      camada.append(b);
+    });
     if (hud.aba) {
       const b = botao(hud.aba);
       b.className = "hud-aba";
@@ -525,8 +543,9 @@ PA.telaView = (function () {
     desenharEscolhas(grupo, d.escolhas);
     desenharCaso(grupo, d.caso);
     /* Painel com véu (Sobre, Configurações...) é modal: o que ficou atrás dele não recebe foco nem clique */
-    if (d.painel && !d.painel.semVeu && !d.pausado) [...grupo.children].forEach(el => { el.inert = true; });
-    if (!d.pausado) desenharPainel(grupo, d.painel);
+    const sobreposto = !!(d.pausado || d.consulta);   /* pausa e consulta abrem por cima de tudo */
+    if (d.painel && !d.painel.semVeu && !sobreposto) [...grupo.children].forEach(el => { el.inert = true; });
+    if (!sobreposto) desenharPainel(grupo, d.painel);
     CAM.dialogo.append(grupo);
 
     /* Sombra da fala (G04): entre a cena e o balão. Fica ACIMA do grupo, a não ser que a cena
@@ -542,8 +561,8 @@ PA.telaView = (function () {
     }
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);
 
-    /* A pausa fica por cima de tudo na camada 4, inclusive do balão de fala */
-    if (d.pausado) {
+    /* A pausa (e a consulta) fica por cima de tudo na camada 4, inclusive do balão de fala */
+    if (sobreposto) {
       const grupoPausa = document.createElement("div");
       grupoPausa.className = "camada";
       grupoPausa.style.position = "absolute";
@@ -552,7 +571,7 @@ PA.telaView = (function () {
     }
 
     /* Com fala aberta (e sem pausa), o resto da tela espera */
-    const pausado = pausadoAgora;
+    const pausado = sobreposto;
     if (continuar && !pausado) {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       if (!d.escolhasDuranteFala) grupo.inert = true;

@@ -23,11 +23,10 @@ PA.menuPrototipo = (function () {
     const e = M.estado;
     if (["leito", "investigacao", "priorizacao"].includes(id) || id.startsWith("b1-")) e.caso = e.caso || "joao";
     if (id.startsWith("b1-") && !e.ordem.includes("b1")) M.registrarPrioridade("b1");
-    if (["b1-gabarito", "b1-inspecao", "b1-digito", "b1-pele-negra"].includes(id) && !RB.fichaCompleta()) RB.preencherExemplo();
+    if (["b1-gabarito", "b1-inspecao", "b1-digito"].includes(id) && !RB.fichaCompleta()) RB.preencherExemplo();
     if (id === "b1-gabarito") e.bloco1.bradenEnviada = false, e.bloco1.bradenErros = [];
-    if (["b1-digito", "b1-pele-negra"].includes(id) && !e.bloco1.inspecaoVistos.includes("sacro")) e.bloco1.inspecaoVistos.push("sacro");
+    if (id === "b1-digito" && !e.bloco1.inspecaoVistos.includes("sacro")) e.bloco1.inspecaoVistos.push("sacro");
     if (id === "b1-digito") e.bloco1.resultadoDigito = null;
-    if (id === "b1-pele-negra" && !e.bloco1.resultadoDigito) e.bloco1.resultadoDigito = e.ordem[0] === "b1" ? "branqueia" : "nao-branqueia";
   }
 
   function pular(id) {

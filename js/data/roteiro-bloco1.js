@@ -110,7 +110,7 @@ PA.roteiro.bloco1 = {
       C("Além da técnica, nunca esqueça de considerar a <b>dor física</b> e a <b>dimensão subjetiva</b> vivenciada pelo paciente neste momento da internação."),
       C("O Sr. João tem a pele branca, o que facilita a visualização do eritema. Mas se ele fosse um paciente de pele preta, o sinal clínico seria bem diferente. Abra a ficha para entender a avaliação na pele retinta.")
     ],
-    verPeleNegra: "Ver avaliação em pele negra"
+    concluir: "Concluir avaliação"
   },
 
   /* Cena 2 · ficha da pele negra */
@@ -122,7 +122,10 @@ PA.roteiro.bloco1 = {
       "Ignorar esses sinais atrasa a prevenção e eleva o risco de a lesão progredir para estágios graves."
     ],
     referencia: "Ref.: Dhoonmoon et al. (2023), Wounds International; Wounds UK (2021).",
-    ciente: "Ciente / Entendido"
+    /* Botão fixo de consulta (aparece nas cenas de avaliação da pele) */
+    botao: "Pele negra",
+    botaoAria: "Consultar: avaliação clínica na pele negra",
+    fechar: "Fechar consulta"
   }
 };
 })();

@@ -9,6 +9,8 @@
 
   /* HUD comum do bloco: título + pausa + (opcional) informações */
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info }, extra);
+  /* Botão fixo de consulta "Pele negra": visível o tempo todo nas cenas de avaliação da pele */
+  const consultaPeleNegra = () => ({ id: "consulta-pele-negra", rotulo: T().peleNegra.botao, rotuloAria: T().peleNegra.botaoAria, acao: () => J.abrirConsulta("pele-negra") });
 
   /* ---------- Cena 1 · Introdução ---------- */
   J.registrar("b1-intro", {
@@ -119,7 +121,7 @@
         rotulo: I.pontos[k].rotulo, visto: vistos.includes(k),
         acao: () => { if (!vistos.includes(k)) vistos.push(k); J.falar([I.pontos[k].fala]); }
       }));
-      d.hud = hudBloco(I.titulo, I.info);
+      d.hud = hudBloco(I.titulo, I.info, { consultas: [consultaPeleNegra()] });
       if (vistos.includes("sacro")) {
         d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, acao: () => J.ir("b1-digito") }];
         d.hud.dockLado = "esquerda";   /* fora do centro, para não cobrir o paciente */
@@ -133,7 +135,7 @@
     grupo: "Bloco 1", nome: "Cena 2 · Dígito-pressão",
     entrar(e, p) {
       const D = T().digito, s = M.CONFIG.segundosDigito;
-      if (e.bloco1.resultadoDigito) { p.resultado = e.bloco1.resultadoDigito; p.fase = "pele-negra"; return; }
+      if (e.bloco1.resultadoDigito) { p.resultado = e.bloco1.resultadoDigito; p.fase = "fim"; return; }
       J.falar([D.instrucao(s)]);
     },
     montar(e, p) {
@@ -144,7 +146,7 @@
         /* Teste concluído: close na região avaliada enquanto a Enfermeira Camila explica o resultado */
         if (!p.fase) d.spotlight = { x: 590, y: 200, w: 260, h: 260, raio: 24 };
       }
-      d.hud = hudBloco(D.titulo, D.instrucao(s).texto);
+      d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { consultas: [consultaPeleNegra()] });
       d.digito = {
         /* Botão de segurar à ESQUERDA (fora do centro), para a mancha no sacro ficar visível */
         id: "digito", x: 170, y: 230, w: 120, h: 240, esferasX: 230, esferasY: 520,
@@ -155,31 +157,16 @@
           if (r === "curto") return J.falar([D.soltouCedo(s)]);
           J.atualizar({ resultado: r });
           const falas = (r === "branqueia" ? D.branqueia : D.naoBranqueia).concat(D.humanizacao);
-          J.falar(falas, () => J.atualizar({ fase: "pele-negra", foco: "ver-pele-negra" }));
+          J.falar(falas, () => J.atualizar({ fase: "fim", foco: "concluir-avaliacao" }));
         }
       };
-      if (p.fase === "pele-negra") {
-        d.escolhas = [{ id: "ver-pele-negra", rotulo: D.verPeleNegra, x: 880, y: 300, w: 380, h: 68, classe: "destaque", acao: () => J.ir("b1-pele-negra") }];
+      /* A pele negra deixou de ser uma etapa: virou consulta (botão fixo no HUD). Aqui o bloco termina. */
+      if (p.fase === "fim") {
+        d.escolhas = [{ id: "concluir-avaliacao", rotulo: D.concluir, x: 880, y: 300, w: 380, h: 68, classe: "destaque",
+          acao: () => { M.marcarFeito("b1"); J.ir("priorizacao"); } }];
       }
       return d;
     }
   });
 
-  /* ---------- Cena 2 · Avaliação na pele negra ---------- */
-  J.registrar("b1-pele-negra", {
-    grupo: "Bloco 1", nome: "Cena 2 · Avaliação na pele negra",
-    montar(e) {
-      const P = T().peleNegra;
-      const d = CN.sacro();
-      if (e.bloco1.resultadoDigito) d.objetos.push({ asset: e.bloco1.resultadoDigito === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 620, y: 230, w: 200, h: 200 });
-      d.hud = hudBloco(T().digito.titulo);
-      d.painel = {
-        tipo: "simples", x: 120, y: 60, w: 1200, h: 690, titulo: P.titulo,
-        imagem: { asset: "ilu_pele_negra_comparativo", w: 460, h: 420 },
-        paragrafos: P.paragrafos, referencia: P.referencia,
-        acoes: [{ id: "pele-negra-ciente", rotulo: P.ciente, classe: "destaque", acao: () => { M.marcarFeito("b1"); J.ir("priorizacao"); } }]
-      };
-      return d;
-    }
-  });
 })();
