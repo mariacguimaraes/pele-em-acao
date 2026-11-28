@@ -36,7 +36,10 @@
   --voltar-icone: #FFFFFF;       /* provisório, comparar com o DS */
   --voltar-tamanho: 88px;
   --voltar-altura-base: 8px;     /* a "base mais escura" que dá volume */
-  --voltar-opacidade-padrao: .5;
+  --voltar-opacidade-padrao: var(--opacidade-controle-repouso);
+
+  /* Controles fixos da tela (pause e voltar): discretos em repouso, opacidade total em hover e foco */
+  --opacidade-controle-repouso: .5;
 
   /* Placeholders (assets que ainda não chegaram) */
   --cor-ph-fundo: #dcdcde;

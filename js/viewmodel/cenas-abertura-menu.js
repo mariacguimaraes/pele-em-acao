@@ -126,7 +126,7 @@
     entrar() { J.falar(R.leito.falas, () => J.ir("investigacao")); },
     montar() {
       const d = CN.leito();
-      d.hud = { voltar: () => J.ir("selecao", { semFala: true }) };
+      d.hud = { pausar: true };   /* nas cenas do jogo fica só o pause (o voltar fica no menu) */
       return d;
     }
   });
@@ -152,7 +152,7 @@
         }
       }));
       d.hud = {
-        voltar: () => J.ir("leito"),
+        pausar: true,
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
         direita: { id: "encerrar", rotulo: I.encerrar, acao: () => J.ir("priorizacao") }
       };
@@ -181,7 +181,7 @@
       const P = R.priorizacao;
       const d = CN.leito();
       d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
-      d.hud = { titulo: P.titulo, voltar: () => J.ir("investigacao") };
+      d.hud = { titulo: P.titulo, pausar: true };
       d.escolhas = Object.entries(POS_BLOCOS).map(([b, [x, y]]) => ({
         id: "bloco-" + b, rotulo: R.blocos[b], x, y, w: 525, h: 138,
         classe: "branco", selecionado: p.sel === b, feito: e.feito[b], desativado: e.feito[b],

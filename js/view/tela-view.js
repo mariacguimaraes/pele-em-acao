@@ -313,15 +313,7 @@ PA.telaView = (function () {
       t.innerHTML = hud.titulo + (hud.subtitulo ? `<small>${hud.subtitulo}</small>` : "");
       camada.append(t);
     }
-    if (hud.pausar) {
-      const b = botao({ id: "hud-pausar", rotulo: "❚❚", rotuloAria: R.pausa.botao, acao: J.pausar });
-      b.className = "hud-icone";
-      camada.append(b);
-    } else if (hud.voltar) {
-      const b = PA.componentes.voltar({ id: "hud-voltar", acao: hud.voltar, x: 37, y: 50 });
-      b.classList.add("hud-voltar");
-      camada.append(b);
-    }
+    /* pause e voltar não ficam aqui: ver controlesFixos(), por cima da sombra da fala */
     if (hud.contador) {
       const c = document.createElement("div");
       c.className = "hud-contador";
@@ -404,6 +396,24 @@ PA.telaView = (function () {
     rod.append(st, botao(Object.assign({ classe: "branco estatico" }, f.minimizar)), botao(Object.assign({ classe: "destaque estatico" }, f.enviar)));
     el.append(h, itens, rod);
     return el;
+  }
+
+  /* ---------- Controles fixos (pause / voltar) ----------
+     Ficam na camada 4, POR CIMA da sombra da fala: continuam visíveis e clicáveis durante a fala.
+     Opacidade reduzida em repouso e total em hover e foco (tokens). */
+  function controlesFixos(hud) {
+    if (!hud) return null;
+    if (hud.pausar) {
+      const b = botao({ id: "hud-pausar", rotulo: "❚❚", rotuloAria: PA.roteiro.pausa.botao, acao: J.pausar });
+      b.className = "hud-icone";
+      return b;
+    }
+    if (hud.voltar) {
+      const b = PA.componentes.voltar({ id: "hud-voltar", acao: hud.voltar, x: 37, y: 50 });
+      b.classList.add("hud-voltar");
+      return b;
+    }
+    return null;
   }
 
   /* ---------- Camada 4 · escolhas e painéis ---------- */
@@ -559,6 +569,8 @@ PA.telaView = (function () {
       if (d.escolhasDuranteFala || d.destaqueDuranteFala) CAM.dialogo.insertBefore(sombra, grupo);
       else CAM.dialogo.append(sombra);
     }
+    const fixo = controlesFixos(d.hud);
+    if (fixo) CAM.dialogo.append(fixo);
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);
 
     /* A pausa (e a consulta) fica por cima de tudo na camada 4, inclusive do balão de fala */
@@ -576,6 +588,7 @@ PA.telaView = (function () {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       if (!d.escolhasDuranteFala) grupo.inert = true;
     }
+    if (fixo && (sobreposto || (d.painel && !d.painel.semVeu))) fixo.inert = true;   /* com pausa, consulta ou painel modal, espera */
     if (pausado) {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       grupo.inert = true;

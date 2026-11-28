@@ -200,12 +200,15 @@ html.sem-placeholders .corredor-fundo { background: none; }
 }
 .hud-titulo small { display: block; font-weight: 400; font-size: var(--tam-pequeno); color: var(--cor-texto-suave); }
 
-.hud-icone {                               /* pausar / voltar */
+.hud-icone {                               /* pause */
   position: absolute; left: 37px; top: 55px; width: 100px; height: 100px;
   border-radius: 50%; border: 0;
   background: var(--cor-pilula); color: var(--cor-texto);
   font-size: 34px; cursor: pointer;
+  opacity: var(--opacidade-controle-repouso);
+  transition: opacity var(--duracao);
 }
+.hud-icone:hover, .hud-icone:focus-visible { opacity: 1; }
 .hud-info {
   position: absolute; left: 1330px; top: 160px; width: 96px;
   display: grid; justify-items: center; gap: var(--esp-1);
