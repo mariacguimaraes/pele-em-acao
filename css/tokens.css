@@ -96,8 +96,11 @@
   --retrato-altura: 228px;
   --etiqueta-recuo: 30px;        /* distância da etiqueta até a borda esquerda da caixa */
   --etiqueta-altura: 40px;
-  --cor-etiqueta: var(--cor-acao);          /* fundo laranja + texto escuro = 5,6:1 */
-  --cor-etiqueta-texto: var(--cor-texto);
+  /* Pílula do nome da personagem: azul claro (diferente dos botões) + azul quase preto da mesma família.
+     Contraste #0A1F33 sobre #CFE4F7 = 12,8:1 (mínimo pedido: 4,5:1). */
+  --cor-etiqueta-fundo: #CFE4F7;
+  --cor-etiqueta-texto: #0A1F33;
+  --cor-etiqueta: var(--cor-etiqueta-fundo);
   --avancar-tamanho: 64px;
   --cor-avancar: var(--cor-acao);
   --cor-avancar-icone: #ffffff;  /* seta branca no laranja = 3,0:1 (mínimo para ícone) */

@@ -16,7 +16,7 @@ PA.fala = (texto, tom) => ({ quem: "camila", texto, tom });
    tipo "status" → sem retrato e sem nome, texto centralizado (narração, status, avisos)
    Uma fala também pode escolher a variante sozinha: { quem: "camila", tipo: "status", texto: "..." } */
 PA.roteiro.falantes = {
-  camila: { nome: "Enfa. Camila", avatar: "per_camila_retrato", tipo: "fala" },
+  camila: { nome: "Enfermeira Camila", avatar: "per_camila_retrato", tipo: "fala" },
   joao: { nome: "Sr. João", avatar: "per_joao_retrato", tipo: "fala" },
   narrador: { nome: "", avatar: null, tipo: "status" },
   prototipo: { nome: "Aviso do protótipo", avatar: null, tipo: "status" }
