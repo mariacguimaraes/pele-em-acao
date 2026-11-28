@@ -12,7 +12,7 @@ PA.modelo = (function () {
     pontosPorBloco: 100,
     bonusPrioridade: 50,          /* começar pelo Bloco 1 */
     penalidadeBraden: 25,         /* por item errado na Escala de Braden */
-    segundosDigito: 5,            /* roteiro "Corrigido" = 5 s · roteiro 2.0 = 3 s (pergunta em aberto) */
+    segundosDigito: 15,           /* revisão de 27/11: 15 s (3 esferas de 5 s). Antes: 5 s ("Corrigido") / 3 s (roteiro 2.0) */
     totalMaximo: 450
   };
 

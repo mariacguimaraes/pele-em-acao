@@ -305,14 +305,20 @@ html.sem-placeholders .corredor-fundo { background: none; }
 /* Dígito-pressão: botão de segurar + anel de progresso */
 .digito { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 60px 60px var(--raio-m) var(--raio-m); }
 .digito:disabled { cursor: default; }
-.anel {
-  position: absolute; width: 170px; height: 170px; transform: translate(-50%, -50%);
-  border-radius: 50%; pointer-events: none;
-  -webkit-mask: radial-gradient(circle, transparent 66px, #000 67px);
-          mask: radial-gradient(circle, transparent 66px, #000 67px);
+/* 3 esferas de andamento (5 s cada). Estados: vazia · da vez (pisca 1×/s) · cheia */
+.digito-esferas { position: absolute; width: 180px; display: flex; justify-content: space-between; pointer-events: none; }
+.esfera {
+  --enchimento: 0%;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 4px solid var(--cor-texto);
+  background: linear-gradient(to top, var(--cor-acao) var(--enchimento), var(--cor-painel) var(--enchimento));
 }
-.anel-rotulo {
-  position: absolute; transform: translate(-50%, 0);
+.esfera.cheia { --enchimento: 100%; }
+.esfera.davez { animation: piscar-esfera 1s steps(1, end) infinite; }
+@keyframes piscar-esfera { 0% { background: var(--cor-acao-clara); border-color: var(--cor-acao); } 50% { background: var(--cor-painel); border-color: var(--cor-texto); } }
+@media (prefers-reduced-motion: reduce) { .esfera.davez { animation: none; } }
+.digito-rotulo {
+  position: absolute; text-align: center; pointer-events: none;
   padding: 4px 12px; border-radius: var(--raio-pilula);
   background: var(--cor-painel); font-weight: 700; font-variant-numeric: tabular-nums;
 }

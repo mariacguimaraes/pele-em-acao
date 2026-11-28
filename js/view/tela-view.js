@@ -86,18 +86,28 @@ PA.telaView = (function () {
     });
   }
 
-  /* Dígito-pressão: segurar o clique (ou a barra de espaço) pelo tempo pedido */
+  /* Dígito-pressão: segurar o clique (ou a barra de espaço/Enter) pelo tempo pedido (15 s).
+     O andamento aparece em 3 esferas vazias, uma para cada 5 segundos:
+       a esfera da vez pisca 1 vez por segundo (5 vezes) e fica preenchida no 5º segundo.
+     Com prefers-reduced-motion: nada pisca; a esfera da vez enche em 5 etapas (1 por segundo).
+     O leitor de tela ouve "5 de 15 segundos", "10 de 15 segundos" e o fim do teste. */
   function desenharDigito(camada, d) {
     if (!d) return;
-    const anel = document.createElement("div");
-    anel.className = "anel";
-    anel.style.left = px(d.centroX);
-    anel.style.top = px(d.centroY);
+    const POR_ESFERA = d.segundos / 3;
+    const esferas = document.createElement("div");
+    esferas.className = "digito-esferas";
+    esferas.setAttribute("aria-hidden", "true");
+    pos(esferas, { x: d.esferasX - 90, y: d.esferasY });
+    const bolas = [0, 1, 2].map(() => {
+      const s = document.createElement("span");
+      s.className = "esfera";
+      esferas.append(s);
+      return s;
+    });
     const rot = document.createElement("div");
-    rot.className = "anel-rotulo";
-    rot.style.left = px(d.centroX);
-    rot.style.top = px(d.centroY + 92);
-    rot.hidden = true;
+    rot.className = "digito-rotulo";
+    rot.setAttribute("aria-hidden", "true");
+    pos(rot, { x: d.esferasX - 90, y: d.esferasY + 64, w: 180 });
 
     const b = document.createElement("button");
     b.type = "button";
@@ -105,7 +115,6 @@ PA.telaView = (function () {
     b.dataset.id = d.id;
     b.disabled = d.desativado;
     b.setAttribute("aria-label", d.rotulo);
-    b.setAttribute("role", "button");
     b.append(AV.criar(d.asset, { x: 0, y: 0, w: d.w, h: d.h }, { decorativo: true }));
     pos(b, d);
 
@@ -116,19 +125,39 @@ PA.telaView = (function () {
     barra.setAttribute("aria-valuemax", String(d.segundos));
     barra.className = "so-leitor";
 
-    let inicio = null, quadro = null;
+    const anunciar = texto => { document.getElementById("anuncio-palco").textContent = texto; };
+    let inicio = null, quadro = null, ultimoMarco = 0;
     const pintar = s => {
-      anel.style.background = s > 0 ? `conic-gradient(var(--cor-acao) ${(s / d.segundos) * 360}deg, rgb(255 255 255 / .5) 0)` : "none";
+      const reduzido = reduzirMovimento.matches;
+      bolas.forEach((bola, i) => {
+        const dentro = s - i * POR_ESFERA;                 /* segundos já passados nesta esfera */
+        const cheia = dentro >= POR_ESFERA;
+        const davez = s > 0 && dentro >= 0 && !cheia;
+        bola.classList.toggle("cheia", cheia);
+        bola.classList.toggle("davez", davez && !reduzido);  /* pisca (1×/s) */
+        /* Movimento reduzido: enche em etapas de 1 segundo */
+        bola.style.setProperty("--enchimento", reduzido && davez ? `${Math.floor(dentro) / POR_ESFERA * 100}%` : (cheia ? "100%" : "0%"));
+      });
       rot.hidden = s <= 0;
-      rot.textContent = `${Math.min(s, d.segundos).toFixed(1)} s / ${d.segundos} s`;
-      barra.setAttribute("aria-valuenow", s.toFixed(0));
+      rot.textContent = `${Math.min(Math.floor(s), d.segundos)} s / ${d.segundos} s`;
+      barra.setAttribute("aria-valuenow", String(Math.min(Math.floor(s), d.segundos)));
+      const marco = Math.floor(s / POR_ESFERA) * POR_ESFERA;   /* 5, 10, 15 */
+      if (s > 0 && marco > ultimoMarco) {
+        ultimoMarco = marco;
+        anunciar(marco >= d.segundos ? `${d.segundos} de ${d.segundos} segundos. Teste concluído.` : `${marco} de ${d.segundos} segundos`);
+      }
     };
     const passo = () => {
       const s = (performance.now() - inicio) / 1000;
       pintar(s);
       if (s >= d.segundos) terminar();
     };
-    const comecar = () => { if (inicio != null || b.disabled) return; inicio = performance.now(); quadro = setInterval(passo, 50); };
+    const comecar = () => {
+      if (inicio != null || b.disabled) return;
+      inicio = performance.now(); ultimoMarco = 0;
+      /* As piscadas começam juntas com o 1º segundo de cada esfera */
+      quadro = setInterval(passo, 50);
+    };
     const terminar = () => {
       if (inicio == null) return;
       clearInterval(quadro);
@@ -137,7 +166,7 @@ PA.telaView = (function () {
       pintar(0);
       d.aoSoltar(s);
     };
-    b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); comecar(); });
+    b.addEventListener("pointerdown", e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} comecar(); });
     b.addEventListener("pointerup", terminar);
     b.addEventListener("pointercancel", terminar);
     b.addEventListener("lostpointercapture", terminar);
@@ -146,7 +175,7 @@ PA.telaView = (function () {
     b.addEventListener("click", e => e.preventDefault());
     b.addEventListener("blur", terminar);
 
-    camada.append(b, anel, rot, barra);
+    camada.append(b, esferas, rot, barra);
   }
 
   /* ---------- Corredor (seleção de caso) · camadas 1 e 2 ----------
