@@ -63,7 +63,7 @@ PA.modelo = (function () {
     },
 
     /*
-      Resposta da tela de Priorização (o MESMO formato nas 3 variantes da tela):
+      Resposta da tela de Priorização (Alta = 1, Média = 2, Baixa = 3):
         valores = { b1: número, b2: número, b3: número, b4: número }, em que 1 = mais prioritária.
           Variante A (selos):   Alta = 1 · Média = 2 · Baixa = 3 (pode repetir)
           Variante B (ranking): posição 1, 2, 3, 4 (não repete)

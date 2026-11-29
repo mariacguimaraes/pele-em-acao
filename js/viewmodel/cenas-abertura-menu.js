@@ -161,26 +161,13 @@
   });
 
   /* ---------------- PRIORIZAÇÃO ----------------
-     A lista de ações aparece em 3 variantes de tela, escolhidas por ?prior=a|b|c na URL
-     ou no menu do protótipo (PA.dev.priorizacao). As 3 entregam a MESMA resposta ao Model:
-     { b1: n, b2: n, b3: n, b4: n } (1 = mais prioritária) → M.definirPrioridades().
-     Depois de confirmar, o jogo segue a ordem: Bloco 1 abre; os outros (ainda não migrados) são avisados. */
+     Cada ação recebe uma opção de texto: Alta (1), Média (2) ou Baixa (3).
+     Resposta ao Model: { b1: n, b2: n, b3: n, b4: n } → M.definirPrioridades().
+     Depois de confirmar, o jogo segue a ordem: Bloco 1 abre; os outros (ainda não migrados) são avisados.
+     Ao voltar a esta tela, a lista aparece indisponível (travada), sem fala de abertura. */
   const EXIBICAO = ["b3", "b2", "b4", "b1"];   /* ordem embaralhada de propósito, como na main */
-  const variante = () => (["a", "b", "c"].includes(PA.dev && PA.dev.priorizacao) ? PA.dev.priorizacao : "a");
-
-  function valoresIniciais(v) {
-    if (v === "b") return Object.fromEntries(EXIBICAO.map((b, i) => [b, i + 1]));   /* ranking já começa completo */
-    return Object.fromEntries(EXIBICAO.map(b => [b, null]));
-  }
-  function podeConfirmar(v, valores) {
-    const vals = EXIBICAO.map(b => valores[b]);
-    if (v === "c") return [1, 2, 3].every(n => vals.includes(n));
-    return vals.every(x => x != null);
-  }
-  function respostaFinal(v, valores) {
-    /* Na variante C, a ação sem ficha fica por último (4) */
-    return Object.fromEntries(EXIBICAO.map(b => [b, valores[b] != null ? valores[b] : 4]));
-  }
+  const valoresIniciais = () => Object.fromEntries(EXIBICAO.map(b => [b, null]));
+  const podeConfirmar = valores => EXIBICAO.every(b => valores[b] != null);
 
   function seguirOrdem() {
     const e = M.estado, P = R.priorizacao;
@@ -192,42 +179,27 @@
   }
 
   J.registrar("priorizacao", {
-    grupo: "Menu", nome: "Priorização (lista · variantes A/B/C)",
+    grupo: "Menu", nome: "Priorização (Alta / Média / Baixa)",
     entrar(e, p) {
-      p.variante = variante();
-      p.valores = e.prioridades ? Object.assign({}, e.prioridades) : valoresIniciais(p.variante);
+      p.valores = e.prioridades ? Object.assign({}, e.prioridades) : valoresIniciais();
       if (e.prioridades) seguirOrdem();
       else if (!p.semFala) J.falar([R.priorizacao.fala]);
     },
     montar(e, p) {
-      const P = R.priorizacao, v = p.variante, valores = p.valores, travado = !!e.prioridades;
+      const P = R.priorizacao, valores = p.valores, travado = !!e.prioridades;
       const d = CN.leito();
       d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
-      d.hud = { titulo: P.titulo, subtitulo: travado ? "" : P.instrucao[v], pausar: true };
-      const mudar = novo => J.atualizar({ valores: Object.assign({}, valores, novo) });
+      d.hud = { titulo: P.titulo, subtitulo: travado ? "" : P.instrucao, pausar: true };
       d.priorizacao = {
-        variante: v, travado,
-        acoes: EXIBICAO.map(b => ({ id: b, rotulo: R.blocos[b], valor: valores[b], feito: e.feito[b] })),
+        travado,
+        acoes: EXIBICAO.map(b => ({ id: b, rotulo: R.blocos[b], valor: valores[b] })),
         niveis: P.niveis, textos: P,
-        fichaSelecionada: p.fichaSel || null,
-        /* A e C: dar um valor a uma ação. Na C a ficha é única: sai de onde estava. */
-        definir: (acao, n) => {
-          const novo = { [acao]: n };
-          if (v === "c" && n != null) EXIBICAO.forEach(b => { if (b !== acao && valores[b] === n) novo[b] = null; });
-          J.atualizar({ valores: Object.assign({}, valores, novo), fichaSel: null, foco: v === "c" ? "slot-" + acao : undefined });
-        },
-        selecionarFicha: n => J.atualizar({ fichaSel: p.fichaSel === n ? null : n }),
-        /* B: mover no ranking (setas ou arrastar) */
-        moverPara: (acao, pos) => {
-          const lista = EXIBICAO.slice().sort((x, y) => valores[x] - valores[y]).filter(b => b !== acao);
-          lista.splice(Math.max(0, Math.min(lista.length, pos - 1)), 0, acao);
-          mudar(Object.fromEntries(lista.map((b, i) => [b, i + 1])));
-        }
+        definir: (acao, n) => J.atualizar({ valores: Object.assign({}, valores, { [acao]: n }) })
       };
       if (!travado) d.escolhas = [{
         id: "confirmar-prioridades", rotulo: P.confirmar, x: 520, y: 572, w: 400, h: 60,
-        classe: "primario", desativado: !podeConfirmar(v, valores),
-        acao: () => { M.definirPrioridades(respostaFinal(v, valores), EXIBICAO); J.atualizar({}); seguirOrdem(); }
+        classe: "primario", desativado: !podeConfirmar(valores),
+        acao: () => { M.definirPrioridades(Object.assign({}, valores), EXIBICAO); J.atualizar({}); seguirOrdem(); }
       }];
       return d;
     }

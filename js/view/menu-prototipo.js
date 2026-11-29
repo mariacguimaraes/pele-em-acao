@@ -88,11 +88,7 @@ PA.menuPrototipo = (function () {
         <li><button type="button" id="proto-reiniciar">Reiniciar o jogo</button></li>
       </ul>
       <label><input type="checkbox" id="proto-ph" checked> Mostrar placeholders</label>
-      <h2>Priorização · variante da tela</h2>
-      <p class="dica">Só para comparar. Mesmo Model de resposta nas três.</p>
-      <label><input type="radio" name="proto-prior" value="a"> A · selos Alta / Média / Baixa</label>
-      <label><input type="radio" name="proto-prior" value="b"> B · ranking reordenável</label>
-      <label><input type="radio" name="proto-prior" value="c"> C · fichas 1, 2, 3</label>
+      <h2>Priorização</h2>
       <label><input type="checkbox" id="proto-b1"> Bloco 1 escolhido como 1ª prioridade</label>
       <p class="dica">Desmarcado = Bloco 1 escolhido depois de outro bloco (a dígito-pressão mostra LP estágio 1).</p>
       <h2>Estado atual (Model)</h2>
@@ -101,10 +97,6 @@ PA.menuPrototipo = (function () {
     painel.querySelectorAll("[data-cena]").forEach(b => b.addEventListener("click", () => { pular(b.dataset.cena); }));
     painel.querySelector("#proto-reiniciar").addEventListener("click", () => { M.reiniciar(); J.ir("inicio"); });
     painel.querySelector("#proto-ph").addEventListener("change", e => setPlaceholders(e.target.checked));
-    painel.querySelectorAll("[name=proto-prior]").forEach(r => r.addEventListener("change", () => {
-      PA.dev.priorizacao = r.value;
-      if (J.cenaAtual() === "priorizacao" && !M.estado.prioridades) J.ir("priorizacao", { semFala: true });
-    }));
     painel.querySelector("#proto-b1").addEventListener("change", e => { M.definirBloco1Primeiro(e.target.checked); atualizarEstado(); });
 
     barra.innerHTML = `
@@ -123,7 +115,6 @@ PA.menuPrototipo = (function () {
     if (painel.hidden || !preEstado) return;
     painel.querySelectorAll("[data-cena]").forEach(b => b.setAttribute("aria-current", String(b.dataset.cena === J.cenaAtual())));
     painel.querySelector("#proto-b1").checked = e.ordem[0] === "b1";
-    painel.querySelectorAll("[name=proto-prior]").forEach(r => { r.checked = r.value === (PA.dev && PA.dev.priorizacao); });
     preEstado.textContent = JSON.stringify({ cena: J.cenaAtual(), parametrosDaCena: J.parametros(), IAS: M.ias(), estado: e },
       (k, v) => (typeof v === "function" ? undefined : v), 2);
   }

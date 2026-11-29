@@ -40,6 +40,8 @@
 
   /* Controles fixos da tela (pause e voltar): discretos em repouso, opacidade total em hover e foco */
   --opacidade-controle-repouso: .5;
+  /* Componente indisponível (ex.: lista da Priorização depois de confirmada) */
+  --opacidade-indisponivel: .6;
 
   /* Placeholders (assets que ainda não chegaram) */
   --cor-ph-fundo: #dcdcde;
