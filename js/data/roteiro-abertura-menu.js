@@ -104,7 +104,7 @@ PA.roteiro.blocos = {
 
 PA.roteiro.priorizacao = {
   titulo: "Priorização das ações assistenciais",
-  iniciar: "Iniciar ação",
+  iniciar: "Iniciar procedimento",
   instrucao: "Escolha a ação que você vai fazer agora.",
   indisponivel: "já realizada",
   fala: PA.fala("Para garantir a segurança do Sr. João e evitar que a pele dele sofra danos, precisamos agir. Por qual dessas tarefas você vai começar o seu cuidado?"),

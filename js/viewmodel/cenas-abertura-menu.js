@@ -162,7 +162,7 @@
 
   /* ---------------- PRIORIZAÇÃO ----------------
      Como na primeira versão (os quadradinhos), agora em formato de lista:
-     a pessoa clica em UMA ação (a linha inteira é o botão) e confirma com "Iniciar ação".
+     a pessoa clica em UMA ação (a linha inteira é o botão) e confirma com "Iniciar procedimento".
      Cada escolha entra na ordem de prioridade (M.registrarPrioridade). Ao terminar o bloco,
      o jogo volta para esta lista; as ações já feitas ficam indisponíveis. */
   const EXIBICAO = ["b3", "b2", "b4", "b1"];   /* ordem embaralhada de propósito, como na main */

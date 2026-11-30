@@ -2,7 +2,7 @@
   js/view/priorizacao-view.js — a tela de Priorização das ações assistenciais.
   Uma lista; cada linha É o botão (como os quadradinhos da primeira versão, agora em lista).
   Clicar seleciona a ação (estado "selecionada", como o "Selected" de um componente no Figma);
-  o botão "Iniciar ação", desenhado pelo ViewModel, confirma.
+  o botão "Iniciar procedimento", desenhado pelo ViewModel, confirma.
   Ações já realizadas aparecem no estado "indisponível" (Disabled): sem hover e sem clique.
 */
 window.PA = window.PA || {};
