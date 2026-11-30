@@ -279,19 +279,22 @@ html.sem-placeholders .corredor-fundo { background: none; }
 /* =========================================================
    Priorização das ações assistenciais — lista; a linha inteira é o botão
    Estados: padrão · hover/foco · selecionada · indisponível (ação já feita)
+   Lista + botão "Iniciar procedimento" formam um bloco centralizado na tela (vertical e horizontal):
+   lista 4 × 92 + 3 × 12 = 404 · espaço --esp-5 (24) · botão 60 = 488 → topo em (810 − 488) / 2 = 161.
+   O ViewModel posiciona o botão logo abaixo (cenas-abertura-menu.js, y = 589).
    ========================================================= */
 .prior {
-  position: absolute; left: 220px; top: 140px; width: 1000px;
+  position: absolute; left: 220px; top: 161px; width: 1000px;
   margin: 0; padding: 0; list-style: none;
   display: grid; gap: 12px;
 }
 .prior-acao {
   width: 100%; min-height: 92px;
-  display: flex; align-items: center; gap: var(--esp-3);
+  display: flex; align-items: center; justify-content: center; gap: var(--esp-3);
   padding: var(--esp-3) var(--esp-5);
   background: var(--cor-painel); color: var(--cor-texto);
   border: 3px solid var(--cor-borda); border-radius: var(--raio-m);
-  font: 700 21px var(--fonte); text-align: left; cursor: pointer;
+  font: 700 21px var(--fonte); text-align: center; cursor: pointer;
   transition: border-color var(--duracao), background var(--duracao);
 }
 .prior-acao:hover:not(:disabled) { border-color: var(--cor-acao); }
