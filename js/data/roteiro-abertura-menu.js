@@ -104,13 +104,9 @@ PA.roteiro.blocos = {
 
 PA.roteiro.priorizacao = {
   titulo: "Priorização das ações assistenciais",
-  confirmar: "Confirmar prioridades",
-  instrucao: "Marque a prioridade de cada ação: Alta, Média ou Baixa.",
-  niveis: [
-    { valor: 1, rotulo: "Alta" },
-    { valor: 2, rotulo: "Média" },
-    { valor: 3, rotulo: "Baixa" }
-  ],
+  iniciar: "Iniciar ação",
+  instrucao: "Escolha a ação que você vai fazer agora.",
+  indisponivel: "já realizada",
   fala: PA.fala("Para garantir a segurança do Sr. João e evitar que a pele dele sofra danos, precisamos agir. Por qual dessas tarefas você vai começar o seu cuidado?"),
   /* Avisos do protótipo (não são falas do jogo) */
   foraDoEscopo: nome => ({ quem: "prototipo", texto: `O bloco “${nome}” ainda não foi migrado para esta versão. Ele foi marcado como concluído para você poder testar a ordem de prioridade. A versão completa continua em /legado/.` }),

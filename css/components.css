@@ -277,43 +277,32 @@ html.sem-placeholders .corredor-fundo { background: none; }
 .hud-ficha .rodape .btn { height: 48px; }
 
 /* =========================================================
-   Priorização das ações assistenciais — uma linha por ação, 3 opções de texto
+   Priorização das ações assistenciais — lista; a linha inteira é o botão
+   Estados: padrão · hover/foco · selecionada · indisponível (ação já feita)
    ========================================================= */
 .prior {
   position: absolute; left: 220px; top: 140px; width: 1000px;
+  margin: 0; padding: 0; list-style: none;
   display: grid; gap: 12px;
 }
-.prior-linha {
-  min-height: 92px; margin: 0;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--esp-4);
+.prior-acao {
+  width: 100%; min-height: 92px;
+  display: flex; align-items: center; gap: var(--esp-3);
   padding: var(--esp-3) var(--esp-5);
-  background: var(--cor-painel); border: 2px solid var(--cor-borda); border-radius: var(--raio-m);
+  background: var(--cor-painel); color: var(--cor-texto);
+  border: 3px solid var(--cor-borda); border-radius: var(--raio-m);
+  font: 700 21px var(--fonte); text-align: left; cursor: pointer;
+  transition: border-color var(--duracao), background var(--duracao);
 }
-.prior-rotulo { float: left; font-size: 21px; font-weight: 700; padding: 0; }
-.prior-selos { display: flex; gap: var(--esp-3); }
-.prior-selo {
-  position: relative; width: 150px; height: 64px;
-  display: flex; align-items: center; justify-content: center;
-  border: 3px solid var(--cor-borda); border-radius: var(--raio-pilula);
-  background: var(--cor-palco); color: var(--cor-texto);
-  font-size: 19px; font-weight: 700; cursor: pointer;
-  transition: transform var(--duracao);
+.prior-acao:hover:not(:disabled) { border-color: var(--cor-acao); }
+.prior-acao:focus-visible { outline: 4px solid var(--cor-foco); outline-offset: 3px; }
+.prior-acao[aria-pressed="true"] {
+  background: var(--cor-acao-clara); border-color: var(--cor-acao);
+  box-shadow: 0 0 0 4px rgb(232 116 44 / .35);
 }
-.prior-selo input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.prior-selo:hover { transform: scale(1.04); }
-.prior-selo:has(input:focus-visible) { outline: 4px solid var(--cor-foco); outline-offset: 3px; }
-.prior-selo[data-nivel="1"]:has(input:checked) { background: #f6d6d4; border-color: var(--cor-critico); }
-.prior-selo[data-nivel="2"]:has(input:checked) { background: #fbe8c8; border-color: var(--cor-alerta); }
-.prior-selo[data-nivel="3"]:has(input:checked) { background: #d8eedc; border-color: var(--cor-ok); }
-.prior-selo:has(input:checked)::after { content: "✓"; position: absolute; right: 14px; font-size: 16px; }
-
-/* Indisponível (a pessoa voltou à tela depois de confirmar): sem hover, sem cor, só cinza */
-.prior.indisponivel .prior-linha > * { opacity: var(--opacidade-indisponivel); }   /* o fundo da linha continua sólido */
-.prior.indisponivel .prior-selo,
-.prior.indisponivel .prior-selo input { cursor: not-allowed; }
-.prior.indisponivel .prior-selo:hover { transform: none; }
-.prior.indisponivel .prior-selo:has(input:checked) { background: var(--cor-palco); border-color: var(--cor-borda); }
-.prior.indisponivel .prior-selo:has(input:checked)::after { content: none; }
+/* Indisponível: só apagada, sem hover e sem marcação extra */
+.prior-acao:disabled { cursor: not-allowed; color: var(--cor-texto-suave); }
+.prior-acao:disabled > * { opacity: var(--opacidade-indisponivel); }
 
 /* =========================================================
    Hotspot (ponto de interação) — camada 2

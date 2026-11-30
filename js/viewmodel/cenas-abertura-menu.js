@@ -161,45 +161,39 @@
   });
 
   /* ---------------- PRIORIZAÇÃO ----------------
-     Cada ação recebe uma opção de texto: Alta (1), Média (2) ou Baixa (3).
-     Resposta ao Model: { b1: n, b2: n, b3: n, b4: n } → M.definirPrioridades().
-     Depois de confirmar, o jogo segue a ordem: Bloco 1 abre; os outros (ainda não migrados) são avisados.
-     Ao voltar a esta tela, a lista aparece indisponível (travada), sem fala de abertura. */
+     Como na primeira versão (os quadradinhos), agora em formato de lista:
+     a pessoa clica em UMA ação (a linha inteira é o botão) e confirma com "Iniciar ação".
+     Cada escolha entra na ordem de prioridade (M.registrarPrioridade). Ao terminar o bloco,
+     o jogo volta para esta lista; as ações já feitas ficam indisponíveis. */
   const EXIBICAO = ["b3", "b2", "b4", "b1"];   /* ordem embaralhada de propósito, como na main */
-  const valoresIniciais = () => Object.fromEntries(EXIBICAO.map(b => [b, null]));
-  const podeConfirmar = valores => EXIBICAO.every(b => valores[b] != null);
 
-  function seguirOrdem() {
-    const e = M.estado, P = R.priorizacao;
-    const prox = e.ordem.find(b => !e.feito[b]);
-    if (!prox) return J.falar([P.todosFeitos], () => { M.reiniciar(); J.ir("inicio"); });
-    if (prox === "b1") return J.ir("b1-intro");
-    /* Blocos 2–4 ainda não foram migrados: aviso do protótipo e segue para o próximo */
-    J.falar([P.foraDoEscopo(R.blocos[prox])], () => { M.marcarFeito(prox); seguirOrdem(); });
+  function iniciarBloco(b) {
+    M.registrarPrioridade(b);
+    if (b === "b1") return J.ir("b1-intro");
+    /* Blocos 2–4 ainda não foram migrados: aviso do protótipo e volta para a lista */
+    M.marcarFeito(b);
+    J.falar([R.priorizacao.foraDoEscopo(R.blocos[b])], () => J.ir("priorizacao"));
   }
 
   J.registrar("priorizacao", {
-    grupo: "Menu", nome: "Priorização (Alta / Média / Baixa)",
+    grupo: "Menu", nome: "Priorização (lista de ações)",
     entrar(e, p) {
-      p.valores = e.prioridades ? Object.assign({}, e.prioridades) : valoresIniciais();
-      if (e.prioridades) seguirOrdem();
-      else if (!p.semFala) J.falar([R.priorizacao.fala]);
+      if (M.todosFeitos()) J.falar([R.priorizacao.todosFeitos], () => { M.reiniciar(); J.ir("inicio"); });
+      else if (!e.ordem.length && !p.semFala) J.falar([R.priorizacao.fala]);
     },
     montar(e, p) {
-      const P = R.priorizacao, valores = p.valores, travado = !!e.prioridades;
+      const P = R.priorizacao;
       const d = CN.leito();
       d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
-      d.hud = { titulo: P.titulo, subtitulo: travado ? "" : P.instrucao, pausar: true };
+      d.hud = { titulo: P.titulo, subtitulo: P.instrucao, pausar: true };
       d.priorizacao = {
-        travado,
-        acoes: EXIBICAO.map(b => ({ id: b, rotulo: R.blocos[b], valor: valores[b] })),
-        niveis: P.niveis, textos: P,
-        definir: (acao, n) => J.atualizar({ valores: Object.assign({}, valores, { [acao]: n }) })
+        textos: P,
+        acoes: EXIBICAO.map(b => ({ id: b, rotulo: R.blocos[b], selecionada: p.sel === b, indisponivel: !!e.feito[b] })),
+        escolher: b => J.atualizar({ sel: b, foco: "acao-" + b })
       };
-      if (!travado) d.escolhas = [{
-        id: "confirmar-prioridades", rotulo: P.confirmar, x: 520, y: 572, w: 400, h: 60,
-        classe: "primario", desativado: !podeConfirmar(valores),
-        acao: () => { M.definirPrioridades(Object.assign({}, valores), EXIBICAO); J.atualizar({}); seguirOrdem(); }
+      d.escolhas = [{
+        id: "iniciar-acao", rotulo: P.iniciar, x: 520, y: 572, w: 400, h: 60,
+        classe: "primario", desativado: !p.sel || e.feito[p.sel], acao: () => iniciarBloco(p.sel)
       }];
       return d;
     }

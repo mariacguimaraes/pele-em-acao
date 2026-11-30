@@ -102,7 +102,7 @@ Legenda: **R** = `js/data/…` (textos) · **VM** = `js/viewmodel/…` · **M** 
 | Tela 2 · Seleção de caso | `selecao` | `PA.roteiro.selecao` | `registrar("selecao")` | `estado.caso` |
 | Tela 3 · O leito do Sr. João (falas) | `leito` | `PA.roteiro.leito.falas` | `registrar("leito")` · `cenarios.js → leito()` | — |
 | Tela 3 · Interação de avanço (pistas) | `investigacao` | `PA.roteiro.investigacao` | `registrar("investigacao")` | `estado.investigacao.vistos` |
-| Tela 4 · Priorização (lista Alta / Média / Baixa; indisponível ao voltar) | `priorizacao` | `PA.roteiro.priorizacao`, `PA.roteiro.blocos` | `registrar("priorizacao")` · `seguirOrdem()` · View: `js/view/priorizacao-view.js` | `estado.js → definirPrioridades()`, `marcarFeito()`, `todosFeitos()` |
+| Tela 4 · Priorização (lista: a linha é o botão + "Iniciar ação"; feitas ficam indisponíveis) | `priorizacao` | `PA.roteiro.priorizacao`, `PA.roteiro.blocos` | `registrar("priorizacao")` · `seguirOrdem()` · View: `js/view/priorizacao-view.js` | `estado.js → registrarPrioridade()`, `marcarFeito()`, `todosFeitos()` |
 | Bloco 1 · Cena 1 · fala de abertura | `b1-intro` | `roteiro-bloco1.js → intro` | `cenas-bloco1.js → registrar("b1-intro")` | `regras-bloco1.js → reiniciarBloco()` |
 | Bloco 1 · Cena 1 · 6 pontos + Ficha Braden | `b1-braden` | `pistas`, `braden`, `ficha` | `registrar("b1-braden")` | `estado.bloco1.braden`, `fichaCompleta()` |
 | Bloco 1 · Cena 1.1 · Feedback, painel de comparação, penalidades, fechamento | `b1-gabarito` | `envio`, `gabarito`, `feedbackErro`, `feedbackAcerto`, `fechamento` | `registrar("b1-gabarito")` | `corrigirBraden()` (resultado por indicador) · `enviarBraden()` (−25 por erro, só no 1º envio; selo Olhar de Águia) · teste: `tests/braden.test.js` |
@@ -168,9 +168,9 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 | 26 | Pele negra: em **quais cenas** o botão de consulta aparece? | Na **inspeção** e na **dígito-pressão** (avaliação da pele). | Incluir também a Escala de Braden? |
 | 27 | Sem a etapa da pele negra, como o Bloco 1 termina? | Botão **"Concluir avaliação"** depois das falas do resultado (texto novo, não está no roteiro). | Confirmar o rótulo. A última fala ("Abra a ficha para entender...") continua e agora aponta para o botão de consulta. |
 | 28 | Consulta: fechar com **Voltar** (G06) ou com um botão **"Fechar consulta"**? | "Fechar consulta" (+ Esc), porque o Voltar ficou reservado ao menu. | Confirmar. |
-| 29 | ~~Priorização C: fichas 1, 2 e 3 para 4 ações.~~ | **Resolvida em 29/11:** a designer escolheu a lista só com texto (Alta / Média / Baixa); B e C saíram. | — |
-| 30 | Priorização A: empate (ex.: duas ações em "Alta"). | Pode repetir; o empate segue a ordem em que as ações aparecem na tela. | Isso decide quem é "1º" (bônus e resultado da dígito-pressão). Confirmar, ou exigir uma só "Alta". |
-| 31 | Priorização: depois de confirmar, o jogador volta à lista entre um bloco e outro? | Não: o jogo segue a ordem confirmada sozinho. A lista só aparece de novo travada, ao fundo. | Confirmar. |
+| 29 | ~~Priorização: variantes A/B/C.~~ | **Resolvida em 30/11:** volta o jeito da primeira versão (escolher uma ação e confirmar), em formato de lista, sem botões extras. | — |
+| 30 | ~~Priorização A: empate.~~ | **Não se aplica mais (30/11):** uma ação por vez, sem empate. | — |
+| 31 | Priorização: rótulo do botão de confirmar. | **"Iniciar ação"** (texto novo; a designer citou "iniciar procedimento ou ação"). A lista volta depois de cada bloco; as ações feitas ficam indisponíveis. | Confirmar o rótulo. |
 | 32 | Cores dos selos (Alta/Média/Baixa) e ícones (⬆ ➡ ⬇). | Fundos claros das cores de estado já existentes (crítico, alerta, ok) + ícone + texto. | Comparar com o DS. |
 | 33 | Ao **reenviar** a priorização pelo menu do protótipo, o estado é mantido. | Para refazer, use "Reiniciar o jogo" no menu do protótipo. | — |
 
