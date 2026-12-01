@@ -7,7 +7,8 @@
     nome            → como o caso aparece no painel
     porta           → "aberta" ou "fechada" (qual asset de porta o quarto usa)
     paciente        → ID do asset da pessoa vista pela porta (ver assets/manifest.js)
-    caracteristicas → lista do painel; cada item tem um ícone (ID do manifesto) e um texto
+    caracteristicas → lista do painel; cada item tem um ícone (ID do manifesto), um rótulo e um texto
+                      (o rótulo aparece na variante "b" do cartão; proposta, confirmar com a Camila)
 */
 window.PA = window.PA || {};
 
@@ -19,10 +20,10 @@ PA.casos = [
     porta: "aberta",
     paciente: "per_joao_leito",
     caracteristicas: [
-      { icone: "ico_caso_idade", texto: "75 anos" },
-      { icone: "ico_caso_cirurgia", texto: "Pós-operatório de Fêmur" },
-      { icone: "ico_caso_alimentacao", texto: "Baixa ingesta alimentar" },
-      { icone: "ico_caso_hipoativo", texto: "Hipoativo" }
+      { icone: "ico_caso_idade", rotulo: "Idade", texto: "75 anos" },
+      { icone: "ico_caso_cirurgia", rotulo: "Condição", texto: "Pós-operatório de Fêmur" },
+      { icone: "ico_caso_alimentacao", rotulo: "Alimentação", texto: "Baixa ingesta alimentar" },
+      { icone: "ico_caso_hipoativo", rotulo: "Estado geral", texto: "Hipoativo" }
     ]
   },
   {

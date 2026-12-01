@@ -8,6 +8,15 @@
 (function () {
   PA.jogo.aoMudar(PA.telaView.desenhar);
 
+  /* Como a pessoa está jogando: "ponteiro" (mouse/toque) ou "teclado". Começa em ponteiro,
+     então nenhuma tela abre com o anel azul de foco; a primeira tecla de navegação liga o anel. */
+  const raiz = document.documentElement;
+  raiz.dataset.entrada = "ponteiro";
+  addEventListener("pointerdown", () => { raiz.dataset.entrada = "ponteiro"; }, true);
+  addEventListener("keydown", e => {
+    if (["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", " ", "Escape", "Home", "End"].includes(e.key)) raiz.dataset.entrada = "teclado";
+  }, true);
+
   const q = new URLSearchParams(location.search);
   const comecar = () => {
     if (q.get("placeholders") === "0") PA.menuPrototipo.setPlaceholders(false);

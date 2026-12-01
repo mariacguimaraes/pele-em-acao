@@ -53,3 +53,12 @@ Ver `docs/logica-e-fluxo.md` → Perguntas em aberto e Pendências.
 | Cores do Voltar como tokens provisórios, mesmo abaixo do contraste mínimo | Seguir o pedido sem perder o registro do problema | Fica pendente comparar com o DS |
 
 Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
+
+## 01/12/2026 — Ajustes de interface (branch `ajustes-01-12`)
+- **Foco:** o anel azul aparece só para quem navega pelo teclado (`html[data-entrada]`); com mouse, nenhuma tela abre com borda azul. Motivo: pedido da Maria; o foco visível para teclado (WCAG 2.4.7) continua.
+- **Pular abertura / Encerrar investigação:** mesmo botão terciário, sem sublinhado. "Encerrar" some quando as 3 pistas foram vistas e o jogo segue para a priorização depois da última fala.
+- **Cartão do paciente:** 3 alternativas no mesmo lugar (A Pulseira, B Prontuário, C Etiquetas), escolha pendente. Rótulos da B ("Idade", "Condição", "Alimentação", "Estado geral") são proposta.
+- **Escala de Braden:** layout do Figma (aba vertical + 6 acordeões com caixinhas). Fecha pelo nome da escala, arrastando para a direita ou com Esc (alternativa de teclado ao arrasto).
+- **Gabarito:** ficha completa por 3 s → fala da Camila → ficha de novo com "Continuar". Linha errada com borda vermelha e "✗" (não só cor).
+- **Cena 2 (Informações):** instrução sem citar a região sacral (texto proposto, validar com a Camila).
+- **Dígito-pressão:** alvo sobre a mancha; mão (dedo indicador) segue o cursor; spotlight na mancha durante a instrução; anel que fecha a cada 3 s; 5 bolinhas em coluna à esquerda; 2 alternativas (piscar 3× / encher), escolha pendente. "Atenção"/"Alerta crítico" viram pílula abaixo do título. "Concluir avaliação" centralizado no rodapé.

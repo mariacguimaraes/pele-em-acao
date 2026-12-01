@@ -46,13 +46,17 @@
       });
       d.hud = hudBloco(T().titulo, T().infoBraden);
       if (p.ficha) {
+        /* Ficha aberta: 6 acordeões (um aberto por vez, p.aberto). Fecha pelo nome da escala,
+           arrastando para a direita ou com Esc. */
+        const fechar = () => J.atualizar({ ficha: false, aberto: null, foco: "ficha-aba" });
         d.hud.ficha = {
-          titulo: F.titulo,
+          titulo: F.titulo, aba: F.aba,
           selecione: F.selecione,
-          itens: T().braden.map((it, i) => ({ id: "braden-" + i, rotulo: `${i + 1}. ${it.item}`, opcoes: it.opcoes, valor: b.braden[i] })),
-          aoMudar: (i, v) => { b.braden[i] = v; J.atualizar(); },
+          itens: T().braden.map((it, i) => ({ id: "braden-" + i, rotulo: `${i + 1}. ${it.item}`, opcoes: it.opcoes, valor: b.braden[i], aberto: p.aberto === i })),
+          alternar: i => J.atualizar({ aberto: p.aberto === i ? null : i, foco: "braden-" + i }),
+          aoMudar: (i, v) => { b.braden[i] = v; J.atualizar({ aberto: null, foco: "braden-" + i }); },
           status: F.preenchidos(RB.quantosPreenchidos(), T().braden.length),
-          minimizar: { id: "ficha-minimizar", rotulo: F.minimizar, acao: () => J.atualizar({ ficha: false, foco: "ficha-aba" }) },
+          fechar,
           enviar: { id: "ficha-enviar", rotulo: F.enviar, desativado: !RB.fichaCompleta(), acao: () => J.ir("b1-gabarito") }
         };
       } else {
@@ -63,39 +67,46 @@
   });
 
   /* ---------- Cena 1.1 · Gabarito e devolutiva ---------- */
+  /* Fases: intro (falas de envio) → tabela (ficha completa por 3 s, sem fala) → feedback (fala da Camila
+     por cima da ficha) → revisar (ficha de novo, com "Continuar") → fechamento (falas) → inspeção. */
+  const SEGUNDOS_TABELA = 3;
   J.registrar("b1-gabarito", {
     grupo: "Bloco 1", nome: "Cena 1.1 · Gabarito e devolutiva",
     entrar(e, p) {
       p.fase = "intro";
       J.falar(T().envio, () => {
         const r = RB.enviarBraden();
-        J.atualizar({ fase: "comparar", resultado: r });
-        const erros = e.bloco1.bradenErros;
-        const devolutiva = r.erros ? T().feedbackErro.filter((_, i) => erros[i]) : [T().feedbackAcerto];
-        J.falar(devolutiva, () => {
-          J.atualizar({ fase: "fechamento" });
-          J.falar(T().fechamento, () => J.ir("b1-inspecao"));
-        });
+        J.atualizar({ fase: "tabela", resultado: r, foco: "gabarito-ficha" });
+        setTimeout(() => {
+          if (J.cenaAtual() !== "b1-gabarito" || J.parametros() !== p || p.fase !== "tabela") return;
+          const erros = e.bloco1.bradenErros;
+          const devolutiva = r.erros ? T().feedbackErro.filter((_, i) => erros[i]) : [T().feedbackAcerto];
+          J.atualizar({ fase: "feedback" });
+          J.falar(devolutiva, () => J.atualizar({ fase: "revisar", foco: "gabarito-continuar" }));
+        }, SEGUNDOS_TABELA * 1000);
       });
     },
     montar(e, p) {
       const d = CN.leito();
       d.hud = hudBloco(T().titulo);
-      if (p.fase === "comparar" && p.resultado) {
-        const G = T().gabarito, b = e.bloco1;
-        d.destaqueDuranteFala = true;   /* a fala comenta o gabarito: ele fica fora da sombra */
+      if (["tabela", "feedback", "revisar"].includes(p.fase) && p.resultado) {
+        const G = T().gabarito, b = e.bloco1, r = p.resultado;
+        d.destaqueDuranteFala = true;   /* a fala comenta a ficha: ela fica fora da sombra */
         d.painel = {
-          tipo: "gabarito", x: 350, y: 40, w: 1040, h: 440, semVeu: true,   /* à direita do retrato do balão */
-          titulo: G.titulo,
-          resumo: G.resumo(p.resultado.acertos, p.resultado.erros, p.resultado.pontosPerdidos),
-          colunas: [G.suaColuna(RB.somaJogador()), G.gabaritoColuna(RB.somaGabarito())],
+          tipo: "gabarito", x: 230, y: 24, w: 980, h: 560, semVeu: true,
+          titulo: G.titulo, aba: T().ficha.aba,
+          colunas: [G.colunaGabarito, G.colunaJogador],
+          acertos: G.acertos(r.acertos), erros: G.erros(r.erros),
+          pontos: [G.pontos(RB.somaGabarito()), G.pontos(RB.somaJogador())],
           linhas: T().braden.map((it, i) => ({
             item: `${i + 1}. ${it.item}`,
             seu: it.opcoes[Number(b.braden[i]) - 1] || "—",
             certo: it.opcoes[it.gabarito - 1],
-            errou: b.bradenErros[i],
-            marca: b.bradenErros[i] ? G.marcaErro : G.marcaCerto
-          }))
+            errou: b.bradenErros[i]
+          })),
+          marcaErro: G.marcaErro, rotuloErro: G.rotuloErro,
+          continuar: p.fase === "revisar" ? { id: "gabarito-continuar", rotulo: G.continuar, classe: "primario",
+            acao: () => { J.atualizar({ fase: "fechamento" }); J.falar(T().fechamento, () => J.ir("b1-inspecao")); } } : null
         };
       }
       return d;
@@ -136,21 +147,29 @@
     entrar(e, p) {
       const D = T().digito, s = M.CONFIG.segundosDigito;
       if (e.bloco1.resultadoDigito) { p.resultado = e.bloco1.resultadoDigito; p.fase = "fim"; return; }
-      J.falar([D.instrucao(s)]);
+      /* Durante a instrução, um recorte de foco (spotlight) mostra onde pressionar: a mancha */
+      p.fase = "instrucao";
+      J.falar([D.instrucao(s)], () => J.atualizar({ fase: null, foco: "digito" }));
     },
     montar(e, p) {
       const D = T().digito, s = M.CONFIG.segundosDigito;
       const d = CN.sacro();
+      const MANCHA = CN.MANCHA_SACRO;
+      if (p.fase === "instrucao") d.spotlight = { x: MANCHA.x - 30, y: MANCHA.y - 30, w: MANCHA.w + 60, h: MANCHA.h + 60, raio: 24 };
       if (p.resultado) {
         d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 620, y: 230, w: 200, h: 200 });
         /* Teste concluído: close na região avaliada enquanto a Enfermeira Camila explica o resultado */
         if (!p.fase) d.spotlight = { x: 590, y: 200, w: 260, h: 260, raio: 24 };
       }
-      d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { consultas: [consultaPeleNegra()] });
+      /* tomEmPilula: "Atenção" e "Alerta crítico" aparecem numa pílula abaixo do título, não no nome da Camila */
+      d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { consultas: [consultaPeleNegra()], tomEmPilula: true });
       d.digito = {
-        /* Botão de segurar à ESQUERDA (fora do centro), para a mancha no sacro ficar visível */
-        id: "digito", x: 170, y: 230, w: 120, h: 240, esferasX: 230, esferasY: 520,
-        asset: "obj_mao_luva", rotulo: D.rotuloBotao(s), segundos: s,
+        /* O alvo é a própria mancha. As 5 bolinhas ficam numa coluna à esquerda dela, da mesma altura. */
+        id: "digito", alvo: MANCHA,
+        esferas: { x: MANCHA.x - 76, y: MANCHA.y, w: 36, h: MANCHA.h },
+        mao: { w: 120, h: 220 },
+        asset: "obj_mao_luva", rotulo: D.rotuloBotao(s), segundos: s, ciclo: M.CONFIG.cicloDigito || 3,
+        variante: PA.variantes.get("esferas"),
         desativado: !!p.resultado,
         aoSoltar: seg => {
           const r = RB.avaliarDigito(seg);
@@ -162,7 +181,8 @@
       };
       /* A pele negra deixou de ser uma etapa: virou consulta (botão fixo no HUD). Aqui o bloco termina. */
       if (p.fase === "fim") {
-        d.escolhas = [{ id: "concluir-avaliacao", rotulo: D.concluir, x: 880, y: 300, w: 380, h: 68, classe: "destaque",
+        /* Centralizado e no fim da tela */
+        d.escolhas = [{ id: "concluir-avaliacao", rotulo: D.concluir, x: 530, y: 712, w: 380, h: 68, classe: "destaque",
           acao: () => { M.marcarFeito("b1"); J.ir("priorizacao"); } }];
       }
       return d;

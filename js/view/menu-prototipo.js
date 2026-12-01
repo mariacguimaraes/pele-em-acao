@@ -101,6 +101,13 @@ PA.menuPrototipo = (function () {
         <li><button type="button" id="proto-reiniciar">Reiniciar o jogo</button></li>
       </ul>
       <label><input type="checkbox" id="proto-ph" checked> Mostrar placeholders</label>
+      <h2>Alternativas em avaliação</h2>
+      <fieldset class="proto-variantes"><legend>Cartão do paciente (seleção de caso)</legend>
+        ${PA.variantes.OPCOES.caso.map(v => `<label><input type="radio" name="proto-caso" value="${v}"${PA.variantes.get("caso") === v ? " checked" : ""}> ${{ a: "A · Pulseira", b: "B · Prontuário", c: "C · Etiquetas" }[v]}</label>`).join("")}
+      </fieldset>
+      <fieldset class="proto-variantes"><legend>Bolinhas do dígito-pressão</legend>
+        ${PA.variantes.OPCOES.esferas.map(v => `<label><input type="radio" name="proto-esferas" value="${v}"${PA.variantes.get("esferas") === v ? " checked" : ""}> ${{ piscar: "1 · Piscam 3 vezes", encher: "2 · Se preenchem" }[v]}</label>`).join("")}
+      </fieldset>
       <h2>Priorização</h2>
       <label><input type="checkbox" id="proto-b1"> Bloco 1 escolhido como 1ª prioridade</label>
       <p class="dica">Desmarcado = Bloco 1 escolhido depois de outro bloco (a dígito-pressão mostra LP estágio 1).</p>
@@ -109,6 +116,8 @@ PA.menuPrototipo = (function () {
     preEstado = painel.querySelector("#proto-estado");
     painel.querySelectorAll("[data-cena]").forEach(b => b.addEventListener("click", () => { pular(b.dataset.cena); }));
     painel.querySelector("#proto-reiniciar").addEventListener("click", () => { M.reiniciar(); J.ir("inicio"); });
+    painel.querySelectorAll('input[name="proto-caso"], input[name="proto-esferas"]').forEach(r =>
+      r.addEventListener("change", () => { PA.variantes.definir(r.name.replace("proto-", ""), r.value); J.atualizar(); }));
     painel.querySelector("#proto-ph").addEventListener("change", e => setPlaceholders(e.target.checked));
     painel.querySelector("#proto-b1").addEventListener("change", e => { M.definirBloco1Primeiro(e.target.checked); atualizarEstado(); });
 

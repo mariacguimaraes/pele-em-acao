@@ -153,5 +153,7 @@ PA.roteiro.ui = {
   continuar: "Continuar",
   info: "Informações",
   pagina: (i, n) => `${i}/${n}`,
-  tons: { ok: "✓ Acerto", erro: "⚠ Atenção", crit: "⛔ Alerta crítico" }
+  tons: { ok: "✓ Acerto", erro: "⚠ Atenção", crit: "⛔ Alerta crítico" },
+  /* Mesmos tons, na pílula abaixo do título (sem ícone) */
+  tonsPilula: { erro: "Atenção", crit: "Alerta crítico" }
 };

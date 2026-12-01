@@ -60,7 +60,7 @@ PA.dialogoView = (function () {
     const etiqueta = document.createElement("p");
     etiqueta.className = "etiqueta";
     etiqueta.textContent = falante.nome;
-    if (fala.tom) {
+    if (fala.tom && !fala.semTomNaEtiqueta) {
       const tom = document.createElement("span");
       tom.className = "tom";
       tom.textContent = "· " + (R().ui.tons[fala.tom] || "");

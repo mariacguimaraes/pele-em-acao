@@ -109,6 +109,8 @@
         caso: {
           titulo: S.titulo,
           nome: caso.nome,
+          paciente: caso.paciente,
+          variante: PA.variantes.get("caso"),
           rotuloLista: S.rotuloLista(caso.nome),
           itens: caso.caracteristicas,
           aviso: caso.disponivel ? null : S.emBreve,
@@ -148,13 +150,17 @@
         rotulo: I.pistas[p.k].rotulo, visto: vistos.includes(p.k),
         acao: () => {
           if (!vistos.includes(p.k)) vistos.push(p.k);
-          J.falar([{ quem: "narrador", texto: I.pistas[p.k].texto }]);
+          /* Viu todas as pistas: o botão "Encerrar investigação" some e o jogo segue sozinho depois da fala */
+          const todas = vistos.length === PISTAS_LEITO.length;
+          J.falar([{ quem: "narrador", texto: I.pistas[p.k].texto }], todas ? () => J.ir("priorizacao") : undefined);
         }
       }));
       d.hud = {
         pausar: true,
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
-        direita: { id: "encerrar", rotulo: I.encerrar, acao: () => J.ir("priorizacao") }
+        /* Mesmo estilo do "Pular abertura" (terciário). Some quando todas as pistas já foram vistas. */
+        direita: vistos.length < PISTAS_LEITO.length
+          ? { id: "encerrar", rotulo: I.encerrar, classe: "terciario", acao: () => J.ir("priorizacao") } : null
       };
       return d;
     }
