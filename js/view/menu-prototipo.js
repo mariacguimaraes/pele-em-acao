@@ -19,6 +19,19 @@ PA.menuPrototipo = (function () {
   let preEstado = null;
 
   /* Prepara o Model para que a cena faça sentido quando acessada direto */
+  /* Etiqueta da barra: diz onde esta cópia do jogo está rodando, lida do endereço.
+       site oficial (pele-em-acao.vercel.app) → sem etiqueta
+       prévia da Vercel (pele-em-acao-git-<branch>-projects-8325…) → "branch <nome>"
+       no computador (localhost / 127.0.0.1) → "versão local" */
+  function etiquetaVersao() {
+    const h = location.hostname;
+    if (h === "pele-em-acao.vercel.app") return "";
+    const previa = h.match(/^pele-em-acao-git-(.+)-projects-8325\.vercel\.app$/);
+    if (previa) return "branch " + previa[1];
+    if (h === "localhost" || h === "127.0.0.1" || h === "") return "versão local";
+    return "versão de teste";
+  }
+
   function prepararPara(id) {
     const e = M.estado;
     if (["leito", "investigacao", "priorizacao"].includes(id) || id.startsWith("b1-")) e.caso = e.caso || "joao";
@@ -100,7 +113,7 @@ PA.menuPrototipo = (function () {
     painel.querySelector("#proto-b1").addEventListener("change", e => { M.definirBloco1Primeiro(e.target.checked); atualizarEstado(); });
 
     barra.innerHTML = `
-      <div class="grupo"><b>Pele em Ação · protótipo</b><span class="so-largo">branch ajustes/revisao-27-11</span></div>
+      <div class="grupo"><b>Pele em Ação · protótipo</b>${etiquetaVersao() ? `<span class="so-largo">${etiquetaVersao()}</span>` : ""}</div>
       <div class="grupo">
         <span id="proto-ias" role="status"></span>
         <button type="button" id="proto-abrir" aria-controls="proto-menu" aria-expanded="false">☰ Menu do protótipo (M)</button>
