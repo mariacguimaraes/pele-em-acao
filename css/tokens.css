@@ -1,0 +1,123 @@
+/*
+  tokens.css — o "styles/variables" do Figma.
+  Único lugar onde moram cores, fontes, espaçamentos, raios e medidas fixas.
+  Os outros CSS só usam var(--nome). Para mudar a cara do jogo, mude aqui.
+  Contraste: todos os pares texto/fundo usados ficam acima de 4,5:1 (ver docs/comparativo-main-vs-branch.md).
+*/
+:root {
+  color-scheme: light;
+
+  /* ---------- Cores ---------- */
+  --cor-entorno: #2b2d30;        /* fora do palco (as "tarjas" quando a janela não é 16:9) */
+  --cor-palco: #eeeeef;          /* fundo do palco */
+  --cor-painel: #ffffff;         /* caixas, cards, painéis */
+  --cor-pilula: #d6d6d9;         /* botões e títulos neutros */
+  --cor-texto: #1c1d1f;          /* texto principal (16:1 no branco) */
+  --cor-texto-suave: #4f5156;    /* texto secundário (8:1 no branco, 5,8:1 no placeholder) */
+  --cor-borda: #7c7d82;          /* contorno de botões (3,9:1 — contorno, não texto) */
+  --cor-acao: #e8742c;           /* laranja de ação: brilho/hover/selecionado (não usar como cor de texto) */
+  --cor-acao-clara: #fbe3d3;     /* fundo de item selecionado */
+  --cor-acao-base: #b4561b;      /* "base" mais escura do botão laranja (volume) */
+  --cor-ok: #2f7a45;             /* acerto */
+  --cor-alerta: #a76a00;         /* erro leve */
+  --cor-critico: #b3352f;        /* erro crítico */
+  --cor-foco: #0b57d0;           /* anel de foco do teclado (5,6:1 no fundo do palco) */
+  --cor-veu: rgb(0 0 0 / .45);   /* escurecer o fundo atrás de painéis */
+  --cor-sombra-fala: rgb(0 0 0 / .45); /* camada entre a cena e o balão de fala (G04) */
+  --cor-sombra: rgb(0 0 0 / .2);
+
+  /* Botão terciário (ex.: "Pular abertura"): discreto até receber hover ou foco.
+     .7 mantém o texto acima de 4,5:1 no fundo do palco (≈5,9:1). */
+  --opacidade-terciario: .7;
+
+  /* Botão Voltar (G06) — provisório, comparar com o DS */
+  --voltar-fundo: #87C1C0;       /* provisório, comparar com o DS */
+  --voltar-base: #569798;        /* provisório, comparar com o DS */
+  --voltar-icone: #FFFFFF;       /* provisório, comparar com o DS */
+  --voltar-tamanho: 88px;
+  --voltar-altura-base: 8px;     /* a "base mais escura" que dá volume */
+  --voltar-opacidade-padrao: var(--opacidade-controle-repouso);
+
+  /* Controles fixos da tela (pause e voltar): discretos em repouso, opacidade total em hover e foco */
+  --opacidade-controle-repouso: .5;
+  /* Componente indisponível (ex.: lista da Priorização depois de confirmada) */
+  --opacidade-indisponivel: .6;
+
+  /* Placeholders (assets que ainda não chegaram) */
+  --cor-ph-fundo: #dcdcde;
+  --cor-ph-linha: #8d8e92;
+  --cor-ph-texto: #4f5156;
+  --cor-ph-pessoa: #c9d4e6;      /* personagens: azul-claro, como pede o roteiro */
+  --cor-ph-pele: #e9b9b4;        /* região de pele */
+
+  /* Menu do protótipo (fora do jogo, tema escuro) */
+  --cor-proto-fundo: #1f2124;
+  --cor-proto-texto: #f1f1f3;
+  --cor-proto-suave: #b9bbc0;
+  --cor-proto-botao: #3a3d42;
+
+  /* ---------- Tipografia ---------- */
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tam-dialogo: 22px;
+  --linha-dialogo: 1.45;
+  --tam-botao: 18px;
+  --tam-titulo: 22px;
+  --tam-texto: 17px;
+  --tam-pequeno: 14px;
+
+  /* ---------- Espaçamentos e raios ---------- */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --raio-p: 6px;
+  --raio-m: 10px;
+  --raio-g: 18px;
+  --raio-pilula: 999px;
+
+  /* ---------- Palco (frame do Figma) ---------- */
+  --palco-largura: 1440px;
+  --palco-altura: 810px;
+
+  /* ---------- Balão de fala: tamanho e posição FIXOS ----------
+     De cima para baixo: retrato → etiqueta com o nome (sobre a borda da caixa) → caixa.
+     Nunca muda com o texto. Texto longo é paginado (botão de avançar). */
+  --dlg-x: 101px;
+  --dlg-y: 600px;
+  --dlg-largura: 1238px;
+  --dlg-altura: 186px;
+  --dlg-recuo-esq: 40px;         /* margem do texto à esquerda */
+  --dlg-recuo-dir: 120px;        /* espaço reservado à direita para o botão de avançar */
+  --dlg-recuo-topo: 34px;        /* abaixo da etiqueta */
+  --dlg-linhas: 4;               /* quantas linhas cabem por página */
+  --retrato-x: 131px;           /* alinhado à etiqueta (dlg-x + etiqueta-recuo) */
+  --retrato-y: 362px;
+  --retrato-largura: 190px;
+  --retrato-altura: 228px;
+  --etiqueta-recuo: 30px;        /* distância da etiqueta até a borda esquerda da caixa */
+  --etiqueta-altura: 40px;
+  /* Pílula do nome da personagem: azul claro (diferente dos botões) + azul quase preto da mesma família.
+     Contraste #0A1F33 sobre #CFE4F7 = 12,8:1 (mínimo pedido: 4,5:1). */
+  --cor-etiqueta-fundo: #CFE4F7;
+  --cor-etiqueta-texto: #0A1F33;
+  --cor-etiqueta: var(--cor-etiqueta-fundo);
+  --avancar-tamanho: 64px;
+  --cor-avancar: var(--cor-acao);
+  --cor-avancar-icone: #ffffff;  /* seta branca no laranja = 3,0:1 (mínimo para ícone) */
+
+  /* ---------- Ordem das camadas (ZStack) ---------- */
+  --z-cenario: 1;
+  --z-objetos: 2;
+  --z-hud: 3;
+  --z-dialogo: 4;
+  --z-prototipo: 5;
+
+  /* ---------- Movimento ---------- */
+  --duracao: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duracao: 0ms; }
+}

@@ -1,20 +1,63 @@
 <!doctype html>
+<!--
+  index.html — a "moldura" do jogo.
+  Aqui só existe o esqueleto: o palco 16:9 com as 5 camadas (como uma ZStack)
+  e a barra do protótipo. Quem preenche cada camada é o JavaScript da pasta js/view.
+  A ordem dos <script> importa: primeiro os dados, depois o Model, o ViewModel e por último a View.
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pele em Ação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 
-<div class="wrap">
-  <div class="bar"><b>Pele em Ação · protótipo navegável</b><span id="hud">IAS 0</span><span><button id="btnAssets" type="button">Ocultar rótulos de assets</button> <button id="btnReset" type="button">Reiniciar</button></span></div>
-  <div class="vp" id="vp"><div id="stage" aria-live="polite"></div></div>
-  <p class="note">Coordenadas em px do frame 1440×810 do Figma. Cada caixa tracejada é um slot de asset (classe <code>.a</code> + <code>data-asset</code>) para substituir pela ilustração final. Penalidades marcadas com * são propostas para fechar lacunas do roteiro.</p>
-</div>
+<!-- Área que ocupa a janela inteira; o palco fica centralizado dentro dela -->
+<main class="area-palco" id="area-palco">
+  <!-- O palco tem sempre 1440×810 (o frame do Figma) e é escalado inteiro -->
+  <div id="palco" class="palco" role="region" aria-label="Pele em Ação">
+    <div class="camada camada-cenario"    id="camada-cenario"    data-camada="1"></div>
+    <div class="camada camada-objetos"    id="camada-objetos"    data-camada="2"></div>
+    <div class="camada camada-hud"        id="camada-hud"        data-camada="3"></div>
+    <div class="camada camada-dialogo"    id="camada-dialogo"    data-camada="4"></div>
+    <!-- Avisos para leitor de tela (ex.: em que quarto do corredor a pessoa está). Fica fora das camadas
+         porque não pode ser recriado a cada desenho, senão o anúncio se perde. -->
+    <p id="anuncio-palco" class="so-leitor" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</main>
 
-<script src="js/game.js"></script>
+<!-- Camada 5: menu do protótipo (ferramenta de teste, não faz parte do jogo) -->
+<div class="proto-borda" id="proto-borda" aria-hidden="true"></div>
+<aside class="proto-menu" id="proto-menu" aria-label="Menu do protótipo" hidden></aside>
+<footer class="proto-barra" id="proto-barra"></footer>
+
+<!-- 1. Dados (textos do roteiro e lista de assets) -->
+<script src="assets/manifest.js" defer></script>
+<script src="js/data/roteiro-abertura-menu.js" defer></script>
+<script src="js/data/casos.js" defer></script>
+<script src="js/data/roteiro-bloco1.js" defer></script>
+<!-- 2. Model (regras e estado, sem HTML) -->
+<script src="js/model/estado.js" defer></script>
+<script src="js/model/regras-bloco1.js" defer></script>
+<!-- 3. ViewModel (decide o que cada tela mostra) -->
+<script src="js/viewmodel/jogo.js" defer></script>
+<script src="js/viewmodel/cenarios.js" defer></script>
+<script src="js/viewmodel/cenas-abertura-menu.js" defer></script>
+<script src="js/viewmodel/cenas-bloco1.js" defer></script>
+<!-- 4. View (desenha no HTML e escuta cliques/teclas) -->
+<script src="js/view/assets-view.js" defer></script>
+<script src="js/view/componentes.js" defer></script>
+<script src="js/view/palco.js" defer></script>
+<script src="js/view/dialogo-view.js" defer></script>
+<script src="js/view/priorizacao-view.js" defer></script>
+<script src="js/view/tela-view.js" defer></script>
+<script src="js/view/menu-prototipo.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
