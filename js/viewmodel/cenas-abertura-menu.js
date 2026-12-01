@@ -58,17 +58,25 @@
 
   J.registrar("abertura-falas", {
     grupo: "Abertura", nome: "Boas-vindas (3 falas)",
-    entrar() { J.falar(R.abertura.falas, () => J.ir("selecao")); },
-    montar() {
+    /* Saída: o balão desce, o fundo inicial fica 1 s à mostra e a transição bola leva à seleção */
+    entrar(e, p) { J.falar(R.abertura.falas, () => sairAbertura(p)); },
+    montar(e, p) {
       const base = CN.quartoAbertura();
       return {
         cenario: base.cenario,
         objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
-        escolhas: [{ id: "pular", rotulo: R.abertura.pular, x: 1180, y: 40, w: 220, h: 48, classe: "terciario", acao: () => J.ir("selecao") }],
+        saidaFala: p.saindo,
+        escolhas: p.saindo ? [] : [{ id: "pular", rotulo: R.abertura.pular, x: 1180, y: 40, w: 220, h: 48, classe: "terciario", acao: () => { J.calar(); sairAbertura(p); } }],
         escolhasDuranteFala: true   /* "Pular abertura" funciona mesmo com a fala aberta */
       };
     }
   });
+
+  function sairAbertura(p) {
+    if (p.saindo) return;
+    J.atualizar({ saindo: true });
+    setTimeout(() => { if (J.parametros() === p) PA.transicao(() => J.ir("selecao")); }, 1000 + 250);   /* 250 ms = descida do balão */
+  }
 
   /* ---------------- MENU ---------------- */
 
@@ -109,12 +117,13 @@
         caso: {
           titulo: S.titulo,
           nome: caso.nome,
+          nomeCompleto: caso.nomeCompleto,
           rotuloLista: S.rotuloLista(caso.nome),
           itens: caso.caracteristicas,
           aviso: caso.disponivel ? null : S.emBreve,
           iniciar: {
             id: "iniciar-atendimento", rotulo: S.iniciar, classe: "primario", desativado: !caso.disponivel,
-            acao: caso.disponivel ? () => { M.estado.caso = caso.id; J.ir("leito"); } : null
+            acao: caso.disponivel ? () => { M.estado.caso = caso.id; PA.transicao(() => J.ir("leito")); } : null
           }
         }
       };
@@ -148,14 +157,33 @@
         rotulo: I.pistas[p.k].rotulo, visto: vistos.includes(p.k),
         acao: () => {
           if (!vistos.includes(p.k)) vistos.push(p.k);
-          J.falar([{ quem: "narrador", texto: I.pistas[p.k].texto }]);
+          /* Viu todas as pistas: o botão "Encerrar investigação" some e o jogo segue sozinho depois da fala */
+          const todas = vistos.length === PISTAS_LEITO.length;
+          J.falar([{ quem: "narrador", texto: I.pistas[p.k].texto }], todas ? () => J.ir("investigacao-fim") : undefined);
         }
       }));
       d.hud = {
         pausar: true,
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
-        direita: { id: "encerrar", rotulo: I.encerrar, acao: () => J.ir("priorizacao") }
+        /* Mesmo estilo do "Pular abertura" (terciário). Some quando todas as pistas já foram vistas. */
+        direita: vistos.length < PISTAS_LEITO.length
+          ? { id: "encerrar", rotulo: I.encerrar, classe: "terciario", acao: () => J.ir("investigacao-fim") } : null
       };
+      return d;
+    }
+  });
+
+  /* Transição depois da investigação: cartão "Avaliação concluída" + Continuar embaixo */
+  J.registrar("investigacao-fim", {
+    grupo: "Menu", nome: "Transição · Avaliação concluída",
+    entrar(e, p) { p.foco = "investigacao-continuar"; },
+    montar() {
+      const d = CN.leito();
+      d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
+      d.hud = { pausar: true };
+      d.transicao = R.investigacao.concluida;
+      d.escolhas = [{ id: "investigacao-continuar", rotulo: R.investigacao.continuar, x: 570, y: 700, w: 300, h: 60, classe: "primario",
+        acao: () => PA.transicao(() => J.ir("priorizacao")) }];
       return d;
     }
   });
@@ -169,7 +197,7 @@
 
   function iniciarBloco(b) {
     M.registrarPrioridade(b);
-    if (b === "b1") return J.ir("b1-intro");
+    if (b === "b1") return PA.transicao(() => J.ir("b1-intro"));
     /* Blocos 2–4 ainda não foram migrados: aviso do protótipo e volta para a lista */
     M.marcarFeito(b);
     J.falar([R.priorizacao.foraDoEscopo(R.blocos[b])], () => J.ir("priorizacao"));

@@ -60,11 +60,12 @@ PA.cenarios = {
   },
   LARGURA_QUARTO: 1440,
 
-  /* Close da região sacral (dígito-pressão) */
+  /* Close da região sacral (dígito-pressão). MANCHA_SACRO = onde está a mancha (o alvo do teste). */
+  MANCHA_SACRO: { x: 620, y: 230, w: 200, h: 200 },
   sacro() {
     return {
       cenario: [PA.cenarios.cheio("bg_sacro_close")],
-      objetos: [{ asset: "obj_sacro_mancha", x: 620, y: 230, w: 200, h: 200 }]
+      objetos: [Object.assign({ asset: "obj_sacro_mancha" }, PA.cenarios.MANCHA_SACRO)]
     };
   }
 };

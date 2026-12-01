@@ -87,36 +87,48 @@ PA.telaView = (function () {
   }
 
   /* Dígito-pressão: segurar o clique (ou a barra de espaço/Enter) pelo tempo pedido (15 s).
-     O andamento aparece em 3 esferas vazias, uma para cada 5 segundos:
-       a esfera da vez pisca 1 vez por segundo (5 vezes) e fica preenchida no 5º segundo.
-     Com prefers-reduced-motion: nada pisca; a esfera da vez enche em 5 etapas (1 por segundo).
-     O leitor de tela ouve "5 de 15 segundos", "10 de 15 segundos" e o fim do teste. */
+     • O alvo é a própria mancha (obj_sacro_mancha): o botão fica exatamente sobre ela.
+     • A mão com luva (dedo indicador) segue o cursor do mouse nesta cena; pelo teclado ela vai até a mancha.
+     • Enquanto segura, um CÍRCULO em volta do dedo se preenche a cada 3 s. Cada volta completa
+       acende uma das 5 bolinhas (coluna vertical à esquerda da mancha). 5 × 3 s = 15 s.
+     • Duas alternativas para as bolinhas (js/data/variantes.js → "esferas"):
+         "piscar" → quando o círculo fecha, a bolinha da vez pisca 3 vezes e fica cheia;
+         "encher" → a bolinha da vez se enche junto com o círculo.
+       Com prefers-reduced-motion nada pisca: a bolinha só fica cheia.
+     • O leitor de tela ouve "3 de 15 segundos", "6 de 15 segundos"... e o fim do teste. */
   function desenharDigito(camada, d) {
-    if (!d) return;
-    const POR_ESFERA = d.segundos / 3;
-    const esferas = document.createElement("div");
-    esferas.className = "digito-esferas";
-    esferas.setAttribute("aria-hidden", "true");
-    pos(esferas, { x: d.esferasX - 90, y: d.esferasY });
-    const bolas = [0, 1, 2].map(() => {
+    if (!d) return null;
+    const CICLO = d.ciclo, N = Math.round(d.segundos / CICLO), A = d.alvo;
+    const variante = d.variante;
+
+    const coluna = document.createElement("div");
+    coluna.className = "digito-esferas";
+    coluna.setAttribute("aria-hidden", "true");
+    pos(coluna, d.esferas);
+    const bolas = Array.from({ length: N }, () => {
       const s = document.createElement("span");
       s.className = "esfera";
-      esferas.append(s);
+      coluna.append(s);
       return s;
     });
     const rot = document.createElement("div");
     rot.className = "digito-rotulo";
     rot.setAttribute("aria-hidden", "true");
-    pos(rot, { x: d.esferasX - 90, y: d.esferasY + 64, w: 180 });
+    rot.hidden = true;
+    pos(rot, { x: d.esferas.x + d.esferas.w + 16, y: d.esferas.y + 2, w: 110 });
 
+    /* Botão = a área da mancha. O anel de progresso fica dentro dele, centralizado. */
     const b = document.createElement("button");
     b.type = "button";
     b.className = "digito";
     b.dataset.id = d.id;
     b.disabled = d.desativado;
     b.setAttribute("aria-label", d.rotulo);
-    b.append(AV.criar(d.asset, { x: 0, y: 0, w: d.w, h: d.h }, { decorativo: true }));
-    pos(b, d);
+    pos(b, A);
+    const R = 54, VOLTA = 2 * Math.PI * R;
+    b.insertAdjacentHTML("beforeend", `<svg class="digito-anel" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+      <circle cx="64" cy="64" r="${R}" class="fundo"/><circle cx="64" cy="64" r="${R}" class="progresso" stroke-dasharray="${VOLTA}" stroke-dashoffset="${VOLTA}"/></svg>`);
+    const anel = b.querySelector(".digito-anel"), arco = anel.querySelector(".progresso");
 
     const barra = document.createElement("div");
     barra.setAttribute("role", "progressbar");
@@ -125,23 +137,44 @@ PA.telaView = (function () {
     barra.setAttribute("aria-valuemax", String(d.segundos));
     barra.className = "so-leitor";
 
+    /* Mão que segue o cursor. A ponta do dedo fica no ponto do cursor (topo, centro do asset). */
+    const mao = d.desativado ? null : AV.criar(d.asset, { x: 0, y: 0, w: d.mao.w, h: d.mao.h }, { decorativo: true });
+    const centro = { x: A.x + A.w / 2, y: A.y + A.h / 2 };
+    const porMao = (x, y) => { if (mao) { mao.style.left = px(x - d.mao.w / 2); mao.style.top = px(y); } };
+    if (mao) {
+      mao.classList.add("digito-mao");
+      porMao(centro.x, centro.y);
+      const seguir = e => {
+        if (!mao.isConnected) { removeEventListener("pointermove", seguir); return; }
+        const r = PA.palco.elemento.getBoundingClientRect(), esc = PA.palco.escala();
+        porMao((e.clientX - r.left) / esc, (e.clientY - r.top) / esc);
+      };
+      addEventListener("pointermove", seguir);
+    }
+
     const anunciar = texto => { document.getElementById("anuncio-palco").textContent = texto; };
     let inicio = null, quadro = null, ultimoMarco = 0;
     const pintar = s => {
       const reduzido = reduzirMovimento.matches;
+      const feitas = Math.min(N, Math.floor(s / CICLO));          /* voltas completas */
+      const fracao = s >= d.segundos ? 1 : (s % CICLO) / CICLO;    /* quanto da volta atual */
+      /* Movimento reduzido: o anel anda em passos de 1 s em vez de deslizar */
+      const f = reduzido ? Math.floor((s % CICLO)) / CICLO : fracao;
+      arco.setAttribute("stroke-dashoffset", String(VOLTA * (1 - (s >= d.segundos ? 1 : f))));
       bolas.forEach((bola, i) => {
-        const dentro = s - i * POR_ESFERA;                 /* segundos já passados nesta esfera */
-        const cheia = dentro >= POR_ESFERA;
-        const davez = s > 0 && dentro >= 0 && !cheia;
-        bola.classList.toggle("cheia", cheia);
-        bola.classList.toggle("davez", davez && !reduzido);  /* pisca (1×/s) */
-        /* Movimento reduzido: enche em etapas de 1 segundo */
-        bola.style.setProperty("--enchimento", reduzido && davez ? `${Math.floor(dentro) / POR_ESFERA * 100}%` : (cheia ? "100%" : "0%"));
+        const cheia = i < feitas;
+        const davez = i === feitas && s > 0 && s < d.segundos;
+        if (cheia && !bola.classList.contains("cheia")) {
+          bola.classList.add("cheia");
+          if (variante === "piscar" && !reduzido) bola.classList.add("piscando");
+        }
+        if (!cheia) bola.classList.remove("cheia", "piscando");
+        bola.style.setProperty("--enchimento", cheia ? "100%" : (variante === "encher" && davez ? `${f * 100}%` : "0%"));
       });
       rot.hidden = s <= 0;
       rot.textContent = `${Math.min(Math.floor(s), d.segundos)} s / ${d.segundos} s`;
       barra.setAttribute("aria-valuenow", String(Math.min(Math.floor(s), d.segundos)));
-      const marco = Math.floor(s / POR_ESFERA) * POR_ESFERA;   /* 5, 10, 15 */
+      const marco = feitas * CICLO;
       if (s > 0 && marco > ultimoMarco) {
         ultimoMarco = marco;
         anunciar(marco >= d.segundos ? `${d.segundos} de ${d.segundos} segundos. Teste concluído.` : `${marco} de ${d.segundos} segundos`);
@@ -155,14 +188,15 @@ PA.telaView = (function () {
     const comecar = () => {
       if (inicio != null || b.disabled) return;
       inicio = performance.now(); ultimoMarco = 0;
-      /* As piscadas começam juntas com o 1º segundo de cada esfera */
-      quadro = setInterval(passo, 50);
+      b.classList.add("segurando");
+      quadro = setInterval(passo, 40);
     };
     const terminar = () => {
       if (inicio == null) return;
       clearInterval(quadro);
       const s = (performance.now() - inicio) / 1000;
       inicio = null;
+      b.classList.remove("segurando");
       pintar(0);
       d.aoSoltar(s);
     };
@@ -170,12 +204,21 @@ PA.telaView = (function () {
     b.addEventListener("pointerup", terminar);
     b.addEventListener("pointercancel", terminar);
     b.addEventListener("lostpointercapture", terminar);
-    b.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); comecar(); } });
+    b.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); porMao(centro.x, centro.y); comecar(); } });
     b.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); terminar(); } });
+    b.addEventListener("focus", () => { if (document.documentElement.dataset.entrada === "teclado") porMao(centro.x, centro.y); });
     b.addEventListener("click", e => e.preventDefault());
     b.addEventListener("blur", terminar);
 
-    camada.append(b, esferas, rot, barra);
+    /* Teste concluído (close-up): as bolinhas saem com fade, uma vez só */
+    if (d.desativado) {
+      if (!digitoTerminado && !reduzirMovimento.matches) {
+        coluna.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
+      } else coluna.style.display = "none";
+      digitoTerminado = true;
+    } else digitoTerminado = false;
+    camada.append(b, coluna, rot, barra);
+    return mao;   /* quem desenha põe a mão por cima de tudo (ela faz o papel do cursor) */
   }
 
   /* ---------- Corredor (seleção de caso) · camadas 1 e 2 ----------
@@ -264,13 +307,17 @@ PA.telaView = (function () {
     c.irPara(i);
   });
   let ultimaDescricao = null;
+  let tinhaFala = false;
+  let gabaritoY = null;          /* onde a ficha-gabarito estava no último desenho (para animar a subida/descida) */
+  let digitoTerminado = false;   /* para o fade das bolinhas acontecer só uma vez */
 
   /* Esc fecha a consulta aberta (o foco volta ao botão que a abriu) */
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && ultimaDescricao && ultimaDescricao.consulta && !document.getElementById("proto-menu").contains(e.target)) J.fecharConsulta();
   });
 
-  /* Painel do caso (à direita da seleção): título em pílula, características com ícone e "Iniciar atendimento" */
+  /* Painel do caso (à direita da seleção): título em pílula, cartão-prontuário e "Iniciar atendimento".
+     Cartão = versão B · Prontuário (escolhida em 01/12): nome completo e linhas "rótulo: valor". */
   function desenharCaso(camada, c) {
     if (!c) return;
     const el = document.createElement("section");
@@ -279,7 +326,11 @@ PA.telaView = (function () {
     el.innerHTML = `<h1 class="caso-titulo" id="caso-titulo">${c.titulo}</h1>`;
     const cartao = document.createElement("div");
     cartao.className = "caso-cartao";
-    cartao.innerHTML = `<h2 class="caso-nome">${c.nome}</h2>`;
+    const nome = document.createElement("h2");
+    nome.className = "caso-nome";
+    nome.textContent = c.nomeCompleto || c.nome;
+    if (c.nomeCompleto) nome.insertAdjacentHTML("beforeend", `<span class="caso-apelido">${c.nome}</span>`);
+    cartao.append(nome);
     if (c.itens.length) {
       const ul = document.createElement("ul");
       ul.className = "caso-lista";
@@ -288,9 +339,9 @@ PA.telaView = (function () {
         const li = document.createElement("li");
         const ic = AV.criar(it.icone, null, { decorativo: true });
         ic.className = "asset caso-icone";
-        const tx = document.createElement("span");
-        tx.textContent = it.texto;
-        li.append(ic, tx);
+        li.append(ic);
+        li.insertAdjacentHTML("beforeend", `<span class="caso-rotulo">${it.rotulo || ""}</span><span class="caso-valor"></span>`);
+        li.querySelector(".caso-valor").textContent = it.texto;
         ul.append(li);
       });
       cartao.append(ul);
@@ -321,7 +372,7 @@ PA.telaView = (function () {
       c.textContent = hud.contador;
       camada.append(c);
     }
-    if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), { x: 1069, y: 57, w: 300, h: 50 }));
+    if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), { x: 1100, y: 40, w: 300, h: 48 }));
     if (hud.info) {
       const b = document.createElement("button");
       b.type = "button";
@@ -369,32 +420,139 @@ PA.telaView = (function () {
     }
   }
 
+  /* Ficha de avaliação · Escala de Braden (layout do Figma, 01/12):
+     aba vertical com o nome da escala à esquerda + folha com 6 acordeões + "Enviar avaliação".
+     Acordeão fechado: "1. Percepção Sensorial / Selecione a opção" (ou a opção escolhida) + chevron para baixo.
+     Aberto: chevron para a esquerda e as opções em linhas, cada uma com uma caixinha (radio).
+     Fechar a ficha: clicar no nome da escala, arrastar a ficha para a direita ou Esc. */
+  const CHEVRON = '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LIMIAR_FECHAR = 100;
+
   function ficha(f) {
     const el = document.createElement("section");
-    el.className = "hud-ficha";
+    el.className = "braden";
     el.setAttribute("aria-label", f.titulo);
-    const h = document.createElement("h2");
-    h.textContent = f.titulo;
-    const itens = document.createElement("div");
-    itens.className = "itens";
+
+    const aba = document.createElement("button");
+    aba.type = "button";
+    aba.className = "braden-aba";
+    aba.dataset.id = "ficha-fechar";
+    aba.textContent = f.aba;
+    aba.setAttribute("aria-label", f.aba + " — fechar a ficha");
+    aba.setAttribute("aria-expanded", "true");
+    aba.addEventListener("click", e => { if (e.detail === 0) f.fechar(); });   /* teclado (Enter/Espaço) */
+
+    const folha = document.createElement("div");
+    folha.className = "braden-folha";
+    const lista = document.createElement("div");
+    lista.className = "braden-lista";
     f.itens.forEach((it, i) => {
-      const lab = document.createElement("label");
-      lab.textContent = it.rotulo;
-      const sel = document.createElement("select");
-      sel.dataset.id = it.id;
-      sel.innerHTML = `<option value="">${f.selecione}</option>` +
-        it.opcoes.map((o, j) => `<option value="${j + 1}"${String(it.valor) === String(j + 1) ? " selected" : ""}>${o}</option>`).join("");
-      sel.addEventListener("change", () => f.aoMudar(i, sel.value));
-      lab.append(sel);
-      itens.append(lab);
+      const item = document.createElement("div");
+      item.className = "braden-item" + (it.aberto ? " aberto" : "") + (it.valor ? " preenchido" : "");
+      const cab = document.createElement("button");
+      cab.type = "button";
+      cab.className = "braden-cab";
+      cab.dataset.id = it.id;
+      cab.setAttribute("aria-expanded", String(it.aberto));
+      cab.setAttribute("aria-controls", it.id + "-opcoes");
+      const escolhida = it.valor ? it.opcoes[Number(it.valor) - 1] : f.selecione;
+      cab.innerHTML = `<span class="t">${it.rotulo}</span><span class="s"></span>${CHEVRON}`;
+      cab.querySelector(".s").textContent = escolhida;
+      cab.addEventListener("click", () => f.alternar(i));
+      item.append(cab);
+      if (it.aberto) {
+        const ops = document.createElement("div");
+        ops.className = "braden-opcoes";
+        ops.id = it.id + "-opcoes";
+        ops.setAttribute("role", "radiogroup");
+        ops.setAttribute("aria-label", it.rotulo);
+        it.opcoes.forEach((o, j) => {
+          const lab = document.createElement("label");
+          lab.className = "braden-opcao";
+          const rad = document.createElement("input");
+          rad.type = "radio";
+          rad.name = it.id;
+          rad.value = String(j + 1);
+          rad.dataset.id = `${it.id}-${j + 1}`;
+          rad.checked = String(it.valor) === String(j + 1);
+          rad.addEventListener("change", () => f.aoMudar(i, rad.value));
+          const tx = document.createElement("span");
+          tx.textContent = o;
+          const caixa = document.createElement("span");
+          caixa.className = "caixa";
+          caixa.setAttribute("aria-hidden", "true");
+          lab.append(tx, rad, caixa);
+          ops.append(lab);
+        });
+        item.append(ops);
+      }
+      lista.append(item);
     });
-    const rod = document.createElement("div");
-    rod.className = "rodape";
     const st = document.createElement("span");
+    st.className = "so-leitor";
     st.setAttribute("role", "status");
     st.textContent = f.status;
-    rod.append(st, botao(Object.assign({ classe: "branco estatico" }, f.minimizar)), botao(Object.assign({ classe: "destaque estatico" }, f.enviar)));
-    el.append(h, itens, rod);
+    const enviar = botao(Object.assign({ classe: "estatico braden-enviar" }, f.enviar));
+    folha.append(lista, st, enviar);
+    el.append(aba, folha);
+
+    /* Arrastar para a direita fecha. Começa na aba ou no fundo da folha (não nos controles).
+       Um clique curto na aba (sem arrastar) também fecha. */
+    el.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      const naAba = e.target === aba;
+      if (!naAba && e.target.closest("button, input, label")) return;
+      const x0 = e.clientX;
+      let dx = 0;
+      try { el.setPointerCapture(e.pointerId); } catch {}
+      el.classList.add("arrastando");
+      const mover = ev => {
+        dx = Math.max(0, (ev.clientX - x0) / PA.palco.escala());
+        el.style.transform = `translateX(${dx}px)`;
+      };
+      const soltar = () => {
+        el.removeEventListener("pointermove", mover);
+        el.removeEventListener("pointerup", soltar);
+        el.removeEventListener("pointercancel", soltar);
+        el.classList.remove("arrastando");
+        if (dx > LIMIAR_FECHAR || (naAba && dx < 6)) { f.fechar(); return; }
+        el.style.transform = "";
+      };
+      el.addEventListener("pointermove", mover);
+      el.addEventListener("pointerup", soltar);
+      el.addEventListener("pointercancel", soltar);
+    });
+    el.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); f.fechar(); } });
+    return el;
+  }
+
+  /* Ficha-gabarito (layout do Figma, 01/12): mesma aba vertical da ficha (só rótulo),
+     coluna "Gabarito" e coluna "Avaliação clínica" lado a lado, com acertos/erros e os pontos de cada uma.
+     Linha diferente do gabarito: borda vermelha + "✗" (não depende só da cor). */
+  function fichaGabarito(p, emFoco) {
+    const el = document.createElement("section");
+    el.className = "gabarito-ficha" + (emFoco != null ? " com-foco" : "");
+    el.dataset.id = "gabarito-ficha";
+    el.tabIndex = -1;
+    el.setAttribute("aria-label", p.titulo);
+    pos(el, p);
+    const coluna = (titulo, campo, extra, pontos, doJogador) => `
+      <div class="gab-coluna">
+        <div class="gab-cab"><h3>${titulo}</h3>${extra}</div>
+        <ul>${p.linhas.map((l, i) => {
+          const erro = doJogador && l.errou;
+          return `<li class="${[erro && "erro", i === emFoco && "em-foco"].filter(Boolean).join(" ")}"><span class="t">${l.item}</span><b>${l[campo]}</b>${erro ? `<span class="marca" aria-label="${p.rotuloErro}">${p.marcaErro}</span>` : ""}</li>`;
+        }).join("")}</ul>
+        <p class="gab-pontos">${pontos}</p>
+      </div>`;
+    el.innerHTML = `<p class="braden-aba estatica" aria-hidden="true">${p.aba}</p>
+      <div class="gab-folha">
+        <h2 class="so-leitor">${p.titulo}</h2>
+        ${coluna(p.colunas[0], "certo", "", p.pontos[0], false)}
+        ${coluna(p.colunas[1], "seu", `<span class="gab-pilulas" role="status"><span>${p.acertos}</span><span>${p.erros}</span></span>`, p.pontos[1], true)}
+      </div>`;
+    if (p.yAnterior != null && p.yAnterior !== p.y && !reduzirMovimento.matches)
+      el.animate([{ transform: `translateY(${p.yAnterior - p.y}px)` }, { transform: "none" }], { duration: 350, easing: "cubic-bezier(.2,.8,.3,1)" });
     return el;
   }
 
@@ -469,11 +627,12 @@ PA.telaView = (function () {
     pos(el, p);
 
     if (p.tipo === "gabarito") {
-      el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px"><h2>${p.titulo}</h2><span role="status"><b>${p.resumo}</b></span></div>
-        <table class="gabarito"><thead><tr><th scope="col">${p.colunas[0]}</th><th scope="col">${p.colunas[1]}</th></tr></thead><tbody>
-        ${p.linhas.map(l => `<tr><td class="${l.errou ? "erro" : "certo"}"><span class="marca" aria-label="${l.errou ? "errado" : "certo"}">${l.marca}</span>${l.item}<br><b>${l.seu}</b></td><td>${l.item}<br><b>${l.certo}</b></td></tr>`).join("")}
-        </tbody></table>`;
-      camada.append(el);
+      el.remove();
+      camada.append(fichaGabarito(p, p.emFoco));
+      /* Continuar na base da tela, centralizado */
+      /* Sombra entre o cenário e a ficha. Com fala, quem escurece é a sombra da fala (mesma cor), então não dobra. */
+      if (p.veu) { const v = document.createElement("div"); v.className = "painel-veu"; camada.insertBefore(v, camada.lastChild); }
+      if (p.continuar) camada.append(botao(Object.assign({}, p.continuar), { x: 570, y: 722, w: 300, h: 60 }));
       return;
     }
 
@@ -533,23 +692,37 @@ PA.telaView = (function () {
   /* ---------- Desenho completo ---------- */
   function desenhar() {
     const d = J.descricao();
+    const anterior = ultimaDescricao;
     ultimaDescricao = d;
+    /* Saída da fala (ex.: fim das boas-vindas): guarda o balão antigo para ele descer depois do redesenho */
+    /* REGRA: a última fala de uma sequência sempre sai descendo (ver docs/logica-e-fluxo.md) */
+    const saindo = !d.dialogo && (d.saidaFala || tinhaFala) ? [...CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .spotlight-frame, .pilula-tom")] : [];
     const ativo = document.activeElement;
     const focoAntes = ativo && PA.palco.elemento.contains(ativo) ? ativo.dataset.id : null;
 
     Object.values(CAM).forEach(c => { c.replaceChildren(); c.inert = false; });
 
+    if (d.painel && d.painel.tipo === "gabarito") {
+      /* Sem fala: ficha centralizada na tela. Com fala: ela sobe para caber acima do balão. */
+      d.painel.yAnterior = gabaritoY;
+      d.painel.veu = !d.dialogo;
+      d.painel.y = d.dialogo ? 24 : Math.round((810 - d.painel.h) / 2) - 40;
+      gabaritoY = d.painel.y;
+    } else gabaritoY = null;
+    if (d.painel && d.painel.tipo === "gabarito") d.painel.emFoco = d.dialogo && d.dialogo.item != null ? d.dialogo.item : null;
     desenharAssets(CAM.cenario, d.cenario);
     desenharCorredor(d.corredor);
     desenharAssets(CAM.objetos, d.objetos);
     desenharHotspots(CAM.objetos, d.hotspots);
-    desenharDigito(CAM.objetos, d.digito);
+    const mao = desenharDigito(CAM.objetos, d.digito);
+    PA.palco.elemento.classList.toggle("cursor-mao", !!mao);
     desenharHud(CAM.hud, d.hud);
 
     /* Camada 4: escolhas e painel ficam num grupo; a caixa de diálogo vem por cima */
     const grupo = document.createElement("div");
     grupo.className = "camada";
     grupo.style.position = "absolute";
+    if (d.transicao) grupo.insertAdjacentHTML("beforeend", `<h1 class="cartao-transicao" role="status">${d.transicao}</h1>`);
     desenharEscolhas(grupo, d.escolhas);
     desenharCaso(grupo, d.caso);
     PA.priorizacaoView.desenhar(grupo, d.priorizacao);
@@ -572,6 +745,17 @@ PA.telaView = (function () {
     }
     const fixo = controlesFixos(d.hud);
     if (fixo) CAM.dialogo.append(fixo);
+    /* Tom em pílula (dígito-pressão): "Atenção" / "Alerta crítico" saem da etiqueta do nome
+       e viram uma pílula centralizada logo abaixo do título da tela */
+    /* Vale para todas as telas: com título visível, a pílula fica abaixo dele; com painel (ex.: gabarito), sobre o balão */
+    if (d.dialogo && d.dialogo.tom && PA.roteiro.ui.tonsPilula[d.dialogo.tom]) {
+      d.dialogo.semTomNaEtiqueta = true;
+      const pil = document.createElement("p");
+      pil.className = "pilula-tom" + (d.hud && d.hud.titulo && !d.painel ? "" : " no-balao");
+      pil.dataset.tom = d.dialogo.tom;
+      pil.textContent = PA.roteiro.ui.tonsPilula[d.dialogo.tom];
+      CAM.dialogo.append(pil);
+    }
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);
 
     /* A pausa (e a consulta) fica por cima de tudo na camada 4, inclusive do balão de fala */
@@ -614,6 +798,16 @@ PA.telaView = (function () {
     }
     if (alvo) alvo.focus({ preventScroll: true });
 
+    if (mao) CAM.dialogo.append(mao);
+    saindo.forEach(el => {
+      el.inert = true;
+      el.classList.add("saindo");
+      CAM.dialogo.append(el);
+      setTimeout(() => el.remove(), 300);
+    });
+    /* Entrada da fala: só quando NÃO havia balão antes, a sombra aparece e o balão sobe */
+    if (d.dialogo && !tinhaFala) CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .spotlight-frame, .pilula-tom").forEach(el => el.classList.add("entrando"));
+    tinhaFala = !!d.dialogo;
     PA.telaView.depoisDeDesenhar.forEach(f => f(d));
   }
 

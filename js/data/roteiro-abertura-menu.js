@@ -86,7 +86,9 @@ PA.roteiro.leito = {
 /* Investigação clínica opcional (pistas no cenário) */
 PA.roteiro.investigacao = {
   encerrar: "Encerrar investigação",
-  contador: (n, total) => `Investigação clínica · ${n}/${total} pistas`,
+  concluida: "Avaliação concluída",
+  continuar: "Continuar",
+  contador: () => "Investigação clínica",   /* sem a contagem de pistas: o jogador não pode saber quantas existem */
   pistas: {
     bandeja: { rotulo: "Bandeja", texto: "Ingestão menor que 50% das refeições oferecidas" },
     fralda: { rotulo: "Fralda", texto: "Presença de umidade por incontinência urinária" },
@@ -153,5 +155,7 @@ PA.roteiro.ui = {
   continuar: "Continuar",
   info: "Informações",
   pagina: (i, n) => `${i}/${n}`,
-  tons: { ok: "✓ Acerto", erro: "⚠ Atenção", crit: "⛔ Alerta crítico" }
+  tons: { ok: "✓ Acerto", erro: "⚠ Atenção", crit: "⛔ Alerta crítico" },
+  /* Mesmos tons, na pílula abaixo do título (sem ícone) */
+  tonsPilula: { ok: "Acerto", erro: "Atenção", crit: "Alerta crítico" }
 };

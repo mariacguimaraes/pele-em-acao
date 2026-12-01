@@ -147,8 +147,8 @@ PA.assets = {
   "obj_mao_luva": {
     arquivo: "assets/img/objetos/obj_mao_luva.png",
     alt: "Mão com luva e dedo indicador estendido.",
-    tela: "Bloco 1 · Dígito-pressão",
-    placeholder: { forma: "pessoa", rotulo: "obj_mao_luva · Mão com luva (segurar)" }
+    tela: "Bloco 1 · Dígito-pressão (segue o cursor; a ponta do dedo fica no topo, ao centro)",
+    placeholder: { forma: "pessoa", rotulo: "obj_mao_luva · Dedo indicador apontando" }
   },
 
   /* ---------- Ícones do painel do caso (seleção de caso) ---------- */

@@ -16,6 +16,18 @@ PA.dialogoView = (function () {
   let chaveAtual = null;   /* qual fala está na caixa */
   let paginas = [];
   let pagina = 0;
+  let dispensar = false;   /* fala atual some com qualquer clique ou tecla (sem botão de avançar) */
+
+  /* Fala "dispensar": o primeiro clique em qualquer lugar do palco (ou Enter, Espaço, Esc) fecha o balão */
+  const fecharDispensavel = e => {
+    if (!dispensar || (e.target.closest && e.target.closest(".proto-menu, .proto-barra"))) return;
+    if (e.type === "keydown" && ![" ", "Enter", "Escape"].includes(e.key)) return;
+    e.preventDefault();
+    dispensar = false;
+    PA.jogo.avancarFala();
+  };
+  document.addEventListener("pointerdown", fecharDispensavel, true);
+  document.addEventListener("keydown", fecharDispensavel, true);
 
   /* Conta se um pedaço de HTML terminou com um <b> aberto */
   const negritoAberto = html => (html.match(/<b>/g) || []).length > (html.match(/<\/b>/g) || []).length;
@@ -44,7 +56,7 @@ PA.dialogoView = (function () {
   const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function desenhar(camada, fala) {
-    if (!fala) { chaveAtual = null; return null; }
+    if (!fala) { chaveAtual = null; dispensar = false; return null; }
     const falante = R().falantes[fala.quem] || R().falantes.narrador;
     const frag = document.createDocumentFragment();
 
@@ -56,11 +68,12 @@ PA.dialogoView = (function () {
     caixa.dataset.tipo = tipo;
     caixa.setAttribute("aria-label", ehFala && falante.nome ? "Fala de " + falante.nome : (falante.nome || "Mensagem"));
     if (fala.tom) caixa.dataset.tom = fala.tom;
+    dispensar = !!fala.dispensar;
 
     const etiqueta = document.createElement("p");
     etiqueta.className = "etiqueta";
     etiqueta.textContent = falante.nome;
-    if (fala.tom) {
+    if (false) {   /* a etiqueta mostra SÓ o nome de quem fala; o tom vai na pílula (tela-view) */
       const tom = document.createElement("span");
       tom.className = "tom";
       tom.textContent = "· " + (R().ui.tons[fala.tom] || "");
@@ -90,7 +103,12 @@ PA.dialogoView = (function () {
       tomStatus.textContent = R().ui.tons[fala.tom] || "";
       caixa.append(tomStatus);
     }
-    caixa.append(texto, num, btn);
+    if (dispensar) {
+      caixa.classList.add("sem-avancar");
+      caixa.tabIndex = -1;            /* recebe o foco: Enter, Espaço ou Esc fecham */
+      caixa.dataset.id = "dialogo-continuar";
+      caixa.append(texto);
+    } else caixa.append(texto, num, btn);
 
     if (ehFala && falante.avatar) {
       const retrato = PA.assetsView.criar(falante.avatar, null, { decorativo: true });
@@ -111,6 +129,7 @@ PA.dialogoView = (function () {
       num.textContent = paginas.length > 1 ? R().ui.pagina(pagina + 1, paginas.length) : "";
     };
     mostrar();
+    if (dispensar) return caixa;
 
     btn.addEventListener("click", () => {
       if (pagina < paginas.length - 1) { pagina++; mostrar(); btn.focus(); }

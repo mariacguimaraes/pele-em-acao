@@ -53,3 +53,38 @@ Ver `docs/logica-e-fluxo.md` → Perguntas em aberto e Pendências.
 | Cores do Voltar como tokens provisórios, mesmo abaixo do contraste mínimo | Seguir o pedido sem perder o registro do problema | Fica pendente comparar com o DS |
 
 Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
+
+## 01/12/2026 — Ajustes de interface (branch `ajustes-01-12`)
+- **Foco:** o anel azul aparece só para quem navega pelo teclado (`html[data-entrada]`); com mouse, nenhuma tela abre com borda azul. Motivo: pedido da Maria; o foco visível para teclado (WCAG 2.4.7) continua.
+- **Pular abertura / Encerrar investigação:** mesmo botão terciário, sem sublinhado. "Encerrar" some quando as 3 pistas foram vistas e o jogo segue para a priorização depois da última fala.
+- **Cartão do paciente:** 3 alternativas no mesmo lugar (A Pulseira, B Prontuário, C Etiquetas), escolha pendente. Rótulos da B ("Idade", "Condição", "Alimentação", "Estado geral") são proposta.
+- **Escala de Braden:** layout do Figma (aba vertical + 6 acordeões com caixinhas). Fecha pelo nome da escala, arrastando para a direita ou com Esc (alternativa de teclado ao arrasto).
+- **Gabarito:** ficha completa por 3 s → fala da Camila → ficha de novo com "Continuar". Linha errada com borda vermelha e "✗" (não só cor).
+- **Cena 2 (Informações):** instrução sem citar a região sacral (texto proposto, validar com a Camila).
+- **Dígito-pressão:** alvo sobre a mancha; mão (dedo indicador) segue o cursor; spotlight na mancha durante a instrução; anel que fecha a cada 3 s; 5 bolinhas em coluna à esquerda; 2 alternativas (piscar 3× / encher), escolha pendente. "Atenção"/"Alerta crítico" viram pílula abaixo do título. "Concluir avaliação" centralizado no rodapé.
+
+## 01/12/2026 (2ª rodada) — Escolhas e refinamentos
+- **Cartão do paciente:** escolhida a **B · Prontuário**; A e C saíram do código. Nome completo proposto: "João Batista Ferreira" (confirmar com a Camila).
+- **Seleção → leito:** transição "bola" (círculo cresce, cenário troca, círculo diminui); sem animação com movimento reduzido.
+- **Fim da investigação:** nova cena "Avaliação concluída" com Continuar embaixo.
+- **Gabarito:** a espera de 3 s virou botão Continuar; cada fala de erro destaca a linha do item comentado (borda azul, demais esmaecidas).
+- **Tom (Atenção/Alerta crítico):** fora do nome da Camila em todas as telas; pílula abaixo do título ou sobre o balão quando há painel.
+- **Inspeção:** a ferramenta aparece ao ver o sacro, mas só funciona após inspecionar todos os pontos.
+- **Dígito-pressão:** instrução e "soltou cedo" sem botão de avançar; o balão some no primeiro clique em qualquer lugar (ou Enter/Espaço/Esc). Bolinhas alinhadas ao topo da área clicável.
+
+## 01/12/2026 (3ª rodada) — Transições e etiqueta só com o nome
+- **Transição bola** padronizada: cresce, a cena troca, o círculo some em fade; a cena nova mostra 1 s só o cenário e então a sombra entra e o balão sobe (só quando não havia balão antes). Usada em: boas-vindas → seleção, seleção → leito, avaliação concluída → priorização, priorização → Bloco 1, fim do Bloco 1 → priorização.
+- **Boas-vindas:** depois da última fala (ou "Pular abertura"), o balão desce, o fundo fica 1 s à mostra e entra a transição.
+- **Investigação clínica:** título sem a contagem de pistas (não revelar quantas existem).
+- **Etiqueta do balão:** só o nome de quem fala. Acerto, Atenção e Alerta crítico vão sempre na pílula.
+- **Braden:** espaço da barra de rolagem reservado (`scrollbar-gutter`), a largura não muda ao abrir um item.
+- **Dígito-pressão:** bolinhas em linha acima da mancha, centralizadas com o título; anel 50% maior.
+
+## 01/12/2026 (4ª rodada) — Movimento do balão e do gabarito
+- **Saída do balão:** quando a última fala sai e a cena de trás continua a mesma, o balão desce (e a sombra some).
+- **Gabarito:** sem fala, a ficha fica centralizada na tela e o Continuar na base; com fala, a ficha sobe para caber acima do balão, e desce de volta quando a última fala sai.
+- **Dígito-pressão:** no close-up do resultado, as bolinhas de tempo saem com fade.
+
+## 01/12/2026 (5ª rodada)
+- **Regra do balão** registrada em docs/logica-e-fluxo.md: primeiro sobe, último desce, só movimento (0,25 s), em todas as cenas (ex.: última fala do leito).
+- **Gabarito:** sombra entre o cenário e a ficha (com botão); durante a fala, a sombra da fala faz esse papel.

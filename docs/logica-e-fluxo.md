@@ -183,3 +183,11 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 - Migrar os Blocos 2–4 e o relatório para a nova arquitetura (hoje estão em `legado/`).
 - Artes finais: exportar com os IDs de `assets/manifest.js`.
 - Áudio e cronômetros do roteiro 2.0.
+
+## Regra · Entrada e saída do balão de fala (01/12/2026)
+- O **primeiro** balão de uma sequência de falas **sobe** da base do palco (só quando não havia balão antes).
+- O **último** balão de uma sequência **desce** e sai pela base, em qualquer cena (mesmo que a cena seguinte seja outra).
+- Só movimento, sem fade, 0,25 s. Balão e retrato andam juntos; a sombra da fala apenas aparece e some.
+- Depois de uma transição bola, a cena mostra 1 s só o cenário antes do balão subir.
+- Com `prefers-reduced-motion`: sem animação.
+- Implementação: `js/view/tela-view.js` (classes `entrando` / `saindo`) e `css/components.css`.

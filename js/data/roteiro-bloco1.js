@@ -56,11 +56,14 @@ PA.roteiro.bloco1 = {
   ],
   gabarito: {
     titulo: "Avaliação clínica × Gabarito",
-    resumo: (acertos, erros, pts) => `${acertos} acertos · ${erros} erros · −${pts} pts`,
-    suaColuna: soma => `Sua avaliação · ${soma} pontos`,
-    gabaritoColuna: soma => `Gabarito · ${soma} pontos`,
-    marcaCerto: "✓",
-    marcaErro: "✗"
+    colunaGabarito: "Gabarito",
+    colunaJogador: "Avaliação clínica",
+    acertos: n => `${n} ${n === 1 ? "acerto" : "acertos"}`,
+    erros: n => `${n} ${n === 1 ? "erro" : "erros"}`,
+    pontos: soma => `Pontos: ${soma}`,
+    marcaErro: "✗",
+    rotuloErro: "diferente do gabarito",
+    continuar: "Continuar"
   },
   feedbackErro: [
     C("Observe com atenção: O Sr. João murmura e abre os olhos ao seu chamado. Ele responde ao estímulo verbal, embora não consiga expressar o desconforto de forma plena. O correto seria a estratificação <b>3 - Levemente Limitado</b>.", "erro"),
@@ -79,7 +82,8 @@ PA.roteiro.bloco1 = {
   /* Cena 2 · inspeção das proeminências ósseas */
   inspecao: {
     titulo: "Teste de dígito-pressão",
-    info: "Inspecione as proeminências ósseas. O sacro (ponto C) exige o teste de dígito-pressão.",
+    /* Proposta (01/12): orienta sem entregar onde está a alteração. Validar com a Camila. */
+    info: "Inspecione as proeminências ósseas do Sr. João. Se encontrar alguma alteração na pele, use a ferramenta adequada para avaliá-la.",
     /* Pontos de inspeção. Ombros e calcanhares são PARES: os dois lados formam um único alvo
        (um ponto de avaliação no Model). O sacro é um alvo sozinho. */
     pontos: {
@@ -94,7 +98,7 @@ PA.roteiro.bloco1 = {
   digito: {
     titulo: "Teste de dígito-pressão",
     instrucao: segundos => N(`Clique e segure por ${segundos} segundos para avaliar a circulação no local.`),
-    rotuloBotao: segundos => `Pressionar o sacro: segure o clique, ou a barra de espaço, por ${segundos} segundos`,
+    rotuloBotao: segundos => `Pressionar a mancha: segure o clique, ou a barra de espaço, por ${segundos} segundos`,
     soltouCedo: segundos => C(`<b>Atenção!</b> Para avaliar o dano tecidual, você precisa manter a pressão por <b>${segundos} segundos</b>. Se soltar antes, não saberemos se o sangue está circulando de forma adequada nesta região. Vamos tentar de novo, com calma.`, "erro"),
     branqueia: [
       C("Excelente decisão clínica! A priorização do exame físico dermatológico permitiu a identificação precoce do <b>risco tecidual</b>. Note que, ao pressionar, a <b>mancha branqueou.</b>", "ok"),
