@@ -17,6 +17,7 @@ PA.casos = [
     id: "joao",
     disponivel: true,
     nome: "Sr. João",
+    nomeCompleto: "João Batista Ferreira",   /* proposta (01/12): confirmar com a Camila */
     porta: "aberta",
     paciente: "per_joao_leito",
     caracteristicas: [

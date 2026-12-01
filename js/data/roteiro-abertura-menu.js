@@ -86,6 +86,8 @@ PA.roteiro.leito = {
 /* Investigação clínica opcional (pistas no cenário) */
 PA.roteiro.investigacao = {
   encerrar: "Encerrar investigação",
+  concluida: "Avaliação concluída",
+  continuar: "Continuar",
   contador: (n, total) => `Investigação clínica · ${n}/${total} pistas`,
   pistas: {
     bandeja: { rotulo: "Bandeja", texto: "Ingestão menor que 50% das refeições oferecidas" },

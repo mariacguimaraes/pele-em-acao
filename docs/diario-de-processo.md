@@ -62,3 +62,12 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 - **Gabarito:** ficha completa por 3 s → fala da Camila → ficha de novo com "Continuar". Linha errada com borda vermelha e "✗" (não só cor).
 - **Cena 2 (Informações):** instrução sem citar a região sacral (texto proposto, validar com a Camila).
 - **Dígito-pressão:** alvo sobre a mancha; mão (dedo indicador) segue o cursor; spotlight na mancha durante a instrução; anel que fecha a cada 3 s; 5 bolinhas em coluna à esquerda; 2 alternativas (piscar 3× / encher), escolha pendente. "Atenção"/"Alerta crítico" viram pílula abaixo do título. "Concluir avaliação" centralizado no rodapé.
+
+## 01/12/2026 (2ª rodada) — Escolhas e refinamentos
+- **Cartão do paciente:** escolhida a **B · Prontuário**; A e C saíram do código. Nome completo proposto: "João Batista Ferreira" (confirmar com a Camila).
+- **Seleção → leito:** transição "bola" (círculo cresce, cenário troca, círculo diminui); sem animação com movimento reduzido.
+- **Fim da investigação:** nova cena "Avaliação concluída" com Continuar embaixo.
+- **Gabarito:** a espera de 3 s virou botão Continuar; cada fala de erro destaca a linha do item comentado (borda azul, demais esmaecidas).
+- **Tom (Atenção/Alerta crítico):** fora do nome da Camila em todas as telas; pílula abaixo do título ou sobre o balão quando há painel.
+- **Inspeção:** a ferramenta aparece ao ver o sacro, mas só funciona após inspecionar todos os pontos.
+- **Dígito-pressão:** instrução e "soltou cedo" sem botão de avançar; o balão some no primeiro clique em qualquer lugar (ou Enter/Espaço/Esc). Bolinhas alinhadas ao topo da área clicável.

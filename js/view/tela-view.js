@@ -114,6 +114,7 @@ PA.telaView = (function () {
     const rot = document.createElement("div");
     rot.className = "digito-rotulo";
     rot.setAttribute("aria-hidden", "true");
+    rot.hidden = true;
     pos(rot, { x: d.esferas.x - 40, y: d.esferas.y + d.esferas.h + 12, w: d.esferas.w + 80 });
 
     /* Botão = a área da mancha. O anel de progresso fica dentro dele, centralizado. */
@@ -125,7 +126,7 @@ PA.telaView = (function () {
     b.setAttribute("aria-label", d.rotulo);
     pos(b, A);
     const R = 54, VOLTA = 2 * Math.PI * R;
-    b.insertAdjacentHTML("beforeend", `<svg class="digito-anel" viewBox="0 0 128 128" aria-hidden="true" focusable="false" hidden>
+    b.insertAdjacentHTML("beforeend", `<svg class="digito-anel" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
       <circle cx="64" cy="64" r="${R}" class="fundo"/><circle cx="64" cy="64" r="${R}" class="progresso" stroke-dasharray="${VOLTA}" stroke-dashoffset="${VOLTA}"/></svg>`);
     const anel = b.querySelector(".digito-anel"), arco = anel.querySelector(".progresso");
 
@@ -157,7 +158,6 @@ PA.telaView = (function () {
       const reduzido = reduzirMovimento.matches;
       const feitas = Math.min(N, Math.floor(s / CICLO));          /* voltas completas */
       const fracao = s >= d.segundos ? 1 : (s % CICLO) / CICLO;    /* quanto da volta atual */
-      anel.hidden = s <= 0;
       /* Movimento reduzido: o anel anda em passos de 1 s em vez de deslizar */
       const f = reduzido ? Math.floor((s % CICLO)) / CICLO : fracao;
       arco.setAttribute("stroke-dashoffset", String(VOLTA * (1 - (s >= d.segundos ? 1 : f))));
@@ -306,55 +306,32 @@ PA.telaView = (function () {
     if (e.key === "Escape" && ultimaDescricao && ultimaDescricao.consulta && !document.getElementById("proto-menu").contains(e.target)) J.fecharConsulta();
   });
 
-  /* Painel do caso (à direita da seleção): título em pílula, cartão do paciente e "Iniciar atendimento".
-     O cartão tem 3 ALTERNATIVAS em avaliação (js/data/variantes.js), todas no mesmo lugar e tamanho:
-       a · Pulseira  → faixa com o nome (como a pulseira de identificação) + 4 blocos com ícone
-       b · Prontuário → linhas "rótulo: valor", como uma folha de prontuário
-       c · Etiquetas → retrato do paciente + nome, características em pílulas */
+  /* Painel do caso (à direita da seleção): título em pílula, cartão-prontuário e "Iniciar atendimento".
+     Cartão = versão B · Prontuário (escolhida em 01/12): nome completo e linhas "rótulo: valor". */
   function desenharCaso(camada, c) {
     if (!c) return;
     const el = document.createElement("section");
     el.className = "caso-painel";
     el.setAttribute("aria-labelledby", "caso-titulo");
     el.innerHTML = `<h1 class="caso-titulo" id="caso-titulo">${c.titulo}</h1>`;
-    const v = c.variante || "a";
     const cartao = document.createElement("div");
-    cartao.className = "caso-cartao var-" + v;
-    const icone = it => { const ic = AV.criar(it.icone, null, { decorativo: true }); ic.className = "asset caso-icone"; return ic; };
+    cartao.className = "caso-cartao";
     const nome = document.createElement("h2");
     nome.className = "caso-nome";
-    nome.textContent = c.nome;
-
-    if (v === "c") {
-      const topo = document.createElement("div");
-      topo.className = "caso-topo";
-      const ret = AV.criar(c.paciente, null, { decorativo: true });
-      ret.className = "asset caso-retrato";
-      topo.append(ret, nome);
-      cartao.append(topo);
-    } else if (v === "a") {
-      const faixa = document.createElement("div");
-      faixa.className = "caso-faixa";
-      faixa.append(nome);
-      cartao.append(faixa);
-    } else cartao.append(nome);
-
+    nome.textContent = c.nomeCompleto || c.nome;
+    if (c.nomeCompleto) nome.insertAdjacentHTML("beforeend", `<span class="caso-apelido">${c.nome}</span>`);
+    cartao.append(nome);
     if (c.itens.length) {
       const ul = document.createElement("ul");
       ul.className = "caso-lista";
       ul.setAttribute("aria-label", c.rotuloLista);
       c.itens.forEach(it => {
         const li = document.createElement("li");
-        if (v === "b") {
-          li.append(icone(it));
-          li.insertAdjacentHTML("beforeend", `<span class="caso-rotulo">${it.rotulo || ""}</span><span class="caso-valor"></span>`);
-          li.querySelector(".caso-valor").textContent = it.texto;
-        } else {
-          if (v === "a") li.append(icone(it));
-          const tx = document.createElement("span");
-          tx.textContent = it.texto;
-          li.append(tx);
-        }
+        const ic = AV.criar(it.icone, null, { decorativo: true });
+        ic.className = "asset caso-icone";
+        li.append(ic);
+        li.insertAdjacentHTML("beforeend", `<span class="caso-rotulo">${it.rotulo || ""}</span><span class="caso-valor"></span>`);
+        li.querySelector(".caso-valor").textContent = it.texto;
         ul.append(li);
       });
       cartao.append(ul);
@@ -542,9 +519,9 @@ PA.telaView = (function () {
   /* Ficha-gabarito (layout do Figma, 01/12): mesma aba vertical da ficha (só rótulo),
      coluna "Gabarito" e coluna "Avaliação clínica" lado a lado, com acertos/erros e os pontos de cada uma.
      Linha diferente do gabarito: borda vermelha + "✗" (não depende só da cor). */
-  function fichaGabarito(p) {
+  function fichaGabarito(p, emFoco) {
     const el = document.createElement("section");
-    el.className = "gabarito-ficha";
+    el.className = "gabarito-ficha" + (emFoco != null ? " com-foco" : "");
     el.dataset.id = "gabarito-ficha";
     el.tabIndex = -1;
     el.setAttribute("aria-label", p.titulo);
@@ -552,9 +529,9 @@ PA.telaView = (function () {
     const coluna = (titulo, campo, extra, pontos, doJogador) => `
       <div class="gab-coluna">
         <div class="gab-cab"><h3>${titulo}</h3>${extra}</div>
-        <ul>${p.linhas.map(l => {
+        <ul>${p.linhas.map((l, i) => {
           const erro = doJogador && l.errou;
-          return `<li class="${erro ? "erro" : ""}"><span class="t">${l.item}</span><b>${l[campo]}</b>${erro ? `<span class="marca" aria-label="${p.rotuloErro}">${p.marcaErro}</span>` : ""}</li>`;
+          return `<li class="${[erro && "erro", i === emFoco && "em-foco"].filter(Boolean).join(" ")}"><span class="t">${l.item}</span><b>${l[campo]}</b>${erro ? `<span class="marca" aria-label="${p.rotuloErro}">${p.marcaErro}</span>` : ""}</li>`;
         }).join("")}</ul>
         <p class="gab-pontos">${pontos}</p>
       </div>`;
@@ -641,7 +618,7 @@ PA.telaView = (function () {
     el.setAttribute("aria-label", p.titulo);
     pos(el, p);
 
-    if (p.tipo === "gabarito") { el.remove(); camada.append(fichaGabarito(p)); return; }
+    if (p.tipo === "gabarito") { el.remove(); camada.append(fichaGabarito(p, p.emFoco)); return; }
 
     const h = document.createElement("h2");
     h.textContent = p.titulo;
@@ -705,6 +682,7 @@ PA.telaView = (function () {
 
     Object.values(CAM).forEach(c => { c.replaceChildren(); c.inert = false; });
 
+    if (d.painel && d.painel.tipo === "gabarito") d.painel.emFoco = d.dialogo && d.dialogo.item != null ? d.dialogo.item : null;
     desenharAssets(CAM.cenario, d.cenario);
     desenharCorredor(d.corredor);
     desenharAssets(CAM.objetos, d.objetos);
@@ -717,6 +695,7 @@ PA.telaView = (function () {
     const grupo = document.createElement("div");
     grupo.className = "camada";
     grupo.style.position = "absolute";
+    if (d.transicao) grupo.insertAdjacentHTML("beforeend", `<h1 class="cartao-transicao" role="status">${d.transicao}</h1>`);
     desenharEscolhas(grupo, d.escolhas);
     desenharCaso(grupo, d.caso);
     PA.priorizacaoView.desenhar(grupo, d.priorizacao);
@@ -741,10 +720,11 @@ PA.telaView = (function () {
     if (fixo) CAM.dialogo.append(fixo);
     /* Tom em pílula (dígito-pressão): "Atenção" / "Alerta crítico" saem da etiqueta do nome
        e viram uma pílula centralizada logo abaixo do título da tela */
-    if (d.dialogo && d.hud && d.hud.tomEmPilula && (d.dialogo.tom === "erro" || d.dialogo.tom === "crit")) {
+    /* Vale para todas as telas: com título visível, a pílula fica abaixo dele; com painel (ex.: gabarito), sobre o balão */
+    if (d.dialogo && (d.dialogo.tom === "erro" || d.dialogo.tom === "crit")) {
       d.dialogo.semTomNaEtiqueta = true;
       const pil = document.createElement("p");
-      pil.className = "pilula-tom";
+      pil.className = "pilula-tom" + (d.hud && d.hud.titulo && !d.painel ? "" : " no-balao");
       pil.dataset.tom = d.dialogo.tom;
       pil.textContent = PA.roteiro.ui.tonsPilula[d.dialogo.tom];
       CAM.dialogo.append(pil);

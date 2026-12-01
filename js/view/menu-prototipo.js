@@ -34,7 +34,7 @@ PA.menuPrototipo = (function () {
 
   function prepararPara(id) {
     const e = M.estado;
-    if (["leito", "investigacao", "priorizacao"].includes(id) || id.startsWith("b1-")) e.caso = e.caso || "joao";
+    if (["leito", "investigacao", "investigacao-fim", "priorizacao"].includes(id) || id.startsWith("b1-")) e.caso = e.caso || "joao";
     if (id.startsWith("b1-") && !e.ordem.includes("b1")) M.registrarPrioridade("b1");
     if (["b1-gabarito", "b1-inspecao", "b1-digito"].includes(id) && !RB.fichaCompleta()) RB.preencherExemplo();
     if (id === "b1-gabarito") e.bloco1.bradenEnviada = false, e.bloco1.bradenErros = [];
@@ -102,9 +102,6 @@ PA.menuPrototipo = (function () {
       </ul>
       <label><input type="checkbox" id="proto-ph" checked> Mostrar placeholders</label>
       <h2>Alternativas em avaliação</h2>
-      <fieldset class="proto-variantes"><legend>Cartão do paciente (seleção de caso)</legend>
-        ${PA.variantes.OPCOES.caso.map(v => `<label><input type="radio" name="proto-caso" value="${v}"${PA.variantes.get("caso") === v ? " checked" : ""}> ${{ a: "A · Pulseira", b: "B · Prontuário", c: "C · Etiquetas" }[v]}</label>`).join("")}
-      </fieldset>
       <fieldset class="proto-variantes"><legend>Bolinhas do dígito-pressão</legend>
         ${PA.variantes.OPCOES.esferas.map(v => `<label><input type="radio" name="proto-esferas" value="${v}"${PA.variantes.get("esferas") === v ? " checked" : ""}> ${{ piscar: "1 · Piscam 3 vezes", encher: "2 · Se preenchem" }[v]}</label>`).join("")}
       </fieldset>
@@ -116,7 +113,7 @@ PA.menuPrototipo = (function () {
     preEstado = painel.querySelector("#proto-estado");
     painel.querySelectorAll("[data-cena]").forEach(b => b.addEventListener("click", () => { pular(b.dataset.cena); }));
     painel.querySelector("#proto-reiniciar").addEventListener("click", () => { M.reiniciar(); J.ir("inicio"); });
-    painel.querySelectorAll('input[name="proto-caso"], input[name="proto-esferas"]').forEach(r =>
+    painel.querySelectorAll('input[name="proto-esferas"]').forEach(r =>
       r.addEventListener("change", () => { PA.variantes.definir(r.name.replace("proto-", ""), r.value); J.atualizar(); }));
     painel.querySelector("#proto-ph").addEventListener("change", e => setPlaceholders(e.target.checked));
     painel.querySelector("#proto-b1").addEventListener("change", e => { M.definirBloco1Primeiro(e.target.checked); atualizarEstado(); });

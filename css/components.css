@@ -577,40 +577,17 @@ html.sem-placeholders .corredor-fundo { background: none; }
    Ajustes de 01/12/2026
    ========================================================= */
 
-/* ---------- Cartão do paciente (seleção de caso): 3 alternativas no mesmo lugar ---------- */
-/* A · Pulseira: faixa azul-clara com o nome + 4 blocos (ícone em cima, texto embaixo) */
-.caso-cartao.var-a { padding-top: 0; overflow: hidden; }
-.var-a .caso-faixa {
-  margin: 0 calc(var(--esp-6) * -1); padding: var(--esp-4) var(--esp-6);
-  background: var(--cor-etiqueta-fundo); color: var(--cor-etiqueta-texto);
-  border-bottom: 3px dashed var(--cor-etiqueta-texto);
-}
-.var-a .caso-lista { grid-template-columns: 1fr 1fr; gap: var(--esp-3); }
-.var-a .caso-lista li {
-  flex-direction: column; justify-content: center; text-align: center; gap: var(--esp-2);
-  min-height: 116px; padding: var(--esp-3);
-  background: var(--cor-palco); border-radius: var(--raio-m); font-size: 18px;
-}
+/* ---------- Cartão do paciente (seleção de caso): versão Prontuário (escolhida em 01/12) ---------- */
 /* B · Prontuário: linhas rótulo/valor com divisória */
-.var-b .caso-nome { padding-bottom: var(--esp-3); border-bottom: 3px solid var(--cor-texto); }
-.var-b .caso-lista { gap: 0; }
-.var-b .caso-lista li {
+.caso-cartao .caso-nome { padding-bottom: var(--esp-3); border-bottom: 3px solid var(--cor-texto); }
+.caso-cartao .caso-lista { gap: 0; }
+.caso-cartao .caso-lista li {
   display: grid; grid-template-columns: 40px 150px 1fr; gap: var(--esp-3);
   padding: var(--esp-3) 0; border-bottom: 1px solid #c9cacd; font-size: 19px;
 }
-.var-b .caso-icone { width: 40px; height: 40px; }
-.var-b .caso-rotulo { font-weight: 400; color: var(--cor-texto-suave); }
-.var-b .caso-valor { font-weight: 700; }
-/* C · Etiquetas: retrato + nome, características em pílulas */
-.var-c .caso-topo { display: flex; align-items: center; gap: var(--esp-4); }
-.var-c .caso-retrato { position: relative; flex: none; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--cor-ph-pessoa); }
-.var-c .caso-nome { font-size: 28px; }
-.var-c .caso-lista { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
-.var-c .caso-lista li {
-  padding: var(--esp-2) var(--esp-4); border-radius: var(--raio-pilula);
-  background: var(--cor-acao-clara); border: 2px solid var(--cor-acao); font-size: 19px;
-}
-
+.caso-cartao .caso-icone { width: 40px; height: 40px; }
+.caso-cartao .caso-rotulo { font-weight: 400; color: var(--cor-texto-suave); }
+.caso-cartao .caso-valor { font-weight: 700; }
 /* ---------- Ficha da Escala de Braden (aba + folha com acordeões) ---------- */
 .braden {
   position: absolute; right: 0; top: 20px; width: 520px; height: 570px;
@@ -694,7 +671,10 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 .digito-anel circle { fill: none; stroke-width: 12; }
 .digito-anel .fundo { stroke: rgb(255 255 255 / .75); }
 .digito-anel .progresso { stroke: var(--cor-acao); stroke-linecap: round; }
-.digito-esferas { width: auto; flex-direction: column; align-items: center; justify-content: space-between; }
+.digito-esferas { width: auto; height: auto !important; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; }
+.digito-rotulo[hidden] { display: none; }
+.digito-anel { display: none; }
+.digito.segurando .digito-anel { display: block; }
 .esfera { width: 32px; height: 32px; border-width: 3px; }
 .esfera.piscando { animation: piscar-3x .3s steps(1, end) 3; }
 @keyframes piscar-3x { 0% { background: var(--cor-painel); border-color: var(--cor-acao); } 50% { background: var(--cor-acao); border-color: var(--cor-texto); } }
@@ -715,3 +695,32 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 .proto-variantes { border: 1px solid var(--cor-proto-botao); border-radius: var(--raio-p); margin: 0 0 var(--esp-3); padding: var(--esp-2) var(--esp-3); color: var(--cor-proto-texto); }
 .proto-variantes legend { color: var(--cor-proto-suave); font-size: 13px; }
 .proto-variantes label { display: block; padding: 2px 0; }
+
+/* Prontuário: nome completo + "Sr. João" como apelido */
+.caso-cartao .caso-apelido { display: block; font-size: 16px; font-weight: 400; color: var(--cor-texto-suave); }
+
+/* Linha da ficha-gabarito comentada pela fala de erro: destaque (borda azul grossa) */
+.gab-coluna li.em-foco { outline: 5px solid var(--cor-foco); outline-offset: 2px; z-index: 1; }
+.gabarito-ficha.com-foco li:not(.em-foco) { opacity: .55; }
+
+/* Pílula de tom sobre o balão (quando a tela tem um painel no lugar do título) */
+.pilula-tom.no-balao { top: calc(var(--dlg-y) - 20px); z-index: 1; left: calc(var(--dlg-x) + var(--dlg-largura) / 2); }
+
+/* Balão sem botão de avançar (some ao clicar em qualquer lugar ou apertar uma tecla) */
+.dialogo.sem-avancar { padding-right: var(--dlg-recuo-esq); }
+.dialogo .dica-dispensar { position: absolute; right: 24px; bottom: 12px; margin: 0; font-size: var(--tam-pequeno); color: var(--cor-texto-suave); }
+
+/* Cena de transição "Avaliação concluída" */
+.cartao-transicao {
+  position: absolute; left: 420px; top: 250px; width: 600px; height: 220px; margin: 0;
+  display: grid; place-items: center; text-align: center;
+  background: var(--cor-painel); border-radius: var(--raio-g); box-shadow: 0 6px 24px var(--cor-sombra);
+  font-size: 40px; font-weight: 700;
+}
+
+/* Transição "bola": um círculo cresce até cobrir o palco, a cena troca e ele diminui */
+.transicao-bola {
+  position: absolute; inset: 0; z-index: 20; pointer-events: all;
+  background: var(--cor-entorno);
+  clip-path: circle(0% at 50% 50%);
+}

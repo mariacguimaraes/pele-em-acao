@@ -67,23 +67,15 @@
   });
 
   /* ---------- Cena 1.1 · Gabarito e devolutiva ---------- */
-  /* Fases: intro (falas de envio) → tabela (ficha completa por 3 s, sem fala) → feedback (fala da Camila
-     por cima da ficha) → revisar (ficha de novo, com "Continuar") → fechamento (falas) → inspeção. */
-  const SEGUNDOS_TABELA = 3;
+  /* Fases: intro (falas de envio) → tabela (ficha completa + "Continuar") → feedback (falas da Camila
+     por cima da ficha; a linha comentada fica em destaque) → revisar (ficha + "Continuar") → fechamento → inspeção. */
   J.registrar("b1-gabarito", {
     grupo: "Bloco 1", nome: "Cena 1.1 · Gabarito e devolutiva",
     entrar(e, p) {
       p.fase = "intro";
       J.falar(T().envio, () => {
         const r = RB.enviarBraden();
-        J.atualizar({ fase: "tabela", resultado: r, foco: "gabarito-ficha" });
-        setTimeout(() => {
-          if (J.cenaAtual() !== "b1-gabarito" || J.parametros() !== p || p.fase !== "tabela") return;
-          const erros = e.bloco1.bradenErros;
-          const devolutiva = r.erros ? T().feedbackErro.filter((_, i) => erros[i]) : [T().feedbackAcerto];
-          J.atualizar({ fase: "feedback" });
-          J.falar(devolutiva, () => J.atualizar({ fase: "revisar", foco: "gabarito-continuar" }));
-        }, SEGUNDOS_TABELA * 1000);
+        J.atualizar({ fase: "tabela", resultado: r, foco: "gabarito-continuar" });
       });
     },
     montar(e, p) {
@@ -105,7 +97,16 @@
             errou: b.bradenErros[i]
           })),
           marcaErro: G.marcaErro, rotuloErro: G.rotuloErro,
-          continuar: p.fase === "revisar" ? { id: "gabarito-continuar", rotulo: G.continuar, classe: "primario",
+          continuar: p.fase === "tabela" ? { id: "gabarito-continuar", rotulo: G.continuar, classe: "primario", acao: () => {
+              /* Cada fala de erro leva o número do item (item: i): a ficha destaca essa linha enquanto a fala aparece */
+              const erros = b.bradenErros;
+              const devolutiva = r.erros
+                ? T().feedbackErro.map((f, i) => Object.assign({ item: i }, f)).filter((_, i) => erros[i])
+                : [T().feedbackAcerto];
+              J.atualizar({ fase: "feedback" });
+              J.falar(devolutiva, () => J.atualizar({ fase: "revisar", foco: "gabarito-continuar" }));
+            } }
+            : p.fase === "revisar" ? { id: "gabarito-continuar", rotulo: G.continuar, classe: "primario",
             acao: () => { J.atualizar({ fase: "fechamento" }); J.falar(T().fechamento, () => J.ir("b1-inspecao")); } } : null
         };
       }
@@ -134,7 +135,9 @@
       }));
       d.hud = hudBloco(I.titulo, I.info, { consultas: [consultaPeleNegra()] });
       if (vistos.includes("sacro")) {
-        d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, acao: () => J.ir("b1-digito") }];
+        /* A ferramenta aparece ao ver o sacro, mas só funciona depois de inspecionar TODOS os pontos */
+        const tudo = Object.keys(PONTOS_INSPECAO).every(k => vistos.includes(k));
+        d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, desativado: !tudo, acao: () => J.ir("b1-digito") }];
         d.hud.dockLado = "esquerda";   /* fora do centro, para não cobrir o paciente */
       }
       return d;
@@ -149,7 +152,8 @@
       if (e.bloco1.resultadoDigito) { p.resultado = e.bloco1.resultadoDigito; p.fase = "fim"; return; }
       /* Durante a instrução, um recorte de foco (spotlight) mostra onde pressionar: a mancha */
       p.fase = "instrucao";
-      J.falar([D.instrucao(s)], () => J.atualizar({ fase: null, foco: "digito" }));
+      /* dispensar: sem botão de avançar; o balão some no primeiro clique em qualquer lugar */
+      J.falar([Object.assign({ dispensar: true }, D.instrucao(s))], () => J.atualizar({ fase: null, foco: "digito" }));
     },
     montar(e, p) {
       const D = T().digito, s = M.CONFIG.segundosDigito;
@@ -173,7 +177,7 @@
         desativado: !!p.resultado,
         aoSoltar: seg => {
           const r = RB.avaliarDigito(seg);
-          if (r === "curto") return J.falar([D.soltouCedo(s)]);
+          if (r === "curto") return J.falar([Object.assign({ dispensar: true }, D.soltouCedo(s))], () => J.atualizar({ foco: "digito" }));
           J.atualizar({ resultado: r });
           const falas = (r === "branqueia" ? D.branqueia : D.naoBranqueia).concat(D.humanizacao);
           J.falar(falas, () => J.atualizar({ fase: "fim", foco: "concluir-avaliacao" }));

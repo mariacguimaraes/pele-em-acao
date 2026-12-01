@@ -109,14 +109,13 @@
         caso: {
           titulo: S.titulo,
           nome: caso.nome,
-          paciente: caso.paciente,
-          variante: PA.variantes.get("caso"),
+          nomeCompleto: caso.nomeCompleto,
           rotuloLista: S.rotuloLista(caso.nome),
           itens: caso.caracteristicas,
           aviso: caso.disponivel ? null : S.emBreve,
           iniciar: {
             id: "iniciar-atendimento", rotulo: S.iniciar, classe: "primario", desativado: !caso.disponivel,
-            acao: caso.disponivel ? () => { M.estado.caso = caso.id; J.ir("leito"); } : null
+            acao: caso.disponivel ? () => { M.estado.caso = caso.id; PA.transicao(() => J.ir("leito")); } : null
           }
         }
       };
@@ -152,7 +151,7 @@
           if (!vistos.includes(p.k)) vistos.push(p.k);
           /* Viu todas as pistas: o botão "Encerrar investigação" some e o jogo segue sozinho depois da fala */
           const todas = vistos.length === PISTAS_LEITO.length;
-          J.falar([{ quem: "narrador", texto: I.pistas[p.k].texto }], todas ? () => J.ir("priorizacao") : undefined);
+          J.falar([{ quem: "narrador", texto: I.pistas[p.k].texto }], todas ? () => J.ir("investigacao-fim") : undefined);
         }
       }));
       d.hud = {
@@ -160,8 +159,23 @@
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
         /* Mesmo estilo do "Pular abertura" (terciário). Some quando todas as pistas já foram vistas. */
         direita: vistos.length < PISTAS_LEITO.length
-          ? { id: "encerrar", rotulo: I.encerrar, classe: "terciario", acao: () => J.ir("priorizacao") } : null
+          ? { id: "encerrar", rotulo: I.encerrar, classe: "terciario", acao: () => J.ir("investigacao-fim") } : null
       };
+      return d;
+    }
+  });
+
+  /* Transição depois da investigação: cartão "Avaliação concluída" + Continuar embaixo */
+  J.registrar("investigacao-fim", {
+    grupo: "Menu", nome: "Transição · Avaliação concluída",
+    entrar(e, p) { p.foco = "investigacao-continuar"; },
+    montar() {
+      const d = CN.leito();
+      d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
+      d.hud = { pausar: true };
+      d.transicao = R.investigacao.concluida;
+      d.escolhas = [{ id: "investigacao-continuar", rotulo: R.investigacao.continuar, x: 570, y: 700, w: 300, h: 60, classe: "primario",
+        acao: () => J.ir("priorizacao") }];
       return d;
     }
   });
