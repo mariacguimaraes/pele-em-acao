@@ -734,7 +734,7 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 .dialogo.entrando, .dialogo-retrato.entrando { animation: balao-sobe .35s cubic-bezier(.2,.8,.3,1) both; }
 .dialogo-sombra.entrando, .spotlight-frame.entrando, .pilula-tom.entrando { animation: sombra-entra .3s ease-out both; }
 .dialogo.saindo, .dialogo-retrato.saindo { animation: balao-desce .35s ease-in both; }
-.dialogo-sombra.saindo, .pilula-tom.saindo { animation: sombra-entra .35s ease-in reverse both; }
+.dialogo-sombra.saindo, .spotlight-frame.saindo, .pilula-tom.saindo { animation: sombra-entra .35s ease-in reverse both; }
 @media (prefers-reduced-motion: reduce) {
   .entrando, .saindo { animation: none !important; }
   .saindo { display: none; }

@@ -210,6 +210,13 @@ PA.telaView = (function () {
     b.addEventListener("click", e => e.preventDefault());
     b.addEventListener("blur", terminar);
 
+    /* Teste concluído (close-up): as bolinhas saem com fade, uma vez só */
+    if (d.desativado) {
+      if (!digitoTerminado && !reduzirMovimento.matches) {
+        coluna.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
+      } else coluna.style.display = "none";
+      digitoTerminado = true;
+    } else digitoTerminado = false;
     camada.append(b, coluna, rot, barra);
     return mao;   /* quem desenha põe a mão por cima de tudo (ela faz o papel do cursor) */
   }
@@ -301,6 +308,8 @@ PA.telaView = (function () {
   });
   let ultimaDescricao = null;
   let tinhaFala = false;
+  let gabaritoY = null;          /* onde a ficha-gabarito estava no último desenho (para animar a subida/descida) */
+  let digitoTerminado = false;   /* para o fade das bolinhas acontecer só uma vez */
 
   /* Esc fecha a consulta aberta (o foco volta ao botão que a abriu) */
   document.addEventListener("keydown", e => {
@@ -542,10 +551,8 @@ PA.telaView = (function () {
         ${coluna(p.colunas[0], "certo", "", p.pontos[0], false)}
         ${coluna(p.colunas[1], "seu", `<span class="gab-pilulas" role="status"><span>${p.acertos}</span><span>${p.erros}</span></span>`, p.pontos[1], true)}
       </div>`;
-    if (p.continuar) {
-      const b = botao(Object.assign({}, p.continuar), { x: (p.w - 300) / 2, y: p.h + 6, w: 300, h: 56 });
-      el.append(b);
-    }
+    if (p.yAnterior != null && p.yAnterior !== p.y && !reduzirMovimento.matches)
+      el.animate([{ transform: `translateY(${p.yAnterior - p.y}px)` }, { transform: "none" }], { duration: 350, easing: "cubic-bezier(.2,.8,.3,1)" });
     return el;
   }
 
@@ -619,7 +626,13 @@ PA.telaView = (function () {
     el.setAttribute("aria-label", p.titulo);
     pos(el, p);
 
-    if (p.tipo === "gabarito") { el.remove(); camada.append(fichaGabarito(p, p.emFoco)); return; }
+    if (p.tipo === "gabarito") {
+      el.remove();
+      camada.append(fichaGabarito(p, p.emFoco));
+      /* Continuar na base da tela, centralizado */
+      if (p.continuar) camada.append(botao(Object.assign({}, p.continuar), { x: 570, y: 722, w: 300, h: 60 }));
+      return;
+    }
 
     const h = document.createElement("h2");
     h.textContent = p.titulo;
@@ -677,14 +690,23 @@ PA.telaView = (function () {
   /* ---------- Desenho completo ---------- */
   function desenhar() {
     const d = J.descricao();
+    const anterior = ultimaDescricao;
     ultimaDescricao = d;
     /* Saída da fala (ex.: fim das boas-vindas): guarda o balão antigo para ele descer depois do redesenho */
-    const saindo = d.saidaFala && !d.dialogo ? [...CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .pilula-tom")] : [];
+    /* Também quando a última fala sai e a cena de trás continua a mesma */
+    const mesmaCena = anterior && anterior.cenaId === d.cenaId;
+    const saindo = !d.dialogo && (d.saidaFala || (tinhaFala && mesmaCena)) ? [...CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .spotlight-frame, .pilula-tom")] : [];
     const ativo = document.activeElement;
     const focoAntes = ativo && PA.palco.elemento.contains(ativo) ? ativo.dataset.id : null;
 
     Object.values(CAM).forEach(c => { c.replaceChildren(); c.inert = false; });
 
+    if (d.painel && d.painel.tipo === "gabarito") {
+      /* Sem fala: ficha centralizada na tela. Com fala: ela sobe para caber acima do balão. */
+      d.painel.yAnterior = gabaritoY;
+      d.painel.y = d.dialogo ? 24 : Math.round((810 - d.painel.h) / 2) - 40;
+      gabaritoY = d.painel.y;
+    } else gabaritoY = null;
     if (d.painel && d.painel.tipo === "gabarito") d.painel.emFoco = d.dialogo && d.dialogo.item != null ? d.dialogo.item : null;
     desenharAssets(CAM.cenario, d.cenario);
     desenharCorredor(d.corredor);

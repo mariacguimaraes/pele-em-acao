@@ -79,3 +79,8 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 - **Etiqueta do balão:** só o nome de quem fala. Acerto, Atenção e Alerta crítico vão sempre na pílula.
 - **Braden:** espaço da barra de rolagem reservado (`scrollbar-gutter`), a largura não muda ao abrir um item.
 - **Dígito-pressão:** bolinhas em linha acima da mancha, centralizadas com o título; anel 50% maior.
+
+## 01/12/2026 (4ª rodada) — Movimento do balão e do gabarito
+- **Saída do balão:** quando a última fala sai e a cena de trás continua a mesma, o balão desce (e a sombra some).
+- **Gabarito:** sem fala, a ficha fica centralizada na tela e o Continuar na base; com fala, a ficha sobe para caber acima do balão, e desce de volta quando a última fala sai.
+- **Dígito-pressão:** no close-up do resultado, as bolinhas de tempo saem com fade.
