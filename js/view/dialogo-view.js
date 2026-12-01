@@ -73,7 +73,7 @@ PA.dialogoView = (function () {
     const etiqueta = document.createElement("p");
     etiqueta.className = "etiqueta";
     etiqueta.textContent = falante.nome;
-    if (fala.tom && !fala.semTomNaEtiqueta) {
+    if (false) {   /* a etiqueta mostra SÓ o nome de quem fala; o tom vai na pílula (tela-view) */
       const tom = document.createElement("span");
       tom.className = "tom";
       tom.textContent = "· " + (R().ui.tons[fala.tom] || "");

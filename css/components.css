@@ -610,7 +610,7 @@ html.sem-placeholders .corredor-fundo { background: none; }
   background: var(--cor-pilula); border: 2px solid var(--cor-texto); border-right: 0;
   border-radius: var(--raio-m) 0 0 var(--raio-m);
 }
-.braden-lista { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: var(--esp-3); align-content: start; padding: 4px; }
+.braden-lista { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; display: grid; gap: var(--esp-3); align-content: start; padding: 4px; }
 .braden-cab {
   width: 100%; min-height: 64px;
   display: grid; grid-template-columns: 1fr 40px; grid-template-rows: auto auto; column-gap: var(--esp-3);
@@ -667,11 +667,11 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 /* ---------- Dígito-pressão: alvo na mancha, anel de 3 s, 5 bolinhas em coluna, mão-cursor ---------- */
 .digito { border-radius: 50%; }
 .digito:not(:disabled):hover { box-shadow: 0 0 0 4px rgb(232 116 44 / .35); }
-.digito-anel { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; transform: translate(-50%, -50%) rotate(-90deg); pointer-events: none; }
+.digito-anel { position: absolute; left: 50%; top: 50%; width: 210px; height: 210px; transform: translate(-50%, -50%) rotate(-90deg); pointer-events: none; }
 .digito-anel circle { fill: none; stroke-width: 12; }
 .digito-anel .fundo { stroke: rgb(255 255 255 / .75); }
 .digito-anel .progresso { stroke: var(--cor-acao); stroke-linecap: round; }
-.digito-esferas { width: auto; height: auto !important; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; }
+.digito-esferas { flex-direction: row; align-items: center; justify-content: space-between; }
 .digito-rotulo[hidden] { display: none; }
 .digito-anel { display: none; }
 .digito.segurando .digito-anel { display: block; }
@@ -723,4 +723,19 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
   position: absolute; inset: 0; z-index: 20; pointer-events: all;
   background: var(--cor-entorno);
   clip-path: circle(0% at 50% 50%);
+}
+
+.pilula-tom[data-tom="ok"] { background: #e3f3e7; color: #1d5230; border-color: var(--cor-ok); }   /* 8,6:1 */
+
+/* Entrada e saída do balão de fala */
+@keyframes balao-sobe { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes balao-desce { from { transform: none; opacity: 1; } to { transform: translateY(80px); opacity: 0; } }
+@keyframes sombra-entra { from { opacity: 0; } to { opacity: 1; } }
+.dialogo.entrando, .dialogo-retrato.entrando { animation: balao-sobe .35s cubic-bezier(.2,.8,.3,1) both; }
+.dialogo-sombra.entrando, .spotlight-frame.entrando, .pilula-tom.entrando { animation: sombra-entra .3s ease-out both; }
+.dialogo.saindo, .dialogo-retrato.saindo { animation: balao-desce .35s ease-in both; }
+.dialogo-sombra.saindo, .pilula-tom.saindo { animation: sombra-entra .35s ease-in reverse both; }
+@media (prefers-reduced-motion: reduce) {
+  .entrando, .saindo { animation: none !important; }
+  .saindo { display: none; }
 }

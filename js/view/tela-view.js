@@ -115,7 +115,7 @@ PA.telaView = (function () {
     rot.className = "digito-rotulo";
     rot.setAttribute("aria-hidden", "true");
     rot.hidden = true;
-    pos(rot, { x: d.esferas.x - 40, y: d.esferas.y + d.esferas.h + 12, w: d.esferas.w + 80 });
+    pos(rot, { x: d.esferas.x + d.esferas.w + 16, y: d.esferas.y + 2, w: 110 });
 
     /* Botão = a área da mancha. O anel de progresso fica dentro dele, centralizado. */
     const b = document.createElement("button");
@@ -300,6 +300,7 @@ PA.telaView = (function () {
     c.irPara(i);
   });
   let ultimaDescricao = null;
+  let tinhaFala = false;
 
   /* Esc fecha a consulta aberta (o foco volta ao botão que a abriu) */
   document.addEventListener("keydown", e => {
@@ -677,6 +678,8 @@ PA.telaView = (function () {
   function desenhar() {
     const d = J.descricao();
     ultimaDescricao = d;
+    /* Saída da fala (ex.: fim das boas-vindas): guarda o balão antigo para ele descer depois do redesenho */
+    const saindo = d.saidaFala && !d.dialogo ? [...CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .pilula-tom")] : [];
     const ativo = document.activeElement;
     const focoAntes = ativo && PA.palco.elemento.contains(ativo) ? ativo.dataset.id : null;
 
@@ -721,7 +724,7 @@ PA.telaView = (function () {
     /* Tom em pílula (dígito-pressão): "Atenção" / "Alerta crítico" saem da etiqueta do nome
        e viram uma pílula centralizada logo abaixo do título da tela */
     /* Vale para todas as telas: com título visível, a pílula fica abaixo dele; com painel (ex.: gabarito), sobre o balão */
-    if (d.dialogo && (d.dialogo.tom === "erro" || d.dialogo.tom === "crit")) {
+    if (d.dialogo && d.dialogo.tom && PA.roteiro.ui.tonsPilula[d.dialogo.tom]) {
       d.dialogo.semTomNaEtiqueta = true;
       const pil = document.createElement("p");
       pil.className = "pilula-tom" + (d.hud && d.hud.titulo && !d.painel ? "" : " no-balao");
@@ -772,6 +775,15 @@ PA.telaView = (function () {
     if (alvo) alvo.focus({ preventScroll: true });
 
     if (mao) CAM.dialogo.append(mao);
+    saindo.forEach(el => {
+      el.inert = true;
+      el.classList.add("saindo");
+      CAM.dialogo.append(el);
+      setTimeout(() => el.remove(), 400);
+    });
+    /* Entrada da fala: só quando NÃO havia balão antes, a sombra aparece e o balão sobe */
+    if (d.dialogo && !tinhaFala) CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .spotlight-frame, .pilula-tom").forEach(el => el.classList.add("entrando"));
+    tinhaFala = !!d.dialogo;
     PA.telaView.depoisDeDesenhar.forEach(f => f(d));
   }
 

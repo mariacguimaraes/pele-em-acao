@@ -71,3 +71,11 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 - **Tom (Atenção/Alerta crítico):** fora do nome da Camila em todas as telas; pílula abaixo do título ou sobre o balão quando há painel.
 - **Inspeção:** a ferramenta aparece ao ver o sacro, mas só funciona após inspecionar todos os pontos.
 - **Dígito-pressão:** instrução e "soltou cedo" sem botão de avançar; o balão some no primeiro clique em qualquer lugar (ou Enter/Espaço/Esc). Bolinhas alinhadas ao topo da área clicável.
+
+## 01/12/2026 (3ª rodada) — Transições e etiqueta só com o nome
+- **Transição bola** padronizada: cresce, a cena troca, o círculo some em fade; a cena nova mostra 1 s só o cenário e então a sombra entra e o balão sobe (só quando não havia balão antes). Usada em: boas-vindas → seleção, seleção → leito, avaliação concluída → priorização, priorização → Bloco 1, fim do Bloco 1 → priorização.
+- **Boas-vindas:** depois da última fala (ou "Pular abertura"), o balão desce, o fundo fica 1 s à mostra e entra a transição.
+- **Investigação clínica:** título sem a contagem de pistas (não revelar quantas existem).
+- **Etiqueta do balão:** só o nome de quem fala. Acerto, Atenção e Alerta crítico vão sempre na pílula.
+- **Braden:** espaço da barra de rolagem reservado (`scrollbar-gutter`), a largura não muda ao abrir um item.
+- **Dígito-pressão:** bolinhas em linha acima da mancha, centralizadas com o título; anel 50% maior.

@@ -22,6 +22,7 @@ PA.jogo = (function () {
   let contadorFalas = 0;
   const ouvintes = [];
   let agendado = false;
+  let falasAte = 0;          /* antes deste instante (ms) a fala não aparece: a cena mostra só o cenário */
 
   /* Avisa a View que algo mudou (junta vários avisos seguidos em um só desenho) */
   function notificar() {
@@ -75,6 +76,11 @@ PA.jogo = (function () {
 
     temFala() { return !!dialogo; },
 
+    /* Segura a fala por alguns ms (usado depois de uma transição: primeiro o cenário, depois o balão) */
+    adiarFalas(ms) { falasAte = performance.now() + ms; setTimeout(notificar, ms + 10); },
+    /* Tira a fala da caixa sem chamar o "aoFim" (ex.: Pular abertura) */
+    calar() { dialogo = null; notificar(); },
+
     /* Consulta: abre um conteúdo por cima da cena e fecha de volta SEM mexer no estado da cena
        (a cena não é reiniciada; os parâmetros e a fala continuam onde estavam). */
     abrirConsulta(id) { consulta = id; notificar(); },
@@ -97,7 +103,8 @@ PA.jogo = (function () {
       const d = c.montar(PA.modelo.estado, params) || {};
       d.cenaId = cenaId;
       d.grupo = c.grupo;
-      if (dialogo) {
+      if (dialogo && performance.now() < falasAte) d.falaAdiada = true;
+      else if (dialogo) {
         const linha = dialogo.linhas[dialogo.i];
         d.dialogo = Object.assign({ chave: dialogo.id + "-" + dialogo.i }, linha);
       }

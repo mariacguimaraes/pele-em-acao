@@ -170,7 +170,8 @@
       d.digito = {
         /* O alvo é a própria mancha. As 5 bolinhas ficam numa coluna à esquerda dela, da mesma altura. */
         id: "digito", alvo: MANCHA,
-        esferas: { x: MANCHA.x - 76, y: MANCHA.y, w: 36, h: MANCHA.h },
+        /* 5 bolinhas numa linha acima da mancha, centralizadas com o título da cena */
+        esferas: { x: 720 - 105, y: 168, w: 210, h: 36 },
         mao: { w: 120, h: 220 },
         asset: "obj_mao_luva", rotulo: D.rotuloBotao(s), segundos: s, ciclo: M.CONFIG.cicloDigito || 3,
         variante: PA.variantes.get("esferas"),
@@ -187,7 +188,7 @@
       if (p.fase === "fim") {
         /* Centralizado e no fim da tela */
         d.escolhas = [{ id: "concluir-avaliacao", rotulo: D.concluir, x: 530, y: 712, w: 380, h: 68, classe: "destaque",
-          acao: () => { M.marcarFeito("b1"); J.ir("priorizacao"); } }];
+          acao: () => { M.marcarFeito("b1"); PA.transicao(() => J.ir("priorizacao")); } }];
       }
       return d;
     }
