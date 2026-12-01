@@ -630,6 +630,8 @@ PA.telaView = (function () {
       el.remove();
       camada.append(fichaGabarito(p, p.emFoco));
       /* Continuar na base da tela, centralizado */
+      /* Sombra entre o cenário e a ficha. Com fala, quem escurece é a sombra da fala (mesma cor), então não dobra. */
+      if (p.veu) { const v = document.createElement("div"); v.className = "painel-veu"; camada.insertBefore(v, camada.lastChild); }
       if (p.continuar) camada.append(botao(Object.assign({}, p.continuar), { x: 570, y: 722, w: 300, h: 60 }));
       return;
     }
@@ -693,9 +695,8 @@ PA.telaView = (function () {
     const anterior = ultimaDescricao;
     ultimaDescricao = d;
     /* Saída da fala (ex.: fim das boas-vindas): guarda o balão antigo para ele descer depois do redesenho */
-    /* Também quando a última fala sai e a cena de trás continua a mesma */
-    const mesmaCena = anterior && anterior.cenaId === d.cenaId;
-    const saindo = !d.dialogo && (d.saidaFala || (tinhaFala && mesmaCena)) ? [...CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .spotlight-frame, .pilula-tom")] : [];
+    /* REGRA: a última fala de uma sequência sempre sai descendo (ver docs/logica-e-fluxo.md) */
+    const saindo = !d.dialogo && (d.saidaFala || tinhaFala) ? [...CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .spotlight-frame, .pilula-tom")] : [];
     const ativo = document.activeElement;
     const focoAntes = ativo && PA.palco.elemento.contains(ativo) ? ativo.dataset.id : null;
 
@@ -704,6 +705,7 @@ PA.telaView = (function () {
     if (d.painel && d.painel.tipo === "gabarito") {
       /* Sem fala: ficha centralizada na tela. Com fala: ela sobe para caber acima do balão. */
       d.painel.yAnterior = gabaritoY;
+      d.painel.veu = !d.dialogo;
       d.painel.y = d.dialogo ? 24 : Math.round((810 - d.painel.h) / 2) - 40;
       gabaritoY = d.painel.y;
     } else gabaritoY = null;
@@ -801,7 +803,7 @@ PA.telaView = (function () {
       el.inert = true;
       el.classList.add("saindo");
       CAM.dialogo.append(el);
-      setTimeout(() => el.remove(), 400);
+      setTimeout(() => el.remove(), 300);
     });
     /* Entrada da fala: só quando NÃO havia balão antes, a sombra aparece e o balão sobe */
     if (d.dialogo && !tinhaFala) CAM.dialogo.querySelectorAll(".dialogo, .dialogo-retrato, .dialogo-sombra, .spotlight-frame, .pilula-tom").forEach(el => el.classList.add("entrando"));

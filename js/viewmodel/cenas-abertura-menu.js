@@ -75,7 +75,7 @@
   function sairAbertura(p) {
     if (p.saindo) return;
     J.atualizar({ saindo: true });
-    setTimeout(() => { if (J.parametros() === p) PA.transicao(() => J.ir("selecao")); }, 1000 + 350);   /* 350 ms = descida do balão */
+    setTimeout(() => { if (J.parametros() === p) PA.transicao(() => J.ir("selecao")); }, 1000 + 250);   /* 250 ms = descida do balão */
   }
 
   /* ---------------- MENU ---------------- */

@@ -727,14 +727,15 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 
 .pilula-tom[data-tom="ok"] { background: #e3f3e7; color: #1d5230; border-color: var(--cor-ok); }   /* 8,6:1 */
 
-/* Entrada e saída do balão de fala */
-@keyframes balao-sobe { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes balao-desce { from { transform: none; opacity: 1; } to { transform: translateY(80px); opacity: 0; } }
+/* Entrada e saída do balão de fala — REGRA: o primeiro balão de uma sequência SOBE e o último DESCE.
+   Só movimento, sem fade; balão e retrato andam juntos, saindo/entrando pela base do palco. A sombra só aparece/some. */
+@keyframes balao-sobe { from { transform: translateY(460px); } to { transform: none; } }
+@keyframes balao-desce { from { transform: none; } to { transform: translateY(460px); } }
 @keyframes sombra-entra { from { opacity: 0; } to { opacity: 1; } }
-.dialogo.entrando, .dialogo-retrato.entrando { animation: balao-sobe .35s cubic-bezier(.2,.8,.3,1) both; }
-.dialogo-sombra.entrando, .spotlight-frame.entrando, .pilula-tom.entrando { animation: sombra-entra .3s ease-out both; }
-.dialogo.saindo, .dialogo-retrato.saindo { animation: balao-desce .35s ease-in both; }
-.dialogo-sombra.saindo, .spotlight-frame.saindo, .pilula-tom.saindo { animation: sombra-entra .35s ease-in reverse both; }
+.dialogo.entrando, .dialogo-retrato.entrando { animation: balao-sobe .25s cubic-bezier(.2,.8,.3,1) both; }
+.dialogo-sombra.entrando, .spotlight-frame.entrando, .pilula-tom.entrando { animation: sombra-entra .2s ease-out both; }
+.dialogo.saindo, .dialogo-retrato.saindo { animation: balao-desce .25s ease-in both; }
+.dialogo-sombra.saindo, .spotlight-frame.saindo, .pilula-tom.saindo { animation: sombra-entra .25s ease-in reverse both; }
 @media (prefers-reduced-motion: reduce) {
   .entrando, .saindo { animation: none !important; }
   .saindo { display: none; }

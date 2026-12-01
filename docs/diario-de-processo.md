@@ -84,3 +84,7 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 - **Saída do balão:** quando a última fala sai e a cena de trás continua a mesma, o balão desce (e a sombra some).
 - **Gabarito:** sem fala, a ficha fica centralizada na tela e o Continuar na base; com fala, a ficha sobe para caber acima do balão, e desce de volta quando a última fala sai.
 - **Dígito-pressão:** no close-up do resultado, as bolinhas de tempo saem com fade.
+
+## 01/12/2026 (5ª rodada)
+- **Regra do balão** registrada em docs/logica-e-fluxo.md: primeiro sobe, último desce, só movimento (0,25 s), em todas as cenas (ex.: última fala do leito).
+- **Gabarito:** sombra entre o cenário e a ficha (com botão); durante a fala, a sombra da fala faz esse papel.
