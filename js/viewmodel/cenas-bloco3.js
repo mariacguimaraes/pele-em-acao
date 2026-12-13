@@ -13,12 +13,12 @@
 
   /* Posições (px do frame 1440×810). Áreas: x,y = centro (como os hotspots). */
   const AREA = {
-    sacral: { x: 760, y: 400, w: 200, h: 150 },
-    virilha: { x: 690, y: 560, w: 200, h: 140 },
     fralda: { x: 720, y: 480, w: 230, h: 170 },
     joao: { x: 720, y: 465, w: 300, h: 640 },
     lixo: { x: 400, y: 660, w: 120, h: 160 }
   };
+  /* Close da higiene: a região ocupa a maior parte da tela (abaixo da barra de etapas, acima do dock) */
+  const CLOSE = { x: 720, y: 470, w: 960, h: 540 };
   const canto = a => ({ x: a.x - a.w / 2, y: a.y - a.h / 2, w: a.w, h: a.h });
 
   const hudBloco = (info, extra = {}) => Object.assign({ titulo: T().titulo, pausar: true, info, tomEmPilula: true }, extra);
@@ -28,10 +28,21 @@
     const d = CN.leito();
     const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
     joao.asset = R3.imagemJoao();
-    const reg = R3.imagemRegiao();
-    if (reg) d.objetos.push(Object.assign({ asset: reg }, canto(AREA[M.estado.bloco3.regiao])));
     d.objetos.push(Object.assign({ asset: "cen_lixo-infectante" }, canto(AREA.lixo)));
     return d;
+  }
+
+  /* Close da região em higiene: sem o quarto e os móveis, só a pele da região, grande.
+     O Lixo Infectante continua fixo no canto. */
+  function close() {
+    const b = M.estado.bloco3;
+    return {
+      cenario: [CN.cheio("bg_higiene_close")],
+      objetos: [
+        Object.assign({ asset: R3.imagemRegiao() }, canto(CLOSE)),
+        { asset: "cen_lixo-infectante", x: 60, y: 600, w: 110, h: 150 }
+      ]
+    };
   }
 
   /* Dock inferior, no centro: só o Inventário (o lixo fica fixo na tela) */
@@ -136,7 +147,7 @@
         if (validar(k, true)) J.atualizar({ item: k, inv: false, foco: "b3-regiao" });
       };
 
-      const d = leito();
+      const d = close();
       d.hotspots = [Object.assign({
           id: "b3-regiao", ponto: "regiao", forma: "area",
           rotulo: X.regiaoAria(regiao, X.etapas[b.etapa], pct()) + (p.item ? ". " + X.emUso(rotuloItem(p.item)) : ""),
@@ -157,7 +168,7 @@
             if (R3.esfregar(dist, vel) === "rapido") return J.falar(X.rapido, () => J.atualizar({ foco: "b3-regiao" }));
             marcar();
           }
-        }, AREA[b.regiao])];
+        }, CLOSE)];
 
       const ordem = R3.ETAPAS, iAtual = ordem.indexOf(b.etapa);
       const estado = i => i < iAtual ? "feita" : i === iAtual ? "atual" : "afazer";

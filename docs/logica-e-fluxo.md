@@ -147,6 +147,7 @@ Fluxo: o Sr. João está sempre em decúbito lateral esquerdo a 30°. Entrada (c
 - **Limpar e Creme (esfregar):** arrastar o item da aba "Higiene e barreira" até a região e mover o ponteiro com o botão pressionado. 2.400 px de movimento (no frame 1440×810) = 100%. Acima de 2,4 px/ms é "rápido demais": não avança e mostra a TXT-097, sem desconto. Pelo teclado: escolher o item e apertar Enter na região (cada Enter = 25%). Imagem: limpeza em 4 estágios (troca em 33%, 66% e 100%), creme em 3 (50% e 100%).
 - **Secar (clique):** escolher a toalha na ficha (clique) e clicar 6 vezes na região; imagem em 3 estágios. Soltar a toalha arrastada sobre a pele, ou mover a toalha com o botão pressionado, é fricção: −50 (uma vez) e a imagem mostra a escoriação.
 - **Finalizar etapa:** Limpar/Secar incompletos → só uma fala (sem desconto). Creme incompleto → −50 (uma vez no bloco), TXT-103, e o jogo segue.
+- **Close da higiene (13/12, 2ª rodada):** durante Limpar/Secar/Creme a tela vira um close da região (`bg_higiene_close` + imagem da região em 960×540, centro em 720×470). Somem o quarto, os móveis e o corpo inteiro; o Lixo Infectante fica pequeno no canto. Fralda suja e fralda limpa continuam na vista do leito.
 - **Inventário:** abre só pelo botão do dock (embaixo, no centro); o dock some com a ficha aberta. Abas clicáveis. Toalha, creme e fralda limpa ficam com cadeado até a etapa de cada um; a película em spray fica sempre bloqueada (TXT-101 no leitor de tela).
 - **Acessibilidade:** progresso anunciado no `aria-live` do palco ("Limpeza da região sacral: 50%"), barra de etapas com ícone + texto (feita / atual / a fazer), mãozinha de agarrar na área de esfregar e nos itens arrastáveis.
 
@@ -277,7 +278,7 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 | 46 | A TXT-105 ("barreira aplicada") aparece mesmo sem o creme? | Sim, como no legado e no pedido | Trocar a fala quando o creme foi pulado? |
 | 47 | Item de outra etapa (ex.: creme na limpeza, travesseiro) | Recusado sem desconto, com fala da equipe dizendo o item certo | Confirmar |
 | 48 | Toalha e creme destravados depois da sacral | Ficam liberados na virilha desde a limpeza (ficaram "alcançados") | Travar de novo a cada região? |
-| 49 | Imagem da região já concluída | Só a região atual tem imagem de close por cima do Sr. João; a sacral não fica com o creme visível durante a virilha | Definir com a Yasmin quando vierem os assets A18–A20 |
+| 49 | Close da região | Os assets A18–A20 viram closes 16:9 (960×540) da região, um fundo `bg_higiene_close` atrás | Confirmar enquadramento com a Yasmin; vale um zoom animado entre o leito e o close? |
 | 50 | Clorexidina aumentava a dor no legado | Não migrado (não há medidor de dor nesta versão) | Confirmar se volta |
 | 51 | Fricção no legado também tirava o Selo Mão Precisa | Só tira o Selo Especialista em Proteção, como no pedido | Confirmar |
 | 52 | Ao terminar a sacral, sem "Finalizar etapa" extra | Creme da sacral → "Finalizar etapa" já leva para a virilha | — |
