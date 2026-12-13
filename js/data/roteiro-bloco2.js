@@ -55,9 +55,11 @@ PA.roteiro.bloco2 = {
   angulo90: [
     C("Cuidado! Nessa posição, todo o peso do paciente está em cima do <b>osso do quadril</b>, aumentando o risco de isquemia compressiva imediata no tecido subjacente. Essa posição acelera a <b>deformação tecidual profunda</b> e a <b>degradação microvascular</b>. Vamos ajustar o ângulo do posicionamento para 30º.", "erro")
   ],
+  /* VALIDAR: texto da equipe, fora do roteiro (validação clínica pendente) */
   angulo15: [
     C("Com uma inclinação de apenas 15º, o peso do Sr. João continua sobre a <b>região sacral</b>, que já está sensível. A pressão não é aliviada. Vamos ajustar o ângulo do posicionamento para <b>30º</b>.", "erro")
   ],
+  /* VALIDAR: texto da equipe, fora do roteiro (validação clínica pendente) */
   angulo30: [
     C("Isso! A inclinação de <b>30º</b> alivia o sacro sem colocar o peso sobre o quadril. Agora vamos ajustar os <b>apoios</b>.", "ok")
   ],
@@ -84,6 +86,7 @@ PA.roteiro.bloco2 = {
     panturrilha: "Calcanhares"
   },
   pontoAria: (ponto, item) => item ? `${ponto}: ${item} posicionado. Enter tira o item.` : `${ponto}: posicionar o item escolhido`,
+  /* VALIDAR: texto da equipe, fora do roteiro (validação clínica pendente) */
   costasItem: [
     C("Nas costas, o apoio é o <b>travesseiro</b>: ele sustenta a inclinação de 30º. O <b>coxim de espuma</b> fica para os calcanhares.", "erro")
   ],
@@ -93,10 +96,13 @@ PA.roteiro.bloco2 = {
   finalizar: "Finalizar reposição",
 
   /* Fechamento: uma fala por apoio que faltou (o 90º reaproveita a fala do roteiro) */
+  /* VALIDAR: texto da equipe, fora do roteiro (validação clínica pendente) */
   faltaCostas: C("Sem apoio nas costas, o Sr. João rola de volta e todo o peso fica sobre o <b>osso do quadril</b>, como numa lateral de 90º. Precisamos manter a inclinação de 30º com um travesseiro ou coxim nas costas.", "erro"),
   faltaJoelhos: J("Enfermeiro, <b>meu joelho está doendo</b>, parece que está um osso batendo no outro!", "erro"),
+  /* VALIDAR: texto da equipe, fora do roteiro (validação clínica pendente) */
   faltaPanturrilha: C("Os calcanhares continuam apoiados no colchão. Um apoio sob a <b>panturrilha</b> deixa os calcanhares flutuando.", "erro"),
   acerto: C("Muito bem! O ângulo de 30º é o ideal para proteger o osso e a pele. E os calcanhares flutuando garantem alívio total da pressão!", "ok"),
+  /* VALIDAR: texto da equipe, fora do roteiro (validação clínica pendente) */
   fim: C("Reposicionamento registrado. Vamos seguir para a próxima ação.")
 };
 })();

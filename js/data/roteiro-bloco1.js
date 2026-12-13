@@ -68,7 +68,9 @@ PA.roteiro.bloco1 = {
   feedbackErro: [
     C("Observe com atenção: O Sr. João murmura e abre os olhos ao seu chamado. Ele responde ao estímulo verbal, embora não consiga expressar o desconforto de forma plena. O correto seria a estratificação <b>3 - Levemente Limitado</b>.", "erro"),
     C("Cuidado! Aquela fralda saturada e a pele esbranquiçada (macerada) indicam a presença de umidade. Marcar um risco baixo aqui nos faria ignorar a necessidade de uma <b>barreira de proteção</b>. A categoria adequada é <b>2 - Muito Molhada</b>.", "erro"),
+    /* VALIDAR: devolutiva de Atividade, proposta da equipe (C01) */
     C("O Sr. João está restrito ao leito pela cirurgia de fêmur e pela dor intensa. O correto é <b>1 - Acamado</b>.", "erro"),
+    /* VALIDAR: devolutiva de Mobilidade, proposta da equipe (C02) */
     C("Ele tenta se mexer, mas exige ajuda total da equipe para mudar de posição. O correto é <b>2 - Bastante Limitado</b>.", "erro"),
     C("Aqui está o perigo! Você marcou uma nutrição boa, mas esqueceu que ele aceitou menos de <b>50% da dieta</b>. Sem proteína, a pele perde a matéria-prima para se manter íntegra. Na Braden, esse indicador é classificado em <b>2 - Provavelmente Inadequada</b>.", "erro"),
     C("Observe como o Sr. João <b>escorrega</b> no leito. Esse “arrastar” da pele no lençol áspero é o cenário perfeito para uma lesão. Esse é um <b>1 - Problema</b> real que exige nossa intervenção imediata.", "erro")
