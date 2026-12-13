@@ -75,9 +75,7 @@ PA.relatorioView = (function () {
         li.append(PA.assetsView.criar(b.asset, null, { decorativo: true }), el("span", null, b.nome));
         lista.append(li);
       });
-      dir.append(lista);
-      liberados.forEach(b => dir.append(el("p", null, b.id === "colchao" ? X.explicaColchao : X.explicaPelicula)));
-      dir.append(el("p", null, X.proximas));
+      dir.append(lista, el("p", null, X.proximas));
     } else {
       dir.append(el("h2", "rel-parabens", X.bonusTitulo), el("p", null, X.semRecompensa));
     }
@@ -87,17 +85,19 @@ PA.relatorioView = (function () {
     dir.append(des);
 
     dir.append(el("h3", "rel-h3", X.selosTitulo));
+    /* Só os selos conquistados (pedido de 13/12) */
+    const ganhos = R.selos.filter(s => s.conquistado);
     const selos = el("ul", "rel-selos");
-    R.selos.forEach(s => {
+    if (!ganhos.length) dir.append(el("p", "rel-vazio", X.semSelos));
+    ganhos.forEach(s => {
       const li = el("li", "rel-selo " + (s.conquistado ? "ok" : "bloqueado"));
       li.title = s.descricao;
       li.setAttribute("aria-label", `${s.nome}, ${s.conquistado ? X.conquistado : X.bloqueado}. ${s.descricao}`);
-      li.append(PA.assetsView.criar(s.asset, null, { decorativo: true }), el("span", "rel-selo-nome", s.nome), el("span", "rel-selo-estado", s.conquistado ? X.conquistado : X.bloqueado));
+      li.append(PA.assetsView.criar(s.asset, null, { decorativo: true }), el("span", "rel-selo-nome", s.nome));
       selos.append(li);
     });
-    dir.append(selos);
+    if (ganhos.length) dir.append(selos);
 
-    dir.append(el("p", "rel-pe", X.jogueNovamente));
     const rod = el("div", "rel-rodape");
     R.acoes.forEach(a => {
       const b = el("button", "btn estatico " + a.classe);
@@ -113,6 +113,25 @@ PA.relatorioView = (function () {
     corpo.append(esq, dir);
     painel.append(aba, corpo);
     camada.append(painel);
+
+    /* Sequência dos selos: sombra por cima do relatório + selo grande com zoom + nome ("taranã").
+       Durante a sequência o painel espera (inert). A sombra inteira é um botão: clicar ou Enter pula. */
+    const c = R.celebracao;
+    if (c) {
+      painel.inert = true;
+      const camadaSelo = el("button", "rel-celebra");
+      camadaSelo.type = "button";
+      camadaSelo.dataset.id = "relatorio-celebra";
+      camadaSelo.setAttribute("aria-label", `${c.anuncio}. ${c.pular}`);
+      const selo = el("div", "rel-celebra-selo");
+      selo.dataset.chave = c.chave;
+      selo.append(PA.assetsView.criar(c.asset, null, { decorativo: true }), el("span", "rel-celebra-nome", c.nome));
+      camadaSelo.append(selo);
+      camadaSelo.addEventListener("click", c.acao);
+      camada.append(camadaSelo);
+      const aviso = document.getElementById("anuncio-palco");
+      if (aviso && aviso.textContent !== c.anuncio) aviso.textContent = c.anuncio;
+    }
   }
 
   return { desenhar };

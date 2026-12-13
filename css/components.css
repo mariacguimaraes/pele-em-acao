@@ -829,14 +829,12 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 
 /* =========================================================
    Tela Final — "Desempenho do plantão" (js/view/relatorio-view.js)
-   Medidas tiradas do Figma "Relatório/ Finalização/ Resultados" (frame 1440 × 810):
-   painel x 244 · y 113 · 1070 de largura, encostado na base; aba 323 × 55 em cima, à esquerda;
-   coluna esquerda 452 de largura (linhas de 58 de altura, 16 de espaço);
-   cartão direito 447 × 592, branco, sobre o fundo cinza-claro do painel.
+   Base: Figma "Relatório/ Finalização/ Resultados". Painel 1070 × 620 + aba de 55,
+   centralizado no palco 1440 × 810: x = (1440 − 1070) / 2 = 185 · y = 55 + (810 − 675) / 2 ≈ 122.
    ========================================================= */
 .rel {
-  position: absolute; left: 244px; top: 113px; width: 1070px; height: 697px;
-  box-sizing: border-box; border: 3px solid var(--cor-texto); border-bottom: 0;
+  position: absolute; left: 185px; top: 122px; width: 1070px; height: 620px;
+  box-sizing: border-box; border: 3px solid var(--cor-texto);
   background: var(--cor-palco); color: var(--cor-texto);
 }
 .rel-aba {
@@ -848,12 +846,12 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .rel-aba:focus { outline: none; }
 .rel-aba:focus-visible { outline: 4px solid var(--cor-foco); outline-offset: 2px; }
 
-.rel-corpo { position: absolute; inset: 66px 52px 0 75px; display: grid; grid-template-columns: 452px 447px; gap: 43px; }
-.rel-esq { display: flex; flex-direction: column; gap: var(--esp-3); min-height: 0; padding-bottom: var(--esp-4); }
-.rel-total { margin: 0 0 var(--esp-2); font: 700 32px var(--fonte); }
-.rel-linhas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rel-corpo { position: absolute; inset: 32px 40px 32px 52px; display: grid; grid-template-columns: 1fr 447px; gap: 40px; }
+.rel-esq { display: flex; flex-direction: column; gap: var(--esp-3); min-height: 0; }
+.rel-total { margin: 0 0 var(--esp-1); font: 700 30px var(--fonte); }
+.rel-linhas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .rel-linha {
-  height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
+  height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
   padding: 0 var(--esp-5); border: 3px solid var(--cor-texto); background: var(--cor-painel); font-size: 17px;
 }
 .rel-linha-valor { font-weight: 700; font-size: 22px; }
@@ -873,27 +871,44 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .rel-vazio { margin: 0; font-size: 14px; }
 
 .rel-cartao-dir {
-  align-self: start; height: 592px; box-sizing: border-box; margin-top: -20px;
-  display: flex; flex-direction: column; gap: var(--esp-2);
-  padding: var(--esp-5) var(--esp-5) var(--esp-4); background: var(--cor-painel); font-size: 14px; line-height: 1.35;
+  min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--esp-2);
+  padding: var(--esp-5); background: var(--cor-painel); font-size: 14px; line-height: 1.35;
 }
 .rel-cartao-dir p { margin: 0; }
 .rel-parabens { margin: 0; font: 700 28px var(--fonte); }
 .rel-forte { font-weight: 700; font-size: 16px; }
-.rel-recompensas { list-style: none; margin: var(--esp-1) 0; padding: 0; display: grid; gap: var(--esp-1); }
-.rel-recompensa { display: flex; align-items: center; gap: var(--esp-2); padding: var(--esp-2) var(--esp-3); background: var(--cor-palco); border-radius: var(--raio-p); font-weight: 700; font-size: 13px; }
+.rel-recompensas { list-style: none; margin: var(--esp-1) 0 0; padding: 0; display: grid; gap: var(--esp-1); }
+.rel-recompensa { display: flex; align-items: center; gap: var(--esp-2); padding: var(--esp-2) var(--esp-3); background: var(--cor-palco); border-radius: var(--raio-p); font-weight: 700; font-size: 14px; }
 .rel-recompensa .asset { position: relative; width: 32px; height: 24px; flex: none; }
 .rel-desfecho { padding: var(--esp-2) var(--esp-3); border-left: 5px solid var(--cor-ok); background: var(--cor-palco); font-size: 13px; }
 .rel-desfecho.inadequado { border-left-color: var(--cor-critico); }
 .rel-desfecho p { margin-top: 2px; }
 .rel-selos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--esp-1); }
 .rel-selo { display: grid; justify-items: center; text-align: center; gap: 2px; font-size: 11px; line-height: 1.2; }
-.rel-selo .asset { position: relative; width: 44px; height: 44px; }
-.rel-selo.bloqueado .asset { opacity: var(--opacidade-indisponivel); }
+.rel-selo .asset { position: relative; width: 48px; height: 48px; }
 .rel-selo-nome { font-weight: 700; }
-.rel-selo.ok .rel-selo-estado { color: var(--cor-ok); font-weight: 600; }
-.rel-selo.bloqueado .rel-selo-estado { color: var(--cor-texto-suave); }
 .rel-selos .ph, .rel-recompensa .ph { font-size: 0; }   /* ícone pequeno: o rótulo do placeholder não cabe */
-.rel-pe { font-size: 12px; color: var(--cor-texto-suave); margin-top: auto !important; }
-.rel-rodape { display: flex; justify-content: flex-end; }
-.rel-rodape .btn { height: 48px; padding: 0 var(--esp-5); }
+.rel-rodape { display: flex; gap: var(--esp-3); margin-top: auto; }
+.rel-rodape .btn { flex: 1; height: 48px; padding: 0 var(--esp-3); font-size: 18px; white-space: nowrap; }
+
+/* Sequência dos selos: sombra sobre o relatório, selo grande com zoom de entrada e o nome embaixo.
+   Cada selo dura 3 s (cenas-relatorio.js, SEGUNDOS_SELO). Com movimento reduzido: aparece sem zoom. */
+.rel-celebra {
+  position: absolute; inset: 0; border: 0; padding: 0; margin: 0;
+  background: var(--cor-sombra-fala); cursor: pointer;
+  display: grid; place-items: center; font: inherit;
+}
+.rel-celebra:focus { outline: none; }
+.rel-celebra-selo { display: grid; justify-items: center; gap: var(--esp-4); animation: rel-zoom 600ms cubic-bezier(.2, 1.4, .4, 1) both; }
+.rel-celebra-selo .asset { position: relative; width: 240px; height: 240px; filter: drop-shadow(0 12px 24px rgb(0 0 0 / .35)); }
+.rel-celebra-selo .ph { font-size: 14px; border-radius: 50%; background: var(--cor-painel); }
+.rel-celebra-nome {
+  padding: var(--esp-2) var(--esp-5); border-radius: var(--raio-pilula);
+  background: var(--cor-painel); color: var(--cor-texto); font: 700 30px var(--fonte);
+  animation: rel-sobe 400ms 350ms ease-out both;
+}
+@keyframes rel-zoom { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes rel-sobe { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rel-celebra-selo, .rel-celebra-nome { animation: none; }
+}

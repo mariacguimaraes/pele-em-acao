@@ -127,3 +127,9 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 - **Motivo:** o desfecho é a mensagem principal depois do IAS; a revisão é o conteúdo pedagógico (C10/C13) e ganhou rolagem própria.
 - **Evidência:** capturas a 1440 × 900, 1280 × 720 e zoom de 200%; teste `tests/relatorio.test.js`.
 - **Impacto:** fecha a lógica do jogo de ponta a ponta. Pendentes com a Camila: limiar do IAS alto e regra do Olhar de Águia.
+
+## 13/12/2026 — Ajustes do relatório (pedido da Maria)
+- Painel centralizado no palco; botões "Jogar novamente" e "Voltar para o menu".
+- Recompensa: só "Você desbloqueou uma nova recompensa", o item e "O item estará disponível…" embaixo. Saíram o texto explicativo do bônus e o "Jogue novamente…".
+- Selos: antes do painel, cada selo conquistado aparece com zoom + nome sobre uma sombra, 3 s cada (clique/Enter pula). No painel só aparecem os conquistados.
+- Acessibilidade: cada selo é anunciado ("Selo conquistado: …"); com movimento reduzido, aparece sem zoom.

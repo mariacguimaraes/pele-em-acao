@@ -26,11 +26,12 @@ PA.roteiro.relatorio = {
   desbloqueouUma: "Você desbloqueou uma nova recompensa.",
   desbloqueouVarias: "Você desbloqueou novas recompensas.",
   semRecompensa: "Nenhuma tecnologia bônus desbloqueada. Faça 100 pontos em Reposicionamento ou em Manejo do Microclima para liberar.",   /* VALIDAR (vem do legado) */
-  explicaColchao: "Seu planejamento do reposicionamento liberou o Colchão Pneumático.",   /* VALIDAR: o Figma só tem o texto da película */
-  explicaPelicula: "Seu desempenho no manejo e proteção da pele liberou a Película Protetora em Spray.",
   proximas: "O item estará disponível nas próximas sessões para apoiar seus cuidados com o paciente.",
-  jogueNovamente: "Jogue novamente para conquistar novos itens e explorar outros casos clínicos.",
   voltarMenu: "Voltar para o menu",
+  jogarNovamente: "Jogar novamente",
+  semSelos: "Nenhum selo conquistado nesta partida.",   /* VALIDAR */
+  seloConquistado: nome => `Selo conquistado: ${nome}`,
+  pularCelebracao: "Continuar",
   /* VALIDAR: rótulos da equipe */
   iasRotulo: "Índice de Aproveitamento Simulado (IAS)",
   iasValor: (v, max) => `${v} de ${max} pontos`,

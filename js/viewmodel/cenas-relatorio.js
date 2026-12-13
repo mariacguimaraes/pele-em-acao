@@ -26,7 +26,13 @@ window.PA = window.PA || {};
 
   J.registrar("relatorio", {
     grupo: "Relatório final", nome: "Relatório de desempenho clínico",
-    entrar(e, p) { p.foco = p.foco || "relatorio-titulo"; },
+    /* Antes do painel: cada selo conquistado aparece em destaque ~3 s (zoom + nome), um depois do outro.
+       p.celebra = índice do selo na fila; null = painel liberado. Clicar/Enter pula para o próximo. */
+    entrar(e, p) {
+      const fila = conquistados();
+      if (fila.length && !p.celebrado) { p.celebra = 0; agendar(); }
+      else p.foco = p.foco || "relatorio-titulo";
+    },
     montar() {
       const X = T();
       /* Figma "Relatório/ Finalização/ Resultados": quarto de frente + pause + painel "Desempenho do plantão" */
@@ -48,12 +54,40 @@ window.PA = window.PA || {};
           nome: X.bonus[k].nome, condicao: X.bonus[k].condicao, liberado: bonus[k]
         })),
         desfecho: Object.assign({ id: desfecho }, X.desfechos[desfecho]),
-        /* Figma: um botão só, "Voltar para o menu" */
-        acoes: [{ id: "relatorio-menu", rotulo: X.voltarMenu, classe: "branco", acao: () => reiniciar("inicio") }]
+        acoes: [
+          { id: "relatorio-jogar", rotulo: X.jogarNovamente, classe: "destaque", acao: () => reiniciar("selecao") },
+          { id: "relatorio-menu", rotulo: X.voltarMenu, classe: "branco", acao: () => reiniciar("inicio") }
+        ],
+        celebracao: celebracao(X)
       };
       return d;
     }
   });
+
+  /* ---------- Sequência dos selos ---------- */
+  const SEGUNDOS_SELO = 3;
+  let timer = null;
+  const conquistados = () => { const s = RR.selos(); return Object.keys(T().selos).filter(k => s[k]); };
+  function agendar() {
+    clearTimeout(timer);
+    timer = setTimeout(proximo, SEGUNDOS_SELO * 1000);
+  }
+  function proximo() {
+    clearTimeout(timer);
+    const p = J.parametros();
+    if (J.cenaAtual() !== "relatorio" || p.celebra == null) return;
+    if (p.celebra + 1 < conquistados().length) { J.atualizar({ celebra: p.celebra + 1 }); agendar(); }
+    else J.atualizar({ celebra: null, celebrado: true, foco: "relatorio-titulo" });
+  }
+  function celebracao(X) {
+    const p = J.parametros();
+    if (p.celebra == null) return null;
+    const k = conquistados()[p.celebra];
+    return {
+      chave: k, nome: X.selos[k].nome, anuncio: X.seloConquistado(X.selos[k].nome),
+      asset: `fin_selo_${ASSET_SELO[k]}_conquistado`, pular: X.pularCelebracao, acao: proximo
+    };
+  }
 
   /* Parte do ID do asset de cada selo/bônus (docs/modelo-nomeacao-assets.md: familia_objeto_variacao_estado) */
   const ASSET_SELO = { aguia: "olhar-de-aguia", mao: "mao-precisa", mestre: "mestre-do-posicionamento", esp: "especialista-em-protecao", humaniza: "humaniza" };
