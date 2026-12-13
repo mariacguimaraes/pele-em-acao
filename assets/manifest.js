@@ -29,7 +29,7 @@ PA.assets = {
   },
   "bg_sacro_close": {
     arquivo: "assets/img/cenarios/bg_sacro_close.png",
-    alt: "Close da região sacral do Sr. João.",
+    alt: "Close (ocupa a tela) da região sacral do Sr. João.",
     tela: "Bloco 1 · Dígito-pressão",
     placeholder: { forma: "fundo", rotulo: "bg_sacro_close · Close da região sacral" }
   },
@@ -279,5 +279,223 @@ PA.assets = {
     alt: "Coxins de gel.",
     tela: "Bloco 2 (inventário)",
     placeholder: { forma: "retangulo", rotulo: "inv_coxins-gel · Coxins de gel (INV-04)" }
+  },
+
+  /* ---------- Bloco 3 · Limpar e proteger a pele (A17–A20, HUD-13, INV-04) ---------- */
+  "bg_higiene_close": {
+    arquivo: "assets/img/cenarios/bg_higiene_close.png",
+    alt: "Fundo neutro do close da higiene (lençol do leito).",
+    tela: "Bloco 3 (higiene)",
+    placeholder: { forma: "fundo", rotulo: "bg_higiene_close · Fundo do close da higiene" }
+  },
+  "joa_lateral-esq-30_fralda-suja": {
+    arquivo: "assets/img/personagens/joa_lateral-esq-30_fralda-suja.png",
+    alt: "Sr. João deitado de lado, inclinado para a esquerda a 30 graus, com a fralda suja e saturada.",
+    tela: "Bloco 3",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq-30_fralda-suja · Sr. João 30º, fralda suja (A17)" }
+  },
+  "joa_lateral-esq-30_sem-fralda": {
+    arquivo: "assets/img/personagens/joa_lateral-esq-30_sem-fralda.png",
+    alt: "Sr. João deitado de lado a 30 graus, sem fralda, com a pele avermelhada e úmida.",
+    tela: "Bloco 3",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq-30_sem-fralda · Sr. João 30º, sem fralda, pele vermelha e úmida (A17)" }
+  },
+  "joa_lateral-esq-30_fralda-limpa": {
+    arquivo: "assets/img/personagens/joa_lateral-esq-30_fralda-limpa.png",
+    alt: "Sr. João deitado de lado a 30 graus, com a fralda limpa.",
+    tela: "Bloco 3",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq-30_fralda-limpa · Sr. João 30º, fralda limpa (A17)" }
+  },
+  "joa_higiene-sacral_limpeza_1": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_limpeza_1.png",
+    alt: "Close (ocupa a tela) da região sacral: pele suja e úmida (limpeza, estágio 1 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_limpeza_1 · região sacral limpeza 1/4 (A18)" }
+  },
+  "joa_higiene-sacral_limpeza_2": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_limpeza_2.png",
+    alt: "Close (ocupa a tela) da região sacral: pele começando a ficar limpa (limpeza, estágio 2 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_limpeza_2 · região sacral limpeza 2/4 (A18)" }
+  },
+  "joa_higiene-sacral_limpeza_3": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_limpeza_3.png",
+    alt: "Close (ocupa a tela) da região sacral: pele quase limpa (limpeza, estágio 3 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_limpeza_3 · região sacral limpeza 3/4 (A18)" }
+  },
+  "joa_higiene-sacral_limpeza_4": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_limpeza_4.png",
+    alt: "Close (ocupa a tela) da região sacral: pele limpa (limpeza, estágio 4 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_limpeza_4 · região sacral limpeza 4/4 (A18)" }
+  },
+  "joa_higiene-sacral_secagem_1": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_secagem_1.png",
+    alt: "Close (ocupa a tela) da região sacral: pele úmida (secagem, estágio 1 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_secagem_1 · região sacral secagem 1/3 (A19)" }
+  },
+  "joa_higiene-sacral_secagem_2": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_secagem_2.png",
+    alt: "Close (ocupa a tela) da região sacral: pele secando (secagem, estágio 2 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_secagem_2 · região sacral secagem 2/3 (A19)" }
+  },
+  "joa_higiene-sacral_secagem_3": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_secagem_3.png",
+    alt: "Close (ocupa a tela) da região sacral: pele seca (secagem, estágio 3 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_secagem_3 · região sacral secagem 3/3 (A19)" }
+  },
+  "joa_higiene-sacral_creme_1": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_creme_1.png",
+    alt: "Close (ocupa a tela) da região sacral: pele sem creme (creme, estágio 1 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_creme_1 · região sacral creme 1/3 (A20)" }
+  },
+  "joa_higiene-sacral_creme_2": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_creme_2.png",
+    alt: "Close (ocupa a tela) da região sacral: pele com parte do creme de barreira (creme, estágio 2 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_creme_2 · região sacral creme 2/3 (A20)" }
+  },
+  "joa_higiene-sacral_creme_3": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_creme_3.png",
+    alt: "Close (ocupa a tela) da região sacral: pele coberta por uma camada esbranquiçada de creme de barreira (creme, estágio 3 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_creme_3 · região sacral creme 3/3 (A20)" }
+  },
+  "joa_higiene-sacral_escoriacao": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-sacral_escoriacao.png",
+    alt: "Close (ocupa a tela) da região sacral com uma pequena escoriação causada por fricção.",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-sacral_escoriacao · região sacral com escoriação" }
+  },
+  "joa_higiene-virilha_limpeza_1": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_limpeza_1.png",
+    alt: "Close (ocupa a tela) da virilha: pele suja e úmida (limpeza, estágio 1 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_limpeza_1 · virilha limpeza 1/4 (A18)" }
+  },
+  "joa_higiene-virilha_limpeza_2": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_limpeza_2.png",
+    alt: "Close (ocupa a tela) da virilha: pele começando a ficar limpa (limpeza, estágio 2 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_limpeza_2 · virilha limpeza 2/4 (A18)" }
+  },
+  "joa_higiene-virilha_limpeza_3": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_limpeza_3.png",
+    alt: "Close (ocupa a tela) da virilha: pele quase limpa (limpeza, estágio 3 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_limpeza_3 · virilha limpeza 3/4 (A18)" }
+  },
+  "joa_higiene-virilha_limpeza_4": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_limpeza_4.png",
+    alt: "Close (ocupa a tela) da virilha: pele limpa (limpeza, estágio 4 de 4).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_limpeza_4 · virilha limpeza 4/4 (A18)" }
+  },
+  "joa_higiene-virilha_secagem_1": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_secagem_1.png",
+    alt: "Close (ocupa a tela) da virilha: pele úmida (secagem, estágio 1 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_secagem_1 · virilha secagem 1/3 (A19)" }
+  },
+  "joa_higiene-virilha_secagem_2": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_secagem_2.png",
+    alt: "Close (ocupa a tela) da virilha: pele secando (secagem, estágio 2 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_secagem_2 · virilha secagem 2/3 (A19)" }
+  },
+  "joa_higiene-virilha_secagem_3": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_secagem_3.png",
+    alt: "Close (ocupa a tela) da virilha: pele seca (secagem, estágio 3 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_secagem_3 · virilha secagem 3/3 (A19)" }
+  },
+  "joa_higiene-virilha_creme_1": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_creme_1.png",
+    alt: "Close (ocupa a tela) da virilha: pele sem creme (creme, estágio 1 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_creme_1 · virilha creme 1/3 (A20)" }
+  },
+  "joa_higiene-virilha_creme_2": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_creme_2.png",
+    alt: "Close (ocupa a tela) da virilha: pele com parte do creme de barreira (creme, estágio 2 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_creme_2 · virilha creme 2/3 (A20)" }
+  },
+  "joa_higiene-virilha_creme_3": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_creme_3.png",
+    alt: "Close (ocupa a tela) da virilha: pele coberta por uma camada esbranquiçada de creme de barreira (creme, estágio 3 de 3).",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_creme_3 · virilha creme 3/3 (A20)" }
+  },
+  "joa_higiene-virilha_escoriacao": {
+    arquivo: "assets/img/ilustracoes/joa_higiene-virilha_escoriacao.png",
+    alt: "Close (ocupa a tela) da virilha com uma pequena escoriação causada por fricção.",
+    tela: "Bloco 3",
+    placeholder: { forma: "pele", rotulo: "joa_higiene-virilha_escoriacao · virilha com escoriação" }
+  },
+  "cen_lixo-infectante": {
+    arquivo: "assets/img/objetos/cen_lixo-infectante.png",
+    alt: "Lixo infectante, lixeira branca com o símbolo de risco biológico.",
+    tela: "Bloco 3",
+    placeholder: { forma: "retangulo", rotulo: "cen_lixo-infectante · Lixo Infectante (HUD-13)" }
+  },
+  "inv_kit-ph-neutro": {
+    arquivo: "assets/img/objetos/inv_kit-ph-neutro.png",
+    alt: "Kit de higiene com sabão de pH neutro.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_kit-ph-neutro · Kit de higiene com sabão de pH neutro (INV-04)" }
+  },
+  "inv_alcool-70": {
+    arquivo: "assets/img/objetos/inv_alcool-70.png",
+    alt: "Frasco de álcool 70%.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_alcool-70 · Frasco de álcool 70% (INV-04)" }
+  },
+  "inv_lenco-umedecido": {
+    arquivo: "assets/img/objetos/inv_lenco-umedecido.png",
+    alt: "Pacote de lenço umedecido com fragrância.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_lenco-umedecido · Pacote de lenço umedecido com fragrância (INV-04)" }
+  },
+  "inv_clorexidina": {
+    arquivo: "assets/img/objetos/inv_clorexidina.png",
+    alt: "Frasco de clorexidina degermante.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_clorexidina · Frasco de clorexidina degermante (INV-04)" }
+  },
+  "inv_toalha": {
+    arquivo: "assets/img/objetos/inv_toalha.png",
+    alt: "Toalha macia dobrada.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_toalha · Toalha macia dobrada (INV-04)" }
+  },
+  "inv_fralda-limpa": {
+    arquivo: "assets/img/objetos/inv_fralda-limpa.png",
+    alt: "Fralda limpa dobrada.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_fralda-limpa · Fralda limpa dobrada (INV-04)" }
+  },
+  "inv_creme-barreira": {
+    arquivo: "assets/img/objetos/inv_creme-barreira.png",
+    alt: "Bisnaga de creme de barreira.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_creme-barreira · Bisnaga de creme de barreira (INV-04)" }
+  },
+  "inv_pelicula-spray": {
+    arquivo: "assets/img/objetos/inv_pelicula-spray.png",
+    alt: "Frasco de película protetora em spray.",
+    tela: "Bloco 3 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_pelicula-spray · Frasco de película protetora em spray (INV-04)" }
+  },
+  "inv_fralda-suja": {
+    arquivo: "assets/img/objetos/inv_fralda-suja.png",
+    alt: "Fralda suja sendo levada ao lixo.",
+    tela: "Bloco 3",
+    placeholder: { forma: "retangulo", rotulo: "inv_fralda-suja · Fralda suja (arrastando)" }
   }
 };

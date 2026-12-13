@@ -68,11 +68,12 @@ PA.telaView = (function () {
       b.type = "button";
       b.dataset.id = h.id;
       b.setAttribute("aria-label", h.rotulo + (h.visto ? " (visto)" : ""));
-      b.addEventListener("click", h.acao);
-      if (h.ponto) b.dataset.ponto = h.ponto;          /* alvo de "soltar" no arrastar (Bloco 2) */
+      b.addEventListener("click", e => { if (performance.now() < esfregouAte) return; h.acao(e); });
+      if (h.ponto) b.dataset.ponto = h.ponto;          /* alvo de "soltar" no arrastar (Blocos 2 e 3) */
       if (h.arrastar) PA.arrastar.origem(b, h.arrastar);
+      if (h.esfregar) esfregavel(b, h);
       if (!h.partes) {
-        b.className = "hotspot" + (h.visto ? " visto" : "");
+        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.esfregar ? " esfregavel" : "");
         camada.append(pos(b, h));
         return;
       }
@@ -90,6 +91,83 @@ PA.telaView = (function () {
       });
       camada.append(b);
     });
+  }
+
+  /* Esfregar (Bloco 3 · limpeza e creme): mover o ponteiro com o botão pressionado sobre a área.
+     A cada movimento chama h.esfregar(dist, vel): dist em px do frame 1440×810, vel em px/ms.
+     Só conta enquanto o ponteiro está sobre a própria área. Os ouvintes ficam na janela, então o gesto
+     continua mesmo quando a tela é redesenhada no meio dele. Depois de esfregar, o clique é ignorado. */
+  let esfregouAte = 0;
+  const LIMIAR_ESFREGAR = 6;
+  function esfregavel(b, h) {
+    /* Passar o mouse por cima (sem pressionar) também conta: h.esfregar(dist, vel, false) */
+    let ultHover = null;
+    b.addEventListener("pointermove", e => {
+      if (e.buttons) { ultHover = null; return; }
+      const agora = performance.now();
+      if (ultHover) {
+        const dt = Math.max(8, agora - ultHover.t);
+        const dist = Math.hypot(e.clientX - ultHover.x, e.clientY - ultHover.y) / PA.palco.escala();
+        if (dist) h.esfregar(dist, dist / dt, false);
+      }
+      ultHover = { x: e.clientX, y: e.clientY, t: agora };
+    });
+    b.addEventListener("pointerleave", () => { ultHover = null; });
+    b.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0) return;
+      let ult = { x: ev.clientX, y: ev.clientY, t: performance.now() }, total = 0;
+      const sobre = e => document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto === h.ponto);
+      const mover = e => {
+        const agora = performance.now(), dt = Math.max(8, agora - ult.t);
+        const dist = Math.hypot(e.clientX - ult.x, e.clientY - ult.y) / PA.palco.escala();
+        ult = { x: e.clientX, y: e.clientY, t: agora };
+        if (!dist) return;
+        total += dist;
+        if (total < LIMIAR_ESFREGAR) return;
+        e.preventDefault();
+        document.documentElement.classList.add("esfregando");
+        if (sobre(e)) h.esfregar(dist, dist / dt, true);
+      };
+      const fim = () => {
+        removeEventListener("pointermove", mover);
+        removeEventListener("pointerup", fim);
+        removeEventListener("pointercancel", fim);
+        document.documentElement.classList.remove("esfregando");
+        if (total >= LIMIAR_ESFREGAR) esfregouAte = performance.now() + 80;
+        if (h.aoSoltar) h.aoSoltar();
+      };
+      addEventListener("pointermove", mover);
+      addEventListener("pointerup", fim);
+      addEventListener("pointercancel", fim);
+    });
+  }
+
+  /* Item equipado (Bloco 3): o ícone do item acompanha o cursor dentro do palco, no lugar da seta.
+     Pelo teclado, ele vai até a área que recebeu o foco. c = { asset, alvo: {x,y} } */
+  let posCursor = null;
+  function itemNoCursor(c) {
+    if (!c) return null;
+    const W = 84, H = 84;
+    const el = AV.criar(c.asset, { x: 0, y: 0, w: W, h: H }, { decorativo: true });
+    el.classList.add("cursor-item");
+    const por = (x, y) => { el.style.left = px(x - W / 2); el.style.top = px(y - H / 2); };
+    const inicial = posCursor || c.alvo;
+    por(inicial.x, inicial.y);
+    const seguir = e => {
+      if (!el.isConnected) { removeEventListener("pointermove", seguir); return; }
+      const r = PA.palco.elemento.getBoundingClientRect(), esc = PA.palco.escala();
+      posCursor = { x: (e.clientX - r.left) / esc, y: (e.clientY - r.top) / esc };
+      por(posCursor.x, posCursor.y);
+      /* Só sobre a área de interação o ícone substitui a seta (na ficha e no HUD a seta volta) */
+      const dentro = !c.sobre || document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto === c.sobre);
+      el.hidden = !dentro;
+      PA.palco.elemento.classList.toggle("cursor-mao", dentro);
+    };
+    addEventListener("pointermove", seguir);
+    if (document.documentElement.dataset.entrada === "teclado") por(c.alvo.x, c.alvo.y);
+    else if (c.sobre && !posCursor) el.hidden = true;
+    el.dataset.sobre = c.sobre || "";
+    return el;
   }
 
   /* Dígito-pressão: segurar o clique (ou a barra de espaço/Enter) pelo tempo pedido (15 s).
@@ -368,6 +446,8 @@ PA.telaView = (function () {
       t.className = "hud-titulo";
       t.style.margin = "0";
       t.innerHTML = hud.titulo + (hud.subtitulo ? `<small>${hud.subtitulo}</small>` : "");
+      /* centroX: o título acompanha o conteúdo quando ele se desloca (Bloco 3, inventário aberto) */
+      if (hud.centroX != null) t.style.left = px(hud.centroX - 282);
       camada.append(t);
     }
     /* pause e voltar não ficam aqui: ver controlesFixos(), por cima da sombra da fala */
@@ -377,6 +457,11 @@ PA.telaView = (function () {
       c.setAttribute("role", "status");
       c.textContent = hud.contador;
       camada.append(c);
+    }
+    if (hud.etapas) camada.append(barraEtapas(hud.etapas, hud.centroX));
+    if (hud.anuncio != null && hud.anuncio !== ultimoAnuncioHud) {
+      if (ultimoAnuncioHud !== null) document.getElementById("anuncio-palco").textContent = hud.anuncio;
+      ultimoAnuncioHud = hud.anuncio;
     }
     if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), { x: 1100, y: 40, w: 300, h: 48 }));
     if (hud.info) {
@@ -426,6 +511,24 @@ PA.telaView = (function () {
       });
       camada.append(dock);
     }
+  }
+
+  /* Barra de etapas (Bloco 3): região atual + etapas com estado feita / atual / a fazer.
+     O estado vai em ícone E em texto (não só na cor). */
+  let ultimoAnuncioHud = null;
+  function barraEtapas(b, centro) {
+    const el = document.createElement("section");
+    if (centro != null) el.style.left = px(centro - 282);
+    el.className = "hud-etapas";
+    el.setAttribute("aria-label", b.rotulo);
+    /* Estado em texto só para leitor de tela; na tela: atual em destaque, seguintes com opacidade menor, feitas com ✓ */
+    /* Na tela: só a etapa atual (em cima) e a próxima (embaixo, com cara de desativada). A última não mostra próxima.
+       O leitor de tela recebe a lista completa com o estado de cada etapa. */
+    const i = b.itens.findIndex(x => x.estado === "atual");
+    const visiveis = b.itens.slice(i, i + 2);
+    el.innerHTML = `<p class="so-leitor">${b.itens.map(x => `${x.rotulo}: ${x.textoEstado}`).join(" · ")}</p>
+      <ol aria-hidden="true">${visiveis.map((x, k) => `<li class="${k ? "proxima" : "atual"}">${x.rotulo}</li>`).join("")}</ol>`;
+    return el;
   }
 
   /* Ficha de avaliação · Escala de Braden (layout do Figma, 01/12):
@@ -749,8 +852,9 @@ PA.telaView = (function () {
     desenharCorredor(d.corredor);
     desenharAssets(CAM.objetos, d.objetos);
     desenharHotspots(CAM.objetos, d.hotspots);
-    const mao = desenharDigito(CAM.objetos, d.digito);
-    PA.palco.elemento.classList.toggle("cursor-mao", !!mao);
+    const mao = desenharDigito(CAM.objetos, d.digito) || itemNoCursor(d.cursorItem);
+    /* Dígito-pressão: a mão é o cursor no palco inteiro. Item equipado: só sobre a área (ver itemNoCursor) */
+    PA.palco.elemento.classList.toggle("cursor-mao", !!mao && !(mao.dataset.sobre && mao.hidden));
     desenharHud(CAM.hud, d.hud);
 
     /* Camada 4: escolhas e painel ficam num grupo; a caixa de diálogo vem por cima */
@@ -789,6 +893,9 @@ PA.telaView = (function () {
       pil.className = "pilula-tom" + (d.hud && d.hud.titulo && !d.painel ? "" : " no-balao");
       pil.dataset.tom = d.dialogo.tom;
       pil.textContent = PA.roteiro.ui.tonsPilula[d.dialogo.tom];
+      /* Alinhada com o título do bloco (que se desloca com o inventário aberto no Bloco 3) e abaixo das etapas, se houver */
+      if (d.hud && d.hud.centroX != null) pil.style.left = px(d.hud.centroX);
+      if (d.hud && d.hud.etapas && !d.painel) pil.style.top = px(212);
       CAM.dialogo.append(pil);
     }
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);

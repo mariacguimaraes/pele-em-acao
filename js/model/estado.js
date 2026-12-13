@@ -17,7 +17,9 @@ PA.modelo = (function () {
     totalMaximo: 450,
     /* Bloco 2 (revisao-pontuacao.md, 24/11 e 13/12) */
     penalidadeGrave: 50,          /* lado da fratura (crítico) · ângulo diferente de 30º (90º ou 15º) */
-    penalidadeLeve: 5             /* virar sem ajuda · travesseiro no calcanhar · sem apoio entre os joelhos */
+    penalidadeLeve: 5,            /* virar sem ajuda · travesseiro no calcanhar · sem apoio entre os joelhos */
+    /* Bloco 3 (revisao-pontuacao.md): −25 material errado · −50 fricção na secagem · −50 pular o creme */
+    penalidadeMaterial: 25
   };
 
   function criarEstado() {
@@ -44,6 +46,19 @@ PA.modelo = (function () {
         angulo: 0,                        /* inclinação atual para a esquerda: 0 (de frente) | 15 | 30 | 90 */
         confirmado: false,                /* "Finalizar reposição" aceito com 30º → fase dos apoios */
         apoios: { costas: null, joelhos: null, panturrilha: null },   /* item posicionado em cada ponto */
+        erros: []                         /* chaves dos erros já cobrados (cada erro custa só uma vez) */
+      },
+      bloco3: {
+        fase: "fralda",                   /* "fralda" (suja) → "higiene" → "fralda-limpa" → "fim" */
+        regiao: "sacral",                 /* região da higiene: "sacral" e depois "virilha" */
+        etapa: "limpar",                  /* etapa da região: "limpar" → "secar" → "creme" */
+        progresso: {                      /* 0 a 100 em cada etapa de cada região */
+          sacral: { limpar: 0, secar: 0, creme: 0 },
+          virilha: { limpar: 0, secar: 0, creme: 0 }
+        },
+        escoriacao: { sacral: false, virilha: false },   /* secou com fricção nesta região */
+        semCreme: { sacral: false, virilha: false },     /* finalizou a etapa do creme sem passar */
+        etapasVistas: ["limpar"],         /* etapas já alcançadas (destrava toalha e creme no inventário) */
         erros: []                         /* chaves dos erros já cobrados (cada erro custa só uma vez) */
       }
     };
