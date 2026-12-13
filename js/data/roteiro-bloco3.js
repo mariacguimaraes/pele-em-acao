@@ -42,17 +42,17 @@ PA.roteiro.bloco3 = {
 
   /* 2. Higiene por região */
   regioes: { sacral: "Região sacral", virilha: "Virilha" },
-  etapas: { limpar: "Limpar", secar: "Secar", creme: "Creme" },
-  estadoEtapa: { feita: "feita", atual: "atual", afazer: "a fazer" },
+  etapas: { limpar: "Limpeza", secar: "Secagem", creme: "Aplicação de barreira" },
+  estadoEtapa: { feita: "feita", atual: "em andamento", afazer: "a seguir" },
   barraEtapas: regiao => `Etapas da higiene · ${regiao}`,
   finalizarEtapa: "Finalizar etapa",
   finalizarHigienizacao: "Finalizar higienização",
   emUso: nome => `Em uso: ${nome}`,
   /* VALIDAR: texto da equipe, fora do roteiro */
   info: {
-    limpar: "Abra o inventário e clique no material para equipar. O item fica no cursor: passe o mouse sobre a pele com movimentos suaves. Pelo teclado: escolha o item e aperte Enter na região várias vezes.",
+    limpar: "Abra o inventário e clique no material para equipar. O item fica no cursor: mova o mouse sobre a pele com o clique pressionado, em movimentos suaves. Pelo teclado: escolha o item e aperte Enter na região várias vezes.",
     secar: "Escolha a toalha macia no inventário e clique várias vezes sobre a região para secar por compressão. Não arraste a toalha. Pelo teclado: Enter na região.",
-    creme: "Equipe o creme de barreira no inventário e passe o mouse sobre a pele com movimentos suaves. Pelo teclado: escolha o creme e aperte Enter na região várias vezes.",
+    creme: "Equipe o creme de barreira no inventário e mova o mouse sobre a pele com o clique pressionado, em movimentos suaves. Pelo teclado: escolha o creme e aperte Enter na região várias vezes.",
     fraldaLimpa: "Equipe a fralda limpa no inventário e clique sobre o Sr. João. Pelo teclado: escolha a fralda e aperte Enter sobre o Sr. João."
   },
   regiaoAria: (regiao, etapa, pct) => `${regiao}, etapa ${etapa}: ${pct}%`,

@@ -158,9 +158,15 @@ PA.telaView = (function () {
       const r = PA.palco.elemento.getBoundingClientRect(), esc = PA.palco.escala();
       posCursor = { x: (e.clientX - r.left) / esc, y: (e.clientY - r.top) / esc };
       por(posCursor.x, posCursor.y);
+      /* Só sobre a área de interação o ícone substitui a seta (na ficha e no HUD a seta volta) */
+      const dentro = !c.sobre || document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto === c.sobre);
+      el.hidden = !dentro;
+      PA.palco.elemento.classList.toggle("cursor-mao", dentro);
     };
     addEventListener("pointermove", seguir);
     if (document.documentElement.dataset.entrada === "teclado") por(c.alvo.x, c.alvo.y);
+    else if (c.sobre && !posCursor) el.hidden = true;
+    el.dataset.sobre = c.sobre || "";
     return el;
   }
 
@@ -512,9 +518,9 @@ PA.telaView = (function () {
     const el = document.createElement("section");
     el.className = "hud-etapas";
     el.setAttribute("aria-label", b.rotulo);
-    const ICONE = { feita: "✓", atual: "●", afazer: "○" };
-    el.innerHTML = `<p class="regiao">${b.regiao}</p><ol>${b.itens.map(i =>
-      `<li class="${i.estado}"${i.estado === "atual" ? ' aria-current="step"' : ""}><span class="ic" aria-hidden="true">${ICONE[i.estado]}</span>${i.rotulo} <small>(${i.textoEstado})</small></li>`).join("")}</ol>`;
+    /* Estado em texto só para leitor de tela; na tela: atual em destaque, seguintes com opacidade menor, feitas com ✓ */
+    el.innerHTML = `<ol>${b.itens.map(i =>
+      `<li class="${i.estado}"${i.estado === "atual" ? ' aria-current="step"' : ""}>${i.estado === "feita" ? '<span class="ic" aria-hidden="true">✓</span>' : ""}${i.rotulo}<span class="so-leitor"> (${i.textoEstado})</span></li>`).join("")}</ol>`;
     return el;
   }
 
@@ -840,7 +846,8 @@ PA.telaView = (function () {
     desenharAssets(CAM.objetos, d.objetos);
     desenharHotspots(CAM.objetos, d.hotspots);
     const mao = desenharDigito(CAM.objetos, d.digito) || itemNoCursor(d.cursorItem);
-    PA.palco.elemento.classList.toggle("cursor-mao", !!mao);
+    /* Dígito-pressão: a mão é o cursor no palco inteiro. Item equipado: só sobre a área (ver itemNoCursor) */
+    PA.palco.elemento.classList.toggle("cursor-mao", !!mao && !(mao.dataset.sobre && mao.hidden));
     desenharHud(CAM.hud, d.hud);
 
     /* Camada 4: escolhas e painel ficam num grupo; a caixa de diálogo vem por cima */

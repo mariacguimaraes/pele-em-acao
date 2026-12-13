@@ -19,6 +19,10 @@
   };
   /* Close da higiene: a região ocupa a maior parte da tela (abaixo da barra de etapas, acima do dock) */
   const CLOSE = { x: 720, y: 470, w: 960, h: 540 };
+  /* Com a ficha do inventário aberta (à direita), o close vai para a esquerda e encolhe um pouco:
+     a pele e a ficha ficam visíveis ao mesmo tempo */
+  const CLOSE_COM_FICHA = { x: 490, y: 470, w: 820, h: 462 };
+  const areaClose = p => p.inv ? CLOSE_COM_FICHA : CLOSE;
   const canto = a => ({ x: a.x - a.w / 2, y: a.y - a.h / 2, w: a.w, h: a.h });
 
   const hudBloco = (info, extra = {}) => Object.assign({ titulo: T().titulo, pausar: true, info, tomEmPilula: true }, extra);
@@ -34,12 +38,11 @@
 
   /* Close da região em higiene: sem o quarto e os móveis, só a pele da região, grande.
      O Lixo Infectante continua fixo no canto. */
-  function close() {
-    const b = M.estado.bloco3;
+  function close(p) {
     return {
       cenario: [CN.cheio("bg_higiene_close")],
       objetos: [
-        Object.assign({ asset: R3.imagemRegiao() }, canto(CLOSE)),
+        Object.assign({ asset: R3.imagemRegiao(), animacao: p.inv && performance.now() - (p.invAbriuEm || 0) < 400 ? "deslizar-esquerda" : null }, canto(areaClose(p))),
         { asset: "cen_lixo-infectante", x: 60, y: 600, w: 110, h: 150 }
       ]
     };
@@ -48,7 +51,7 @@
   /* Dock inferior, no centro: só o Inventário (o lixo fica fixo na tela) */
   function dock(p, ativo, foco) {
     return [{ id: "b3-inventario", icone: "▤", rotulo: T().inventario, ativo: !!p.inv, desativado: !ativo,
-      acao: () => J.atualizar({ inv: true, foco }) }];
+      acao: () => J.atualizar({ inv: true, invAbriuEm: performance.now(), foco }) }];
   }
 
   /* Ficha do inventário (mesmo componente do Bloco 2), com as duas abas clicáveis */
@@ -69,10 +72,10 @@
       itens: itens.map(it => ({
         id: "item-" + it.k, chave: it.k, rotulo: it.rotulo, bloqueado: it.bloqueado, rotuloAria: it.rotuloAria,
         selecionado: p.item === it.k,
-        /* Clicar equipa o item e fecha a ficha (o ícone passa a seguir o cursor); clicar de novo desequipa */
+        /* Clicar equipa o item (a ficha continua aberta; o ícone passa a seguir o cursor); clicar de novo desequipa */
         escolher: () => p.item === it.k
           ? J.atualizar({ item: null, foco: "item-" + it.k })
-          : J.atualizar({ item: it.k, inv: false, foco: p.alvoTeclado }),
+          : J.atualizar({ item: it.k, foco: p.alvoTeclado }),
         soltar: destino => soltar(destino, it.k)
       })),
       fechar: () => J.atualizar({ inv: false, foco: "b3-inventario" })
@@ -151,36 +154,36 @@
         if (validar(k, true)) J.atualizar({ item: k, inv: false, foco: "b3-regiao" });
       };
 
-      const d = close();
+      const d = close(p);
       d.hotspots = [Object.assign({
           id: "b3-regiao", ponto: "regiao", forma: "area",
           rotulo: X.regiaoAria(regiao, X.etapas[b.etapa], pct()) + (p.item ? ". " + X.emUso(rotuloItem(p.item)) : ""),
           visto: R3.completa(),
           /* Clique ou Enter: secagem (cada clique seca um pedaço); no teclado, limpar/creme avançam um pedaço */
           acao: ev => {
-            if (!p.item) return J.falar([X.selecioneItem], () => J.atualizar({ inv: true, foco: "item-kit" }));
+            if (!p.item) return J.falar([X.selecioneItem], () => J.atualizar({ inv: true, invAbriuEm: performance.now(), foco: "item-kit" }));
             if (!validar(p.item, false)) return;
             const teclado = !ev || ev.detail === 0;
             if (b.etapa === "secar") { R3.secarClique(); return J.atualizar({ chaveProgresso: null, foco: "b3-regiao" }); }
             if (teclado) { R3.passoTeclado(); J.atualizar({ chaveProgresso: null, foco: "b3-regiao" }); }
           },
           /* Mover com o botão pressionado: esfregar (limpar/creme) ou fricção (toalha na secagem) */
-          /* Passar o mouse (ou mover pressionado) sobre a pele: limpa/passa creme.
+          /* Mover o mouse com o clique pressionado sobre a pele: limpa/passa creme.
              Na secagem, só arrastar a toalha PRESSIONADA é fricção; passar por cima não faz nada. */
           esfregar: (dist, vel, pressionado) => {
-            if (J.temFala() || !p.item || p.inv) return;
+            if (J.temFala() || !p.item) return;
             if (b.etapa === "secar") { if (pressionado && p.item === "toalha" && !b.escoriacao[b.regiao]) friccao(); return; }
+            if (!pressionado) return;   /* limpar e creme: só conta movendo COM o clique pressionado */
             if (!validar(p.item, false)) return;
             if (R3.esfregar(dist, vel) === "rapido") return J.falar(X.rapido, () => J.atualizar({ foco: "b3-regiao" }));
             marcar();
           }
-        }, CLOSE)];
+        }, areaClose(p))];
 
       const ordem = R3.ETAPAS, iAtual = ordem.indexOf(b.etapa);
       const estado = i => i < iAtual ? "feita" : i === iAtual ? "atual" : "afazer";
       d.hud = hudBloco(X.info[b.etapa], {
-        subtitulo: p.item ? X.emUso(rotuloItem(p.item)) : "",
-        etapas: { rotulo: X.barraEtapas(regiao), regiao,
+        etapas: { rotulo: X.barraEtapas(regiao),
           itens: ordem.map((k, i) => ({ rotulo: X.etapas[k], estado: estado(i), textoEstado: X.estadoEtapa[estado(i)] })) },
         anuncio: X.anuncio(b.etapa, regiao, b.etapa === "secar" ? pct() : Math.floor(pct() / 25) * 25),
         dock: p.inv ? null : dock(p, true, "item-kit"),
@@ -188,7 +191,7 @@
           acao: finalizarEtapa }
       });
       if (p.inv) d.hud.inventario = inventario(p, soltar);
-      else if (p.item) d.cursorItem = { asset: X.itens[p.item] ? X.itens[p.item].asset : PA.roteiro.bloco2.itens[p.item].asset, alvo: CLOSE };
+      if (p.item) d.cursorItem = { asset: (X.itens[p.item] || PA.roteiro.bloco2.itens[p.item]).asset, alvo: areaClose(p), sobre: "regiao" };
       return d;
 
       function finalizarEtapa() {
@@ -237,11 +240,10 @@
           acao: () => p.item ? colocar(p.item) : J.falar([X.selecioneItem], () => J.atualizar({ inv: true, foco: "item-fraldaLimpa" })) }, AREA.joao)];
       }
       d.hud = hudBloco(X.info.fraldaLimpa, {
-        subtitulo: p.item ? X.emUso(rotuloItem(p.item)) : "",
         dock: p.inv || e.bloco3.fase !== "fralda-limpa" ? null : dock(p, true, "item-fraldaLimpa")
       });
       if (p.inv) d.hud.inventario = inventario(p, (destino, k) => { if (destino === "joao") colocar(k); });
-      else if (p.item) d.cursorItem = { asset: (X.itens[p.item] || PA.roteiro.bloco2.itens[p.item]).asset, alvo: AREA.joao };
+      if (p.item) d.cursorItem = { asset: (X.itens[p.item] || PA.roteiro.bloco2.itens[p.item]).asset, alvo: AREA.joao, sobre: "joao" };
       return d;
     }
   });
