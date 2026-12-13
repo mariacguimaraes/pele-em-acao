@@ -51,9 +51,12 @@ PA.regrasBloco2 = (function () {
       return "errado";
     },
 
-    /* Apoios. ponto: "costas" | "joelhos" | "panturrilha" | "calcanhar". Resultado: "ok" | "calcanhar" */
+    /* Apoios (revisão 13/12): costas = travesseiro · entre os joelhos = travesseiro ou coxim ·
+       calcanhares (uma área só, sob a panturrilha) = coxim de espuma.
+       ponto: "costas" | "joelhos" | "panturrilha". Resultado: "ok" | "calcanhar" | "costas-item" */
     colocar(ponto, item) {
-      if (ponto === "calcanhar") { erro("calcanhar", M.CONFIG.penalidadeLeve, "Travesseiro direto no calcanhar"); return "calcanhar"; }
+      if (ponto === "panturrilha" && item !== "coxim") { erro("calcanhar", M.CONFIG.penalidadeLeve, "Travesseiro direto no calcanhar"); return "calcanhar"; }
+      if (ponto === "costas" && item !== "travesseiro") return "costas-item";   /* recusado, sem desconto (pergunta 40) */
       b().apoios[ponto] = item;
       return "ok";
     },

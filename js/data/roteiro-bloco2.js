@@ -64,7 +64,7 @@ PA.roteiro.bloco2 = {
   /* Fase C · apoios */
   tituloApoios: "Ajustar apoios do paciente",
   finalizarAjustes: "Finalizar ajustes",
-  infoApoios: "Abra o inventário e arraste um item até o ponto do corpo: costas (manter 30º), entre os joelhos e panturrilha (calcanhares flutuando). Para tirar um apoio, arraste-o de volta. Pelo teclado: escolha o item e depois o ponto; no ponto com apoio, Enter tira o item.",
+  infoApoios: "Abra o inventário e arraste um item até o ponto do corpo: costas (travesseiro, para manter 30º), entre os joelhos e calcanhares (coxim de espuma sob a panturrilha, calcanhares flutuando). Para tirar um apoio, arraste-o de volta. Pelo teclado: escolha o item e depois o ponto; no ponto com apoio, Enter tira o item.",
   selecioneOnde: "Selecione onde quer posicionar o item",
   inventario: "Inventário",
   abas: [{ id: "apoios", rotulo: "Superfícies e apoios" }],
@@ -80,12 +80,14 @@ PA.roteiro.bloco2 = {
   pontos: {
     costas: "Costas",
     joelhos: "Entre os joelhos",
-    panturrilha: "Panturrilha",
-    calcanhar: "Calcanhar"
+    panturrilha: "Calcanhares"
   },
   pontoAria: (ponto, item) => item ? `${ponto}: ${item} posicionado. Enter tira o item.` : `${ponto}: posicionar o item escolhido`,
+  costasItem: [
+    C("Nas costas, o apoio é o <b>travesseiro</b>: ele sustenta a inclinação de 30º. O <b>coxim de espuma</b> fica para os calcanhares.*", "erro")
+  ],
   calcanhar: [
-    C("Observe o posicionamento: colocar o travesseiro direto no calcanhar mantém a <b>pressão</b> na área. O correto é apoiar o travesseiro sob a <b>panturrilha</b> para que os calcanhares fiquem totalmente suspensos e livres de carga mecânica. <b>Vamos corrigir o apoio das pernas?</b>", "erro")
+    C("Observe o posicionamento: colocar o travesseiro direto no calcanhar mantém a <b>pressão</b> na área. O correto é apoiar o <b>coxim de espuma</b> sob a <b>panturrilha</b> para que os calcanhares fiquem totalmente suspensos e livres de carga mecânica. <b>Vamos corrigir o apoio das pernas?</b>", "erro")
   ],
   finalizar: "Finalizar reposição",
 

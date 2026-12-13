@@ -145,6 +145,8 @@ Infraestrutura comum:
 - Indicador de inclinação no HUD (meio transferidor com 15º, 30º e 90º, valor em texto e anunciado ao leitor de tela).
 - "Finalizar reposição" confirma o ângulo: 30º segue; 15º ou 90º = −50 e o jogador ajusta de novo.
 - A tela de pegada ombro/quadril e a régua de escolha **saíram**: a própria virada faz esse papel.
+- Depois do "Finalizar reposição" a 30º, as falas do inventário terminam e o balão sai: o inventário **não abre sozinho**; o jogador clica em "Inventário".
+- Itens certos: **costas = travesseiro** · **entre os joelhos = travesseiro ou coxim** · **calcanhares = coxim de espuma** (sob a panturrilha). Os dois calcanhares são **uma área só**. Travesseiro nos calcanhares: recusado, correção da Camila, −5. Coxim nas costas: recusado, fala da Camila, sem desconto (pergunta 40).
 - Apoios: título "Ajustar apoios do paciente", botão "Finalizar ajustes". Dock inferior com "Pedir ajuda" e "Inventário" (some com a ficha aberta, como no Figma). O inventário é uma **ficha à direita** (mesmo componente da Braden) com aba "Superfícies e apoios" e uma célula por item (nome; bloqueado com cadeado). Arrastar a célula até o ponto do corpo coloca o apoio; arrastar o apoio do corpo para fora tira (ou leva para outro ponto). Mãozinha de agarrar no hover. Teclado: escolher o item e depois o ponto; Enter no ponto com apoio tira o item.
 - Balão de fala (vale para o jogo todo): retrato encostado no balão; pílula do nome com largura fixa (Camila e Sr. João iguais) e centralizada no retrato.
 
@@ -156,7 +158,8 @@ Infraestrutura comum:
 | Virar para a direita estando de frente (fratura) | −50 | Erro crítico; perde também o Selo Humaniza |
 | Confirmar 90º | −50 | Não é crítico |
 | Confirmar 15º | −50 | Tudo que não é 30º é posicionamento incorreto |
-| Travesseiro no calcanhar | −5 | O apoio é recusado e a Camila corrige |
+| Travesseiro nos calcanhares | −5 | O apoio é recusado e a Camila corrige (o certo é o coxim de espuma) |
+| Coxim de espuma nas costas | 0 | Recusado com fala (pergunta 40) |
 | Finalizar sem apoio nas costas | −50 | O paciente rola para 90º; mesma chave do 90º (não cobra duas vezes) |
 | Finalizar sem apoio entre os joelhos | −5 | Feedback tardio do Sr. João |
 | Finalizar sem apoio na panturrilha | 0 | Só a fala e o Selo Mestre (pergunta 37) |
@@ -232,6 +235,7 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 | 35 | Travesseiro e coxim de espuma valem igual? | Sim, qualquer um dos dois em qualquer ponto | Confirmar |
 | 36 | Faltar o apoio nas costas conta como 90º? | Sim (−50, mesma chave do 90º) | Confirmar |
 | 37 | Faltar o apoio na panturrilha perde pontos? | 0 pontos, só fala + Selo Mestre (a tabela de 24/11 não tem esse item) | Definir valor (−5?) |
+| 40 | Coxim nas costas desconta? E nos joelhos vale travesseiro ou coxim? | Coxim nas costas: recusado sem desconto. Joelhos: os dois valem | Confirmar |
 | 39 | A aba "Higiene e barreira" do inventário | Só a aba "Superfícies e apoios" no Bloco 2 | Entra com o Bloco 3 |
 | 38 | Imagens dos apoios | IDs propostos `joa_apoios_<costas-joelhos-panturrilha>` e `joa_lateral-esq_<15/30/90>` | Associar aos arquivos entregues (JOA-06, A14) |
 

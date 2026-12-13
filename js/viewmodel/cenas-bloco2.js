@@ -11,7 +11,8 @@
   const T = () => PA.roteiro.bloco2;
 
   /* Centro de cada ponto de apoio (px do frame 1440×810) */
-  const PONTOS = { costas: [640, 330], joelhos: [700, 560], panturrilha: [740, 680], calcanhar: [760, 770] };
+  /* Os dois calcanhares são UMA área só (o coxim vai entre/sob as pernas) */
+  const PONTOS = { costas: [640, 330], joelhos: [700, 560], panturrilha: [745, 720] };
   const ENTRADA_AUXILIAR_MS = 700;
 
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
@@ -68,7 +69,7 @@
         direita: { id: "b2-finalizar-reposicao", rotulo: X.finalizarReposicao, classe: "destaque", desativado: !b.angulo,
           acao: () => {
             if (R2.confirmarAngulo() === "ok")
-              return J.falar(X.angulo30.concat(X.inventarioIntro), () => J.ir("b2-apoios", { inv: true, foco: "item-travesseiro" }));
+              return J.falar(X.angulo30.concat(X.inventarioIntro), () => J.ir("b2-apoios", { foco: "b2-inventario" }));
             J.falar(b.angulo === 90 ? X.angulo90 : X.angulo15, () => J.atualizar({ foco: "virar-dir" }));
           } }
       });
@@ -93,7 +94,8 @@
   /* ---------- Apoios: ficha do inventário + arrastar até o corpo ---------- */
   J.registrar("b2-apoios", {
     grupo: "Bloco 2", nome: "Ajustar apoios (inventário)",
-    entrar(e) {
+    entrar(e, p) {
+      p.foco = p.foco || "b2-inventario";
       /* Atalho do menu do protótipo: chega aqui já com 30º confirmados */
       if (!e.bloco2.confirmado) { e.bloco2.ajuda = true; e.bloco2.angulo = 30; e.bloco2.confirmado = true; }
     },
@@ -103,6 +105,7 @@
       const colocar = (ponto, item) => {
         const r = R2.colocar(ponto, item);
         if (r === "calcanhar") return J.falar(X.calcanhar, () => J.atualizar({ item: null, foco: "b2-ponto-panturrilha" }));
+        if (r === "costas-item") return J.falar(X.costasItem, () => J.atualizar({ item: null, foco: "b2-ponto-costas" }));
         J.atualizar({ item: null, foco: "b2-ponto-" + ponto });
       };
 
