@@ -20,7 +20,8 @@ window.PA = window.PA || {};
       if (b.pelicula) falas.push(X.falaPelicula);
       J.falar(falas, () => J.ir("relatorio", { foco: "relatorio-titulo" }));
     },
-    montar() { return CN.leito(); }
+    /* Figma "Relatório/ Finalização/ 1 e 2": quarto de frente + pause, falas da Camila */
+    montar() { const d = CN.quartoAbertura(); d.hud = { pausar: true }; return d; }
   });
 
   J.registrar("relatorio", {
@@ -28,8 +29,9 @@ window.PA = window.PA || {};
     entrar(e, p) { p.foco = p.foco || "relatorio-titulo"; },
     montar() {
       const X = T();
-      const d = CN.leito();
-      d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
+      /* Figma "Relatório/ Finalização/ Resultados": quarto de frente + pause + painel "Desempenho do plantão" */
+      const d = CN.quartoAbertura();
+      d.hud = { pausar: true };
       const selos = RR.selos(), bonus = RR.bonus(), desfecho = RR.desfecho();
       const reiniciar = destino => { M.reiniciar(); J.ir(destino); };
       d.relatorio = {
@@ -46,10 +48,8 @@ window.PA = window.PA || {};
           nome: X.bonus[k].nome, condicao: X.bonus[k].condicao, liberado: bonus[k]
         })),
         desfecho: Object.assign({ id: desfecho }, X.desfechos[desfecho]),
-        acoes: [
-          { id: "relatorio-jogar", rotulo: X.jogarNovamente, classe: "destaque", acao: () => reiniciar("selecao") },
-          { id: "relatorio-inicio", rotulo: X.voltarInicio, classe: "branco", acao: () => reiniciar("inicio") }
-        ]
+        /* Figma: um botão só, "Voltar para o menu" */
+        acoes: [{ id: "relatorio-menu", rotulo: X.voltarMenu, classe: "branco", acao: () => reiniciar("inicio") }]
       };
       return d;
     }

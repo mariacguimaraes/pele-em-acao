@@ -19,7 +19,18 @@ PA.roteiro.relatorio = {
   falaColchao: C("Seu plano de gerenciamento de cargas mecânicas atingiu a <b>excelência técnica</b>. Você acaba de desbloquear o <b>Colchão Pneumático de Alta Tecnologia</b> para as suas próximas simulações! Com ele, a redistribuição de pressão do Sr. João será automatizada.", "ok"),
   falaPelicula: C("O seu manejo do microclima e proteção cutânea do Sr. João foi livre de riscos. Você acaba de desbloquear a <b>Película Protetora em Spray</b> (Barreira Líquida Avançada) para as suas próximas sessões simuladas!", "ok"),
 
-  titulo: "Relatório de desempenho clínico",
+  /* Textos do Figma "Relatório/ Finalização/ Resultados" */
+  titulo: "Desempenho do plantão",
+  voceTirou: v => `Você tirou: ${v} pontos`,
+  parabens: "Parabéns!",
+  desbloqueouUma: "Você desbloqueou uma nova recompensa.",
+  desbloqueouVarias: "Você desbloqueou novas recompensas.",
+  semRecompensa: "Nenhuma tecnologia bônus desbloqueada. Faça 100 pontos em Reposicionamento ou em Manejo do Microclima para liberar.",   /* VALIDAR (vem do legado) */
+  explicaColchao: "Seu planejamento do reposicionamento liberou o Colchão Pneumático.",   /* VALIDAR: o Figma só tem o texto da película */
+  explicaPelicula: "Seu desempenho no manejo e proteção da pele liberou a Película Protetora em Spray.",
+  proximas: "O item estará disponível nas próximas sessões para apoiar seus cuidados com o paciente.",
+  jogueNovamente: "Jogue novamente para conquistar novos itens e explorar outros casos clínicos.",
+  voltarMenu: "Voltar para o menu",
   /* VALIDAR: rótulos da equipe */
   iasRotulo: "Índice de Aproveitamento Simulado (IAS)",
   iasValor: (v, max) => `${v} de ${max} pontos`,
@@ -65,9 +76,6 @@ PA.roteiro.relatorio = {
   desfechos: {
     excelente: { rotulo: "Desfecho excelente", texto: "Graças às suas ações de prevenção, a hiperemia no sacro do Sr. João regrediu. Ele passará a noite confortável após se alimentar e com menos riscos de desenvolver uma lesão por pressão. Excelente trabalho!" },
     inadequado: { rotulo: "Atenção", texto: "Embora você tenha se dedicado ao cuidado do Sr. João, algumas falhas nas medidas de prevenção podem contribuir para a manutenção ou agravamento do dano tecidual. Vamos revisar os protocolos preventivos baseados em evidências e reaplicar esta sessão simulada para o aprimoramento das competências técnicas?" }
-  },
-
-  jogarNovamente: "Jogar novamente",
-  voltarInicio: "Voltar ao início"
+  }
 };
 })();

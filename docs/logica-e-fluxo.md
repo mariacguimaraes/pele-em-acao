@@ -336,7 +336,7 @@ Fluxo: os 4 blocos feitos → `priorizacao` → `relatorio-abertura` (fala TXT-1
 | Textos | `js/data/roteiro-relatorio.js` | TXT-130 a TXT-139; rótulos novos marcados VALIDAR |
 | Regras (só leitura) | `js/model/regras-relatorio.js` | domínios, selos, bônus, desfecho, revisão |
 | Cena | `js/viewmodel/cenas-relatorio.js` | monta `d.relatorio` |
-| Desenho | `js/view/relatorio-view.js` + `.rel*` em `css/components.css` | painel 1280 × 730 |
+| Desenho | `js/view/relatorio-view.js` + `.rel*` em `css/components.css` | segue o Figma "Relatório/ Finalização/ Resultados": aba "Desempenho do plantão", "Você tirou", linhas dos domínios, cartão "Parabéns!", "Voltar para o menu" |
 | Assets | `assets/manifest.js` | `fin_selo_<nome>_conquistado|bloqueado`, `fin_bonus_<item>_desbloqueado|bloqueado` (IDs propostos) |
 | Testes | `tests/relatorio.test.js` | `node tests/relatorio.test.js` |
 
@@ -350,3 +350,5 @@ Regras usadas:
 Atalho de teste: `index.html?cena=relatorio` (ou menu do protótipo → Relatório final). Se a partida não terminou, entra uma partida de exemplo com 2 pistas vistas e 2 erros leves.
 
 Acessibilidade: o foco vai para o título ao abrir; a revisão rola pelo teclado (Tab até a lista + setas); selos e bônus dizem "conquistado"/"bloqueado" em texto; domínio negativo em vermelho **e** com o número escrito.
+
+Diferenças em relação ao Figma (13/12): entram no mesmo painel a **Revisão da partida** (abaixo dos domínios), o **desfecho do Sr. João** e os **5 selos** (no cartão da direita), por causa das decisões C10/C13 e dos selos, que são posteriores ao protótipo. O Figma tem só o texto de desbloqueio da película; o do colchão é texto da equipe (VALIDAR).
