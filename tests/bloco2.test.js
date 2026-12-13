@@ -23,7 +23,7 @@ R.colocar("costas", "travesseiro"); R.colocar("joelhos", "travesseiro"); R.coloc
 confere("Imagem com os 3 apoios", R.imagemJoao() === "joa_apoios_costas-joelhos-panturrilha", R.imagemJoao());
 R.remover("joelhos");
 confere("Tirar um apoio", M.estado.bloco2.apoios.joelhos === null);
-R.colocar("joelhos", "coxim");
+R.colocar("joelhos", "travesseiro");
 confere("Nada faltando no fim", R.finalizar().length === 0);
 confere("100 pontos e Selo Mestre", M.estado.pontos.b2 === 100 && M.estado.selos.mestre);
 confere("Libera o colchão pneumático", R.liberaColchao());
