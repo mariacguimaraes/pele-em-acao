@@ -87,11 +87,17 @@ PA.inventarioView = function (f) {
   abas.className = "inv-abas";
   abas.setAttribute("role", "tablist");
   f.abas.forEach(a => {
-    const t = document.createElement("span");
+    /* Com f.trocarAba (Bloco 3) as abas são botões; sem ele (Bloco 2), só rótulos */
+    const t = document.createElement(f.trocarAba ? "button" : "span");
     t.className = "inv-aba" + (a.id === f.abaAtiva ? " ativa" : "");
     t.setAttribute("role", "tab");
     t.setAttribute("aria-selected", String(a.id === f.abaAtiva));
     t.textContent = a.rotulo;
+    if (f.trocarAba) {
+      t.type = "button";
+      t.dataset.id = "aba-" + a.id;
+      t.addEventListener("click", () => f.trocarAba(a.id));
+    }
     abas.append(t);
   });
   const lista = document.createElement("ul");
@@ -105,7 +111,8 @@ PA.inventarioView = function (f) {
     b.disabled = it.bloqueado;
     b.setAttribute("aria-label", it.rotuloAria);
     if (it.selecionado) b.setAttribute("aria-pressed", "true");
-    b.innerHTML = `<span class="t">${it.rotulo}</span>` + (it.bloqueado ? `<span class="cadeado" aria-hidden="true">🔒</span>` : "");
+    b.innerHTML = `<span class="t">${it.rotulo}</span>` + (it.bloqueado ? `<span class="cadeado" aria-hidden="true">🔒</span>` : "") +
+      (it.selecionado ? `<span class="em-uso" aria-hidden="true">em uso</span>` : "");
     if (!it.bloqueado) {
       b.addEventListener("click", it.escolher);
       PA.arrastar.origem(b, { rotulo: it.rotulo, soltar: it.soltar });

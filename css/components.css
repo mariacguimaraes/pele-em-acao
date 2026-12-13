@@ -790,3 +790,27 @@ html.arrastando-item, html.arrastando-item * { cursor: grabbing !important; user
   font: 700 16px var(--fonte); color: var(--cor-texto);
 }
 .hotspot.alvo-soltar { box-shadow: 0 0 0 6px var(--cor-acao); background: var(--cor-acao-clara); }
+
+/* ---------- Bloco 3 · higiene ---------- */
+/* Barra de etapas fixa, embaixo do título: estado em ícone + texto (não só cor) */
+.hud-etapas {
+  position: absolute; left: 438px; top: 124px; width: 564px;
+  display: grid; justify-items: center; gap: 4px;
+  padding: 6px var(--esp-4); background: var(--cor-painel);
+  border: 2px solid var(--cor-borda); border-radius: 12px;
+}
+.hud-etapas .regiao { margin: 0; font-weight: 700; font-size: 16px; }
+.hud-etapas ol { display: flex; gap: var(--esp-4); margin: 0; padding: 0; list-style: none; }
+.hud-etapas li { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 16px; color: var(--cor-texto-suave); }
+.hud-etapas li small { font-weight: 400; font-size: 13px; }
+.hud-etapas li .ic { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid currentColor; font-size: 13px; }
+.hud-etapas li.feita { color: var(--cor-ok, #2f7a45); }
+.hud-etapas li.atual { color: var(--cor-texto); font-weight: 800; }
+.hud-etapas li.atual .ic { background: var(--cor-acao-clara); border-color: var(--cor-acao); }
+/* Áreas retangulares (região da higiene, lixo, Sr. João) */
+.hotspot.area { border-radius: 24px; background: rgb(255 255 255 / .15); }
+.hotspot.esfregavel { cursor: grab; touch-action: none; }
+html.esfregando, html.esfregando * { cursor: grabbing !important; user-select: none; }
+.inv-item .em-uso { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: var(--raio-pilula); background: var(--cor-acao); color: #fff; }
+button.inv-aba { cursor: pointer; font-family: inherit; color: var(--cor-texto); }
+button.inv-aba:hover { border-color: var(--cor-acao); }

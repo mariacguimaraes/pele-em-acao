@@ -68,11 +68,12 @@ PA.telaView = (function () {
       b.type = "button";
       b.dataset.id = h.id;
       b.setAttribute("aria-label", h.rotulo + (h.visto ? " (visto)" : ""));
-      b.addEventListener("click", h.acao);
-      if (h.ponto) b.dataset.ponto = h.ponto;          /* alvo de "soltar" no arrastar (Bloco 2) */
+      b.addEventListener("click", e => { if (performance.now() < esfregouAte) return; h.acao(e); });
+      if (h.ponto) b.dataset.ponto = h.ponto;          /* alvo de "soltar" no arrastar (Blocos 2 e 3) */
       if (h.arrastar) PA.arrastar.origem(b, h.arrastar);
+      if (h.esfregar) esfregavel(b, h);
       if (!h.partes) {
-        b.className = "hotspot" + (h.visto ? " visto" : "");
+        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.esfregar ? " esfregavel" : "");
         camada.append(pos(b, h));
         return;
       }
@@ -89,6 +90,42 @@ PA.telaView = (function () {
         b.append(c);
       });
       camada.append(b);
+    });
+  }
+
+  /* Esfregar (Bloco 3 · limpeza e creme): mover o ponteiro com o botão pressionado sobre a área.
+     A cada movimento chama h.esfregar(dist, vel): dist em px do frame 1440×810, vel em px/ms.
+     Só conta enquanto o ponteiro está sobre a própria área. Os ouvintes ficam na janela, então o gesto
+     continua mesmo quando a tela é redesenhada no meio dele. Depois de esfregar, o clique é ignorado. */
+  let esfregouAte = 0;
+  const LIMIAR_ESFREGAR = 6;
+  function esfregavel(b, h) {
+    b.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0) return;
+      let ult = { x: ev.clientX, y: ev.clientY, t: performance.now() }, total = 0;
+      const sobre = e => document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto === h.ponto);
+      const mover = e => {
+        const agora = performance.now(), dt = Math.max(8, agora - ult.t);
+        const dist = Math.hypot(e.clientX - ult.x, e.clientY - ult.y) / PA.palco.escala();
+        ult = { x: e.clientX, y: e.clientY, t: agora };
+        if (!dist) return;
+        total += dist;
+        if (total < LIMIAR_ESFREGAR) return;
+        e.preventDefault();
+        document.documentElement.classList.add("esfregando");
+        if (sobre(e)) h.esfregar(dist, dist / dt);
+      };
+      const fim = () => {
+        removeEventListener("pointermove", mover);
+        removeEventListener("pointerup", fim);
+        removeEventListener("pointercancel", fim);
+        document.documentElement.classList.remove("esfregando");
+        if (total >= LIMIAR_ESFREGAR) esfregouAte = performance.now() + 80;
+        if (h.aoSoltar) h.aoSoltar();
+      };
+      addEventListener("pointermove", mover);
+      addEventListener("pointerup", fim);
+      addEventListener("pointercancel", fim);
     });
   }
 
@@ -378,6 +415,11 @@ PA.telaView = (function () {
       c.textContent = hud.contador;
       camada.append(c);
     }
+    if (hud.etapas) camada.append(barraEtapas(hud.etapas));
+    if (hud.anuncio != null && hud.anuncio !== ultimoAnuncioHud) {
+      if (ultimoAnuncioHud !== null) document.getElementById("anuncio-palco").textContent = hud.anuncio;
+      ultimoAnuncioHud = hud.anuncio;
+    }
     if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), { x: 1100, y: 40, w: 300, h: 48 }));
     if (hud.info) {
       const b = document.createElement("button");
@@ -426,6 +468,19 @@ PA.telaView = (function () {
       });
       camada.append(dock);
     }
+  }
+
+  /* Barra de etapas (Bloco 3): região atual + etapas com estado feita / atual / a fazer.
+     O estado vai em ícone E em texto (não só na cor). */
+  let ultimoAnuncioHud = null;
+  function barraEtapas(b) {
+    const el = document.createElement("section");
+    el.className = "hud-etapas";
+    el.setAttribute("aria-label", b.rotulo);
+    const ICONE = { feita: "✓", atual: "●", afazer: "○" };
+    el.innerHTML = `<p class="regiao">${b.regiao}</p><ol>${b.itens.map(i =>
+      `<li class="${i.estado}"${i.estado === "atual" ? ' aria-current="step"' : ""}><span class="ic" aria-hidden="true">${ICONE[i.estado]}</span>${i.rotulo} <small>(${i.textoEstado})</small></li>`).join("")}</ol>`;
+    return el;
   }
 
   /* Ficha de avaliação · Escala de Braden (layout do Figma, 01/12):
