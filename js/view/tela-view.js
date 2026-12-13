@@ -446,6 +446,8 @@ PA.telaView = (function () {
       t.className = "hud-titulo";
       t.style.margin = "0";
       t.innerHTML = hud.titulo + (hud.subtitulo ? `<small>${hud.subtitulo}</small>` : "");
+      /* centroX: o título acompanha o conteúdo quando ele se desloca (Bloco 3, inventário aberto) */
+      if (hud.centroX != null) t.style.left = px(hud.centroX - 282);
       camada.append(t);
     }
     /* pause e voltar não ficam aqui: ver controlesFixos(), por cima da sombra da fala */
@@ -456,7 +458,7 @@ PA.telaView = (function () {
       c.textContent = hud.contador;
       camada.append(c);
     }
-    if (hud.etapas) camada.append(barraEtapas(hud.etapas));
+    if (hud.etapas) camada.append(barraEtapas(hud.etapas, hud.centroX));
     if (hud.anuncio != null && hud.anuncio !== ultimoAnuncioHud) {
       if (ultimoAnuncioHud !== null) document.getElementById("anuncio-palco").textContent = hud.anuncio;
       ultimoAnuncioHud = hud.anuncio;
@@ -514,13 +516,18 @@ PA.telaView = (function () {
   /* Barra de etapas (Bloco 3): região atual + etapas com estado feita / atual / a fazer.
      O estado vai em ícone E em texto (não só na cor). */
   let ultimoAnuncioHud = null;
-  function barraEtapas(b) {
+  function barraEtapas(b, centro) {
     const el = document.createElement("section");
+    if (centro != null) el.style.left = px(centro - 282);
     el.className = "hud-etapas";
     el.setAttribute("aria-label", b.rotulo);
     /* Estado em texto só para leitor de tela; na tela: atual em destaque, seguintes com opacidade menor, feitas com ✓ */
-    el.innerHTML = `<ol>${b.itens.map(i =>
-      `<li class="${i.estado}"${i.estado === "atual" ? ' aria-current="step"' : ""}>${i.estado === "feita" ? '<span class="ic" aria-hidden="true">✓</span>' : ""}${i.rotulo}<span class="so-leitor"> (${i.textoEstado})</span></li>`).join("")}</ol>`;
+    /* Na tela: só a etapa atual (em cima) e a próxima (embaixo, com cara de desativada). A última não mostra próxima.
+       O leitor de tela recebe a lista completa com o estado de cada etapa. */
+    const i = b.itens.findIndex(x => x.estado === "atual");
+    const visiveis = b.itens.slice(i, i + 2);
+    el.innerHTML = `<p class="so-leitor">${b.itens.map(x => `${x.rotulo}: ${x.textoEstado}`).join(" · ")}</p>
+      <ol aria-hidden="true">${visiveis.map((x, k) => `<li class="${k ? "proxima" : "atual"}">${x.rotulo}</li>`).join("")}</ol>`;
     return el;
   }
 

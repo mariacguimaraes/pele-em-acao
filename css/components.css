@@ -228,8 +228,8 @@ html.sem-placeholders .corredor-fundo { background: none; }
 /* Dock: barra de ferramentas inferior (fica sob a caixa de diálogo quando há fala, como numa ZStack) */
 /* Regra do jogo (13/12): os botões interativos principais ficam à DIREITA da tela */
 .hud-dock {
-  /* V-stack centralizada na vertical, à direita (deixa espaço para a aba da ficha na borda) */
-  position: absolute; right: 74px; top: 50%; bottom: auto; transform: translateY(-50%);
+  /* V-stack centralizada na vertical, colada à direita com a mesma margem do botão "Informações" (14 px) */
+  position: absolute; right: 14px; top: 50%; bottom: auto; transform: translateY(-50%);
   flex-direction: column; border-bottom: 2px solid var(--cor-borda) !important; border-radius: 16px !important;
   display: flex; gap: 14px; padding: 14px 20px;
   background: var(--cor-painel);
@@ -237,7 +237,7 @@ html.sem-placeholders .corredor-fundo { background: none; }
   border-radius: 16px 16px 0 0;
 }
 /* Variante "esquerda": a ferramenta sai do centro para não cobrir o paciente (inspeção da pele) */
-.hud-dock.esquerda {                         /* nome antigo: igual ao padrão (coluna à direita, centralizada) */
+.hud-dock.esquerda {                         /* Bloco 1 (inspeção): coluna à direita, afastada da aba da Escala de Braden */
   right: 74px; top: 50%; bottom: auto;
   flex-direction: column;
   border: 2px solid var(--cor-borda); border-radius: 16px;
@@ -802,12 +802,13 @@ html.arrastando-item, html.arrastando-item * { cursor: grabbing !important; user
   padding: 6px var(--esp-4); background: var(--cor-painel);
   border: 2px solid var(--cor-borda); border-radius: 12px;
 }
-.hud-etapas ol { display: flex; gap: var(--esp-4); margin: 0; padding: 0; list-style: none; }
+.hud-etapas ol { display: grid; justify-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.hud-etapas li.atual { font-size: 18px; }
+.hud-etapas li.proxima { opacity: .4; font-size: 15px; }   /* efeito de botão desativado: só a próxima etapa aparece */
 .hud-etapas li { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 16px; color: var(--cor-texto); }
 .hud-etapas li .ic { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 2px solid currentColor; font-size: 12px; }
 .hud-etapas li.feita { color: var(--cor-ok, #2f7a45); }
 .hud-etapas li.atual { font-weight: 800; }
-.hud-etapas li.afazer { opacity: .5; }                 /* as seguintes: mais apagadas */
 /* Áreas retangulares (região da higiene, lixo, Sr. João) */
 .hotspot.area { border-radius: 24px; background: rgb(255 255 255 / .15); }
 .hotspot.esfregavel { cursor: inherit; touch-action: none; }
@@ -820,3 +821,5 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .anima-deslizar-esquerda { animation: deslizar-esquerda var(--duracao, .25s) ease-out; }
 @keyframes deslizar-esquerda { from { transform: translateX(230px) scale(1.17); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .anima-deslizar-esquerda { animation: none; } }
+.hud-titulo, .hud-etapas { transition: left var(--duracao, .25s) ease-out; }
+@media (prefers-reduced-motion: reduce) { .hud-titulo, .hud-etapas { transition: none; } }

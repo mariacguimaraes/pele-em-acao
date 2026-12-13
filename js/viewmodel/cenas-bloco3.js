@@ -183,6 +183,7 @@
       const ordem = R3.ETAPAS, iAtual = ordem.indexOf(b.etapa);
       const estado = i => i < iAtual ? "feita" : i === iAtual ? "atual" : "afazer";
       d.hud = hudBloco(X.info[b.etapa], {
+        centroX: areaClose(p).x,   /* título e etapas alinhados com o close (desloca junto com a ficha aberta) */
         etapas: { rotulo: X.barraEtapas(regiao),
           itens: ordem.map((k, i) => ({ rotulo: X.etapas[k], estado: estado(i), textoEstado: X.estadoEtapa[estado(i)] })) },
         anuncio: X.anuncio(b.etapa, regiao, b.etapa === "secar" ? pct() : Math.floor(pct() / 25) * 25),
