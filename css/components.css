@@ -228,15 +228,17 @@ html.sem-placeholders .corredor-fundo { background: none; }
 /* Dock: barra de ferramentas inferior (fica sob a caixa de diálogo quando há fala, como numa ZStack) */
 /* Regra do jogo (13/12): os botões interativos principais ficam à DIREITA da tela */
 .hud-dock {
-  position: absolute; right: 40px; bottom: 0;
+  /* V-stack centralizada na vertical, à direita (deixa espaço para a aba da ficha na borda) */
+  position: absolute; right: 74px; top: 50%; bottom: auto; transform: translateY(-50%);
+  flex-direction: column; border-bottom: 2px solid var(--cor-borda) !important; border-radius: 16px !important;
   display: flex; gap: 14px; padding: 14px 20px;
   background: var(--cor-painel);
   border: 2px solid var(--cor-borda); border-bottom: 0;
   border-radius: 16px 16px 0 0;
 }
 /* Variante "esquerda": a ferramenta sai do centro para não cobrir o paciente (inspeção da pele) */
-.hud-dock.esquerda {                         /* nome antigo: agora fica à direita, em coluna (inspeção do Bloco 1) */
-  right: 74px; top: 250px; bottom: auto;
+.hud-dock.esquerda {                         /* nome antigo: igual ao padrão (coluna à direita, centralizada) */
+  right: 74px; top: 50%; bottom: auto;
   flex-direction: column;
   border: 2px solid var(--cor-borda); border-radius: 16px;
 }
