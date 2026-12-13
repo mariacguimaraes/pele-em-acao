@@ -893,6 +893,9 @@ PA.telaView = (function () {
       pil.className = "pilula-tom" + (d.hud && d.hud.titulo && !d.painel ? "" : " no-balao");
       pil.dataset.tom = d.dialogo.tom;
       pil.textContent = PA.roteiro.ui.tonsPilula[d.dialogo.tom];
+      /* Alinhada com o título do bloco (que se desloca com o inventário aberto no Bloco 3) e abaixo das etapas, se houver */
+      if (d.hud && d.hud.centroX != null) pil.style.left = px(d.hud.centroX);
+      if (d.hud && d.hud.etapas && !d.painel) pil.style.top = px(212);
       CAM.dialogo.append(pil);
     }
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);
