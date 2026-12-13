@@ -811,6 +811,7 @@ html.arrastando-item, html.arrastando-item * { cursor: grabbing !important; user
 .hotspot.area { border-radius: 24px; background: rgb(255 255 255 / .15); }
 .hotspot.esfregavel { cursor: grab; touch-action: none; }
 html.esfregando, html.esfregando * { cursor: grabbing !important; user-select: none; }
-.inv-item .em-uso { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: var(--raio-pilula); background: var(--cor-acao); color: #fff; }
+.inv-item .em-uso { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: var(--raio-pilula); background: var(--cor-acao-clara); border: 1px solid var(--cor-acao); color: var(--cor-texto); }
 button.inv-aba { cursor: pointer; font-family: inherit; color: var(--cor-texto); }
 button.inv-aba:hover { border-color: var(--cor-acao); }
+.arraste-fantasma .fantasma-asset { position: relative; width: 90px; height: 60px; margin-bottom: 4px; }

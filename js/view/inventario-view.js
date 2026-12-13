@@ -19,7 +19,7 @@ PA.arrastar = (function () {
     return null;
   }
 
-  function origem(el, { rotulo, soltar }) {
+  function origem(el, { rotulo, soltar, asset }) {
     el.classList.add("arrastavel");
     el.addEventListener("pointerdown", ev => {
       if (ev.button !== 0 || el.disabled) return;
@@ -38,6 +38,12 @@ PA.arrastar = (function () {
           fantasma.className = "arraste-fantasma";
           fantasma.setAttribute("aria-hidden", "true");
           fantasma.textContent = rotulo;
+          /* Com asset (ex.: inv_fralda-suja), a imagem acompanha o cursor junto com o rótulo */
+          if (asset && PA.assetsView) {
+            const img = PA.assetsView.criar(asset, null, { decorativo: true });
+            img.classList.add("fantasma-asset");
+            fantasma.prepend(img);
+          }
           document.body.append(fantasma);
           document.documentElement.classList.add("arrastando-item");
         }
