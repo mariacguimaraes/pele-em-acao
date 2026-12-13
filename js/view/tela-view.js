@@ -691,9 +691,13 @@ PA.telaView = (function () {
   function indicadorInclinacao(i) {
     const el = document.createElement("div");
     el.className = "hud-inclinacao";
-    const R = 80, cx = 125, cy = 95;
-    /* 0º = ponteiro para cima (de frente); quanto mais inclina para a esquerda, mais o ponteiro deita para a esquerda */
-    const pt = (g, r) => [cx - r * Math.sin(g * Math.PI / 180), cy - r * Math.cos(g * Math.PI / 180)];
+    /* Bloco 4 (cabeceira): origem "horizontal" → 0º = ponteiro deitado para a direita, sobe conforme a cabeceira sobe */
+    const horizontal = i.origem === "horizontal";
+    const R = 80, cx = horizontal ? 40 : 125, cy = 95;
+    /* Bloco 2: 0º = ponteiro para cima (de frente); quanto mais inclina para a esquerda, mais o ponteiro deita para a esquerda */
+    const pt = horizontal
+      ? (g, r) => [cx + r * Math.cos(g * Math.PI / 180), cy - r * Math.sin(g * Math.PI / 180)]
+      : (g, r) => [cx - r * Math.sin(g * Math.PI / 180), cy - r * Math.cos(g * Math.PI / 180)];
     const marcas = i.marcas.map(g => {
       const [x1, y1] = pt(g, R - 12), [x2, y2] = pt(g, R + 4), [tx, ty] = pt(g, R + 22);
       return `<line class="${g === i.valor ? "atual" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>` +
@@ -702,10 +706,10 @@ PA.telaView = (function () {
     const [px, py] = pt(i.valor || 0, R - 18);
     el.innerHTML = `<p class="rotulo">${i.rotulo}</p>
       <svg viewBox="0 -12 180 118" aria-hidden="true" focusable="false">
-        <path class="arco" d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx} ${cy - R}"/>${marcas}
+        <path class="arco" d="${horizontal ? `M ${cx + R} ${cy} A ${R} ${R} 0 0 0 ${cx} ${cy - R}` : `M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx} ${cy - R}`}"/>${marcas}
         <line class="ponteiro" x1="${cx}" y1="${cy}" x2="${px}" y2="${py}"/><circle cx="${cx}" cy="${cy}" r="6"/>
       </svg>
-      <p class="valor${i.valor === 30 ? " ideal" : ""}">${i.texto}</p>`;
+      <p class="valor${(i.ideal ? i.ideal(i.valor) : i.valor === 30) ? " ideal" : ""}">${i.texto}</p>`;
     if (ultimoAnguloAnunciado !== null && ultimoAnguloAnunciado !== i.valor)
       document.getElementById("anuncio-palco").textContent = i.anuncio;
     ultimoAnguloAnunciado = i.valor;

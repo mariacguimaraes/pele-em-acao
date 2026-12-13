@@ -19,6 +19,7 @@ PA.modelo = (function () {
     penalidadeGrave: 50,          /* lado da fratura (crítico) · ângulo diferente de 30º (90º ou 15º) */
     penalidadeLeve: 5,            /* virar sem ajuda · travesseiro no calcanhar · sem apoio entre os joelhos */
     /* Bloco 3 (revisao-pontuacao.md): −25 material errado · −50 fricção na secagem · −50 pular o creme */
+    /* Bloco 4: −25 ingesta errada · −25 pular a escuta · −25 água com a cabeceira baixa (crítico) · −50 conduta errada */
     penalidadeMaterial: 25
   };
 
@@ -32,6 +33,7 @@ PA.modelo = (function () {
       critico: false,                     /* houve um evento crítico (ex.: LP estágio 1) */
       investigacao: { vistos: [], inicio: null, segundos: null },  /* pistas opcionais do leito + tempo gasto (só registro, sem efeito no jogo) */
       historicoErros: [],                 /* cada erro clínico, na ordem em que aconteceu (para a revisão do relatório final) */
+      filantropo: 0,                      /* pontos de acolhimento (decisão de 13/12): guardados, mas fora do IAS e do relatório */
       bloco1: {
         pistasVistas: [],                 /* índices das 6 pistas da Braden já clicadas */
         braden: ["", "", "", "", "", ""], /* resposta do jogador em cada item */
@@ -60,6 +62,19 @@ PA.modelo = (function () {
         semCreme: { sacral: false, virilha: false },     /* finalizou a etapa do creme sem passar */
         etapasVistas: ["limpar"],         /* etapas já alcançadas (destrava toalha e creme no inventário) */
         erros: []                         /* chaves dos erros já cobrados (cada erro custa só uma vez) */
+      },
+      bloco4: {
+        observadas: [],                   /* áreas do prato já observadas: "carne", "pure", "gelatina" */
+        marcada: null,                    /* opção da ficha: "excelente" | "adequada" | "insuficiente" */
+        ingestaEnviada: false,
+        escutou: false,                   /* fez a escuta ativa (opcional) */
+        conduta: null,                    /* "ajuda" | "plantao" | "meta" */
+        cabeceira: 0,                     /* ângulo da cabeceira: 0 a 60, de 15 em 15 */
+        engasgou: false,
+        hidratado: false,
+        encaminhado: false,
+        filantropo: [],                   /* chaves dos +150 já dados (cada um só uma vez) */
+        erros: []
       }
     };
   }
