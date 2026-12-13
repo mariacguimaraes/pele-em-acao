@@ -100,3 +100,23 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 - **Motivo:** fechar o fluxo do jogo com segurança, mantendo a regra pedagógica de que só 30º é correto.
 - **Evidência:** roteiro corrigido (Bloco 2, Fases A–C); `revisao-pontuacao.md`; conversa de 13/12.
 - **Impacto:** `regras-bloco2.js`, `cenas-bloco2.js`, `roteiro-bloco2.js`, `historicoErros` no Model para a revisão final; valor bruto negativo por domínio.
+
+## 13/12/2026 — Bloco 3 (Limpar e proteger a pele) na arquitetura MVVM
+
+**Branch:** `feat/bloco-3` (a partir da `feat/bloco-2`, que tem a correção do coxim) · **Status:** aguardando aprovação, sem merge.
+
+| Decisão | Alternativas consideradas | Por que esta | Impacto no jogo |
+|---|---|---|---|
+| Higiene **por região** (sacral, depois virilha), cada uma com Limpar → Secar → Creme | Uma área só (legado) | Pedido da Maria; reflete as duas áreas expostas à umidade da fralda | O jogador repete o protocolo e fixa a sequência |
+| **Barra de etapas** fixa embaixo do título, com ícone + texto | Só barra de progresso colorida (legado) | Nada só por cor; mostra onde a pessoa está e o que falta | Orientação constante, inclusive no leitor de tela |
+| **Duas mecânicas diferentes**: esfregar (limpar, creme) e clicar (secar) | Tudo por clique; tudo por arraste | A mecânica ensina o gesto clínico: a toalha **pressiona**, não esfrega | Arrastar a toalha vira erro com consequência visível (escoriação) |
+| Movimento rápido demais **sem desconto** (só a TXT-097) | −25 por fricção na limpeza | Pedido da Maria: é orientação, não erro | Menos punição durante o aprendizado do gesto |
+| Etapa avança **só** com "Finalizar etapa" | Avançar sozinho aos 100% | Permite testar o erro "pular o creme" e mantém o padrão do Bloco 2 | Uma ação a mais por etapa (pergunta 41) |
+| Itens com **cadeado até a etapa** | Todos liberados (legado) | Igual ao Figma; reduz escolhas erradas fora de hora | A ficha "conta" a sequência do protocolo |
+| Entrada com **duas falas** (com e sem o Bloco 2) | Sempre a TXT-089 | A TXT-089 diz "agora que está posicionado de lado", o que não vale se o Bloco 2 não foi feito | Coerência com a ordem escolhida na priorização |
+| Abas do inventário **clicáveis** só onde há mais de uma | Abas clicáveis também no Bloco 2 | O Bloco 2 tem uma aba só; não mexer no que já foi aprovado | Sem mudança no Bloco 2 |
+
+**Evidência:** pedido da Maria (13/12), inventário de textos (TXT-089 a 105), `revisao-pontuacao.md` (24/11), legado (`b3*` em `legado/js/game.js`).
+**Testes:** `tests/bloco3.test.js` (caminho certo, cada material errado, fricção, pular o creme, ordem das regiões, entrada com e sem o Bloco 2). A conferência no navegador ficou pendente nesta rodada.
+**Validação clínica pendente:** falas da equipe listadas em `logica-e-fluxo.md` e decisões das perguntas 41 a 52.
+

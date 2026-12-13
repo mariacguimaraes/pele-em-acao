@@ -79,7 +79,8 @@ Tela inicial ─┬─ Sobre o jogo (painel) ─┐
                     ↓  o jogo segue a ordem escolhida
                     ├── Bloco 1 ──→ Cena 1 → 1.1 → 2 (inspeção → dígito-pressão) → Concluir avaliação ─┐
                     ├── Bloco 2 ──→ intro → pedir ajuda + virar → ombro/quadril → 30º → apoios → Finalizar ┤
-                    └── Bloco 3/4 → aviso "ainda não migrado" → próximo da ordem ─────────────────────────┤
+                    ├── Bloco 3 ──→ intro → fralda suja no lixo → sacral e virilha (Limpar → Secar → Creme) → fralda limpa ┤
+                    └── Bloco 4 → aviso "ainda não migrado" → próximo da ordem ───────────────────────────┤
                     ↑──────────────────────────────────────────────────────────────────────────────────┘
                   (com os 4 feitos → aviso → volta à Tela inicial)
 
@@ -124,9 +125,34 @@ Infraestrutura comum:
 | Menu do protótipo | `js/view/menu-prototipo.js → pular()`, `prepararPara()` |
 | Abrir cena pelo endereço | `js/main.js` (`?cena=…`, `?placeholders=0`, `?menu=1`) |
 | Close/foco na sombra da fala | `js/view/componentes.js → spotlightFrame()` (ver seção 1) |
-| Testes rápidos (Model) | `node tests/braden.test.js` · `node tests/priorizacao.test.js` |
+| Testes rápidos (Model) | `node tests/braden.test.js` · `node tests/priorizacao.test.js` · `node tests/bloco2.test.js` · `node tests/bloco3.test.js` |
 
 ---
+
+### Bloco 3 · Limpar e proteger a pele (13/12/2026, branch `feat/bloco-3`)
+
+Fluxo: o Sr. João está sempre em decúbito lateral esquerdo a 30°. Entrada (com ou sem o Bloco 2 feito) → arrastar a fralda suja até o Lixo Infectante (fixo na tela) → higiene da **região sacral** e depois da **virilha**, cada uma com **Limpar → Secar → Creme** e o botão "Finalizar etapa" (na última etapa: "Finalizar higienização") → arrastar a fralda limpa até o Sr. João → fechamento → priorização.
+
+| Cena do roteiro | Cena no código | Textos (`roteiro-bloco3.js`) | Regras (`regras-bloco3.js`) |
+|---|---|---|---|
+| Entrada (TXT-089) | `b3-intro` | `intro` · `introSemBloco2` (equipe) | `entrada()` |
+| Troca de fralda | `b3-fralda` | `infoFralda`, `fraldaDescartada` | `descartarFralda()` |
+| Higiene · Limpar (TXT-090 a 097) | `b3-higiene` | `materialErrado.alcool/lenco/clorexidina`, `rapido` | `aplicarMaterial()`, `esfregar()`, `passoTeclado()` |
+| Higiene · Secar (TXT-098, 104) | `b3-higiene` | `dicaSecagem`, `friccao` | `secarClique()`, `friccao()` |
+| Higiene · Creme (TXT-099 a 101, 103) | `b3-higiene` | `semCreme`, `peliculaAria` | `finalizarEtapa()` |
+| Fralda limpa + fechamento (TXT-102, 105) | `b3-fralda-limpa` | `alivio`, `fim` | `colocarFraldaLimpa()`, `alivio()` |
+| Bônus do relatório (película em spray) | — | — | `liberaPelicula()` |
+
+**Mecânicas**
+- **Limpar e Creme (esfregar):** arrastar o item da aba "Higiene e barreira" até a região e mover o ponteiro com o botão pressionado. 2.400 px de movimento (no frame 1440×810) = 100%. Acima de 2,4 px/ms é "rápido demais": não avança e mostra a TXT-097, sem desconto. Pelo teclado: escolher o item e apertar Enter na região (cada Enter = 25%). Imagem: limpeza em 4 estágios (troca em 33%, 66% e 100%), creme em 3 (50% e 100%).
+- **Secar (clique):** escolher a toalha na ficha (clique) e clicar 6 vezes na região; imagem em 3 estágios. Soltar a toalha arrastada sobre a pele, ou mover a toalha com o botão pressionado, é fricção: −50 (uma vez) e a imagem mostra a escoriação.
+- **Finalizar etapa:** Limpar/Secar incompletos → só uma fala (sem desconto). Creme incompleto → −50 (uma vez no bloco), TXT-103, e o jogo segue.
+- **Inventário:** abre só pelo botão do dock (embaixo, no centro); o dock some com a ficha aberta. Abas clicáveis. Toalha, creme e fralda limpa ficam com cadeado até a etapa de cada um; a película em spray fica sempre bloqueada (TXT-101 no leitor de tela).
+- **Acessibilidade:** progresso anunciado no `aria-live` do palco ("Limpeza da região sacral: 50%"), barra de etapas com ícone + texto (feita / atual / a fazer), mãozinha de agarrar na área de esfregar e nos itens arrastáveis.
+
+**Pontuação** (`revisao-pontuacao.md`): domínio b3 começa em 100. −25 por material errado (cada um uma vez) · −50 fricção · −50 pular o creme. Pode ficar negativo; o IAS conta no mínimo 0. Qualquer erro tira o Selo Especialista em Proteção. 100 pontos liberam a película no relatório (`liberaPelicula()`).
+
+**Arquivos:** `js/data/roteiro-bloco3.js` · `js/model/regras-bloco3.js` · `js/viewmodel/cenas-bloco3.js` · `tests/bloco3.test.js`. Mudanças de View: área de esfregar e barra de etapas (`tela-view.js`), abas clicáveis e imagem no arraste (`inventario-view.js`).
 
 ### Bloco 2 · Reposicionamento (13/12/2026, branch `feat/bloco-2`, revisão 2)
 
@@ -236,13 +262,30 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 | 36 | Faltar o apoio nas costas conta como 90º? | Sim (−50, mesma chave do 90º) | Confirmar |
 | 37 | Faltar o apoio na panturrilha perde pontos? | 0 pontos, só fala + Selo Mestre (a tabela de 24/11 não tem esse item) | Definir valor (−5?) |
 | 40 | Coxim nas costas desconta? E nos joelhos vale travesseiro ou coxim? | Coxim nas costas: recusado sem desconto. Joelhos: os dois valem | Confirmar |
-| 39 | A aba "Higiene e barreira" do inventário | Só a aba "Superfícies e apoios" no Bloco 2 | Entra com o Bloco 3 |
+| 39 | A aba "Higiene e barreira" do inventário | Entrou com o Bloco 3 (abas clicáveis lá; o Bloco 2 segue com uma aba) | ✅ Feito em 13/12 |
 | 38 | Imagens dos apoios | IDs propostos `joa_apoios_<costas-joelhos-panturrilha>` e `joa_lateral-esq_<15/30/90>` | Associar aos arquivos entregues (JOA-06, A14) |
+
+### Bloco 3 · perguntas em aberto (13/12, decididas pela equipe na implementação)
+
+| # | Dúvida | O que ficou implementado | Para decidir |
+|---|---|---|---|
+| 41 | A etapa avança sozinha ao chegar a 100%? | Não: chega a 100%, anuncia e espera "Finalizar etapa" | Confirmar |
+| 42 | Quanto movimento limpa a região e qual é o "rápido demais"? | 2.400 px para 100%; limite de 2,4 px/ms (valor do legado) | Ajustar no teste de usabilidade |
+| 43 | Quantos cliques secam a região? | 6 cliques (as 6 áreas úmidas do legado) | Confirmar |
+| 44 | Mover a toalha com o botão pressionado conta como fricção? | Sim, além de soltar a toalha arrastada sobre a pele | Confirmar |
+| 45 | Pular o creme nas duas regiões | −50 uma vez; a TXT-103 aparece nas duas vezes; sem creme em alguma região não há TXT-102 | Confirmar |
+| 46 | A TXT-105 ("barreira aplicada") aparece mesmo sem o creme? | Sim, como no legado e no pedido | Trocar a fala quando o creme foi pulado? |
+| 47 | Item de outra etapa (ex.: creme na limpeza, travesseiro) | Recusado sem desconto, com fala da equipe dizendo o item certo | Confirmar |
+| 48 | Toalha e creme destravados depois da sacral | Ficam liberados na virilha desde a limpeza (ficaram "alcançados") | Travar de novo a cada região? |
+| 49 | Imagem da região já concluída | Só a região atual tem imagem de close por cima do Sr. João; a sacral não fica com o creme visível durante a virilha | Definir com a Yasmin quando vierem os assets A18–A20 |
+| 50 | Clorexidina aumentava a dor no legado | Não migrado (não há medidor de dor nesta versão) | Confirmar se volta |
+| 51 | Fricção no legado também tirava o Selo Mão Precisa | Só tira o Selo Especialista em Proteção, como no pedido | Confirmar |
+| 52 | Ao terminar a sacral, sem "Finalizar etapa" extra | Creme da sacral → "Finalizar etapa" já leva para a virilha | — |
 
 ## 5. Pendências
 
 - Roteiro 2.0 × "Corrigido": confirmar com a Camila (pergunta 1).
-- Migrar os Blocos 3, 4 e o relatório para a nova arquitetura (o Bloco 2 foi migrado em 13/12).
+- Migrar o Bloco 4 e o relatório para a nova arquitetura (Blocos 2 e 3 migrados em 13/12). O relatório deve usar `PA.regrasBloco3.liberaPelicula()`.
 - Artes finais: exportar com os IDs de `assets/manifest.js`.
 - Áudio e cronômetros do roteiro 2.0.
 
@@ -258,3 +301,4 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 O asterisco no fim das falas foi retirado do jogo; no código cada uma tem o comentário `/* VALIDAR: ... */` (não aparece na interface). Estas falas são propostas da equipe e seguem para validação:
 - Bloco 1: devolutivas de erro de **Atividade** e **Mobilidade** na Braden (C01, C02).
 - Bloco 2: `angulo15`, `angulo30`, `coximFora`, `faltaCostas`, `faltaPanturrilha`, `fim` (`js/data/roteiro-bloco2.js`).
+- Bloco 3: `introSemBloco2`, `infoFralda`, `lixoSemFralda`, `fraldaDescartada`, `info`, `outroItem`, `selecioneItem`, `friccao` (adaptado da TXT-104), `incompleto`, `proxima`, `travadoAria`, `joaoAria` (`js/data/roteiro-bloco3.js`).
