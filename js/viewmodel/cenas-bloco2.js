@@ -1,0 +1,168 @@
+/*
+  js/viewmodel/cenas-bloco2.js — as cenas do BLOCO 2 ("Mudar a posição e ajustar os apoios").
+  Fluxo (revisão de 13/12):
+    b2-intro → b2-virar (pedir ajuda; virar esq./dir. troca a imagem do Sr. João; indicador de inclinação no HUD;
+    "Finalizar reposição" confirma o ângulo) → falas do inventário → b2-apoios (ficha do inventário à direita,
+    arrastar o item até o ponto do corpo; arrastar de volta tira) → "Finalizar ajustes" → priorização.
+  As regras ficam em js/model/regras-bloco2.js.
+*/
+(function () {
+  const J = PA.jogo, M = PA.modelo, R2 = PA.regrasBloco2, CN = PA.cenarios;
+  const T = () => PA.roteiro.bloco2;
+
+  /* Centro de cada ponto de apoio (px do frame 1440×810) */
+  /* Os dois calcanhares são UMA área só (o coxim vai entre/sob as pernas) */
+  const PONTOS = { costas: [640, 330], joelhos: [700, 560], panturrilha: [745, 720] };
+  const ENTRADA_AUXILIAR_MS = 700;
+
+  const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
+
+  /* Leito com o Sr. João na posição atual, o colega (se chamado) e os apoios já colocados */
+  function leito(e, p = {}) {
+    const d = CN.leito();
+    const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
+    joao.asset = R2.imagemJoao(p.ladoErrado);
+    if (e.bloco2.ajuda) {
+      /* O colega entra pela direita só no momento em que é chamado */
+      const entrando = p.auxiliarAte && performance.now() < p.auxiliarAte;
+      d.objetos.push({ asset: "per_auxiliar", x: 1040, y: 220, w: 140, h: 590, animacao: entrando ? "entrar-direita" : null });
+    }
+    Object.entries(e.bloco2.apoios).forEach(([k, item]) => {
+      if (!item) return;
+      const [x, y] = PONTOS[k];
+      d.objetos.push({ asset: T().itens[item].asset, x: x - 55, y: y - 25, w: 110, h: 50 });
+    });
+    return d;
+  }
+
+  /* Dock inferior (como no Figma): Pedir ajuda + Inventário */
+  function dock(e, p, inventarioAtivo) {
+    const b = e.bloco2, X = T();
+    return [
+      { id: "b2-ajuda", icone: "✋", rotulo: X.pedirAjuda, ativo: b.ajuda, desativado: b.ajuda,
+        acao: () => {
+          R2.pedirAjuda();
+          J.atualizar({ auxiliarAte: performance.now() + ENTRADA_AUXILIAR_MS });
+          setTimeout(() => J.falar([X.ajudaChegou], () => J.atualizar({ foco: "virar-esq" })), ENTRADA_AUXILIAR_MS);
+        } },
+      { id: "b2-inventario", icone: "▤", rotulo: X.inventario, ativo: !!p.inv, desativado: !inventarioAtivo,
+        acao: () => J.atualizar({ inv: true, foco: "item-travesseiro" }) }
+    ];
+  }
+
+  /* ---------- Intro ---------- */
+  J.registrar("b2-intro", {
+    grupo: "Bloco 2", nome: "Intro",
+    entrar() { J.falar(T().intro, () => J.ir("b2-virar")); },
+    montar(e) { const d = leito(e); d.hud = hudBloco(T().titulo); return d; }
+  });
+
+  /* ---------- Pedir ajuda, virar e confirmar o ângulo ---------- */
+  J.registrar("b2-virar", {
+    grupo: "Bloco 2", nome: "Pedir ajuda e virar",
+    entrar(e, p) { p.foco = e.bloco2.ajuda ? "virar-esq" : "b2-ajuda"; },
+    montar(e, p) {
+      const d = leito(e, p), b = e.bloco2, X = T();
+      d.hud = hudBloco(X.titulo, X.infoVirar, {
+        dock: dock(e, p, false),
+        inclinacao: { rotulo: X.inclinacao, valor: b.angulo, texto: X.inclinacaoValor(b.angulo), anuncio: X.inclinacaoAnuncio(b.angulo), marcas: [15, 30, 90] },
+        direita: { id: "b2-finalizar-reposicao", rotulo: X.finalizarReposicao, classe: "destaque", desativado: !b.angulo,
+          acao: () => {
+            if (R2.confirmarAngulo() === "ok")
+              return J.falar(X.angulo30.concat(X.inventarioIntro), () => J.ir("b2-apoios", { foco: "b2-inventario" }));
+            J.falar(b.angulo === 90 ? X.angulo90 : X.angulo15, () => J.atualizar({ foco: "virar-dir" }));
+          } }
+      });
+      const virar = lado => {
+        const r = R2.virar(lado);
+        if (r === "sem-ajuda") return J.falar(X.semAjuda, () => J.atualizar({ foco: "b2-ajuda" }));
+        if (r === "fratura") {
+          /* Mostra o Sr. João virado para a direita durante as falas; no fim ele volta a ficar de frente */
+          J.atualizar({ ladoErrado: true });
+          return J.falar(X.fratura, () => J.atualizar({ ladoErrado: false, foco: "virar-esq" }));
+        }
+        J.atualizar({ foco: lado === "esq" ? "virar-esq" : "virar-dir" });
+      };
+      d.escolhas = [
+        { id: "virar-esq", rotulo: "↶<br><small>" + X.virarEsquerda + "</small>", rotuloAria: X.virarEsquerda, x: 380, y: 300, w: 150, h: 120, classe: "branco", acao: () => virar("esq") },
+        { id: "virar-dir", rotulo: "↷<br><small>" + X.virarDireita + "</small>", rotuloAria: X.virarDireita, x: 890, y: 300, w: 150, h: 120, classe: "branco", acao: () => virar("dir") }
+      ];
+      return d;
+    }
+  });
+
+  /* ---------- Apoios: ficha do inventário + arrastar até o corpo ---------- */
+  J.registrar("b2-apoios", {
+    grupo: "Bloco 2", nome: "Ajustar apoios (inventário)",
+    entrar(e, p) {
+      p.foco = p.foco || "b2-inventario";
+      /* Atalho do menu do protótipo: chega aqui já com 30º confirmados */
+      if (!e.bloco2.confirmado) { e.bloco2.ajuda = true; e.bloco2.angulo = 30; e.bloco2.confirmado = true; }
+    },
+    montar(e, p) {
+      const d = leito(e, p), b = e.bloco2, X = T();
+
+      const colocar = (ponto, item) => {
+        const r = R2.colocar(ponto, item);
+        if (r === "calcanhar") return J.falar(X.calcanhar, () => J.atualizar({ item: null, foco: "b2-ponto-panturrilha" }));
+        if (r === "costas-item") return J.falar(X.costasItem, () => J.atualizar({ item: null, foco: "b2-ponto-costas" }));
+        J.atualizar({ item: null, foco: "b2-ponto-" + ponto });
+      };
+
+      d.hotspots = Object.keys(PONTOS).map(k => {
+        const [x, y] = PONTOS[k], item = b.apoios[k];
+        return {
+          id: "b2-ponto-" + k, ponto: k, x, y, w: 70, h: 70,
+          rotulo: X.pontoAria(X.pontos[k], item && X.itens[item].rotulo), visto: !!item,
+          /* Teclado/clique: com item escolhido, coloca; sem item e com apoio, tira; senão, pede o item */
+          acao: () => {
+            if (p.item) return colocar(k, p.item);
+            if (item) { R2.remover(k); return J.atualizar({ foco: "b2-ponto-" + k }); }
+            J.falar([X.selecioneItem], () => J.atualizar({ inv: true, foco: "item-travesseiro" }));
+          },
+          /* Arrastar o apoio de volta (para fora do corpo) tira; até outro ponto, troca de lugar */
+          arrastar: item ? {
+            rotulo: X.itens[item].rotulo,
+            soltar: destino => {
+              if (destino === k) return;
+              R2.remover(k);
+              if (destino && destino !== "inventario") return colocar(destino, item);
+              J.atualizar({ foco: "b2-ponto-" + k });
+            }
+          } : null
+        };
+      });
+
+      d.hud = hudBloco(X.tituloApoios, X.infoApoios, {
+        subtitulo: p.item ? X.selecioneOnde : "",
+        /* Com a ficha aberta o dock some (como no Figma) */
+        dock: p.inv ? null : dock(e, p, true),
+        direita: { id: "b2-finalizar", rotulo: X.finalizarAjustes, classe: "destaque",
+          desativado: !Object.values(b.apoios).some(Boolean), acao: finalizar }
+      });
+      if (p.inv) {
+        d.hud.inventario = {
+          titulo: X.inventario, aba: X.inventario, abas: X.abas, abaAtiva: "apoios",
+          itens: Object.entries(X.itens).map(([k, it]) => ({
+            id: "item-" + k, chave: k, rotulo: it.rotulo, bloqueado: !!it.bloqueado,
+            rotuloAria: it.bloqueado ? X.bloqueadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (escolhido)" : ""),
+            selecionado: p.item === k,
+            escolher: () => J.atualizar({ item: p.item === k ? null : k, foco: p.item === k ? "item-" + k : "b2-ponto-costas" }),
+            soltar: destino => { if (destino && destino !== "inventario") colocar(destino, k); }
+          })),
+          fechar: () => J.atualizar({ inv: false, item: null, foco: "b2-inventario" })
+        };
+      }
+      return d;
+    }
+  });
+
+  function finalizar() {
+    const X = T(), faltas = R2.finalizar();
+    const falas = faltas.map(f => ({ costas: X.faltaCostas, joelhos: X.faltaJoelhos, panturrilha: X.faltaPanturrilha })[f]);
+    if (!falas.length) falas.push(X.acerto);
+    falas.push(X.fim);
+    J.atualizar({ inv: false, item: null });
+    J.falar(falas, () => { M.marcarFeito("b2"); PA.transicao(() => J.ir("priorizacao")); });
+  }
+})();

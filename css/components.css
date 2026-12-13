@@ -382,8 +382,9 @@ html.sem-placeholders .corredor-fundo { background: none; }
   position: absolute;
   left: var(--etiqueta-recuo); top: calc(var(--etiqueta-altura) / -2);
   height: var(--etiqueta-altura);
-  margin: 0; padding: 0 var(--esp-4);
-  display: flex; align-items: center; gap: var(--esp-2);
+  width: var(--etiqueta-largura);
+  margin: 0; padding: 0 var(--esp-3);
+  display: flex; align-items: center; justify-content: center; gap: var(--esp-2);
   background: var(--cor-etiqueta); color: var(--cor-etiqueta-texto);
   border-radius: var(--raio-pilula);
   font-size: 18px; font-weight: 700;
@@ -740,3 +741,52 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
   .entrando, .saindo { animation: none !important; }
   .saindo { display: none; }
 }
+
+/* ---------- Bloco 2 · colega chamado: entra pela direita ---------- */
+.anima-entrar-direita { animation: entrar-direita .7s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes entrar-direita { from { transform: translateX(460px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .anima-entrar-direita { animation: none; } }
+
+/* ---------- Bloco 2 · indicador de inclinação (HUD) ---------- */
+.hud-inclinacao {
+  position: absolute; left: 40px; top: 190px; width: 200px; padding: var(--esp-2) var(--esp-3) var(--esp-3);
+  background: var(--cor-painel); border: 2px solid var(--cor-borda); border-radius: var(--raio-m); text-align: center;
+}
+.hud-inclinacao .rotulo { margin: 0; font-weight: 700; font-size: 16px; }
+.hud-inclinacao svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hud-inclinacao .arco { fill: none; stroke: var(--cor-borda); stroke-width: 4; }
+.hud-inclinacao line { stroke: var(--cor-texto-suave); stroke-width: 3; }
+.hud-inclinacao line.atual { stroke: var(--cor-acao); stroke-width: 5; }
+.hud-inclinacao text { font: 600 13px var(--fonte); fill: var(--cor-texto-suave); text-anchor: middle; dominant-baseline: middle; }
+.hud-inclinacao text.atual { fill: var(--cor-texto); font-weight: 800; }
+.hud-inclinacao .ponteiro { stroke: var(--cor-texto); stroke-width: 4; stroke-linecap: round; transition: all var(--duracao); }
+.hud-inclinacao circle { fill: var(--cor-texto); }
+.hud-inclinacao .valor { margin: 2px 0 0; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ---------- Bloco 2 · ficha do inventário (mesmo visual da Braden) ---------- */
+.braden.inventario { width: 470px; height: 600px; top: 100px; }
+.inv-abas { display: flex; gap: var(--esp-2); }
+.inv-aba { padding: 6px 14px; border: 2px solid var(--cor-texto); border-radius: var(--raio-p); background: #a9aaad; font-weight: 700; font-size: 15px; }
+.inv-aba.ativa { background: var(--cor-painel); }
+.inv-lista { list-style: none; margin: 0; padding: 4px; display: grid; gap: var(--esp-2); align-content: start; overflow-y: auto; flex: 1; }
+.inv-item {
+  width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-4); text-align: left;
+  background: var(--cor-painel); border: 2px solid var(--cor-texto); border-radius: var(--raio-p);
+  font: 600 19px var(--fonte); color: var(--cor-texto);
+}
+.inv-item:hover:not(:disabled) { border-color: var(--cor-acao); }
+.inv-item.sel { background: var(--cor-acao-clara); border-color: var(--cor-acao); box-shadow: inset 0 0 0 2px var(--cor-acao); }
+.inv-item.bloqueado { background: #d4d5d7; color: var(--cor-texto-suave); cursor: not-allowed; }
+.inv-item .cadeado { font-size: 18px; }
+
+/* ---------- Arrastar e soltar ---------- */
+.arrastavel { cursor: grab; touch-action: none; }
+html.arrastando-item, html.arrastando-item * { cursor: grabbing !important; user-select: none; }
+.arraste-fantasma {
+  position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%);
+  padding: 8px 16px; border-radius: var(--raio-pilula);
+  background: var(--cor-painel); border: 2px solid var(--cor-acao); box-shadow: 0 6px 18px var(--cor-sombra);
+  font: 700 16px var(--fonte); color: var(--cor-texto);
+}
+.hotspot.alvo-soltar { box-shadow: 0 0 0 6px var(--cor-acao); background: var(--cor-acao-clara); }

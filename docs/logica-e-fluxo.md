@@ -78,7 +78,8 @@ Tela inicial ─┬─ Sobre o jogo (painel) ─┐
            Priorização (lista: o jogador dá uma prioridade a cada uma das 4 ações → Confirmar)
                     ↓  o jogo segue a ordem escolhida
                     ├── Bloco 1 ──→ Cena 1 → 1.1 → 2 (inspeção → dígito-pressão) → Concluir avaliação ─┐
-                    └── Bloco 2/3/4 → aviso "fora do escopo" → próximo da ordem ─────────────────────────┤
+                    ├── Bloco 2 ──→ intro → pedir ajuda + virar → ombro/quadril → 30º → apoios → Finalizar ┤
+                    └── Bloco 3/4 → aviso "ainda não migrado" → próximo da ordem ─────────────────────────┤
                     ↑──────────────────────────────────────────────────────────────────────────────────┘
                   (com os 4 feitos → aviso → volta à Tela inicial)
 
@@ -126,6 +127,42 @@ Infraestrutura comum:
 | Testes rápidos (Model) | `node tests/braden.test.js` · `node tests/priorizacao.test.js` |
 
 ---
+
+### Bloco 2 · Reposicionamento (13/12/2026, branch `feat/bloco-2`, revisão 2)
+
+| Cena do roteiro | Cena no código | Textos | Regras |
+|---|---|---|---|
+| Intro (3 falas da Camila) | `b2-intro` | `roteiro-bloco2.js → intro` | — |
+| Fase A · Pedir ajuda + virar + confirmar o ângulo | `b2-virar` | `semAjuda`, `fratura`, `ajudaChegou`, `angulo15/30/90` | `regras-bloco2.js → pedirAjuda()`, `virar(lado)`, `confirmarAngulo()` |
+| Fase B · Inventário (apresentação) | depois do "Finalizar reposição" a 30º | `inventarioIntro` | — |
+| Fase C · Apoios (ficha do inventário, arrastar até o corpo) | `b2-apoios` | `calcanhar`, `faltaCostas`, `faltaJoelhos`, `faltaPanturrilha`, `acerto` | `colocar()`, `remover()`, `finalizar()` |
+| Imagem do Sr. João conforme posição/apoios | `cenas-bloco2.js → leito()` | — | `imagemJoao()` |
+
+**Mecânica (Maria, 13/12):**
+- Sem ajuda, os dois botões de virar mostram o aviso ("Atenção" desde a 1ª fala), −5 uma vez.
+- "Pedir ajuda": o colega (`per_auxiliar`) entra pela direita com animação, só nesse momento (sem animação com movimento reduzido).
+- Com ajuda, cada clique em "Virar para a esquerda" troca a imagem do Sr. João: de frente → 15º → 30º → 90º. "Virar para a direita" volta um passo. De frente, virar para a direita = lado da fratura: o Sr. João aparece virado para a direita durante as falas e, no fim, volta a ficar de frente.
+- Indicador de inclinação no HUD (meio transferidor com 15º, 30º e 90º, valor em texto e anunciado ao leitor de tela).
+- "Finalizar reposição" confirma o ângulo: 30º segue; 15º ou 90º = −50 e o jogador ajusta de novo.
+- A tela de pegada ombro/quadril e a régua de escolha **saíram**: a própria virada faz esse papel.
+- Depois do "Finalizar reposição" a 30º, as falas do inventário terminam e o balão sai: o inventário **não abre sozinho**; o jogador clica em "Inventário".
+- Itens certos: **costas = travesseiro** · **entre os joelhos = travesseiro ou coxim** · **calcanhares = coxim de espuma** (sob a panturrilha). Os dois calcanhares são **uma área só**. Travesseiro nos calcanhares: recusado, correção da Camila, −5. Coxim nas costas: recusado, fala da Camila, sem desconto (pergunta 40).
+- Apoios: título "Ajustar apoios do paciente", botão "Finalizar ajustes". Dock inferior com "Pedir ajuda" e "Inventário" (some com a ficha aberta, como no Figma). O inventário é uma **ficha à direita** (mesmo componente da Braden) com aba "Superfícies e apoios" e uma célula por item (nome; bloqueado com cadeado). Arrastar a célula até o ponto do corpo coloca o apoio; arrastar o apoio do corpo para fora tira (ou leva para outro ponto). Mãozinha de agarrar no hover. Teclado: escolher o item e depois o ponto; Enter no ponto com apoio tira o item.
+- Balão de fala (vale para o jogo todo): retrato encostado no balão; pílula do nome com largura fixa (Camila e Sr. João iguais) e centralizada no retrato.
+
+**Regras do Bloco 2** (cada erro é cobrado uma vez; qualquer erro bloqueia o Selo Mestre do Posicionamento):
+
+| Situação | Pontos | Observação |
+|---|---|---|
+| Virar (qualquer lado) sem pedir ajuda | −5 | Só a fala de que o reposicionamento precisa de mais de um profissional |
+| Virar para a direita estando de frente (fratura) | −50 | Erro crítico; perde também o Selo Humaniza |
+| Confirmar 90º | −50 | Não é crítico |
+| Confirmar 15º | −50 | Tudo que não é 30º é posicionamento incorreto |
+| Travesseiro nos calcanhares | −5 | O apoio é recusado e a Camila corrige (o certo é o coxim de espuma) |
+| Coxim de espuma nas costas | 0 | Recusado com fala (pergunta 40) |
+| Finalizar sem apoio nas costas | −50 | O paciente rola para 90º; mesma chave do 90º (não cobra duas vezes) |
+| Finalizar sem apoio entre os joelhos | −5 | Feedback tardio do Sr. João |
+| Finalizar sem apoio na panturrilha | 0 | Só a fala e o Selo Mestre (pergunta 37) |
 
 ## 4. Perguntas em aberto
 
@@ -177,10 +214,35 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 
 ---
 
+### Decisões de 13/12/2026 (Maria)
+
+| # | Resolução |
+|---|---|
+| 14, 25 | Dígito-pressão fica em **15 s segurando** (sem alternativa por enquanto; P2 não muda o protótipo). |
+| 19 | **Cronômetro oculto da Tela 3:** só registra quanto tempo a pessoa levou investigando (`estado.investigacao.segundos`), sem efeito no jogo. **Cronômetro de vulnerabilidade:** não existe relógio no jogo; o "tempo" é a ordem da priorização: se o Bloco 1 não for a 1ª ação, a pessoa já demorou demais e a mancha não branqueia (LP estágio 1). |
+| 22 | **Resolvida:** a ficha da Braden é enviada uma vez só por caso (o código já trava); a dúvida só existia no menu do protótipo. |
+| 24 | **Confirmado:** o spotlight fica na mancha durante as falas do resultado, nos dois desfechos (branqueia e não branqueia). |
+| 23, 27, 28 | Mantidos como estão (ferramenta à esquerda, "Concluir avaliação", "Fechar consulta" + Esc). |
+| — | Os Blocos 2–4 e o relatório **entram no escopo**; o aviso "fora do escopo" era só da implementação em etapas. |
+| — | Escala Monk validada como referência de cor dos assets. |
+| — | Pontuação: o valor bruto de cada domínio pode ficar negativo no Model (`penalizar` não trava mais em 0); o IAS conta no mínimo 0 por domínio. |
+
+### Bloco 2 · perguntas novas (13/12)
+
+| # | Dúvida | O que ficou implementado | Para decidir |
+|---|---|---|---|
+| 34 | Posição dos botões de virar | "Virar para a esquerda" à esquerda da tela, como no Figma | Visto de cima, a esquerda do paciente fica à direita da tela. Manter como no Figma? |
+| 35 | Travesseiro e coxim de espuma valem igual? | Sim, qualquer um dos dois em qualquer ponto | Confirmar |
+| 36 | Faltar o apoio nas costas conta como 90º? | Sim (−50, mesma chave do 90º) | Confirmar |
+| 37 | Faltar o apoio na panturrilha perde pontos? | 0 pontos, só fala + Selo Mestre (a tabela de 24/11 não tem esse item) | Definir valor (−5?) |
+| 40 | Coxim nas costas desconta? E nos joelhos vale travesseiro ou coxim? | Coxim nas costas: recusado sem desconto. Joelhos: os dois valem | Confirmar |
+| 39 | A aba "Higiene e barreira" do inventário | Só a aba "Superfícies e apoios" no Bloco 2 | Entra com o Bloco 3 |
+| 38 | Imagens dos apoios | IDs propostos `joa_apoios_<costas-joelhos-panturrilha>` e `joa_lateral-esq_<15/30/90>` | Associar aos arquivos entregues (JOA-06, A14) |
+
 ## 5. Pendências
 
 - Roteiro 2.0 × "Corrigido": confirmar com a Camila (pergunta 1).
-- Migrar os Blocos 2–4 e o relatório para a nova arquitetura (hoje estão em `legado/`).
+- Migrar os Blocos 3, 4 e o relatório para a nova arquitetura (o Bloco 2 foi migrado em 13/12).
 - Artes finais: exportar com os IDs de `assets/manifest.js`.
 - Áudio e cronômetros do roteiro 2.0.
 
@@ -191,3 +253,8 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 - Depois de uma transição bola, a cena mostra 1 s só o cenário antes do balão subir.
 - Com `prefers-reduced-motion`: sem animação.
 - Implementação: `js/view/tela-view.js` (classes `entrando` / `saindo`) e `css/components.css`.
+
+### Textos da equipe ainda sem validação clínica (13/12)
+O asterisco no fim das falas foi retirado do jogo; no código cada uma tem o comentário `/* VALIDAR: ... */` (não aparece na interface). Estas falas são propostas da equipe e seguem para validação:
+- Bloco 1: devolutivas de erro de **Atividade** e **Mobilidade** na Braden (C01, C02).
+- Bloco 2: `angulo15`, `angulo30`, `costasItem`, `faltaCostas`, `faltaPanturrilha`, `fim` (`js/data/roteiro-bloco2.js`).

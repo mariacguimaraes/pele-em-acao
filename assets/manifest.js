@@ -181,5 +181,103 @@ PA.assets = {
     alt: "Comparação da lesão por pressão estágio 1 na pele clara e na pele escura.",
     tela: "Bloco 1 · Pele negra",
     placeholder: { forma: "retangulo", rotulo: "ilu_pele_negra_comparativo · LP estágio 1: pele clara × pele escura" }
+  },
+
+  /* ---------- Bloco 2 · Reposicionamento (A14, A16, JOA-06, INV-04). IDs no padrão familia_objeto_variacao ---------- */
+  "joa_lateral-esq_15": {
+    arquivo: "assets/img/personagens/joa_lateral-esq_15.png",
+    alt: "Sr. João em decúbito lateral esquerdo, inclinado só 15º (posição incorreta).",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq_15 · Sr. João lateral esq. 15º (A14)" }
+  },
+  "joa_lateral-esq_30": {
+    arquivo: "assets/img/personagens/joa_lateral-esq_30.png",
+    alt: "Sr. João em decúbito lateral esquerdo, inclinado a 30º, sem apoios.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq_30 · Sr. João lateral esq. 30º (A14)" }
+  },
+  "joa_lateral-esq_90": {
+    arquivo: "assets/img/personagens/joa_lateral-esq_90.png",
+    alt: "Sr. João em decúbito lateral esquerdo, de lado a 90º, sobre o quadril (posição incorreta).",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq_90 · Sr. João lateral esq. 90º (A14)" }
+  },
+  "joa_apoios_costas": {
+    arquivo: "assets/img/personagens/joa_apoios_costas.png",
+    alt: "Sr. João a 30º em decúbito lateral esquerdo, com travesseiro nas costas.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_apoios_costas · Sr. João 30º + costas (JOA-06)" }
+  },
+  "joa_apoios_joelhos": {
+    arquivo: "assets/img/personagens/joa_apoios_joelhos.png",
+    alt: "Sr. João a 30º em decúbito lateral esquerdo, com travesseiro entre os joelhos.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_apoios_joelhos · Sr. João 30º + joelhos (JOA-06)" }
+  },
+  "joa_apoios_panturrilha": {
+    arquivo: "assets/img/personagens/joa_apoios_panturrilha.png",
+    alt: "Sr. João a 30º em decúbito lateral esquerdo, com apoio sob a panturrilha, calcanhares livres.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_apoios_panturrilha · Sr. João 30º + panturrilha (JOA-06)" }
+  },
+  "joa_apoios_costas-joelhos": {
+    arquivo: "assets/img/personagens/joa_apoios_costas-joelhos.png",
+    alt: "Sr. João a 30º em decúbito lateral esquerdo, com travesseiro nas costas e travesseiro entre os joelhos.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_apoios_costas-joelhos · Sr. João 30º + costas + joelhos (JOA-06)" }
+  },
+  "joa_apoios_costas-panturrilha": {
+    arquivo: "assets/img/personagens/joa_apoios_costas-panturrilha.png",
+    alt: "Sr. João a 30º em decúbito lateral esquerdo, com travesseiro nas costas e apoio sob a panturrilha, calcanhares livres.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_apoios_costas-panturrilha · Sr. João 30º + costas + panturrilha (JOA-06)" }
+  },
+  "joa_apoios_joelhos-panturrilha": {
+    arquivo: "assets/img/personagens/joa_apoios_joelhos-panturrilha.png",
+    alt: "Sr. João a 30º em decúbito lateral esquerdo, com travesseiro entre os joelhos e apoio sob a panturrilha, calcanhares livres.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_apoios_joelhos-panturrilha · Sr. João 30º + joelhos + panturrilha (JOA-06)" }
+  },
+  "joa_apoios_costas-joelhos-panturrilha": {
+    arquivo: "assets/img/personagens/joa_apoios_costas-joelhos-panturrilha.png",
+    alt: "Sr. João a 30º em decúbito lateral esquerdo, com travesseiro nas costas e travesseiro entre os joelhos e apoio sob a panturrilha, calcanhares livres.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "joa_apoios_costas-joelhos-panturrilha · Sr. João 30º + costas + joelhos + panturrilha (JOA-06)" }
+  },
+  "joa_lateral-dir_30": {
+    arquivo: "assets/img/personagens/joa_lateral-dir_30.png",
+    alt: "Sr. João virado para a direita, sobre o lado da fratura, com expressão de dor.",
+    tela: "Bloco 2 (erro do lado da fratura)",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-dir_30 · Sr. João virado para a direita (A14)" }
+  },
+  "per_auxiliar": {
+    arquivo: "assets/img/personagens/per_auxiliar.png",
+    alt: "Silhueta de um colega da equipe de enfermagem, ao lado do leito.",
+    tela: "Bloco 2",
+    placeholder: { forma: "pessoa", rotulo: "per_auxiliar · Enfermeiro auxiliar (A16)" }
+  },
+  "inv_travesseiro": {
+    arquivo: "assets/img/objetos/inv_travesseiro.png",
+    alt: "Travesseiro.",
+    tela: "Bloco 2 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_travesseiro · Travesseiro (INV-04)" }
+  },
+  "inv_coxim-espuma": {
+    arquivo: "assets/img/objetos/inv_coxim-espuma.png",
+    alt: "Coxim de espuma.",
+    tela: "Bloco 2 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_coxim-espuma · Coxim de espuma (INV-04)" }
+  },
+  "inv_colchao-pneumatico": {
+    arquivo: "assets/img/objetos/inv_colchao-pneumatico.png",
+    alt: "Colchão pneumático.",
+    tela: "Bloco 2 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_colchao-pneumatico · Colchão pneumático (INV-04)" }
+  },
+  "inv_coxins-gel": {
+    arquivo: "assets/img/objetos/inv_coxins-gel.png",
+    alt: "Coxins de gel.",
+    tela: "Bloco 2 (inventário)",
+    placeholder: { forma: "retangulo", rotulo: "inv_coxins-gel · Coxins de gel (INV-04)" }
   }
 };

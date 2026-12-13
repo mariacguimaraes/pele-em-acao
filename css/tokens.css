@@ -92,11 +92,14 @@
   --dlg-recuo-dir: 120px;        /* espaço reservado à direita para o botão de avançar */
   --dlg-recuo-topo: 34px;        /* abaixo da etiqueta */
   --dlg-linhas: 4;               /* quantas linhas cabem por página */
-  --retrato-x: 131px;           /* alinhado à etiqueta (dlg-x + etiqueta-recuo) */
-  --retrato-y: 362px;
+  --retrato-x: 131px;
+  --retrato-y: 372px;           /* encostado no balão: retrato-y + retrato-altura = dlg-y (revisão 13/12) */
   --retrato-largura: 190px;
   --retrato-altura: 228px;
-  --etiqueta-recuo: 30px;        /* distância da etiqueta até a borda esquerda da caixa */
+  /* Etiqueta com o nome: largura fixa (Camila e Sr. João iguais) e centralizada no retrato (revisão 13/12).
+     recuo = (retrato-x + retrato-largura/2) − dlg-x − etiqueta-largura/2 = 131 + 95 − 101 − 110 */
+  --etiqueta-largura: 220px;
+  --etiqueta-recuo: 15px;
   --etiqueta-altura: 40px;
   /* Pílula do nome da personagem: azul claro (diferente dos botões) + azul quase preto da mesma família.
      Contraste #0A1F33 sobre #CFE4F7 = 12,8:1 (mínimo pedido: 4,5:1). */

@@ -14,7 +14,10 @@ PA.modelo = (function () {
     penalidadeBraden: 25,         /* por item errado na Escala de Braden */
     segundosDigito: 15,           /* revisão de 27/11: 15 s. Antes: 5 s ("Corrigido") / 3 s (roteiro 2.0) */
     cicloDigito: 3,               /* revisão de 01/12: o círculo fecha a cada 3 s → 5 bolinhas */
-    totalMaximo: 450
+    totalMaximo: 450,
+    /* Bloco 2 (revisao-pontuacao.md, 24/11 e 13/12) */
+    penalidadeGrave: 50,          /* lado da fratura (crítico) · ângulo diferente de 30º (90º ou 15º) */
+    penalidadeLeve: 5             /* virar sem ajuda · travesseiro no calcanhar · sem apoio entre os joelhos */
   };
 
   function criarEstado() {
@@ -25,7 +28,8 @@ PA.modelo = (function () {
       pontos: { prioridade: 0, b1: 100, b2: 100, b3: 100, b4: 100 },
       selos: { aguia: true, mao: true, mestre: true, esp: true, humaniza: true },
       critico: false,                     /* houve um evento crítico (ex.: LP estágio 1) */
-      investigacao: { vistos: [] },       /* pistas opcionais do leito */
+      investigacao: { vistos: [], inicio: null, segundos: null },  /* pistas opcionais do leito + tempo gasto (só registro, sem efeito no jogo) */
+      historicoErros: [],                 /* cada erro clínico, na ordem em que aconteceu (para a revisão do relatório final) */
       bloco1: {
         pistasVistas: [],                 /* índices das 6 pistas da Braden já clicadas */
         braden: ["", "", "", "", "", ""], /* resposta do jogador em cada item */
@@ -34,6 +38,13 @@ PA.modelo = (function () {
         inspecaoVistos: [],               /* alvos vistos: "ombros", "calcanhares", "sacro" (cada par = 1 ponto) */
         tentativasDigito: 0,
         resultadoDigito: null             /* "branqueia" | "nao-branqueia" */
+      },
+      bloco2: {
+        ajuda: false,                     /* pediu ajuda a um colega */
+        angulo: 0,                        /* inclinação atual para a esquerda: 0 (de frente) | 15 | 30 | 90 */
+        confirmado: false,                /* "Finalizar reposição" aceito com 30º → fase dos apoios */
+        apoios: { costas: null, joelhos: null, panturrilha: null },   /* item posicionado em cada ponto */
+        erros: []                         /* chaves dos erros já cobrados (cada erro custa só uma vez) */
       }
     };
   }
@@ -50,9 +61,16 @@ PA.modelo = (function () {
       return p.prioridade + ["b1", "b2", "b3", "b4"].reduce((s, b) => s + Math.max(0, p[b]), 0);
     },
 
+    /* O valor bruto do domínio pode ficar negativo (o relatório mostra assim, decisão de 24/11).
+       O IAS é que conta no mínimo 0 por domínio (ver ias()). */
     penalizar(bloco, valor) {
-      const p = modelo.estado.pontos;
-      p[bloco] = Math.max(0, p[bloco] - valor);
+      modelo.estado.pontos[bloco] -= valor;
+    },
+
+    /* Guarda um erro clínico para a revisão da partida no relatório final:
+       { bloco, chave, texto, pontos, critico } */
+    registrarErro(erro) {
+      modelo.estado.historicoErros.push(Object.assign({ pontos: 0, critico: false }, erro));
     },
 
     /* Registra o bloco escolhido na priorização. Começar pelo Bloco 1 vale o bônus. */

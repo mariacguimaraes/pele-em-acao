@@ -60,6 +60,7 @@ PA.regrasBloco1 = (function () {
       if (!b.bradenEnviada) {
         M.penalizar("b1", r.pontosPerdidos);
         if (r.erros) M.estado.selos.aguia = false;
+        r.porIndicador.forEach(x => { if (!x.acertou) M.registrarErro({ bloco: "b1", chave: "braden", texto: "Escala de Braden: " + x.indicador, pontos: M.CONFIG.penalidadeBraden }); });
         b.bradenEnviada = true;
       }
       return r;
@@ -86,7 +87,10 @@ PA.regrasBloco1 = (function () {
       e.bloco1.tentativasDigito++;
       if (segundos < M.CONFIG.segundosDigito) { e.selos.mao = false; return "curto"; }
       const r = e.ordem[0] === "b1" ? "branqueia" : "nao-branqueia";
-      if (r === "nao-branqueia") e.critico = true;
+      if (r === "nao-branqueia") {
+        e.critico = true;
+        M.registrarErro({ bloco: "b1", chave: "lp1", texto: "Lesão por pressão estágio 1: a avaliação da pele não foi a primeira ação", critico: true });
+      }
       e.bloco1.resultadoDigito = r;
       return r;
     }
