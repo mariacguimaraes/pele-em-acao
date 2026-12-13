@@ -497,5 +497,43 @@ PA.assets = {
     alt: "Fralda suja sendo levada ao lixo.",
     tela: "Bloco 3",
     placeholder: { forma: "retangulo", rotulo: "inv_fralda-suja · Fralda suja (arrastando)" }
+  },
+
+  /* ---------- Bloco 4 · alimentação e hidratação ---------- */
+  "obj_prato_vista-cima": {
+    arquivo: "assets/img/objetos/obj_prato_vista-cima.png",
+    alt: "Prato visto de cima, dividido em três partes: carne quase intacta em cima, purê quase todo comido embaixo à esquerda e gelatina intacta embaixo à direita.",
+    tela: "Bloco 4 · Avaliação da ingesta",
+    placeholder: { forma: "retangulo", rotulo: "obj_prato_vista-cima · prato com 3 áreas (carne em cima; purê e gelatina embaixo)" }
+  },
+  "joa_cabeceira_0": {
+    arquivo: "assets/img/personagens/joa_cabeceira_0.png",
+    alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 0 graus.",
+    tela: "Bloco 4 · Hidratação",
+    placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_0 · Sr. João, cabeceira a 0º (vista lateral)" }
+  },
+  "joa_cabeceira_15": {
+    arquivo: "assets/img/personagens/joa_cabeceira_15.png",
+    alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 15 graus.",
+    tela: "Bloco 4 · Hidratação",
+    placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_15 · Sr. João, cabeceira a 15º (vista lateral)" }
+  },
+  "joa_cabeceira_30": {
+    arquivo: "assets/img/personagens/joa_cabeceira_30.png",
+    alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 30 graus.",
+    tela: "Bloco 4 · Hidratação",
+    placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_30 · Sr. João, cabeceira a 30º (vista lateral)" }
+  },
+  "joa_cabeceira_45": {
+    arquivo: "assets/img/personagens/joa_cabeceira_45.png",
+    alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 45 graus.",
+    tela: "Bloco 4 · Hidratação",
+    placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_45 · Sr. João, cabeceira a 45º (vista lateral)" }
+  },
+  "joa_cabeceira_60": {
+    arquivo: "assets/img/personagens/joa_cabeceira_60.png",
+    alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 60 graus.",
+    tela: "Bloco 4 · Hidratação",
+    placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_60 · Sr. João, cabeceira a 60º (vista lateral)" }
   }
 };

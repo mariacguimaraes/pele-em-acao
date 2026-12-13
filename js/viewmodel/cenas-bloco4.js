@@ -1,0 +1,168 @@
+/*
+  js/viewmodel/cenas-bloco4.js — as cenas do BLOCO 4 ("Cuidar da alimentação e da hidratação").
+  Fluxo (decisões de 24/11 e 13/12):
+    b4-intro → b4-bandeja (clicar na bandeja)
+    → b4-prato (3 áreas do prato para observar + ficha de ingesta sem porcentagem; "Enviar avaliação")
+    → b4-escuta (Escuta Ativa no dock, opcional; "Escolher conduta" sem ouvir custa −25)
+    → b4-conduta (3 condutas + "Escolher ação")
+    → b4-cabeceira (régua da cabeceira; "Oferecer copo d'água"; abaixo de 30º = engasgo, crítico)
+    → b4-equipe (clicar no ramal já aciona a equipe) → priorização.
+  As regras ficam em js/model/regras-bloco4.js.
+*/
+(function () {
+  const J = PA.jogo, M = PA.modelo, R4 = PA.regrasBloco4, CN = PA.cenarios;
+  const T = () => PA.roteiro.bloco4;
+
+  const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
+  const veu = () => ({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
+
+  /* Bandeja na mesa de cabeceira direita (mesma posição de js/viewmodel/cenarios.js). x,y = centro */
+  const BANDEJA = { x: 1285, y: 365, w: 230, h: 90 };
+  /* Prato visto de cima (asset com 3 áreas: retângulo em cima e dois quadrados embaixo) */
+  const PRATO = { x: 140, y: 140, w: 560, h: 560 };
+  const AREAS = {
+    carne: { x: 420, y: 285, w: 500, h: 230 },
+    pure: { x: 295, y: 555, w: 250, h: 250 },
+    gelatina: { x: 545, y: 555, w: 250, h: 250 }
+  };
+
+  /* ---------- Intro e bandeja ---------- */
+  J.registrar("b4-intro", {
+    grupo: "Bloco 4", nome: "Intro",
+    entrar() { J.falar(T().intro, () => J.ir("b4-bandeja", { foco: "b4-bandeja" })); },
+    montar() { const d = CN.leito(); d.hud = hudBloco(T().tituloIngesta); return d; }
+  });
+
+  J.registrar("b4-bandeja", {
+    grupo: "Bloco 4", nome: "Clicar na bandeja",
+    entrar(e, p) { p.foco = p.foco || "b4-bandeja"; },
+    montar() {
+      const X = T(), d = CN.leito();
+      d.hotspots = [Object.assign({ id: "b4-bandeja", forma: "area", rotulo: X.bandejaAria, acao: () => J.ir("b4-prato", { foco: "b4-area-carne" }) }, BANDEJA)];
+      d.hud = hudBloco(X.tituloIngesta, X.infoBandeja);
+      return d;
+    }
+  });
+
+  /* ---------- 1. Prato (3 áreas) + ficha de ingesta ---------- */
+  J.registrar("b4-prato", {
+    grupo: "Bloco 4", nome: "Avaliar a ingesta (prato e ficha)",
+    entrar(e, p) { p.foco = p.foco || "b4-area-carne"; },
+    montar(e) {
+      const X = T(), b = e.bloco4, d = CN.leito();
+      d.objetos.push(veu(), Object.assign({ asset: "obj_prato_vista-cima" }, PRATO));
+      d.hotspots = R4.AREAS.map(k => Object.assign({
+        id: "b4-area-" + k, forma: "area", visto: b.observadas.includes(k),
+        rotulo: X.areaAria(X.areas[k].rotulo, b.observadas.includes(k)),
+        acao: () => { R4.observar(k); J.falar([X.areas[k].pista], () => J.atualizar({ foco: proximoFoco(b) })); }
+      }, AREAS[k]));
+      d.hud = hudBloco(X.tituloIngesta, X.infoPrato);
+      d.painel = {
+        semVeu: true, titulo: X.ficha, x: 800, y: 150, w: 520, h: 520,
+        paragrafos: [X.fichaInstrucao], vertical: true,
+        acoes: Object.entries(X.opcoes).map(([k, rotulo]) => ({
+          id: "b4-op-" + k, rotulo, rotuloAria: rotulo, selecionado: b.marcada === k,
+          acao: () => { R4.marcar(k); J.atualizar({ foco: "b4-op-" + k }); }
+        })).concat([{ id: "b4-enviar", rotulo: X.enviar, classe: "primario", desativado: !b.marcada, acao: enviar }])
+      };
+      return d;
+
+      function enviar() {
+        const r = R4.enviarIngesta();
+        if (r === "incompleto") return J.falar([X.observeAntes], () => J.atualizar({ foco: proximoFoco(b) }));
+        J.falar(r === "certa" ? X.ingestaCerta : X.ingestaErrada,
+          () => J.falar(X.escutaIntro, () => J.ir("b4-escuta", { foco: "b4-escuta-ativa" })));
+      }
+    }
+  });
+  /* Depois de observar uma área: a próxima não vista, ou a ficha */
+  const proximoFoco = b => { const k = R4.AREAS.find(a => !b.observadas.includes(a)); return k ? "b4-area-" + k : "b4-op-excelente"; };
+
+  /* ---------- 2. Escuta ativa (opcional) ---------- */
+  J.registrar("b4-escuta", {
+    grupo: "Bloco 4", nome: "Escuta ativa (opcional)",
+    entrar(e, p) { p.foco = p.foco || "b4-escuta-ativa"; },
+    montar(e) {
+      const X = T(), b = e.bloco4, d = CN.leito();
+      d.hud = hudBloco(X.tituloEscuta, X.infoEscuta, {
+        dock: [{ id: "b4-escuta-ativa", icone: "👂", rotulo: X.escutaAtiva, ativo: b.escutou, desativado: b.escutou,
+          acao: () => { R4.ouvir(); J.falar(X.escuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" })); } }],
+        direita: { id: "b4-ir-conduta", rotulo: X.irConduta, classe: "destaque",
+          acao: () => R4.irParaConduta()
+            ? J.falar(X.semEscuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }))
+            : J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }) }
+      });
+      return d;
+    }
+  });
+
+  /* ---------- 2b. Intervenção direta ---------- */
+  J.registrar("b4-conduta", {
+    grupo: "Bloco 4", nome: "Intervenção direta (conduta)",
+    entrar(e, p) { p.foco = p.foco || "b4-conduta-ajuda"; },
+    montar(e, p) {
+      const X = T(), d = CN.leito();
+      d.objetos.push(veu());
+      d.hud = hudBloco(X.tituloConduta, null, { subtitulo: X.instrucaoConduta });
+      /* A ordem na tela não revela a resposta: a certa fica no meio */
+      d.escolhas = ["plantao", "ajuda", "meta"].map((k, i) => {
+        const c = X.condutas[k];
+        return { id: "b4-conduta-" + k, classe: "branco conduta", selecionado: p.sel === k,
+          rotulo: `<b>${c.titulo}</b><span>${c.texto}</span>`, rotuloAria: `${c.titulo}: ${c.texto}`,
+          x: 300, y: 170 + i * 145, w: 840, h: 125, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
+      }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 625, w: 300, h: 60,
+        desativado: !p.sel, acao: () => {
+          R4.escolherConduta(p.sel);
+          J.falar(X.resultado[p.sel], () => J.falar(X.hidratacaoIntro, () => J.ir("b4-cabeceira", { foco: "b4-subir" })));
+        } }]);
+      return d;
+    }
+  });
+
+  /* ---------- 3. Hidratação: régua da cabeceira ---------- */
+  J.registrar("b4-cabeceira", {
+    grupo: "Bloco 4", nome: "Hidratação (cabeceira)",
+    entrar(e, p) { p.foco = p.foco || "b4-subir"; },
+    montar(e) {
+      const X = T(), b = e.bloco4;
+      const d = { cenario: [CN.cheio("bg_quarto")], objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 330, y: 190, w: 700, h: 470 }] };
+      d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
+        inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
+          marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false },   /* não revela a faixa segura */
+        direita: { id: "b4-agua", rotulo: "💧 " + X.oferecerAgua, classe: "destaque", acao: agua }
+      });
+      d.escolhas = [
+        { id: "b4-subir", rotulo: "⬆<br><small>" + X.subir + "</small>", rotuloAria: X.subir, x: 1100, y: 250, w: 180, h: 120, classe: "branco",
+          desativado: b.cabeceira >= R4.CABECEIRA.max, acao: () => { R4.subir(); J.atualizar({ foco: b.cabeceira >= R4.CABECEIRA.max ? "b4-descer" : "b4-subir" }); } },
+        { id: "b4-descer", rotulo: "⬇<br><small>" + X.descer + "</small>", rotuloAria: X.descer, x: 1100, y: 400, w: 180, h: 120, classe: "branco",
+          desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } }
+      ];
+      return d;
+
+      function agua() {
+        const r = R4.oferecerAgua();
+        if (r === "engasgo") return J.falar(X.engasgo, () => J.atualizar({ foco: "b4-subir" }));
+        J.falar([X.sede, r === "ok" ? X.hidratacaoOk : X.hidratacaoAposEngasgo],
+          () => J.falar(X.equipeIntro, () => J.ir("b4-equipe", { foco: "b4-ramal" })));
+      }
+    }
+  });
+
+  /* ---------- 4. Acionar a equipe ---------- */
+  J.registrar("b4-equipe", {
+    grupo: "Bloco 4", nome: "Acionar a equipe (ramal)",
+    entrar(e, p) { p.foco = p.foco || "b4-ramal"; },
+    montar(e, p) {
+      const X = T(), d = CN.leito();
+      /* Decisão de 13/12: sem janela. Clicar no ramal já registra o encaminhamento e mostra a fala de fechamento. */
+      d.hud = hudBloco(X.tituloEquipe, X.infoRamal, {
+        dock: p.acionado ? null : [{ id: "b4-ramal", icone: "☎", rotulo: X.ramal, acao: () => {
+          R4.encaminhar();
+          J.atualizar({ acionado: true });
+          J.falar(X.fim, () => { M.marcarFeito("b4"); PA.transicao(() => J.ir("priorizacao")); });
+        } }]
+      });
+      return d;
+    }
+  });
+})();

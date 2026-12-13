@@ -306,3 +306,24 @@ O asterisco no fim das falas foi retirado do jogo; no código cada uma tem o com
 - Bloco 1: devolutivas de erro de **Atividade** e **Mobilidade** na Braden (C01, C02).
 - Bloco 2: `angulo15`, `angulo30`, `coximFora`, `faltaCostas`, `faltaPanturrilha`, `fim` (`js/data/roteiro-bloco2.js`).
 - Bloco 3: `introSemBloco2`, `infoFralda`, `lixoSemFralda`, `fraldaDescartada`, `info`, `outroItem`, `selecioneItem`, `friccao` (adaptado da TXT-104), `incompleto`, `proxima`, `travadoAria`, `joaoAria` (`js/data/roteiro-bloco3.js`).
+
+### Bloco 4 na nova arquitetura (13/12)
+Rastreabilidade: roteiro → `js/data/roteiro-bloco4.js` (TXT-107 a 129) · regras → `js/model/regras-bloco4.js` · cenas → `js/viewmodel/cenas-bloco4.js` · testes → `tests/bloco4.test.js`.
+
+| Cena | Decisão (Maria, 13/12) | Pontos |
+|---|---|---|
+| `b4-prato` | Prato com 3 áreas (retângulo em cima = carne; quadrados embaixo = purê e gelatina). Observar as 3 é obrigatório e não pontua. Ficha sem porcentagem: excelente, adequada, insuficiente (certa). | errar: −25 |
+| `b4-escuta` | Escuta ativa opcional (decisão de 24/11). | pular: −25 |
+| `b4-conduta` | 3 condutas; a certa fica no meio para a ordem não revelar a resposta. "Próximo Plantão" e "Enfatizar Meta" tiram o Selo Humaniza. | −50 cada |
+| `b4-cabeceira` | Régua de ângulo (mesmo componente do Bloco 2, com origem horizontal), 0º a 60º de 15 em 15. A régua não destaca a faixa segura. | água abaixo de 30º: −25, **erro crítico** |
+| `b4-equipe` | Ramal → "Encaminhar o caso para a Equipe Multiprofissional". | — |
+| Pré-requisito | O Sr. João está consciente o tempo todo (a investigação clínica no início do caso mostra isso). O Bloco 4 pode vir antes do Bloco 1, sem bloqueio. | — |
+| Filantropo | +150 em "Estimular e Ajudar" e +150 na hidratação segura, guardados em `estado.filantropo`. Não entram no IAS nem no relatório (pode ser retirado depois). | fora do IAS |
+
+**Perguntas em aberto (Bloco 4):**
+- Faixa segura da cabeceira: o código usa ≥ 30º (valor do `legado/`). Validar com a Camila os ângulos e se 60º também é aceito.
+- Pistas das 3 áreas do prato: adaptadas dos 4 quadrantes do roteiro. Validar o texto.
+
+**Textos da equipe ainda sem validação clínica (Bloco 4):** `infoBandeja`, `infoPrato`, `areas.*.pista` (adaptadas), `observeAntes`, `infoEscuta`, `semEscuta`, `infoCabeceira`, `infoRamal` (`js/data/roteiro-bloco4.js`).
+
+**Assets novos (placeholders):** `obj_prato_vista-cima`, `joa_cabeceira_0`, `_15`, `_30`, `_45`, `_60`.

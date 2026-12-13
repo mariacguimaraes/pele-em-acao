@@ -206,9 +206,7 @@
     if (b === "b1") return PA.transicao(() => J.ir("b1-intro"));
     if (b === "b2") return PA.transicao(() => J.ir("b2-intro"));
     if (b === "b3") return PA.transicao(() => J.ir("b3-intro"));
-    /* Bloco 4 ainda não foi migrado: aviso do protótipo e volta para a lista */
-    M.marcarFeito(b);
-    J.falar([R.priorizacao.foraDoEscopo(R.blocos[b])], () => J.ir("priorizacao"));
+    if (b === "b4") return PA.transicao(() => J.ir("b4-intro"));
   }
 
   J.registrar("priorizacao", {
