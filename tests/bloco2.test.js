@@ -17,7 +17,7 @@ confere("Dois cliques à esquerda = 30º", M.estado.bloco2.angulo === 30);
 confere("Imagem lateral 30º", R.imagemJoao() === "joa_lateral-esq_30", R.imagemJoao());
 confere("Finalizar reposição a 30º", R.confirmarAngulo() === "ok");
 confere("Travesseiro nos calcanhares é recusado", R.colocar("panturrilha", "travesseiro") === "calcanhar" && M.estado.bloco2.apoios.panturrilha === null);
-confere("Coxim nas costas é recusado", R.colocar("costas", "coxim") === "costas-item");
+confere("Coxim fora dos calcanhares é recusado", R.colocar("costas", "coxim") === "coxim-fora" && R.colocar("joelhos", "coxim") === "coxim-fora");
 M.reiniciar(); R.pedirAjuda(); R.virar("esq"); R.virar("esq"); R.confirmarAngulo();
 R.colocar("costas", "travesseiro"); R.colocar("joelhos", "travesseiro"); R.colocar("panturrilha", "coxim");
 confere("Imagem com os 3 apoios", R.imagemJoao() === "joa_apoios_costas-joelhos-panturrilha", R.imagemJoao());

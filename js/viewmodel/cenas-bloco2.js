@@ -105,7 +105,7 @@
       const colocar = (ponto, item) => {
         const r = R2.colocar(ponto, item);
         if (r === "calcanhar") return J.falar(X.calcanhar, () => J.atualizar({ item: null, foco: "b2-ponto-panturrilha" }));
-        if (r === "costas-item") return J.falar(X.costasItem, () => J.atualizar({ item: null, foco: "b2-ponto-costas" }));
+        if (r === "coxim-fora") return J.falar(X.coximFora, () => J.atualizar({ item: null, foco: "b2-ponto-" + ponto }));
         J.atualizar({ item: null, foco: "b2-ponto-" + ponto });
       };
 

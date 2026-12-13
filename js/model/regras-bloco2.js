@@ -51,12 +51,14 @@ PA.regrasBloco2 = (function () {
       return "errado";
     },
 
-    /* Apoios (revisão 13/12): costas = travesseiro · entre os joelhos = travesseiro ou coxim ·
+    /* Apoios (revisão 13/12): costas = travesseiro · entre os joelhos = travesseiro ·
        calcanhares (uma área só, sob a panturrilha) = coxim de espuma.
-       ponto: "costas" | "joelhos" | "panturrilha". Resultado: "ok" | "calcanhar" | "costas-item" */
+       ponto: "costas" | "joelhos" | "panturrilha". Resultado: "ok" | "calcanhar" | "coxim-fora" */
     colocar(ponto, item) {
       if (ponto === "panturrilha" && item !== "coxim") { erro("calcanhar", M.CONFIG.penalidadeLeve, "Travesseiro direto no calcanhar"); return "calcanhar"; }
-      if (ponto === "costas" && item !== "travesseiro") return "costas-item";   /* recusado, sem desconto (pergunta 40) */
+      /* O coxim de espuma só serve nos calcanhares; em qualquer outro ponto é recusado.
+         Sem desconto por enquanto: o valor está em validação com a Camila (card C17 no Notion). */
+      if (item === "coxim") return "coxim-fora";
       b().apoios[ponto] = item;
       return "ok";
     },

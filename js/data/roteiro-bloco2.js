@@ -2,7 +2,7 @@
   js/data/roteiro-bloco2.js — os TEXTOS do Bloco 2 ("Mudar a posição e ajustar os apoios").
   Falas, rótulos dos botões e do inventário. Nada de regra ou layout aqui.
   Origem: roteiro corrigido da Camila (Bloco 2, Fases A–C) e legado/js/game.js.
-  Textos novos da equipe (fora do roteiro, precisam de validação clínica): angulo15, angulo30, costasItem,
+  Textos novos da equipe (fora do roteiro, precisam de validação clínica): angulo15, angulo30, coximFora,
   faltaCostas, faltaPanturrilha, fim. O asterisco no fim das falas foi retirado em 13/12.
 */
 window.PA = window.PA || {};
@@ -87,8 +87,8 @@ PA.roteiro.bloco2 = {
   },
   pontoAria: (ponto, item) => item ? `${ponto}: ${item} posicionado. Enter tira o item.` : `${ponto}: posicionar o item escolhido`,
   /* VALIDAR: texto da equipe, fora do roteiro (validação clínica pendente) */
-  costasItem: [
-    C("Nas costas, o apoio é o <b>travesseiro</b>: ele sustenta a inclinação de 30º. O <b>coxim de espuma</b> fica para os calcanhares.", "erro")
+  coximFora: [
+    C("O <b>coxim de espuma</b> é o apoio dos <b>calcanhares</b>, sob a panturrilha. Nas costas e entre os joelhos, use o <b>travesseiro</b>.", "erro")
   ],
   calcanhar: [
     C("Observe o posicionamento: colocar o travesseiro direto no calcanhar mantém a <b>pressão</b> na área. O correto é apoiar o <b>coxim de espuma</b> sob a <b>panturrilha</b> para que os calcanhares fiquem totalmente suspensos e livres de carga mecânica. <b>Vamos corrigir o apoio das pernas?</b>", "erro")

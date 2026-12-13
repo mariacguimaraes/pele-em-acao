@@ -146,7 +146,7 @@ Infraestrutura comum:
 - "Finalizar reposição" confirma o ângulo: 30º segue; 15º ou 90º = −50 e o jogador ajusta de novo.
 - A tela de pegada ombro/quadril e a régua de escolha **saíram**: a própria virada faz esse papel.
 - Depois do "Finalizar reposição" a 30º, as falas do inventário terminam e o balão sai: o inventário **não abre sozinho**; o jogador clica em "Inventário".
-- Itens certos: **costas = travesseiro** · **entre os joelhos = travesseiro ou coxim** · **calcanhares = coxim de espuma** (sob a panturrilha). Os dois calcanhares são **uma área só**. Travesseiro nos calcanhares: recusado, correção da Camila, −5. Coxim nas costas: recusado, fala da Camila, sem desconto (pergunta 40).
+- Itens certos: **costas = travesseiro** · **entre os joelhos = travesseiro** · **calcanhares = coxim de espuma** (sob a panturrilha). Os dois calcanhares são **uma área só**. Travesseiro nos calcanhares: recusado, correção da Camila, −5. Coxim em qualquer ponto fora dos calcanhares: recusado com fala da Camila, sem desconto até a Camila validar o valor (card C17).
 - Apoios: título "Ajustar apoios do paciente", botão "Finalizar ajustes". Dock inferior com "Pedir ajuda" e "Inventário" (some com a ficha aberta, como no Figma). O inventário é uma **ficha à direita** (mesmo componente da Braden) com aba "Superfícies e apoios" e uma célula por item (nome; bloqueado com cadeado). Arrastar a célula até o ponto do corpo coloca o apoio; arrastar o apoio do corpo para fora tira (ou leva para outro ponto). Mãozinha de agarrar no hover. Teclado: escolher o item e depois o ponto; Enter no ponto com apoio tira o item.
 - Balão de fala (vale para o jogo todo): retrato encostado no balão; pílula do nome com largura fixa (Camila e Sr. João iguais) e centralizada no retrato.
 
@@ -159,7 +159,7 @@ Infraestrutura comum:
 | Confirmar 90º | −50 | Não é crítico |
 | Confirmar 15º | −50 | Tudo que não é 30º é posicionamento incorreto |
 | Travesseiro nos calcanhares | −5 | O apoio é recusado e a Camila corrige (o certo é o coxim de espuma) |
-| Coxim de espuma nas costas | 0 | Recusado com fala (pergunta 40) |
+| Coxim de espuma fora dos calcanhares | 0 | Recusado com fala; desconto em validação (C17) |
 | Finalizar sem apoio nas costas | −50 | O paciente rola para 90º; mesma chave do 90º (não cobra duas vezes) |
 | Finalizar sem apoio entre os joelhos | −5 | Feedback tardio do Sr. João |
 | Finalizar sem apoio na panturrilha | 0 | Só a fala e o Selo Mestre (pergunta 37) |
@@ -257,4 +257,4 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 ### Textos da equipe ainda sem validação clínica (13/12)
 O asterisco no fim das falas foi retirado do jogo; no código cada uma tem o comentário `/* VALIDAR: ... */` (não aparece na interface). Estas falas são propostas da equipe e seguem para validação:
 - Bloco 1: devolutivas de erro de **Atividade** e **Mobilidade** na Braden (C01, C02).
-- Bloco 2: `angulo15`, `angulo30`, `costasItem`, `faltaCostas`, `faltaPanturrilha`, `fim` (`js/data/roteiro-bloco2.js`).
+- Bloco 2: `angulo15`, `angulo30`, `coximFora`, `faltaCostas`, `faltaPanturrilha`, `fim` (`js/data/roteiro-bloco2.js`).
