@@ -2,7 +2,8 @@
   js/data/roteiro-bloco2.js — os TEXTOS do Bloco 2 ("Mudar a posição e ajustar os apoios").
   Falas, rótulos dos botões e do inventário. Nada de regra ou layout aqui.
   Origem: roteiro corrigido da Camila (Bloco 2, Fases A–C) e legado/js/game.js.
-  Itens com * no fim são textos novos da equipe (não estão no roteiro) e precisam de validação clínica.
+  Textos novos da equipe (fora do roteiro, precisam de validação clínica): angulo15, angulo30, costasItem,
+  faltaCostas, faltaPanturrilha, fim. O asterisco no fim das falas foi retirado em 13/12.
 */
 window.PA = window.PA || {};
 PA.roteiro = PA.roteiro || {};
@@ -55,10 +56,10 @@ PA.roteiro.bloco2 = {
     C("Cuidado! Nessa posição, todo o peso do paciente está em cima do <b>osso do quadril</b>, aumentando o risco de isquemia compressiva imediata no tecido subjacente. Essa posição acelera a <b>deformação tecidual profunda</b> e a <b>degradação microvascular</b>. Vamos ajustar o ângulo do posicionamento para 30º.", "erro")
   ],
   angulo15: [
-    C("Com uma inclinação de apenas 15º, o peso do Sr. João continua sobre a <b>região sacral</b>, que já está sensível. A pressão não é aliviada. Vamos ajustar o ângulo do posicionamento para <b>30º</b>.*", "erro")
+    C("Com uma inclinação de apenas 15º, o peso do Sr. João continua sobre a <b>região sacral</b>, que já está sensível. A pressão não é aliviada. Vamos ajustar o ângulo do posicionamento para <b>30º</b>.", "erro")
   ],
   angulo30: [
-    C("Isso! A inclinação de <b>30º</b> alivia o sacro sem colocar o peso sobre o quadril. Agora vamos ajustar os <b>apoios</b>.*", "ok")
+    C("Isso! A inclinação de <b>30º</b> alivia o sacro sem colocar o peso sobre o quadril. Agora vamos ajustar os <b>apoios</b>.", "ok")
   ],
 
   /* Fase C · apoios */
@@ -84,7 +85,7 @@ PA.roteiro.bloco2 = {
   },
   pontoAria: (ponto, item) => item ? `${ponto}: ${item} posicionado. Enter tira o item.` : `${ponto}: posicionar o item escolhido`,
   costasItem: [
-    C("Nas costas, o apoio é o <b>travesseiro</b>: ele sustenta a inclinação de 30º. O <b>coxim de espuma</b> fica para os calcanhares.*", "erro")
+    C("Nas costas, o apoio é o <b>travesseiro</b>: ele sustenta a inclinação de 30º. O <b>coxim de espuma</b> fica para os calcanhares.", "erro")
   ],
   calcanhar: [
     C("Observe o posicionamento: colocar o travesseiro direto no calcanhar mantém a <b>pressão</b> na área. O correto é apoiar o <b>coxim de espuma</b> sob a <b>panturrilha</b> para que os calcanhares fiquem totalmente suspensos e livres de carga mecânica. <b>Vamos corrigir o apoio das pernas?</b>", "erro")
@@ -92,10 +93,10 @@ PA.roteiro.bloco2 = {
   finalizar: "Finalizar reposição",
 
   /* Fechamento: uma fala por apoio que faltou (o 90º reaproveita a fala do roteiro) */
-  faltaCostas: C("Sem apoio nas costas, o Sr. João rola de volta e todo o peso fica sobre o <b>osso do quadril</b>, como numa lateral de 90º. Precisamos manter a inclinação de 30º com um travesseiro ou coxim nas costas.*", "erro"),
+  faltaCostas: C("Sem apoio nas costas, o Sr. João rola de volta e todo o peso fica sobre o <b>osso do quadril</b>, como numa lateral de 90º. Precisamos manter a inclinação de 30º com um travesseiro ou coxim nas costas.", "erro"),
   faltaJoelhos: J("Enfermeiro, <b>meu joelho está doendo</b>, parece que está um osso batendo no outro!", "erro"),
-  faltaPanturrilha: C("Os calcanhares continuam apoiados no colchão. Um apoio sob a <b>panturrilha</b> deixa os calcanhares flutuando.*", "erro"),
+  faltaPanturrilha: C("Os calcanhares continuam apoiados no colchão. Um apoio sob a <b>panturrilha</b> deixa os calcanhares flutuando.", "erro"),
   acerto: C("Muito bem! O ângulo de 30º é o ideal para proteger o osso e a pele. E os calcanhares flutuando garantem alívio total da pressão!", "ok"),
-  fim: C("Reposicionamento registrado. Vamos seguir para a próxima ação.*")
+  fim: C("Reposicionamento registrado. Vamos seguir para a próxima ação.")
 };
 })();

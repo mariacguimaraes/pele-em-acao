@@ -253,3 +253,8 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 - Depois de uma transição bola, a cena mostra 1 s só o cenário antes do balão subir.
 - Com `prefers-reduced-motion`: sem animação.
 - Implementação: `js/view/tela-view.js` (classes `entrando` / `saindo`) e `css/components.css`.
+
+### Textos da equipe ainda sem validação clínica (13/12)
+O asterisco no fim das falas foi retirado do jogo. Estas falas são propostas da equipe e seguem para validação:
+- Bloco 1: devolutivas de erro de **Atividade** e **Mobilidade** na Braden (C01, C02).
+- Bloco 2: `angulo15`, `angulo30`, `costasItem`, `faltaCostas`, `faltaPanturrilha`, `fim` (`js/data/roteiro-bloco2.js`).
