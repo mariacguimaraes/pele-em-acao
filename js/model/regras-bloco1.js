@@ -59,8 +59,8 @@ PA.regrasBloco1 = (function () {
       b.bradenErros = r.porIndicador.map(x => !x.acertou);
       if (!b.bradenEnviada) {
         M.penalizar("b1", r.pontosPerdidos);
-        if (r.erros) M.estado.selos.aguia = false;
-        r.porIndicador.forEach(x => { if (!x.acertou) M.registrarErro({ bloco: "b1", chave: "braden", texto: "Escala de Braden: " + x.indicador, pontos: M.CONFIG.penalidadeBraden }); });
+        /* Olhar de Águia agora vem da investigação da Tela 3 (decisão de 24/11, ver regras-relatorio.js) */
+        r.porIndicador.forEach(x => { if (!x.acertou) M.registrarErro({ bloco: "b1", chave: "braden", texto: `Escala de Braden, ${x.indicador}: você marcou ${x.resposta ?? "—"}; o correto é ${x.gabarito}`, pontos: M.CONFIG.penalidadeBraden }); });
         b.bradenEnviada = true;
       }
       return r;

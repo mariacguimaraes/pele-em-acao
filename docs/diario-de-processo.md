@@ -120,3 +120,10 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 **Testes:** `tests/bloco3.test.js` (caminho certo, cada material errado, fricção, pular o creme, ordem das regiões, entrada com e sem o Bloco 2). A conferência no navegador ficou pendente nesta rodada.
 **Validação clínica pendente:** falas da equipe listadas em `logica-e-fluxo.md` e decisões das perguntas 41 a 52.
 
+
+## 13/12/2026 — Tela Final (Relatório de desempenho clínico)
+- **Decidido:** relatório com IAS no topo, faixa do desfecho do Sr. João logo abaixo, domínios + revisão da partida à esquerda, selos + bônus à direita.
+- **Alternativas:** desfecho dentro da coluna direita (versão 1) — a coluna estourava a altura do painel e escondia os bônus; botões num rodapé de largura total — também empurrava os bônus.
+- **Motivo:** o desfecho é a mensagem principal depois do IAS; a revisão é o conteúdo pedagógico (C10/C13) e ganhou rolagem própria.
+- **Evidência:** capturas a 1440 × 900, 1280 × 720 e zoom de 200%; teste `tests/relatorio.test.js`.
+- **Impacto:** fecha a lógica do jogo de ponta a ponta. Pendentes com a Camila: limiar do IAS alto e regra do Olhar de Águia.

@@ -33,13 +33,23 @@ PA.menuPrototipo = (function () {
   }
 
   function prepararPara(id) {
-    const e = M.estado;
+    let e = M.estado;
     if (["leito", "investigacao", "investigacao-fim", "priorizacao"].includes(id) || id.startsWith("b1-")) e.caso = e.caso || "joao";
     if (id.startsWith("b1-") && !e.ordem.includes("b1")) M.registrarPrioridade("b1");
     if (["b1-gabarito", "b1-inspecao", "b1-digito"].includes(id) && !RB.fichaCompleta()) RB.preencherExemplo();
     if (id === "b1-gabarito") e.bloco1.bradenEnviada = false, e.bloco1.bradenErros = [];
     if (id === "b1-digito" && !e.bloco1.inspecaoVistos.includes("sacro")) e.bloco1.inspecaoVistos.push("sacro");
     if (id === "b1-digito") e.bloco1.resultadoDigito = null;
+    /* Relatório: se a partida não terminou, monta uma partida de exemplo (2 pistas vistas, 2 erros leves) */
+    if (id.startsWith("relatorio") && !M.todosFeitos()) {
+      M.reiniciar();
+      e = M.estado;
+      e.caso = "joao";
+      e.investigacao.vistos = ["bandeja", "fralda"];
+      ["b1", "b2", "b3", "b4"].forEach(b => { M.registrarPrioridade(b); M.marcarFeito(b); });
+      PA.regrasBloco2.virar("esq");          /* sem pedir ajuda: −5 */
+      PA.regrasBloco4.irParaConduta();       /* sem escuta ativa: −25 */
+    }
   }
 
   function pular(id) {

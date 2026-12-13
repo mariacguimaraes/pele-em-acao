@@ -826,3 +826,72 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 @media (prefers-reduced-motion: reduce) { .anima-deslizar-esquerda { animation: none; } }
 .hud-titulo, .hud-etapas { transition: left var(--duracao, .25s) ease-out; }
 @media (prefers-reduced-motion: reduce) { .hud-titulo, .hud-etapas { transition: none; } }
+
+/* =========================================================
+   Tela Final — Relatório de desempenho clínico (js/view/relatorio-view.js)
+   Painel de 1280 × 730 centralizado no palco 1440 × 810. Duas colunas:
+   faixa do desfecho embaixo do título · esquerda = domínios + revisão (a revisão rola) · direita = selos e bônus.
+   Estados dos cartões: .ok (conquistado) · .bloqueado. O estado também está escrito em texto.
+   ========================================================= */
+.rel {
+  position: absolute; left: 80px; top: 40px; width: 1280px; height: 730px;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--esp-4);
+  padding: var(--esp-5) var(--esp-6); box-sizing: border-box;
+  background: var(--cor-painel); color: var(--cor-texto);
+  border-radius: var(--raio-g); box-shadow: 0 8px 32px var(--cor-sombra);
+}
+.rel-cab { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-5); }
+.rel-titulo { margin: 0; font: 700 30px var(--fonte); }
+.rel-titulo:focus { outline: none; }
+.rel-titulo:focus-visible { outline: 4px solid var(--cor-foco); outline-offset: 4px; }
+.rel-ias { margin: 0; display: grid; justify-items: end; gap: 2px; }
+.rel-ias-rotulo { font-size: 15px; color: var(--cor-texto-suave); }
+.rel-ias-valor { font-size: 28px; }
+
+.rel-corpo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-6); min-height: 0; }
+.rel-col { display: flex; flex-direction: column; gap: var(--esp-3); min-height: 0; }
+.rel-h2 { margin: var(--esp-1) 0 0; font: 700 19px var(--fonte); }
+
+.rel-dominios { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-2); }
+.rel-dominio-topo { display: flex; justify-content: space-between; font-size: 16px; }
+.rel-dominio-valor { font-weight: 700; }
+.rel-trilho { height: 10px; border-radius: var(--raio-pilula); background: var(--cor-pilula); overflow: hidden; }
+.rel-cheio { height: 100%; background: var(--cor-ok); border-radius: inherit; }
+.rel-dominio.negativo .rel-dominio-valor { color: var(--cor-critico); }
+.rel-nota { margin: 0; font-size: 14px; color: var(--cor-texto-suave); }
+
+.rel-revisao {
+  list-style: none; margin: 0; padding: 0 var(--esp-2) 0 0;
+  flex: 0 1 auto; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: var(--esp-2);
+}
+.rel-revisao:focus-visible { outline: 4px solid var(--cor-foco); outline-offset: 2px; }
+.rel-erro { padding: var(--esp-3); border-left: 5px solid var(--cor-alerta); background: var(--cor-palco); border-radius: var(--raio-p); }
+.rel-erro.critico { border-left-color: var(--cor-critico); }
+.rel-erro-topo { display: flex; gap: var(--esp-2); align-items: center; font-size: 14px; color: var(--cor-texto-suave); }
+.rel-erro-onde { flex: 1; font-weight: 600; }
+.rel-erro-pontos { font-weight: 700; color: var(--cor-texto); }
+.rel-etiqueta-critico { padding: 2px var(--esp-2); border-radius: var(--raio-pilula); background: var(--cor-critico); color: #fff; font-size: 12px; font-weight: 700; }
+.rel-erro-texto { margin: var(--esp-1) 0 0; font-size: 15px; }
+.rel-vazio { margin: 0; font-size: 15px; }
+
+.rel-desfecho { padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-m); border: 2px solid var(--cor-ok); font-size: 15px; }
+.rel-desfecho.inadequado { border-color: var(--cor-critico); }
+.rel-desfecho p { margin: var(--esp-1) 0 0; }
+.rel-desfecho-rotulo { font-size: 16px; }
+
+.rel-cartoes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-2); }
+.rel-cartao { display: grid; grid-template-columns: 44px 1fr; gap: var(--esp-2); align-items: center; padding: var(--esp-2); border: 2px solid var(--cor-borda); border-radius: var(--raio-m); }
+.rel-cartao .asset { position: relative; width: 44px; height: 44px; }
+.rel-cartao .ph { font-size: 0; }   /* ícone pequeno: o rótulo do placeholder não cabe (o ID está em data-asset) */
+.rel-cartao.ok { border-color: var(--cor-ok); }
+.rel-cartao.bloqueado .asset { opacity: var(--opacidade-indisponivel); }
+.rel-cartao-texto { display: grid; font-size: 13px; line-height: 1.3; }
+.rel-cartao-nome { font-weight: 700; font-size: 14px; }
+.rel-cartao-estado { font-weight: 600; }
+.rel-cartao.ok .rel-cartao-estado { color: var(--cor-ok); }
+.rel-cartao.bloqueado .rel-cartao-estado { color: var(--cor-texto-suave); }
+.rel-cartao-detalhe { color: var(--cor-texto-suave); }
+
+.rel-rodape { display: flex; gap: var(--esp-3); margin-top: auto; padding-top: var(--esp-2); }
+.rel-rodape .btn { flex: 1; }
+.rel-rodape .btn { height: 56px; padding: 0 var(--esp-6); }

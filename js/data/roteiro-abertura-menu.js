@@ -111,8 +111,7 @@ PA.roteiro.priorizacao = {
   indisponivel: "já realizada",
   fala: PA.fala("Para garantir a segurança do Sr. João e evitar que a pele dele sofra danos, precisamos agir. Por qual dessas tarefas você vai começar o seu cuidado?"),
   /* Avisos do protótipo (não são falas do jogo) */
-  foraDoEscopo: nome => ({ quem: "prototipo", texto: `O bloco “${nome}” ainda não foi migrado para esta versão. Ele foi marcado como concluído para você poder testar a ordem de prioridade. A versão completa continua em /legado/.` }),
-  todosFeitos: { quem: "prototipo", texto: "Todos os blocos foram percorridos. Nesta versão o relatório final ainda não foi migrado; você volta para a tela inicial." }
+  foraDoEscopo: nome => ({ quem: "prototipo", texto: `O bloco “${nome}” ainda não foi migrado para esta versão. Ele foi marcado como concluído para você poder testar a ordem de prioridade. A versão completa continua em /legado/.` })
 };
 
 /* ---------- Pausa ---------- */
