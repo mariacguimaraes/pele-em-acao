@@ -41,8 +41,8 @@ PA.modelo = (function () {
       },
       bloco2: {
         ajuda: false,                     /* pediu ajuda a um colega */
-        lado: null,                       /* "esq" depois de virar corretamente */
-        angulo: null,                     /* 15 | 30 | 90 (o último escolhido) */
+        angulo: 0,                        /* inclinação atual para a esquerda: 0 (de frente) | 15 | 30 | 90 */
+        confirmado: false,                /* "Finalizar reposição" aceito com 30º → fase dos apoios */
         apoios: { costas: null, joelhos: null, panturrilha: null },   /* item posicionado em cada ponto */
         erros: []                         /* chaves dos erros já cobrados (cada erro custa só uma vez) */
       }

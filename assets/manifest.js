@@ -244,6 +244,12 @@ PA.assets = {
     tela: "Bloco 2",
     placeholder: { forma: "pessoa", rotulo: "joa_apoios_costas-joelhos-panturrilha · Sr. João 30º + costas + joelhos + panturrilha (JOA-06)" }
   },
+  "joa_lateral-dir_30": {
+    arquivo: "assets/img/personagens/joa_lateral-dir_30.png",
+    alt: "Sr. João virado para a direita, sobre o lado da fratura, com expressão de dor.",
+    tela: "Bloco 2 (erro do lado da fratura)",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-dir_30 · Sr. João virado para a direita (A14)" }
+  },
   "per_auxiliar": {
     arquivo: "assets/img/personagens/per_auxiliar.png",
     alt: "Silhueta de um colega da equipe de enfermagem, ao lado do leito.",

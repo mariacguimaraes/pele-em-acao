@@ -22,13 +22,18 @@ PA.roteiro.bloco2 = {
   ],
 
   /* Fase A · pedir ajuda e escolher o lado */
-  infoVirar: "Peça ajuda a um colega e escolha o lado do decúbito. A fratura é no fêmur direito.",
+  infoVirar: "Peça ajuda a um colega. Use “Virar para a esquerda” e “Virar para a direita” para inclinar o Sr. João e, no ângulo que escolher, clique em “Finalizar reposição”. A fratura é no fêmur direito.",
+  finalizarReposicao: "Finalizar reposição",
+  /* Indicador de inclinação (HUD) */
+  inclinacao: "Inclinação",
+  inclinacaoValor: g => g ? `${g}°` : "De frente",
+  inclinacaoAnuncio: g => g ? `Sr. João inclinado a ${g} graus para a esquerda` : "Sr. João de frente (decúbito dorsal)",
   pedirAjuda: "Pedir ajuda",
   virarEsquerda: "Virar para a esquerda",
   virarDireita: "Virar para a direita",
   ajudaChegou: N("Um colega da equipe de enfermagem chegou para ajudar no reposicionamento."),
   semAjuda: [
-    C("O Sr. João está com muita dor no <b>fêmur direito</b> e não consegue nos ajudar."),
+    C("O Sr. João está com muita dor no <b>fêmur direito</b> e não consegue nos ajudar.", "erro"),
     C("Fazer esse procedimento sozinho contraria as diretrizes de <b>ergonomia e mecânica corporal</b> adequada do trabalhador, além de elevar exponencialmente o risco de <b>lesões mecânicas</b> por forças de fricção e cisalhamento na pele vulnerável do idoso.", "erro"),
     C("Clique em “<b>Pedir ajuda</b>” para chamarmos o colega da equipe.")
   ],
@@ -45,14 +50,7 @@ PA.roteiro.bloco2 = {
     C("Faça as escolhas certas para acumular pontos e tentar liberar uma <b>tecnologia bônus</b> ao final do jogo!")
   ],
 
-  /* Fase C · pegada ombro/quadril + inclinação */
-  infoPegada: "Clique no ombro e quadril do Sr. João para incliná-lo e escolha o ângulo.",
-  pegada: "Ombro e quadril",
-  pegadaAria: "Ombro e quadril: segurar para inclinar o Sr. João",
-  reguaTitulo: "Escolha a inclinação",
-  angulos: [15, 30, 90],
-  anguloRotulo: g => `${g}°`,
-  anguloAria: g => `Inclinar o Sr. João a ${g} graus`,
+  /* Confirmação do ângulo ("Finalizar reposição") */
   angulo90: [
     C("Cuidado! Nessa posição, todo o peso do paciente está em cima do <b>osso do quadril</b>, aumentando o risco de isquemia compressiva imediata no tecido subjacente. Essa posição acelera a <b>deformação tecidual profunda</b> e a <b>degradação microvascular</b>. Vamos ajustar o ângulo do posicionamento para 30º.", "erro")
   ],
@@ -60,13 +58,16 @@ PA.roteiro.bloco2 = {
     C("Com uma inclinação de apenas 15º, o peso do Sr. João continua sobre a <b>região sacral</b>, que já está sensível. A pressão não é aliviada. Vamos ajustar o ângulo do posicionamento para <b>30º</b>.*", "erro")
   ],
   angulo30: [
-    C("Isso! A inclinação de <b>30º</b> alivia o sacro sem colocar o peso sobre o quadril. Agora use o <b>inventário</b> para ajustar os apoios.*", "ok")
+    C("Isso! A inclinação de <b>30º</b> alivia o sacro sem colocar o peso sobre o quadril. Agora vamos ajustar os <b>apoios</b>.*", "ok")
   ],
 
   /* Fase C · apoios */
-  infoApoios: "Abra o inventário, escolha um item e depois o ponto do corpo: costas (manter 30º), entre os joelhos e panturrilha (calcanhares flutuando).",
+  tituloApoios: "Ajustar apoios do paciente",
+  finalizarAjustes: "Finalizar ajustes",
+  infoApoios: "Abra o inventário e arraste um item até o ponto do corpo: costas (manter 30º), entre os joelhos e panturrilha (calcanhares flutuando). Para tirar um apoio, arraste-o de volta. Pelo teclado: escolha o item e depois o ponto; no ponto com apoio, Enter tira o item.",
+  selecioneOnde: "Selecione onde quer posicionar o item",
   inventario: "Inventário",
-  inventarioTitulo: "Inventário · apoios",
+  abas: [{ id: "apoios", rotulo: "Superfícies e apoios" }],
   itens: {
     travesseiro: { rotulo: "Travesseiro", asset: "inv_travesseiro" },
     coxim: { rotulo: "Coxim de espuma", asset: "inv_coxim-espuma" },
@@ -82,7 +83,7 @@ PA.roteiro.bloco2 = {
     panturrilha: "Panturrilha",
     calcanhar: "Calcanhar"
   },
-  pontoAria: (ponto, item) => item ? `${ponto}: ${item} posicionado` : `${ponto}: posicionar o item escolhido`,
+  pontoAria: (ponto, item) => item ? `${ponto}: ${item} posicionado. Enter tira o item.` : `${ponto}: posicionar o item escolhido`,
   calcanhar: [
     C("Observe o posicionamento: colocar o travesseiro direto no calcanhar mantém a <b>pressão</b> na área. O correto é apoiar o travesseiro sob a <b>panturrilha</b> para que os calcanhares fiquem totalmente suspensos e livres de carga mecânica. <b>Vamos corrigir o apoio das pernas?</b>", "erro")
   ],

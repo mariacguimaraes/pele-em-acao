@@ -52,7 +52,11 @@ PA.telaView = (function () {
         j.className = "corredor-janela";
         j.setAttribute("aria-hidden", "true");
         camada.append(pos(j, o));
-      } else camada.append(AV.criar(o.asset, o, { decorativo: o.decorativo }));
+      } else {
+        const el = AV.criar(o.asset, o, { decorativo: o.decorativo });
+        if (o.animacao) el.classList.add("anima-" + o.animacao);   /* ex.: "entrar-direita" (colega chamado no Bloco 2) */
+        camada.append(el);
+      }
     });
   }
 
@@ -65,6 +69,8 @@ PA.telaView = (function () {
       b.dataset.id = h.id;
       b.setAttribute("aria-label", h.rotulo + (h.visto ? " (visto)" : ""));
       b.addEventListener("click", h.acao);
+      if (h.ponto) b.dataset.ponto = h.ponto;          /* alvo de "soltar" no arrastar (Bloco 2) */
+      if (h.arrastar) PA.arrastar.origem(b, h.arrastar);
       if (!h.partes) {
         b.className = "hotspot" + (h.visto ? " visto" : "");
         camada.append(pos(b, h));
@@ -402,6 +408,8 @@ PA.telaView = (function () {
       camada.append(b);
     }
     if (hud.ficha) camada.append(ficha(hud.ficha));
+    if (hud.inventario) camada.append(PA.inventarioView(hud.inventario));
+    if (hud.inclinacao) camada.append(indicadorInclinacao(hud.inclinacao));
     if (hud.dock) {
       const dock = document.createElement("nav");
       dock.className = "hud-dock" + (hud.dockLado === "esquerda" ? " esquerda" : "");
@@ -572,6 +580,33 @@ PA.telaView = (function () {
       return b;
     }
     return null;
+  }
+
+  /* Indicador de inclinação (HUD, Bloco 2): meio transferidor com marcas em 15º, 30º e 90º
+     e um ponteiro no ângulo atual. O valor também vai em texto e é anunciado ao mudar. */
+  let ultimoAnguloAnunciado = null;
+  function indicadorInclinacao(i) {
+    const el = document.createElement("div");
+    el.className = "hud-inclinacao";
+    const R = 80, cx = 125, cy = 95;
+    /* 0º = ponteiro para cima (de frente); quanto mais inclina para a esquerda, mais o ponteiro deita para a esquerda */
+    const pt = (g, r) => [cx - r * Math.sin(g * Math.PI / 180), cy - r * Math.cos(g * Math.PI / 180)];
+    const marcas = i.marcas.map(g => {
+      const [x1, y1] = pt(g, R - 12), [x2, y2] = pt(g, R + 4), [tx, ty] = pt(g, R + 22);
+      return `<line class="${g === i.valor ? "atual" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>` +
+        `<text class="${g === i.valor ? "atual" : ""}" x="${tx}" y="${ty}">${g}°</text>`;
+    }).join("");
+    const [px, py] = pt(i.valor || 0, R - 18);
+    el.innerHTML = `<p class="rotulo">${i.rotulo}</p>
+      <svg viewBox="0 -12 180 118" aria-hidden="true" focusable="false">
+        <path class="arco" d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx} ${cy - R}"/>${marcas}
+        <line class="ponteiro" x1="${cx}" y1="${cy}" x2="${px}" y2="${py}"/><circle cx="${cx}" cy="${cy}" r="6"/>
+      </svg>
+      <p class="valor${i.valor === 30 ? " ideal" : ""}">${i.texto}</p>`;
+    if (ultimoAnguloAnunciado !== null && ultimoAnguloAnunciado !== i.valor)
+      document.getElementById("anuncio-palco").textContent = i.anuncio;
+    ultimoAnguloAnunciado = i.valor;
+    return el;
   }
 
   /* ---------- Camada 4 · escolhas e painéis ---------- */

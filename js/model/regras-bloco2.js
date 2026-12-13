@@ -1,21 +1,23 @@
 /*
   js/model/regras-bloco2.js — as REGRAS do Bloco 2 (reposicionamento), sem nada de tela.
-  Pontuação (docs/revisao-pontuacao.md, decisões de 24/11 e 13/12):
-    −50 virar para a DIREITA (lado da fratura) → erro crítico, bloqueia o Selo Mestre e o Humaniza
-    −50 inclinar a 90º      · −50 inclinar a 15º  (tudo que não é 30º é posicionamento incorreto)
-    −50 terminar sem apoio nas costas (o Sr. João rola para 90º; mesma chave do 90º, cobra uma vez só)
-     −5 virar sem ajuda · −5 travesseiro no calcanhar · −5 sem apoio entre os joelhos
-      0 sem apoio na panturrilha (só a fala e o Selo Mestre; pergunta em aberto)
-  Cada erro é cobrado UMA vez por partida, mesmo que o jogador repita.
-  Qualquer erro do bloco bloqueia o Selo Mestre do Posicionamento.
+  Mecânica (revisão de 13/12):
+    • Sem ajuda, os botões de virar só mostram o aviso (−5, uma vez).
+    • Com ajuda, cada clique em "Virar para a esquerda" inclina mais: de frente → 15º → 30º → 90º.
+      "Virar para a direita" volta um passo (90º → 30º → 15º → de frente).
+      De frente, virar para a direita = lado da fratura: −50, erro crítico; depois da fala ele volta a ficar de frente.
+    • "Finalizar reposição" confirma o ângulo: 30º segue para os apoios; 15º ou 90º custam −50 (cada um uma vez)
+      e o jogador ajusta de novo.
+  Apoios: −5 travesseiro no calcanhar · −50 sem apoio nas costas (rola para 90º, mesma chave do 90º)
+          −5 sem apoio entre os joelhos · 0 sem apoio na panturrilha (pergunta em aberto).
+  Cada erro é cobrado UMA vez por partida. Qualquer erro do bloco bloqueia o Selo Mestre do Posicionamento.
 */
 window.PA = window.PA || {};
 
 PA.regrasBloco2 = (function () {
   const M = PA.modelo;
   const b = () => M.estado.bloco2;
+  const PASSOS = [0, 15, 30, 90];
 
-  /* Cobra um erro só na primeira vez. Devolve true se foi cobrado agora. */
   function erro(chave, pontos, texto, critico = false) {
     if (b().erros.includes(chave)) return false;
     b().erros.push(chave);
@@ -27,42 +29,36 @@ PA.regrasBloco2 = (function () {
   }
 
   const R = {
+    PASSOS,
     pedirAjuda() { b().ajuda = true; },
 
-    /* Fase A · virar. Resultado: "sem-ajuda" | "fratura" | "esquerda" */
+    /* Resultado: "sem-ajuda" | "fratura" | "girou" */
     virar(lado) {
-      const G = M.CONFIG.penalidadeGrave, L = M.CONFIG.penalidadeLeve;
-      /* Sem ajuda, vale só o aviso de que o reposicionamento precisa de mais de um profissional
-         (o erro da fratura não aparece nesse momento) */
-      if (!b().ajuda) { erro("sem-ajuda", L, "Tentou reposicionar o paciente sem pedir ajuda"); return "sem-ajuda"; }
-      if (lado === "dir") {
-        erro("fratura", G, "Virou o Sr. João sobre o lado da fratura (fêmur direito)", true);
-        M.estado.selos.humaniza = false;
-        return "fratura";
-      }
-      b().lado = "esq";
-      return "esquerda";
+      if (!b().ajuda) { erro("sem-ajuda", M.CONFIG.penalidadeLeve, "Tentou reposicionar o paciente sem pedir ajuda"); return "sem-ajuda"; }
+      const i = PASSOS.indexOf(b().angulo);
+      if (lado === "esq") { b().angulo = PASSOS[Math.min(i + 1, PASSOS.length - 1)]; return "girou"; }
+      if (i > 0) { b().angulo = PASSOS[i - 1]; return "girou"; }
+      erro("fratura", M.CONFIG.penalidadeGrave, "Virou o Sr. João sobre o lado da fratura (fêmur direito)", true);
+      M.estado.selos.humaniza = false;
+      return "fratura";
     },
 
-    /* Fase C · inclinação. Resultado: "ok" (30º) | "errado" */
-    inclinar(graus) {
-      b().angulo = graus;
-      if (graus === 30) return "ok";
-      erro("angulo-" + graus, M.CONFIG.penalidadeGrave, `Inclinação de ${graus}º (o correto é 30º)`);
+    /* "Finalizar reposição": "ok" (30º) | "errado" (15º ou 90º) */
+    confirmarAngulo() {
+      const g = b().angulo;
+      if (g === 30) { b().confirmado = true; return "ok"; }
+      erro("angulo-" + g, M.CONFIG.penalidadeGrave, `Inclinação de ${g}º (o correto é 30º)`);
       return "errado";
     },
 
-    /* Fase C · apoios. ponto: "costas" | "joelhos" | "panturrilha" | "calcanhar". Resultado: "ok" | "calcanhar" */
+    /* Apoios. ponto: "costas" | "joelhos" | "panturrilha" | "calcanhar". Resultado: "ok" | "calcanhar" */
     colocar(ponto, item) {
-      if (ponto === "calcanhar") {
-        erro("calcanhar", M.CONFIG.penalidadeLeve, "Travesseiro direto no calcanhar");
-        return "calcanhar";
-      }
+      if (ponto === "calcanhar") { erro("calcanhar", M.CONFIG.penalidadeLeve, "Travesseiro direto no calcanhar"); return "calcanhar"; }
       b().apoios[ponto] = item;
       return "ok";
     },
+    remover(ponto) { if (ponto in b().apoios) b().apoios[ponto] = null; },
 
-    /* Fecha o bloco: devolve a lista do que faltou, na ordem das falas */
     finalizar() {
       const a = b().apoios, faltas = [];
       if (!a.costas) { faltas.push("costas"); erro("angulo-90", M.CONFIG.penalidadeGrave, "Sem apoio nas costas: o paciente ficou a 90º sobre o quadril"); }
@@ -71,16 +67,18 @@ PA.regrasBloco2 = (function () {
       return faltas;
     },
 
-    /* Qual imagem do Sr. João mostrar (IDs do manifesto) */
-    imagemJoao() {
+    /* Qual imagem do Sr. João mostrar. ladoErrado = durante a fala da fratura (virado para a direita). */
+    imagemJoao(ladoErrado) {
       const e = b();
-      if (!e.lado) return "per_joao_dorsal";
-      if (e.angulo !== 30) return "joa_lateral-esq_" + (e.angulo || 30);
-      const com = ["costas", "joelhos", "panturrilha"].filter(k => e.apoios[k]);
-      return com.length ? "joa_apoios_" + com.join("-") : "joa_lateral-esq_30";
+      if (ladoErrado) return "joa_lateral-dir_30";
+      if (!e.angulo) return "per_joao_dorsal";
+      if (e.confirmado) {
+        const com = ["costas", "joelhos", "panturrilha"].filter(k => e.apoios[k]);
+        if (com.length) return "joa_apoios_" + com.join("-");
+      }
+      return "joa_lateral-esq_" + e.angulo;
     },
 
-    /* 100 pontos, pediu ajuda (sem erro de ajuda), 30º e calcanhares flutuando → Colchão Pneumático (relatório) */
     liberaColchao() { return M.estado.pontos.b2 >= 100 && b().erros.length === 0; }
   };
   return R;

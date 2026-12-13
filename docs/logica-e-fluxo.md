@@ -128,31 +128,38 @@ Infraestrutura comum:
 
 ---
 
-### Bloco 2 · Reposicionamento (13/12/2026, branch `feat/bloco-2`)
+### Bloco 2 · Reposicionamento (13/12/2026, branch `feat/bloco-2`, revisão 2)
 
 | Cena do roteiro | Cena no código | Textos | Regras |
 |---|---|---|---|
 | Intro (3 falas da Camila) | `b2-intro` | `roteiro-bloco2.js → intro` | — |
-| Fase A · Pedir ajuda + decisão de lado | `b2-virar` | `semAjuda`, `fratura`, `ajudaChegou` | `regras-bloco2.js → pedirAjuda()`, `virar(lado)` |
-| Fase B · Inventário (apresentação) | fim de `b2-virar` | `inventarioIntro` | — |
-| Fase C · Ponto ombro/quadril + régua 15/30/90 | `b2-apoios` (fase `pegada` → `regua`) | `angulo15`, `angulo30`, `angulo90` | `inclinar(graus)` |
-| Fase C · Costas, joelhos, panturrilha, calcanhar | `b2-apoios` (fase `apoios`) | `calcanhar`, `faltaCostas`, `faltaJoelhos`, `faltaPanturrilha`, `acerto` | `colocar(ponto, item)`, `finalizar()` |
+| Fase A · Pedir ajuda + virar + confirmar o ângulo | `b2-virar` | `semAjuda`, `fratura`, `ajudaChegou`, `angulo15/30/90` | `regras-bloco2.js → pedirAjuda()`, `virar(lado)`, `confirmarAngulo()` |
+| Fase B · Inventário (apresentação) | depois do "Finalizar reposição" a 30º | `inventarioIntro` | — |
+| Fase C · Apoios (ficha do inventário, arrastar até o corpo) | `b2-apoios` | `calcanhar`, `faltaCostas`, `faltaJoelhos`, `faltaPanturrilha`, `acerto` | `colocar()`, `remover()`, `finalizar()` |
 | Imagem do Sr. João conforme posição/apoios | `cenas-bloco2.js → leito()` | — | `imagemJoao()` |
+
+**Mecânica (Maria, 13/12):**
+- Sem ajuda, os dois botões de virar mostram o aviso ("Atenção" desde a 1ª fala), −5 uma vez.
+- "Pedir ajuda": o colega (`per_auxiliar`) entra pela direita com animação, só nesse momento (sem animação com movimento reduzido).
+- Com ajuda, cada clique em "Virar para a esquerda" troca a imagem do Sr. João: de frente → 15º → 30º → 90º. "Virar para a direita" volta um passo. De frente, virar para a direita = lado da fratura: o Sr. João aparece virado para a direita durante as falas e, no fim, volta a ficar de frente.
+- Indicador de inclinação no HUD (meio transferidor com 15º, 30º e 90º, valor em texto e anunciado ao leitor de tela).
+- "Finalizar reposição" confirma o ângulo: 30º segue; 15º ou 90º = −50 e o jogador ajusta de novo.
+- A tela de pegada ombro/quadril e a régua de escolha **saíram**: a própria virada faz esse papel.
+- Apoios: título "Ajustar apoios do paciente", botão "Finalizar ajustes". Dock inferior com "Pedir ajuda" e "Inventário" (some com a ficha aberta, como no Figma). O inventário é uma **ficha à direita** (mesmo componente da Braden) com aba "Superfícies e apoios" e uma célula por item (nome; bloqueado com cadeado). Arrastar a célula até o ponto do corpo coloca o apoio; arrastar o apoio do corpo para fora tira (ou leva para outro ponto). Mãozinha de agarrar no hover. Teclado: escolher o item e depois o ponto; Enter no ponto com apoio tira o item.
+- Balão de fala (vale para o jogo todo): retrato encostado no balão; pílula do nome com largura fixa (Camila e Sr. João iguais) e centralizada no retrato.
 
 **Regras do Bloco 2** (cada erro é cobrado uma vez; qualquer erro bloqueia o Selo Mestre do Posicionamento):
 
 | Situação | Pontos | Observação |
 |---|---|---|
-| Virar (qualquer lado) sem pedir ajuda | −5 | Mostra só a fala de que o reposicionamento precisa de mais de um profissional; o erro da fratura não aparece nessa hora |
-| Virar para a direita (fratura) | −50 | Erro crítico; perde também o Selo Humaniza; volta para a escolha |
-| Inclinar a 90º | −50 | Não é crítico; volta para a régua |
-| Inclinar a 15º | −50 | Decidido em 13/12: tudo que não é 30º é posicionamento incorreto, mesma penalidade do 90º |
+| Virar (qualquer lado) sem pedir ajuda | −5 | Só a fala de que o reposicionamento precisa de mais de um profissional |
+| Virar para a direita estando de frente (fratura) | −50 | Erro crítico; perde também o Selo Humaniza |
+| Confirmar 90º | −50 | Não é crítico |
+| Confirmar 15º | −50 | Tudo que não é 30º é posicionamento incorreto |
 | Travesseiro no calcanhar | −5 | O apoio é recusado e a Camila corrige |
-| Finalizar sem apoio nas costas | −50 | O paciente rola para 90º; usa a mesma chave do 90º (não cobra duas vezes) |
+| Finalizar sem apoio nas costas | −50 | O paciente rola para 90º; mesma chave do 90º (não cobra duas vezes) |
 | Finalizar sem apoio entre os joelhos | −5 | Feedback tardio do Sr. João |
 | Finalizar sem apoio na panturrilha | 0 | Só a fala e o Selo Mestre (pergunta 37) |
-
-Pontos de pegada (P5, aprovado em 13/12): ombro e quadril formam uma pegada só, que abre a régua de inclinação; costas, entre os joelhos e panturrilha recebem apoio; o calcanhar é o ponto "armadilha".
 
 ## 4. Perguntas em aberto
 
@@ -221,10 +228,11 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 
 | # | Dúvida | O que ficou implementado | Para decidir |
 |---|---|---|---|
-| 34 | Posição dos botões de virar | "Virar para a esquerda" à esquerda da tela, como no protótipo anterior | Visto de cima, a esquerda do paciente fica à direita da tela. Inverter? |
+| 34 | Posição dos botões de virar | "Virar para a esquerda" à esquerda da tela, como no Figma | Visto de cima, a esquerda do paciente fica à direita da tela. Manter como no Figma? |
 | 35 | Travesseiro e coxim de espuma valem igual? | Sim, qualquer um dos dois em qualquer ponto | Confirmar |
 | 36 | Faltar o apoio nas costas conta como 90º? | Sim (−50, mesma chave do 90º) | Confirmar |
 | 37 | Faltar o apoio na panturrilha perde pontos? | 0 pontos, só fala + Selo Mestre (a tabela de 24/11 não tem esse item) | Definir valor (−5?) |
+| 39 | A aba "Higiene e barreira" do inventário | Só a aba "Superfícies e apoios" no Bloco 2 | Entra com o Bloco 3 |
 | 38 | Imagens dos apoios | IDs propostos `joa_apoios_<costas-joelhos-panturrilha>` e `joa_lateral-esq_<15/30/90>` | Associar aos arquivos entregues (JOA-06, A14) |
 
 ## 5. Pendências
