@@ -88,3 +88,15 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 ## 01/12/2026 (5ª rodada)
 - **Regra do balão** registrada em docs/logica-e-fluxo.md: primeiro sobe, último desce, só movimento (0,25 s), em todas as cenas (ex.: última fala do leito).
 - **Gabarito:** sombra entre o cenário e a ficha (com botão); durante a fala, a sombra da fala faz esse papel.
+
+
+## 13/12/2026 — Bloco 2 na nova arquitetura e decisões pendentes
+- **Decidido:** Blocos 2–4 e relatório entram no escopo da entrega; implementação um bloco por vez, com teste da Maria entre eles. Bloco 2 migrado primeiro.
+- **Pontos de pegada (P5):** ombro e quadril = uma pegada que abre a régua 15º/30º/90º; costas, joelhos e panturrilha recebem apoio; calcanhar é o ponto "armadilha".
+- **Inclinação:** tudo que não é 30º é posicionamento incorreto: 15º custa −50, igual ao 90º. Virar sem ajuda (−5) mostra só a fala sobre precisar de mais de um profissional.
+- **Cronômetros (C14):** o oculto da Tela 3 só mede o tempo de investigação; o de vulnerabilidade é a própria ordem da priorização (Bloco 1 fora do 1º lugar = tempo perdido = LP estágio 1).
+- **Bloco 1:** spotlight mantido nos dois resultados da dígito-pressão (foco na explicação); Braden com envio único; 15 s segurando mantido.
+- **Alternativas consideradas:** migrar os 3 blocos de uma vez (risco de quebrar a main perto da entrega); 15º sem penalidade (descartado: o padrão é 30º).
+- **Motivo:** fechar o fluxo do jogo com segurança, mantendo a regra pedagógica de que só 30º é correto.
+- **Evidência:** roteiro corrigido (Bloco 2, Fases A–C); `revisao-pontuacao.md`; conversa de 13/12.
+- **Impacto:** `regras-bloco2.js`, `cenas-bloco2.js`, `roteiro-bloco2.js`, `historicoErros` no Model para a revisão final; valor bruto negativo por domínio.

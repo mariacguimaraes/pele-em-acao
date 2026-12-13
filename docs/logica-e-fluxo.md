@@ -78,7 +78,8 @@ Tela inicial ─┬─ Sobre o jogo (painel) ─┐
            Priorização (lista: o jogador dá uma prioridade a cada uma das 4 ações → Confirmar)
                     ↓  o jogo segue a ordem escolhida
                     ├── Bloco 1 ──→ Cena 1 → 1.1 → 2 (inspeção → dígito-pressão) → Concluir avaliação ─┐
-                    └── Bloco 2/3/4 → aviso "fora do escopo" → próximo da ordem ─────────────────────────┤
+                    ├── Bloco 2 ──→ intro → pedir ajuda + virar → ombro/quadril → 30º → apoios → Finalizar ┤
+                    └── Bloco 3/4 → aviso "ainda não migrado" → próximo da ordem ─────────────────────────┤
                     ↑──────────────────────────────────────────────────────────────────────────────────┘
                   (com os 4 feitos → aviso → volta à Tela inicial)
 
@@ -126,6 +127,32 @@ Infraestrutura comum:
 | Testes rápidos (Model) | `node tests/braden.test.js` · `node tests/priorizacao.test.js` |
 
 ---
+
+### Bloco 2 · Reposicionamento (13/12/2026, branch `feat/bloco-2`)
+
+| Cena do roteiro | Cena no código | Textos | Regras |
+|---|---|---|---|
+| Intro (3 falas da Camila) | `b2-intro` | `roteiro-bloco2.js → intro` | — |
+| Fase A · Pedir ajuda + decisão de lado | `b2-virar` | `semAjuda`, `fratura`, `ajudaChegou` | `regras-bloco2.js → pedirAjuda()`, `virar(lado)` |
+| Fase B · Inventário (apresentação) | fim de `b2-virar` | `inventarioIntro` | — |
+| Fase C · Ponto ombro/quadril + régua 15/30/90 | `b2-apoios` (fase `pegada` → `regua`) | `angulo15`, `angulo30`, `angulo90` | `inclinar(graus)` |
+| Fase C · Costas, joelhos, panturrilha, calcanhar | `b2-apoios` (fase `apoios`) | `calcanhar`, `faltaCostas`, `faltaJoelhos`, `faltaPanturrilha`, `acerto` | `colocar(ponto, item)`, `finalizar()` |
+| Imagem do Sr. João conforme posição/apoios | `cenas-bloco2.js → leito()` | — | `imagemJoao()` |
+
+**Regras do Bloco 2** (cada erro é cobrado uma vez; qualquer erro bloqueia o Selo Mestre do Posicionamento):
+
+| Situação | Pontos | Observação |
+|---|---|---|
+| Virar (qualquer lado) sem pedir ajuda | −5 | Mostra só a fala de que o reposicionamento precisa de mais de um profissional; o erro da fratura não aparece nessa hora |
+| Virar para a direita (fratura) | −50 | Erro crítico; perde também o Selo Humaniza; volta para a escolha |
+| Inclinar a 90º | −50 | Não é crítico; volta para a régua |
+| Inclinar a 15º | −50 | Decidido em 13/12: tudo que não é 30º é posicionamento incorreto, mesma penalidade do 90º |
+| Travesseiro no calcanhar | −5 | O apoio é recusado e a Camila corrige |
+| Finalizar sem apoio nas costas | −50 | O paciente rola para 90º; usa a mesma chave do 90º (não cobra duas vezes) |
+| Finalizar sem apoio entre os joelhos | −5 | Feedback tardio do Sr. João |
+| Finalizar sem apoio na panturrilha | 0 | Só a fala e o Selo Mestre (pergunta 37) |
+
+Pontos de pegada (P5, aprovado em 13/12): ombro e quadril formam uma pegada só, que abre a régua de inclinação; costas, entre os joelhos e panturrilha recebem apoio; o calcanhar é o ponto "armadilha".
 
 ## 4. Perguntas em aberto
 
@@ -177,10 +204,33 @@ Em cada dúvida abaixo a implementação seguiu a opção mais simples, e a esco
 
 ---
 
+### Decisões de 13/12/2026 (Maria)
+
+| # | Resolução |
+|---|---|
+| 14, 25 | Dígito-pressão fica em **15 s segurando** (sem alternativa por enquanto; P2 não muda o protótipo). |
+| 19 | **Cronômetro oculto da Tela 3:** só registra quanto tempo a pessoa levou investigando (`estado.investigacao.segundos`), sem efeito no jogo. **Cronômetro de vulnerabilidade:** não existe relógio no jogo; o "tempo" é a ordem da priorização: se o Bloco 1 não for a 1ª ação, a pessoa já demorou demais e a mancha não branqueia (LP estágio 1). |
+| 22 | **Resolvida:** a ficha da Braden é enviada uma vez só por caso (o código já trava); a dúvida só existia no menu do protótipo. |
+| 24 | **Confirmado:** o spotlight fica na mancha durante as falas do resultado, nos dois desfechos (branqueia e não branqueia). |
+| 23, 27, 28 | Mantidos como estão (ferramenta à esquerda, "Concluir avaliação", "Fechar consulta" + Esc). |
+| — | Os Blocos 2–4 e o relatório **entram no escopo**; o aviso "fora do escopo" era só da implementação em etapas. |
+| — | Escala Monk validada como referência de cor dos assets. |
+| — | Pontuação: o valor bruto de cada domínio pode ficar negativo no Model (`penalizar` não trava mais em 0); o IAS conta no mínimo 0 por domínio. |
+
+### Bloco 2 · perguntas novas (13/12)
+
+| # | Dúvida | O que ficou implementado | Para decidir |
+|---|---|---|---|
+| 34 | Posição dos botões de virar | "Virar para a esquerda" à esquerda da tela, como no protótipo anterior | Visto de cima, a esquerda do paciente fica à direita da tela. Inverter? |
+| 35 | Travesseiro e coxim de espuma valem igual? | Sim, qualquer um dos dois em qualquer ponto | Confirmar |
+| 36 | Faltar o apoio nas costas conta como 90º? | Sim (−50, mesma chave do 90º) | Confirmar |
+| 37 | Faltar o apoio na panturrilha perde pontos? | 0 pontos, só fala + Selo Mestre (a tabela de 24/11 não tem esse item) | Definir valor (−5?) |
+| 38 | Imagens dos apoios | IDs propostos `joa_apoios_<costas-joelhos-panturrilha>` e `joa_lateral-esq_<15/30/90>` | Associar aos arquivos entregues (JOA-06, A14) |
+
 ## 5. Pendências
 
 - Roteiro 2.0 × "Corrigido": confirmar com a Camila (pergunta 1).
-- Migrar os Blocos 2–4 e o relatório para a nova arquitetura (hoje estão em `legado/`).
+- Migrar os Blocos 3, 4 e o relatório para a nova arquitetura (o Bloco 2 foi migrado em 13/12).
 - Artes finais: exportar com os IDs de `assets/manifest.js`.
 - Áudio e cronômetros do roteiro 2.0.
 

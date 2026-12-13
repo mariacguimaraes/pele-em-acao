@@ -34,7 +34,7 @@ M.reiniciar();
 enviar([1, 1, 1, 3, 1, 2]);
 r = enviar(gabarito);
 confere("reenviar certo depois de errar → 6 acertos", r.acertos === 6, JSON.stringify(r));
-confere("penalidade só no 1º envio (não soma de novo)", M.estado.pontos.b1 === Math.max(0, 100 - 5 * M.CONFIG.penalidadeBraden), M.estado.pontos.b1);
+confere("penalidade só no 1º envio (não soma de novo)", M.estado.pontos.b1 === 100 - 5 * M.CONFIG.penalidadeBraden, M.estado.pontos.b1);
 
 /* 4. Índice × pontuação: a opção N da lista precisa começar com "N -" */
 confere("rótulo de cada opção bate com a pontuação", itens.every(it => it.opcoes.every((o, j) => parseInt(o, 10) === j + 1)));

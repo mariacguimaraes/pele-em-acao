@@ -1,0 +1,98 @@
+/*
+  js/data/roteiro-bloco2.js — os TEXTOS do Bloco 2 ("Mudar a posição e ajustar os apoios").
+  Falas, rótulos dos botões e do inventário. Nada de regra ou layout aqui.
+  Origem: roteiro corrigido da Camila (Bloco 2, Fases A–C) e legado/js/game.js.
+  Itens com * no fim são textos novos da equipe (não estão no roteiro) e precisam de validação clínica.
+*/
+window.PA = window.PA || {};
+PA.roteiro = PA.roteiro || {};
+(function () {
+const C = PA.fala;
+const J = (texto, tom) => ({ quem: "joao", texto, tom });
+const N = texto => ({ quem: "narrador", texto });
+
+PA.roteiro.bloco2 = {
+  titulo: "Reposicionar paciente",
+
+  /* Intro */
+  intro: [
+    C("O objetivo principal desta intervenção é não deixar o Sr. João na <b>mesma posição</b> por muito tempo. Vamos revezar de 2 em 2 horas e realizar um rodízio programado entre as posições de <b>decúbito dorsal</b> e <b>inclinações laterais</b> para a esquerda e para a direita."),
+    C("É importante não deixar ele deitado totalmente de lado em cima do osso do quadril (90º) e nem com a cabeceira muito alta, senão pode <b>escorregar</b> e sofrer <b>danos</b> causados pelas forças de fricção e cisalhamento contra o lençol."),
+    C("Um <b>ângulo de 30º</b> é o ideal para proteger o osso e a pele.")
+  ],
+
+  /* Fase A · pedir ajuda e escolher o lado */
+  infoVirar: "Peça ajuda a um colega e escolha o lado do decúbito. A fratura é no fêmur direito.",
+  pedirAjuda: "Pedir ajuda",
+  virarEsquerda: "Virar para a esquerda",
+  virarDireita: "Virar para a direita",
+  ajudaChegou: N("Um colega da equipe de enfermagem chegou para ajudar no reposicionamento."),
+  semAjuda: [
+    C("O Sr. João está com muita dor no <b>fêmur direito</b> e não consegue nos ajudar."),
+    C("Fazer esse procedimento sozinho contraria as diretrizes de <b>ergonomia e mecânica corporal</b> adequada do trabalhador, além de elevar exponencialmente o risco de <b>lesões mecânicas</b> por forças de fricção e cisalhamento na pele vulnerável do idoso.", "erro"),
+    C("Clique em “<b>Pedir ajuda</b>” para chamarmos o colega da equipe.")
+  ],
+  fratura: [
+    J("Ai! Minha <b>perna operada</b>! Não!", "crit"),
+    C("<b>Atenção!</b> O Sr. João está em pós-operatório cirúrgico recente de fratura de <b>fêmur DIREITO</b>. Reposicioná-lo sobre o lado afetado contraria as diretrizes de segurança, causa <b>dor física</b> extrema e pode comprometer a estabilização cirúrgica do osso.", "crit"),
+    C("O guideline recomenda preferencialmente o <b>decúbito lateral esquerdo</b> ou o <b>decúbito dorsal inclinado a 30º</b>. Planeje seu cuidado protegendo a região vulnerável!", "crit")
+  ],
+
+  /* Fase B · inventário (apresentação) */
+  inventarioIntro: [
+    C("Para o posicionamento do Sr. João, temos disponíveis em nossa unidade <b>travesseiros convencionais e coxins de espuma.</b>"),
+    C("O nosso desafio clínico consiste em otimizar a aplicação desses recursos combinados, garantindo o correto <b>alinhamento corporal</b>, a <b>descompressão</b> das proeminências ósseas e a <b>eficácia</b> do protocolo preventivo."),
+    C("Faça as escolhas certas para acumular pontos e tentar liberar uma <b>tecnologia bônus</b> ao final do jogo!")
+  ],
+
+  /* Fase C · pegada ombro/quadril + inclinação */
+  infoPegada: "Clique no ombro e quadril do Sr. João para incliná-lo e escolha o ângulo.",
+  pegada: "Ombro e quadril",
+  pegadaAria: "Ombro e quadril: segurar para inclinar o Sr. João",
+  reguaTitulo: "Escolha a inclinação",
+  angulos: [15, 30, 90],
+  anguloRotulo: g => `${g}°`,
+  anguloAria: g => `Inclinar o Sr. João a ${g} graus`,
+  angulo90: [
+    C("Cuidado! Nessa posição, todo o peso do paciente está em cima do <b>osso do quadril</b>, aumentando o risco de isquemia compressiva imediata no tecido subjacente. Essa posição acelera a <b>deformação tecidual profunda</b> e a <b>degradação microvascular</b>. Vamos ajustar o ângulo do posicionamento para 30º.", "erro")
+  ],
+  angulo15: [
+    C("Com uma inclinação de apenas 15º, o peso do Sr. João continua sobre a <b>região sacral</b>, que já está sensível. A pressão não é aliviada. Vamos ajustar o ângulo do posicionamento para <b>30º</b>.*", "erro")
+  ],
+  angulo30: [
+    C("Isso! A inclinação de <b>30º</b> alivia o sacro sem colocar o peso sobre o quadril. Agora use o <b>inventário</b> para ajustar os apoios.*", "ok")
+  ],
+
+  /* Fase C · apoios */
+  infoApoios: "Abra o inventário, escolha um item e depois o ponto do corpo: costas (manter 30º), entre os joelhos e panturrilha (calcanhares flutuando).",
+  inventario: "Inventário",
+  inventarioTitulo: "Inventário · apoios",
+  itens: {
+    travesseiro: { rotulo: "Travesseiro", asset: "inv_travesseiro" },
+    coxim: { rotulo: "Coxim de espuma", asset: "inv_coxim-espuma" },
+    colchao: { rotulo: "Colchão pneumático", asset: "inv_colchao-pneumatico", bloqueado: true },
+    gel: { rotulo: "Coxins de gel", asset: "inv_coxins-gel", bloqueado: true }
+  },
+  bloqueado: "bloqueado",
+  bloqueadoAria: nome => `${nome}: bloqueado. Conquiste o desempenho padrão-ouro para desbloquear este recurso no Relatório Final.`,
+  selecioneItem: N("Escolha primeiro um item no inventário."),
+  pontos: {
+    costas: "Costas",
+    joelhos: "Entre os joelhos",
+    panturrilha: "Panturrilha",
+    calcanhar: "Calcanhar"
+  },
+  pontoAria: (ponto, item) => item ? `${ponto}: ${item} posicionado` : `${ponto}: posicionar o item escolhido`,
+  calcanhar: [
+    C("Observe o posicionamento: colocar o travesseiro direto no calcanhar mantém a <b>pressão</b> na área. O correto é apoiar o travesseiro sob a <b>panturrilha</b> para que os calcanhares fiquem totalmente suspensos e livres de carga mecânica. <b>Vamos corrigir o apoio das pernas?</b>", "erro")
+  ],
+  finalizar: "Finalizar reposição",
+
+  /* Fechamento: uma fala por apoio que faltou (o 90º reaproveita a fala do roteiro) */
+  faltaCostas: C("Sem apoio nas costas, o Sr. João rola de volta e todo o peso fica sobre o <b>osso do quadril</b>, como numa lateral de 90º. Precisamos manter a inclinação de 30º com um travesseiro ou coxim nas costas.*", "erro"),
+  faltaJoelhos: J("Enfermeiro, <b>meu joelho está doendo</b>, parece que está um osso batendo no outro!", "erro"),
+  faltaPanturrilha: C("Os calcanhares continuam apoiados no colchão. Um apoio sob a <b>panturrilha</b> deixa os calcanhares flutuando.*", "erro"),
+  acerto: C("Muito bem! O ângulo de 30º é o ideal para proteger o osso e a pele. E os calcanhares flutuando garantem alívio total da pressão!", "ok"),
+  fim: C("Reposicionamento registrado. Vamos seguir para a próxima ação.*")
+};
+})();

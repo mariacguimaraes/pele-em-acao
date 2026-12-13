@@ -149,6 +149,8 @@
 
   J.registrar("investigacao", {
     grupo: "Menu", nome: "Investigação clínica (opcional)",
+    /* Tempo da investigação: só registro (quanto tempo a pessoa levou investigando), sem efeito no jogo (C14, 13/12) */
+    entrar(e) { if (e.investigacao.inicio == null) e.investigacao.inicio = performance.now(); },
     montar(e) {
       const I = R.investigacao, vistos = e.investigacao.vistos;
       const d = CN.leito();
@@ -176,7 +178,11 @@
   /* Transição depois da investigação: cartão "Avaliação concluída" + Continuar embaixo */
   J.registrar("investigacao-fim", {
     grupo: "Menu", nome: "Transição · Avaliação concluída",
-    entrar(e, p) { p.foco = "investigacao-continuar"; },
+    entrar(e, p) {
+      p.foco = "investigacao-continuar";
+      const I = e.investigacao;
+      if (I.inicio != null && I.segundos == null) I.segundos = Math.round((performance.now() - I.inicio) / 1000);
+    },
     montar() {
       const d = CN.leito();
       d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
@@ -198,7 +204,8 @@
   function iniciarBloco(b) {
     M.registrarPrioridade(b);
     if (b === "b1") return PA.transicao(() => J.ir("b1-intro"));
-    /* Blocos 2–4 ainda não foram migrados: aviso do protótipo e volta para a lista */
+    if (b === "b2") return PA.transicao(() => J.ir("b2-intro"));
+    /* Blocos 3 e 4 ainda não foram migrados: aviso do protótipo e volta para a lista */
     M.marcarFeito(b);
     J.falar([R.priorizacao.foraDoEscopo(R.blocos[b])], () => J.ir("priorizacao"));
   }
