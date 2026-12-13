@@ -58,7 +58,7 @@ PA.regrasBloco2 = (function () {
       if (ponto === "panturrilha" && item !== "coxim") { erro("calcanhar", M.CONFIG.penalidadeLeve, "Travesseiro direto no calcanhar"); return "calcanhar"; }
       /* O coxim de espuma só serve nos calcanhares; em qualquer outro ponto é recusado.
          Sem desconto por enquanto: o valor está em validação com a Camila (card C17 no Notion). */
-      if (item === "coxim") return "coxim-fora";
+      if (item === "coxim" && ponto !== "panturrilha") return "coxim-fora";
       b().apoios[ponto] = item;
       return "ok";
     },
