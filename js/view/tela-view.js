@@ -100,6 +100,19 @@ PA.telaView = (function () {
   let esfregouAte = 0;
   const LIMIAR_ESFREGAR = 6;
   function esfregavel(b, h) {
+    /* Passar o mouse por cima (sem pressionar) também conta: h.esfregar(dist, vel, false) */
+    let ultHover = null;
+    b.addEventListener("pointermove", e => {
+      if (e.buttons) { ultHover = null; return; }
+      const agora = performance.now();
+      if (ultHover) {
+        const dt = Math.max(8, agora - ultHover.t);
+        const dist = Math.hypot(e.clientX - ultHover.x, e.clientY - ultHover.y) / PA.palco.escala();
+        if (dist) h.esfregar(dist, dist / dt, false);
+      }
+      ultHover = { x: e.clientX, y: e.clientY, t: agora };
+    });
+    b.addEventListener("pointerleave", () => { ultHover = null; });
     b.addEventListener("pointerdown", ev => {
       if (ev.button !== 0) return;
       let ult = { x: ev.clientX, y: ev.clientY, t: performance.now() }, total = 0;
@@ -113,7 +126,7 @@ PA.telaView = (function () {
         if (total < LIMIAR_ESFREGAR) return;
         e.preventDefault();
         document.documentElement.classList.add("esfregando");
-        if (sobre(e)) h.esfregar(dist, dist / dt);
+        if (sobre(e)) h.esfregar(dist, dist / dt, true);
       };
       const fim = () => {
         removeEventListener("pointermove", mover);
@@ -127,6 +140,28 @@ PA.telaView = (function () {
       addEventListener("pointerup", fim);
       addEventListener("pointercancel", fim);
     });
+  }
+
+  /* Item equipado (Bloco 3): o ícone do item acompanha o cursor dentro do palco, no lugar da seta.
+     Pelo teclado, ele vai até a área que recebeu o foco. c = { asset, alvo: {x,y} } */
+  let posCursor = null;
+  function itemNoCursor(c) {
+    if (!c) return null;
+    const W = 84, H = 84;
+    const el = AV.criar(c.asset, { x: 0, y: 0, w: W, h: H }, { decorativo: true });
+    el.classList.add("cursor-item");
+    const por = (x, y) => { el.style.left = px(x - W / 2); el.style.top = px(y - H / 2); };
+    const inicial = posCursor || c.alvo;
+    por(inicial.x, inicial.y);
+    const seguir = e => {
+      if (!el.isConnected) { removeEventListener("pointermove", seguir); return; }
+      const r = PA.palco.elemento.getBoundingClientRect(), esc = PA.palco.escala();
+      posCursor = { x: (e.clientX - r.left) / esc, y: (e.clientY - r.top) / esc };
+      por(posCursor.x, posCursor.y);
+    };
+    addEventListener("pointermove", seguir);
+    if (document.documentElement.dataset.entrada === "teclado") por(c.alvo.x, c.alvo.y);
+    return el;
   }
 
   /* Dígito-pressão: segurar o clique (ou a barra de espaço/Enter) pelo tempo pedido (15 s).
@@ -804,7 +839,7 @@ PA.telaView = (function () {
     desenharCorredor(d.corredor);
     desenharAssets(CAM.objetos, d.objetos);
     desenharHotspots(CAM.objetos, d.hotspots);
-    const mao = desenharDigito(CAM.objetos, d.digito);
+    const mao = desenharDigito(CAM.objetos, d.digito) || itemNoCursor(d.cursorItem);
     PA.palco.elemento.classList.toggle("cursor-mao", !!mao);
     desenharHud(CAM.hud, d.hud);
 

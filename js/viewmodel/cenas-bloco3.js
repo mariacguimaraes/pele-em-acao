@@ -64,11 +64,15 @@
           rotuloAria: it.bloqueado ? B2.bloqueadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (em uso)" : "") }));
     return {
       titulo: X.inventario, aba: X.inventario, abas: X.abas, abaAtiva: aba,
+      soClique: true,   /* sem arrastar: clicar equipa o item (decisão de 13/12, 3ª rodada) */
       trocarAba: id => J.atualizar({ aba: id, foco: "aba-" + id }),
       itens: itens.map(it => ({
         id: "item-" + it.k, chave: it.k, rotulo: it.rotulo, bloqueado: it.bloqueado, rotuloAria: it.rotuloAria,
         selecionado: p.item === it.k,
-        escolher: () => J.atualizar({ item: p.item === it.k ? null : it.k, foco: p.item === it.k ? "item-" + it.k : p.alvoTeclado }),
+        /* Clicar equipa o item e fecha a ficha (o ícone passa a seguir o cursor); clicar de novo desequipa */
+        escolher: () => p.item === it.k
+          ? J.atualizar({ item: null, foco: "item-" + it.k })
+          : J.atualizar({ item: it.k, inv: false, foco: p.alvoTeclado }),
         soltar: destino => soltar(destino, it.k)
       })),
       fechar: () => J.atualizar({ inv: false, foco: "b3-inventario" })
@@ -161,9 +165,11 @@
             if (teclado) { R3.passoTeclado(); J.atualizar({ chaveProgresso: null, foco: "b3-regiao" }); }
           },
           /* Mover com o botão pressionado: esfregar (limpar/creme) ou fricção (toalha na secagem) */
-          esfregar: (dist, vel) => {
-            if (J.temFala() || !p.item) return;
-            if (b.etapa === "secar") { if (p.item === "toalha" && !b.escoriacao[b.regiao]) friccao(); return; }
+          /* Passar o mouse (ou mover pressionado) sobre a pele: limpa/passa creme.
+             Na secagem, só arrastar a toalha PRESSIONADA é fricção; passar por cima não faz nada. */
+          esfregar: (dist, vel, pressionado) => {
+            if (J.temFala() || !p.item || p.inv) return;
+            if (b.etapa === "secar") { if (pressionado && p.item === "toalha" && !b.escoriacao[b.regiao]) friccao(); return; }
             if (!validar(p.item, false)) return;
             if (R3.esfregar(dist, vel) === "rapido") return J.falar(X.rapido, () => J.atualizar({ foco: "b3-regiao" }));
             marcar();
@@ -182,6 +188,7 @@
           acao: finalizarEtapa }
       });
       if (p.inv) d.hud.inventario = inventario(p, soltar);
+      else if (p.item) d.cursorItem = { asset: X.itens[p.item] ? X.itens[p.item].asset : PA.roteiro.bloco2.itens[p.item].asset, alvo: CLOSE };
       return d;
 
       function finalizarEtapa() {
@@ -234,6 +241,7 @@
         dock: p.inv || e.bloco3.fase !== "fralda-limpa" ? null : dock(p, true, "item-fraldaLimpa")
       });
       if (p.inv) d.hud.inventario = inventario(p, (destino, k) => { if (destino === "joao") colocar(k); });
+      else if (p.item) d.cursorItem = { asset: (X.itens[p.item] || PA.roteiro.bloco2.itens[p.item]).asset, alvo: AREA.joao };
       return d;
     }
   });

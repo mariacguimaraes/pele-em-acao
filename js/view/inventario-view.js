@@ -121,7 +121,8 @@ PA.inventarioView = function (f) {
       (it.selecionado ? `<span class="em-uso" aria-hidden="true">em uso</span>` : "");
     if (!it.bloqueado) {
       b.addEventListener("click", it.escolher);
-      PA.arrastar.origem(b, { rotulo: it.rotulo, soltar: it.soltar });
+      /* Bloco 3: só clique (equipar); sem arrastar e sem a mãozinha */
+      if (!f.soClique) PA.arrastar.origem(b, { rotulo: it.rotulo, soltar: it.soltar });
     }
     li.append(b);
     lista.append(li);
