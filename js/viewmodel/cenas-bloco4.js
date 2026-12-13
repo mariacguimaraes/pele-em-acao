@@ -6,7 +6,7 @@
     → b4-escuta (Escuta Ativa no dock, opcional; "Escolher conduta" sem ouvir custa −25)
     → b4-conduta (3 condutas + "Escolher ação")
     → b4-cabeceira (régua da cabeceira; "Oferecer copo d'água"; abaixo de 30º = engasgo, crítico)
-    → b4-equipe (ramal → "Encaminhar o caso") → priorização.
+    → b4-equipe (clicar no ramal já aciona a equipe) → priorização.
   As regras ficam em js/model/regras-bloco4.js.
 */
 (function () {
@@ -61,7 +61,7 @@
         semVeu: true, titulo: X.ficha, x: 800, y: 150, w: 520, h: 520,
         paragrafos: [X.fichaInstrucao], vertical: true,
         acoes: Object.entries(X.opcoes).map(([k, rotulo]) => ({
-          id: "b4-op-" + k, rotulo: (b.marcada === k ? "☑ " : "☐ ") + rotulo, rotuloAria: rotulo, selecionado: b.marcada === k,
+          id: "b4-op-" + k, rotulo, rotuloAria: rotulo, selecionado: b.marcada === k,
           acao: () => { R4.marcar(k); J.atualizar({ foco: "b4-op-" + k }); }
         })).concat([{ id: "b4-enviar", rotulo: X.enviar, classe: "primario", desativado: !b.marcada, acao: enviar }])
       };
@@ -108,7 +108,7 @@
       d.escolhas = ["plantao", "ajuda", "meta"].map((k, i) => {
         const c = X.condutas[k];
         return { id: "b4-conduta-" + k, classe: "branco conduta", selecionado: p.sel === k,
-          rotulo: `<b>${c.titulo}</b><br><small>${c.texto}</small>`, rotuloAria: `${c.titulo}: ${c.texto}`,
+          rotulo: `<b>${c.titulo}</b><span>${c.texto}</span>`, rotuloAria: `${c.titulo}: ${c.texto}`,
           x: 300, y: 170 + i * 145, w: 840, h: 125, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
       }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 625, w: 300, h: 60,
         desativado: !p.sel, acao: () => {
@@ -154,18 +154,14 @@
     entrar(e, p) { p.foco = p.foco || "b4-ramal"; },
     montar(e, p) {
       const X = T(), d = CN.leito();
+      /* Decisão de 13/12: sem janela. Clicar no ramal já registra o encaminhamento e mostra a fala de fechamento. */
       d.hud = hudBloco(X.tituloEquipe, X.infoRamal, {
-        dock: p.ramal ? null : [{ id: "b4-ramal", icone: "☎", rotulo: X.ramal, acao: () => J.atualizar({ ramal: true, foco: "b4-encaminhar" }) }]
+        dock: p.acionado ? null : [{ id: "b4-ramal", icone: "☎", rotulo: X.ramal, acao: () => {
+          R4.encaminhar();
+          J.atualizar({ acionado: true });
+          J.falar(X.fim, () => { M.marcarFeito("b4"); PA.transicao(() => J.ir("priorizacao")); });
+        } }]
       });
-      if (p.ramal) d.painel = {
-        titulo: X.ramal, x: 420, y: 260, w: 600, h: 260, vertical: true,
-        acoes: [{ id: "b4-encaminhar", rotulo: X.encaminhar, classe: "primario",
-          acao: () => {
-            R4.encaminhar();
-            J.atualizar({ ramal: false });
-            J.falar(X.fim, () => { M.marcarFeito("b4"); PA.transicao(() => J.ir("priorizacao")); });
-          } }]
-      };
       return d;
     }
   });

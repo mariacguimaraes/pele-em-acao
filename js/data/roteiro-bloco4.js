@@ -116,7 +116,7 @@ PA.roteiro.bloco4 = {
   ramal: "Ramal",
   /* VALIDAR: texto da equipe, fora do roteiro */
   infoRamal: "Clique no ramal para acionar a equipe.",
-  encaminhar: "Encaminhar o caso para a Equipe Multiprofissional",   /* TXT-128 */
+  /* TXT-128 ("Encaminhar o caso…") saiu em 13/12: clicar no ramal já aciona a equipe */
   fim: [   /* TXT-129 */
     N("A equipe multiprofissional foi acionada."),
     C("<b>Perfeito.</b> O acionamento da <b>Equipe Multiprofissional</b> foi registrado.", "ok"),

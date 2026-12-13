@@ -72,6 +72,9 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 .btn.feito    { opacity: .6; }
 .btn.feito::after { content: "✓"; color: var(--cor-ok); }
 .btn.estatico { position: static; }
+/* Bloco 4 · condutas: título em cima da descrição, tudo alinhado à esquerda */
+.btn.conduta { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; text-align: left; }
+.btn.conduta span { font-weight: 400; font-size: 17px; }
 
 /* Variante TERCIÁRIA: sem borda nem fundo, opacidade reduzida no estado padrão.
    Hover e foco do teclado devolvem a cor normal (como os estados "default / hover / focus" de um componente). */
