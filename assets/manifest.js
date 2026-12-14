@@ -537,3 +537,33 @@ PA.assets = {
     placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_60 · Sr. João, cabeceira a 60º (vista lateral)" }
   }
 };
+
+/* ---------- Tela Final (relatório) ----------
+   IDs propostos em 13/12 a partir de revisao-pontuacao.md §6 (fin_selo_<nome>_*). Estados: conquistado | bloqueado.
+   Bônus: fin_bonus_<item>_desbloqueado | bloqueado (ID proposto, conferir com os assets entregues no Drive).
+   Gerados num laço para não repetir 14 blocos iguais; cada um continua com id, arquivo, alt e placeholder. */
+(function () {
+  const selos = {
+    "olhar-de-aguia": "Olhar de Águia", "mao-precisa": "Mão Precisa", "mestre-do-posicionamento": "Mestre do Posicionamento",
+    "especialista-em-protecao": "Especialista em Proteção", "humaniza": "Humaniza"
+  };
+  Object.entries(selos).forEach(([slug, nome]) => ["conquistado", "bloqueado"].forEach(estado => {
+    const id = `fin_selo_${slug}_${estado}`;
+    PA.assets[id] = {
+      arquivo: `assets/img/ui/${id}.png`,
+      alt: `Selo ${nome}, ${estado}.`,
+      tela: "Tela Final · Selos",
+      placeholder: { forma: "icone", rotulo: id }
+    };
+  }));
+  const bonus = { "colchao-pneumatico": "Colchão Pneumático de Alta Tecnologia", "pelicula-spray": "Película Protetora em Spray" };
+  Object.entries(bonus).forEach(([slug, nome]) => ["desbloqueado", "bloqueado"].forEach(estado => {
+    const id = `fin_bonus_${slug}_${estado}`;
+    PA.assets[id] = {
+      arquivo: `assets/img/objetos/${id}.png`,
+      alt: `${nome}, ${estado}.`,
+      tela: "Tela Final · Tecnologias bônus",
+      placeholder: { forma: "icone", rotulo: id }
+    };
+  }));
+})();

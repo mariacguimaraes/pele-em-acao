@@ -212,7 +212,7 @@
   J.registrar("priorizacao", {
     grupo: "Menu", nome: "Priorização (lista de ações)",
     entrar(e, p) {
-      if (M.todosFeitos()) J.falar([R.priorizacao.todosFeitos], () => { M.reiniciar(); J.ir("inicio"); });
+      if (M.todosFeitos()) J.ir("relatorio-abertura");   /* os 4 blocos feitos → Tela Final */
       else if (!e.ordem.length && !p.semFala) J.falar([R.priorizacao.fala]);
     },
     montar(e, p) {

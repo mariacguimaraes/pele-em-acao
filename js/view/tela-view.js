@@ -869,6 +869,7 @@ PA.telaView = (function () {
     desenharEscolhas(grupo, d.escolhas);
     desenharCaso(grupo, d.caso);
     PA.priorizacaoView.desenhar(grupo, d.priorizacao);
+    PA.relatorioView.desenhar(grupo, d.relatorio);
     /* Painel com véu (Sobre, Configurações...) é modal: o que ficou atrás dele não recebe foco nem clique */
     const sobreposto = !!(d.pausado || d.consulta);   /* pausa e consulta abrem por cima de tudo */
     if (d.painel && !d.painel.semVeu && !sobreposto) [...grupo.children].forEach(el => { el.inert = true; });
