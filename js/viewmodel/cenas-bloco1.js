@@ -139,7 +139,7 @@
     /* Retângulos no formato do corpo do Sr. João (joa_leito_dorsal, centralizado em x 720) */
     ombros: [[628, 330, 64, 56], [754, 330, 64, 56]],
     calcanhares: [[632, 770, 56, 40], [750, 770, 56, 40]],
-    sacro: [[691, 470, 150, 84]]
+    sacro: [[691, 510, 150, 108]]
   };
 
   J.registrar("b1-inspecao", {
