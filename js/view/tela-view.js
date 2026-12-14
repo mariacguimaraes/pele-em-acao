@@ -448,7 +448,7 @@ PA.telaView = (function () {
       });
       cartao.append(ul);
     }
-    if (c.aviso) cartao.insertAdjacentHTML("beforeend", `<p class="caso-aviso" id="caso-aviso"><span aria-hidden="true">🔒</span> ${c.aviso}</p>`);
+    if (c.aviso) cartao.insertAdjacentHTML("beforeend", `<p class="caso-aviso" id="caso-aviso"><span class="cadeado" aria-hidden="true">${PA.icone("bloqueado")}</span> ${c.aviso}</p>`);
     const b = botao(Object.assign({}, c.iniciar, { classe: (c.iniciar.classe || "") + " estatico caso-iniciar" }));
     if (c.aviso) b.setAttribute("aria-describedby", "caso-aviso");
     el.append(cartao, b);

@@ -156,7 +156,7 @@
       if (vistos.includes("sacro")) {
         /* A ferramenta aparece ao ver o sacro, mas só funciona depois de inspecionar TODOS os pontos */
         const tudo = Object.keys(PONTOS_INSPECAO).every(k => vistos.includes(k));
-        d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, desativado: !tudo, acao: () => J.ir("b1-digito") }];
+        d.hud.dock = [{ id: "ferramenta-digito", icone: PA.icone("digito-pressao"), rotulo: I.ferramenta, desativado: !tudo, acao: () => J.ir("b1-digito") }];
         d.hud.dockLado = "esquerda";   /* fora do centro, para não cobrir o paciente */
       }
       return d;

@@ -1074,3 +1074,10 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .painel.pausa { background: transparent; box-shadow: none; overflow: visible; padding: 0; }
 .painel.pausa h2 { color: #fff; font-size: 48px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 24px; }
 .painel.pausa .acoes.vertical { gap: 28px; }
+
+/* Ícones SVG de interface (14/12): ocupam a pílula do dock sem distorcer */
+.ic-img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.hud-dock button .ic .ic-img { width: 48px; height: 48px; }
+.cadeado { display: inline-flex; vertical-align: middle; }
+.cadeado .ic-img { width: 1.1em; height: 1.1em; }
+.inv-item .cadeado .ic-img { width: 18px; height: 18px; }

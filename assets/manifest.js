@@ -661,3 +661,18 @@ PA.assets = {
   mapa["bg_sacro_close"] = "personagens/joa_leito_costas_fralda-suja";   /* fundo do dígito-pressão (14/12) */
   Object.entries(mapa).forEach(([id, arq]) => P(id, `assets/img/${arq}.webp`));
 })();
+
+/* ---------- Ícones de interface (SVG entregues em 14/12, pasta Assets/Prot Alta/Assets/Icons) ----------
+   Substituem os emojis do dock e o cadeado. São decorativos: o botão já tem rótulo em texto (alt vazio).
+   Uso: PA.icone("inventario") → <img> pronto para innerHTML. */
+PA.iconesUI = {
+  "inventario":     { arquivo: "assets/img/ui/ui_icone_inventario.svg",     tela: "Bloco 2, Bloco 3 · dock" },
+  "ajuda-ramal":    { arquivo: "assets/img/ui/ui_icone_ajuda-ramal.svg",    tela: "Bloco 2 (Pedir ajuda), Bloco 4 (Ramal) · dock" },
+  "digito-pressao": { arquivo: "assets/img/ui/ui_icone_digito-pressao.svg", tela: "Bloco 1 · dock (ferramenta dígito-pressão)" },
+  "escuta-ativa":   { arquivo: "assets/img/ui/ui_icone_escuta-ativa.svg",   tela: "Bloco 4 · dock" },
+  "bloqueado":      { arquivo: "assets/img/ui/ui_icone_bloqueado.svg",      tela: "Seleção de caso (aviso), Inventário (item bloqueado)" }
+};
+PA.icone = function (nome) {
+  const i = PA.iconesUI[nome];
+  return i ? `<img class="ic-img" src="${i.arquivo}" alt="" draggable="false">` : "";
+};

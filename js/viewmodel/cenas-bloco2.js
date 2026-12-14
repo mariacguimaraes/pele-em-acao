@@ -45,13 +45,13 @@
   function dock(e, p, inventarioAtivo) {
     const b = e.bloco2, X = T();
     return [
-      { id: "b2-ajuda", icone: "✋", rotulo: X.pedirAjuda, ativo: b.ajuda, desativado: b.ajuda,
+      { id: "b2-ajuda", icone: PA.icone("ajuda-ramal"), rotulo: X.pedirAjuda, ativo: b.ajuda, desativado: b.ajuda,
         acao: () => {
           R2.pedirAjuda();
           J.atualizar({ auxiliarAte: performance.now() + ENTRADA_AUXILIAR_MS });
           setTimeout(() => J.falar([X.ajudaChegou], () => J.atualizar({ foco: "virar-esq" })), ENTRADA_AUXILIAR_MS);
         } },
-      { id: "b2-inventario", icone: "▤", rotulo: X.inventario, ativo: !!p.inv, desativado: !inventarioAtivo,
+      { id: "b2-inventario", icone: PA.icone("inventario"), rotulo: X.inventario, ativo: !!p.inv, desativado: !inventarioAtivo,
         acao: () => J.atualizar({ inv: true, foco: "item-travesseiro" }) }
     ];
   }
