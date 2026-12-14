@@ -18,9 +18,9 @@
 
   /* Bandeja na mesa de cabeceira direita (mesma posição de js/viewmodel/cenarios.js). x,y = centro */
   const BANDEJA = { x: 393, y: 252, w: 190, h: 80 };   /* bandeja sobre a cômoda da esquerda (fundo do quarto) */
-  /* Close (14/12): cômoda vista de cima e a bandeja (cen_bandeja_default_cima) por cima, com 4 quadrantes */
-  const COMODA = { x: 110, y: 100, w: 620, h: 672 };
-  const PRATO = { x: 160, y: 262, w: 520, h: 350 };
+  /* Close (14/12, rev.): só a bandeja vista de cima (cen_bandeja_default_cima), sem a cômoda; 4 quadrantes.
+     A ficha de ingesta fica sobreposta na pasta, colada à direita, como a Escala de Braden. */
+  const PRATO = { x: 70, y: 196, w: 660, h: 444 };
   const q = (fx, fy) => ({ x: PRATO.x + fx * PRATO.w, y: PRATO.y + fy * PRATO.h, w: 0.44 * PRATO.w, h: 0.4 * PRATO.h });
   const AREAS = { carne: q(0.27, 0.26), carne2: q(0.74, 0.26), pure: q(0.27, 0.7), gelatina: q(0.74, 0.7) };
 
@@ -48,7 +48,7 @@
     entrar(e, p) { p.foco = p.foco || "b4-area-carne"; },
     montar(e) {
       const X = T(), b = e.bloco4, d = CN.leito();
-      d.objetos.push(veu(), Object.assign({ asset: "cen_comoda_cima" }, COMODA), Object.assign({ asset: "cen_bandeja_cima" }, PRATO));
+      d.objetos.push(veu(), Object.assign({ asset: "cen_bandeja_cima" }, PRATO));
       d.hotspots = R4.AREAS.map(k => Object.assign({
         id: "b4-area-" + k, forma: "area", visto: b.observadas.includes(k),
         rotulo: X.areaAria(X.areas[k].rotulo, b.observadas.includes(k)),
@@ -56,12 +56,12 @@
       }, AREAS[k]));
       d.hud = hudBloco(X.tituloIngesta, X.infoPrato);
       d.painel = {
-        semVeu: true, titulo: X.ficha, x: 800, y: 150, w: 520, h: 520,
-        paragrafos: [X.fichaInstrucao], vertical: true,
-        acoes: Object.entries(X.opcoes).map(([k, rotulo]) => ({
-          id: "b4-op-" + k, rotulo, rotuloAria: rotulo, selecionado: b.marcada === k,
+        tipo: "pasta", semVeu: true, titulo: X.ficha, aba: X.ficha, instrucao: X.fichaInstrucao,
+        opcoes: Object.entries(X.opcoes).map(([k, rotulo]) => ({
+          id: "b4-op-" + k, rotulo, marcada: b.marcada === k,
           acao: () => { R4.marcar(k); J.atualizar({ foco: "b4-op-" + k }); }
-        })).concat([{ id: "b4-enviar", rotulo: X.enviar, classe: "primario", desativado: !b.marcada, acao: enviar }])
+        })),
+        enviar: { id: "b4-enviar", rotulo: X.enviar, desativado: !b.marcada, acao: enviar }
       };
       return d;
 
@@ -102,13 +102,13 @@
       const X = T(), d = CN.leito();
       d.objetos.push(veu());
       d.hud = hudBloco(X.tituloConduta, null, { subtitulo: X.instrucaoConduta });
-      /* A ordem na tela não revela a resposta: a certa fica no meio */
+      /* A ordem na tela não revela a resposta: a certa fica no meio. 14/12: 3 cards em pé, lado a lado, brancos */
       d.escolhas = ["plantao", "ajuda", "meta"].map((k, i) => {
         const c = X.condutas[k];
         return { id: "b4-conduta-" + k, classe: "branco conduta", selecionado: p.sel === k,
           rotulo: `<b>${c.titulo}</b><span>${c.texto}</span>`, rotuloAria: `${c.titulo}: ${c.texto}`,
-          x: 300, y: 170 + i * 145, w: 840, h: 125, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
-      }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 625, w: 300, h: 60,
+          x: 150 + i * 390, y: 185, w: 360, h: 330, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
+      }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 580, w: 300, h: 60,
         desativado: !p.sel, acao: () => {
           R4.escolherConduta(p.sel);
           J.falar(X.resultado[p.sel], () => J.falar(X.hidratacaoIntro, () => J.ir("b4-cabeceira", { foco: "b4-subir" })));

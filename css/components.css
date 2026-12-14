@@ -1283,3 +1283,18 @@ span.inv-orelha { cursor: default; }
 .hotspot.area.sem-fundo.visto:hover, .hotspot.area.sem-fundo.visto:focus-visible { background: rgb(47 122 69 / .25); }
 /* Pasta: ícone sem fundo branco, direto no papel */
 .inv-icone { background: none; }
+
+/* ---------- 14/12 · Bloco 4: ficha de ingesta na pasta (igual à Braden) ---------- */
+.braden.pasta-simples { top: 130px; height: 560px; width: 620px; }
+.braden.pasta-simples > .braden-aba { height: 360px; margin: 60px -14px 0 0; font-size: 19px; display: grid; place-items: center; }
+.pasta-simples .braden-folha { gap: var(--esp-3); padding-top: 52px; }
+.pasta-titulo { margin: 0; font-size: 26px; color: var(--azul-900); }
+.pasta-instrucao { margin: 0; font-size: 20px; }
+.pasta-opcoes { margin: 0; flex: 1; align-content: start; }
+.pasta-opcoes .braden-opcao { min-height: 64px; font-size: 21px; }
+.pasta-simples .braden-enviar { margin-top: auto; }
+
+/* ---------- 14/12 · Bloco 4: condutas em 3 cards em pé, brancos; selecionado laranja ---------- */
+.btn.branco.conduta { justify-content: flex-start; align-items: flex-start; text-align: left; gap: 18px; padding: 32px 28px; font-size: 24px; line-height: 1.25; }
+.btn.branco.conduta span { font-size: 19px; line-height: 1.5; }
+.btn.branco.conduta:not(.sel) { --face-topo: #ffffff; --face-fim: #f6f3ee; --face-brilho: #ffffff; }
