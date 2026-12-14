@@ -788,7 +788,7 @@ PA.telaView = (function () {
     el.setAttribute("aria-label", p.titulo);
     pos(el, p);
     if (p.centralizado) el.classList.add("centralizado");
-    if (p.voltarFora) el.classList.add("titulo-centro");
+    if (p.voltarFora || p.tituloCentro) el.classList.add("titulo-centro");
 
     if (p.tipo === "gabarito") {
       el.remove();

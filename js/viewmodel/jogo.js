@@ -126,7 +126,7 @@ PA.jogo = (function () {
       if (pausado === "configuracoes") return jogo.painelConfiguracoes(() => jogo.telaPausa("menu", "pausa-configuracoes"));
       const R = PA.roteiro.pausa;
       return {
-        tipo: "simples", titulo: R.titulo, x: 520, y: 140, w: 400, vertical: true, foco: focoPausa,
+        tipo: "simples", titulo: R.titulo, x: 520, y: 140, w: 400, vertical: true, tituloCentro: true, foco: focoPausa,
         acoes: [
           { id: "pausa-continuar", rotulo: R.continuar, classe: "destaque", acao: jogo.continuar },
           { id: "pausa-controles", rotulo: R.controles, classe: "branco", acao: () => jogo.telaPausa("controles") },

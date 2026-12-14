@@ -998,3 +998,8 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 
 /* Painel com o Voltar fora (Sobre, Controles, Configurações): título centralizado */
 .painel.titulo-centro h2 { text-align: center; }
+
+/* Sobre o jogo: título + texto centralizados também na vertical; se o texto crescer, a área rola */
+.painel.centralizado.com-rolagem .painel-corpo { display: flex; flex-direction: column; justify-content: safe center; }
+.painel.centralizado.com-rolagem .painel-corpo > h2 { flex: none; }
+.painel.centralizado.com-rolagem .rolagem { flex: 0 1 auto; min-height: 0; }
