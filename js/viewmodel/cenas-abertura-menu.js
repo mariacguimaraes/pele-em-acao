@@ -150,8 +150,8 @@
 
   /* Pistas opcionais: posição dos pontos no cenário */
   const PISTAS_LEITO = [
-    { k: "bandeja", x: 318, y: 220, w: 155, h: 68 },   /* exatamente sobre a bandeja da cômoda da esquerda (14/12) */
-    { k: "fralda", x: 626, y: 506, w: 130, h: 80 },   /* acompanha o Sr. João centralizado */
+    { k: "bandeja", x: 395, y: 254, w: 160, h: 72 },   /* x/y = CENTRO da área: bandeja da cômoda da esquerda (14/12) */
+    { k: "fralda", x: 691, y: 520, w: 180, h: 90 },   /* x/y = CENTRO: fralda do Sr. João centralizado */
     { k: "regua", x: 688, y: 60, w: 724, h: 84 }      /* a régua de gases inteira */
   ];
 

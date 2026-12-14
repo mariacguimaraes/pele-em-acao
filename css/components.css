@@ -232,7 +232,7 @@ html.sem-placeholders .corredor-fundo { background: none; }
   font-weight: 700; font-size: var(--tam-titulo);
 }
 /* Só na Investigação clínica (14/12): título vai para a parte de baixo e o toast fica maior, acima dele */
-.tela-investigacao .hud-contador { top: auto; bottom: 28px; transform: translateX(-50%); }
+.tela-investigacao .hud-contador { top: auto; bottom: 28px; transform: translateX(-50%); width: 705px; font-weight: 400; }   /* largura da régua de gases, sem negrito */
 .tela-investigacao .toast { bottom: 132px; white-space: nowrap; font-size: 34px; padding: var(--esp-4) var(--esp-6); }
 
 /* Dock: barra de ferramentas inferior (fica sob a caixa de diálogo quando há fala, como numa ZStack) */
