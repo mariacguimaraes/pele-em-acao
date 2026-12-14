@@ -22,6 +22,8 @@
   /* Leito com o Sr. João na posição atual, o colega (se chamado) e os apoios já colocados */
   function leito(e, p = {}) {
     const d = CN.leito();
+    /* Sem o Lixo Infectante nesta cena (14/12) */
+    d.objetos = d.objetos.filter(o => o.asset !== "obj_lixeira");
     const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
     joao.asset = R2.imagemJoao(p.ladoErrado);
     if (e.bloco2.ajuda) {
@@ -35,8 +37,9 @@
       const it = T().itens[item], [w, h] = TAM_APOIO[k];
       d.objetos.push({ asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h });
     });
-    /* Alerta crítico (fratura) e dor: o rosto do Sr. João com dor aparece por cima da cena */
-    if (p.ladoErrado || p.dor) d.objetos.push({ asset: "per_joao_retrato_dor", x: 1010, y: 120, w: 250, h: 290, animacao: "entrar-direita" });
+    /* Alerta crítico (fratura): o rosto do Sr. João com dor aparece por cima da cena.
+       No erro "sem ajuda" ele NÃO aparece (14/12): só as falas da Camila. */
+    if (p.ladoErrado) d.objetos.push({ asset: "per_joao_retrato_dor", x: 1010, y: 120, w: 250, h: 290, animacao: "entrar-direita" });
     return d;
   }
 
@@ -80,7 +83,7 @@
       });
       const virar = lado => {
         const r = R2.virar(lado);
-        if (r === "sem-ajuda") { J.atualizar({ dor: true }); return J.falar(X.semAjuda, () => J.atualizar({ dor: false, foco: "b2-ajuda" })); }
+        if (r === "sem-ajuda") return J.falar(X.semAjuda, () => J.atualizar({ foco: "b2-ajuda" }));
         if (r === "fratura") {
           /* Mostra o Sr. João virado para a direita durante as falas; no fim ele volta a ficar de frente */
           J.atualizar({ ladoErrado: true });
