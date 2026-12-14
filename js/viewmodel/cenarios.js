@@ -9,7 +9,12 @@ PA.cenarios = {
   /* Ocupa o palco inteiro */
   /* Centro da cama no fundo bg_quarto_com-cama (medido em 14/12). O Sr. João e todas as áreas
      de clique no corpo dele usam este valor, em todas as cenas. */
-  CENTRO_LEITO: 691,
+  /* 14/12: o fundo é ampliado 1500 × 844 (4,2%) e sobe 17 px para a cama ficar no centro do palco (x 720).
+     Sem a ampliação a cama ficava em x 691. Áreas de clique sobre móveis do fundo usam noFundo(). */
+  CENTRO_LEITO: 720,
+  FUNDO_LEITO: { x: 0, y: -17, w: 1500, h: 844 },
+  /* Converte uma área medida no fundo original (1440 × 810) para o fundo ampliado */
+  noFundo: r => { const s = 1500 / 1440; return { x: r.x * s, y: r.y * s - 17, w: r.w * s, h: r.h * s }; },
 
   cheio: id => ({ asset: id, x: 0, y: 0, w: 1440, h: 810 }),
 
@@ -20,7 +25,7 @@ PA.cenarios = {
   /* Quarto do Sr. João visto de cima, com os móveis e o paciente */
   leito(opcoes = {}) {
     return {
-      cenario: [PA.cenarios.cheio("bg_quarto_cima")],
+      cenario: [Object.assign({ asset: "bg_quarto_cima" }, PA.cenarios.FUNDO_LEITO)],
       /* bg_quarto_com-cama já traz régua, bandeja e cômodas: viram só áreas de clique (hotspots).
          Lixeira (lixo infectante) só quando a cena pede (Bloco 3, descarte da fralda) — decisão 14/12.
          O Sr. João centralizado sobre a cama do fundo. */

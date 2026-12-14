@@ -256,21 +256,32 @@ html.sem-placeholders .corredor-fundo,
    HUD (camada 3)
    ========================================================= */
 /* Linha de cima (14/12): pause, título e "Encerrar" alinhados pelo centro em y = 105 (centro do pause) */
+/* Título da cena no banner ui_banner_titulo (14/12).
+   O asset (1063 × 288) é mostrado a 620 × 168, sempre na mesma posição no topo.
+   A área clara do painel fica entre o clipe (em cima) e o ECG (embaixo): o padding deixa o texto
+   centralizado nela. Texto em UMA linha só; se não couber, a fonte diminui (caberEmUmaLinha). */
 .hud-titulo {
-  position: absolute; left: 720px; top: 105px; transform: translate(-50%, -50%);
-  width: max-content; min-width: 564px; max-width: 1000px; min-height: 52px;
-  display: grid; place-items: center; text-align: center; line-height: 1.15;
-  padding: var(--esp-2) var(--esp-5);
-  background: var(--cor-pilula);
-  border-radius: 12px;
-  font-weight: 700; font-size: var(--tam-titulo);
+  position: absolute; z-index: 2; left: 720px; top: 10px; transform: translateX(-50%);   /* z 2: fica na frente do status */
+  width: 620px; height: 168px; box-sizing: border-box;
+  padding: 72px 44px 46px;
+  display: grid; place-items: center; text-align: center; line-height: 1.1;
+  background: url("../assets/img/ui/ui_banner_titulo.webp") center / 100% 100% no-repeat;
+  font-weight: 700; font-size: 34px; color: var(--cor-texto);
 }
-/* Referência do Figma (14/12): pílula 606 × 66, texto 34 px */
-.hud-titulo.grande { width: 606px; min-width: 0; min-height: 66px; padding: var(--esp-2) var(--esp-5); border-radius: var(--raio-g); font-size: 34px; }
-@keyframes deslocar-ficha { from { transform: translateX(180px); } to { transform: none; } }
-.anima-deslocar-ficha { animation: deslocar-ficha var(--duracao, .25s) ease-out; }
-@media (prefers-reduced-motion: reduce) { .anima-deslocar-ficha { animation: none; } }
-.hud-titulo small { display: block; margin-top: var(--esp-subtitulo); font-weight: 400; font-size: var(--tam-subtitulo); color: var(--cor-texto-suave); }
+.hud-titulo.grande { font-size: 34px; }   /* mesmo banner; a classe fica para telas que pedem destaque */
+.banner-texto { display: inline-block; white-space: nowrap; }
+
+/* Status abaixo do título no banner ui_banner_status (14/12): instrução, "Selecione onde…" e etapas */
+.hud-status {
+  position: absolute; z-index: 1; left: 720px; top: 150px; transform: translateX(-50%); margin: 0;   /* encaixado ATRÁS do título (14/12) */
+  width: 564px; min-height: 86px; box-sizing: border-box;
+  padding: 22px 40px 8px;   /* o topo fica sob a aba do ECG; o texto começa abaixo dela */
+  display: grid; place-items: center; text-align: center; line-height: 1.15;
+  background: url("../assets/img/ui/ui_banner_status.webp") center / 100% 100% no-repeat;
+  font-weight: 600; font-size: 22px; color: var(--cor-texto);
+}
+.hud-status .banner-texto { white-space: normal; }
+.hud-status:has(.banner-texto:empty) { display: none; }
 
 /* Pause e Informações (14/12): botão secundário bege 3D, redondo, só ícone.
    Mesma mecânica de sobreposição: ficam por cima da fala, opacidade reduzida em repouso e total em hover/foco. */
@@ -293,16 +304,18 @@ html.sem-placeholders .corredor-fundo,
 }
 .hud-consulta span { width: 52px; height: 52px; border-radius: 50%; background: var(--cor-pilula); display: grid; place-items: center; font-weight: 700; font-size: 20px; }
 
-.hud-contador {
-  position: absolute; left: 720px; top: 105px; transform: translate(-50%, -50%);
-  min-width: 500px; padding: var(--esp-2) var(--esp-6);
-  display: grid; place-items: center;
-  background: var(--cor-painel); border-radius: var(--raio-pilula);
-  font-weight: 700; font-size: var(--tam-titulo);
-}
+/* Investigação clínica: o "contador" é o título da cena, no mesmo banner (ui_banner_titulo), embaixo (14/12) */
+.hud-contador { }
 /* Só na Investigação clínica (14/12): título vai para a parte de baixo e o toast fica maior, acima dele */
-.tela-investigacao .hud-contador { top: auto; bottom: 28px; transform: translateX(-50%); width: 705px; font-weight: 400; }   /* largura da régua de gases, sem negrito */
-.tela-investigacao .toast { bottom: 132px; white-space: nowrap; font-size: 34px; padding: var(--esp-4) var(--esp-6); }
+.tela-investigacao .hud-contador { top: auto; bottom: 16px; }   /* banner do título embaixo, centralizado (14/12) */
+/* Dica da investigação no banner de status (ui_banner_status), encaixada ATRÁS do título, logo acima dele (14/12) */
+.tela-investigacao .toast.toast-banner {
+  z-index: 1; bottom: 168px; min-width: 564px; min-height: 86px; box-sizing: border-box;
+  display: grid; place-items: center; padding: 8px 48px 26px;
+  background: url("../assets/img/ui/ui_banner_status.webp") center / 100% 100% no-repeat;
+  border-radius: 0; box-shadow: none; color: var(--cor-texto);
+  font-size: 24px; font-weight: 700; white-space: nowrap;
+}
 
 /* Dock: barra de ferramentas inferior (fica sob a caixa de diálogo quando há fala, como numa ZStack) */
 /* Regra do jogo (13/12): os botões interativos principais ficam à DIREITA da tela */
@@ -368,12 +381,12 @@ html.sem-placeholders .corredor-fundo,
    O ViewModel posiciona o botão logo abaixo (cenas-abertura-menu.js, y = 618; lista desceu para 190 em 14/12).
    ========================================================= */
 .prior {
-  position: absolute; left: 220px; top: 190px; width: 1000px;   /* 190: abaixo do título maior (14/12) */
+  position: absolute; left: 220px; top: 252px; width: 1000px;   /* 252: abaixo do banner de status (14/12) */
   margin: 0; padding: 0; list-style: none;
-  display: grid; gap: 12px;
+  display: grid; gap: 10px;
 }
 .prior-acao {
-  width: 100%; min-height: 92px;
+  width: 100%; min-height: 80px;   /* 4 × 80 + 3 × 10 = 350 → lista termina em 618 (14/12) */
   display: flex; align-items: center; justify-content: center; gap: var(--esp-3);
   padding: var(--esp-3) var(--esp-5);
   background: var(--cor-painel); color: var(--cor-texto);
@@ -894,10 +907,10 @@ html.arrastando-item, html.arrastando-item * { cursor: grabbing !important; user
 /* ---------- Bloco 3 · higiene ---------- */
 /* Barra de etapas fixa, embaixo do título: estado em ícone + texto (não só cor) */
 .hud-etapas {
-  position: absolute; left: 438px; top: 124px; width: 564px;
-  display: grid; justify-items: center; gap: 4px;
-  padding: 6px var(--esp-4); background: var(--cor-painel);
-  border: 2px solid var(--cor-borda); border-radius: 12px;
+  position: absolute; z-index: 1; left: 438px; top: 150px; width: 564px; min-height: 92px; box-sizing: border-box;
+  display: grid; place-content: center; justify-items: center; gap: 4px;
+  padding: 24px 40px 8px;   /* atrás do título, como o status (14/12) */
+  background: url("../assets/img/ui/ui_banner_status.webp") center / 100% 100% no-repeat;   /* banner de status (14/12) */
 }
 .hud-etapas ol { display: grid; justify-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .hud-etapas li.atual { font-size: 18px; }
@@ -923,8 +936,8 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .anima-deslizar-esquerda { animation: deslizar-esquerda var(--duracao, .25s) ease-out; }
 @keyframes deslizar-esquerda { from { transform: translateX(230px) scale(1.17); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .anima-deslizar-esquerda { animation: none; } }
-.hud-titulo, .hud-etapas { transition: left var(--duracao, .25s) ease-out; }
-@media (prefers-reduced-motion: reduce) { .hud-titulo, .hud-etapas { transition: none; } }
+.hud-titulo, .hud-status, .hud-etapas { transition: left var(--duracao, .25s) ease-out; }
+@media (prefers-reduced-motion: reduce) { .hud-titulo, .hud-status, .hud-etapas { transition: none; } }
 
 /* =========================================================
    Tela Final — "Desempenho do plantão" (js/view/relatorio-view.js)

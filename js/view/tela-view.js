@@ -473,6 +473,19 @@ PA.telaView = (function () {
     camada.append(el);
   }
 
+  /* Diminui a fonte até o texto caber em UMA linha dentro do banner (como "auto-size" de texto no Figma).
+     Roda no próximo quadro, quando o elemento já está na tela e dá para medir. */
+  function caberEmUmaLinha(el, minimo = 18) {
+    requestAnimationFrame(() => {
+      const caixa = el.parentElement;
+      if (!caixa || !caixa.isConnected) return;
+      const cs = getComputedStyle(caixa);
+      const largura = caixa.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);   /* só a área do texto */
+      let tam = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > largura && tam > minimo) { tam -= 1; el.style.fontSize = tam + "px"; }
+    });
+  }
+
   /* ---------- Camada 3 · HUD ---------- */
   function desenharHud(camada, hud) {
     if (!hud) return;
@@ -481,18 +494,30 @@ PA.telaView = (function () {
       const t = document.createElement("h1");
       t.className = "hud-titulo" + (hud.tituloGrande ? " grande" : "");
       t.style.margin = "0";
-      t.innerHTML = hud.titulo + (hud.subtitulo ? `<small>${hud.subtitulo}</small>` : "");
+      /* Banner do título (ui_banner_titulo, 14/12): texto centralizado, sempre em uma linha só */
+      t.innerHTML = `<span class="banner-texto">${hud.titulo}</span>`;
       /* centroX: o título acompanha o conteúdo quando ele se desloca (Bloco 3, inventário aberto) */
       if (hud.centroX != null) t.style.left = px(hud.centroX);   /* centralizado por translateX(-50%) */
       camada.append(t);
+      caberEmUmaLinha(t.firstChild);
+    }
+    /* Status abaixo do título (ui_banner_status, 14/12): antes era o <small> dentro do título */
+    if (hud.subtitulo) {
+      const s = document.createElement("p");
+      s.className = "hud-status";
+      s.setAttribute("role", "status");
+      s.innerHTML = `<span class="banner-texto">${hud.subtitulo}</span>`;
+      if (hud.centroX != null) s.style.left = px(hud.centroX);
+      camada.append(s);   /* o status pode quebrar em 2 linhas; só o título é obrigatoriamente 1 linha */
     }
     /* pause e voltar não ficam aqui: ver controlesFixos(), por cima da sombra da fala */
     if (hud.contador) {
       const c = document.createElement("div");
-      c.className = "hud-contador";
+      c.className = "hud-titulo hud-contador";   /* é o título da investigação: mesmo banner (14/12) */
       c.setAttribute("role", "status");
-      c.textContent = hud.contador;
+      c.innerHTML = `<span class="banner-texto">${hud.contador}</span>`;
       camada.append(c);
+      caberEmUmaLinha(c.firstChild);
     }
     if (hud.etapas) camada.append(barraEtapas(hud.etapas, hud.centroX));
     if (hud.anuncio != null && hud.anuncio !== ultimoAnuncioHud) {
@@ -900,6 +925,8 @@ PA.telaView = (function () {
     const mao = desenharDigito(CAM.objetos, d.digito) || itemNoCursor(d.cursorItem);
     /* Dígito-pressão: a mão é o cursor no palco inteiro. Item equipado: só sobre a área (ver itemNoCursor) */
     PA.palco.elemento.classList.toggle("cursor-mao", !!mao && !(mao.dataset.sobre && mao.hidden));
+    /* Investigação: a dica (toast) vira banner de status e fica ATRÁS do banner do título → vai antes, na camada do HUD (14/12) */
+    if (d.investigacao && d.toast) CAM.hud.insertAdjacentHTML("beforeend", `<p class="toast toast-banner" role="status"><span class="banner-texto">${d.toast}</span></p>`);
     desenharHud(CAM.hud, d.hud);
     PA.palco.elemento.classList.toggle("tela-investigacao", !!d.investigacao);
 
@@ -907,7 +934,7 @@ PA.telaView = (function () {
     const grupo = document.createElement("div");
     grupo.className = "camada";
     grupo.style.position = "absolute";
-    if (d.toast) grupo.insertAdjacentHTML("beforeend", `<p class="toast" role="status">${d.toast}</p>`);
+    if (d.toast && !d.investigacao) grupo.insertAdjacentHTML("beforeend", `<p class="toast" role="status">${d.toast}</p>`);
     if (d.transicao) grupo.insertAdjacentHTML("beforeend", `<h1 class="cartao-transicao" role="status">${d.transicao}</h1>`);
     desenharEscolhas(grupo, d.escolhas);
     desenharCaso(grupo, d.caso);
