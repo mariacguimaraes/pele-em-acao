@@ -186,7 +186,7 @@
 
       const d = close(p);
       d.hotspots = [Object.assign({
-          id: "b3-regiao", ponto: "regiao", forma: "area",
+          id: "b3-regiao", ponto: "regiao", forma: "area", semFundo: true,   /* 14/12: só o contorno, sem véu branco sobre a pele */
           rotulo: X.regiaoAria(regiao, X.etapas[b.etapa], pct()) + (p.item ? ". " + X.emUso(rotuloItem(p.item)) : ""),
           visto: R3.completa(),
           /* Clique ou Enter: secagem (cada clique seca um pedaço); no teclado, limpar/creme avançam um pedaço */
@@ -234,7 +234,7 @@
         const falas = r === "sem-creme" ? X.semCreme.slice() : [];
         if (b.fase === "fralda-limpa") {
           falas.push(...X.proxima.fraldaLimpa);
-          return J.falar(falas, () => J.ir("b3-fralda-limpa", { foco: "b3-inventario" }));
+          return J.falar(falas, () => J.ir("b3-fralda-limpa", { inv: true, invAbriuEm: performance.now(), aba: "higiene", foco: "item-fraldaLimpa" }));   /* 14/12: já abre com o inventário */
         }
         if (b.etapa === "limpar") falas.push(...X.proxima.virilha);
         else if (b.etapa === "secar") falas.push(...X.proxima.secar, ...X.dicaSecagem);   /* TXT-098 ao começar a secagem */

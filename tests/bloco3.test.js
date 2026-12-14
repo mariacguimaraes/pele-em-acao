@@ -33,7 +33,7 @@ M.reiniciar();
 confere("Toalha, creme e fralda limpa com cadeado no início", !R.liberado("toalha") && !R.liberado("creme") && !R.liberado("fraldaLimpa"));
 confere("Película sempre bloqueada", !R.liberado("pelicula"));
 R.descartarFralda();
-confere("Fralda no lixo → sem fralda, região sacral, limpar", b().fase === "higiene" && b().regiao === "sacral" && b().etapa === "limpar" && R.imagemJoao() === "joa_lateral-esq-30_sem-fralda");
+confere("Fralda no lixo → sem fralda e suja, região sacral, limpar", b().fase === "higiene" && b().regiao === "sacral" && b().etapa === "limpar" && R.imagemJoao() === "joa_lateral-esq-30_sem-fralda-suja");
 confere("Imagem da limpeza estágio 1", R.imagemRegiao() === "joa_higiene-sacral_limpeza_1", R.imagemRegiao());
 confere("Kit pH neutro é o certo", R.aplicarMaterial("kit") === "ok");
 R.esfregar(R.AJUSTE.pxPor100 / 2, 0.5);

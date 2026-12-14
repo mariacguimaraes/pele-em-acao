@@ -353,6 +353,12 @@ PA.assets = {
     tela: "Bloco 3",
     placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq-30_sem-fralda-suja · Sr. João 30º, sem fralda, sujo (enquanto arrasta a fralda)" }
   },
+  "joa_lateral-esq-30_sem-fralda-limpa": {
+    arquivo: "assets/img/personagens/joa_lateral-esq-30_sem-fralda-limpa.png",
+    alt: "Sr. João deitado de lado a 30 graus, sem fralda, com a pele limpa e ainda avermelhada.",
+    tela: "Bloco 3",
+    placeholder: { forma: "pessoa", rotulo: "joa_lateral-esq-30_sem-fralda-limpa · Sr. João 30º, sem fralda, limpo (antes da fralda limpa)" }
+  },
   "joa_lateral-esq-30_fralda-limpa": {
     arquivo: "assets/img/personagens/joa_lateral-esq-30_fralda-limpa.png",
     alt: "Sr. João deitado de lado a 30 graus, com a fralda limpa.",
@@ -665,7 +671,8 @@ PA.assets = {
     "joa_lateral-esq-30_fralda-suja": "personagens/joa_leito_esq_fralda-suja",
     "joa_lateral-esq-30_sem-fralda": "personagens/joa_leito_esq_sem-fralda",
     "joa_lateral-esq-30_sem-fralda-suja": "personagens/joa_leito_esq_assadura-suja",   /* 14/12: durante o arraste da fralda */
-    "inv_fralda-suja": "objetos/inv_item_fralda",   /* 14/12: ícone da fralda no cursor ao arrastar (único ícone de fralda entregue) */
+    "inv_fralda-suja": "objetos/inv_item_fralda",
+    "joa_lateral-esq-30_sem-fralda-limpa": "personagens/joa_leito_esq_assadura-limpa",   /* 14/12: depois da higiene */   /* 14/12: ícone da fralda no cursor ao arrastar (único ícone de fralda entregue) */
     "joa_lateral-esq-30_fralda-limpa": "personagens/joa_leito_esq_fralda-limpa",
     "cen_lixo-infectante": "objetos/cen_lixo-infectante",
     "fin_bonus_colchao-pneumatico_desbloqueado": "objetos/inv_item_colchao-pneumatico",

@@ -1133,3 +1133,6 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .inv-icone .asset { position: relative; width: 100%; height: 100%; }
 .inv-icone .asset img { width: 100%; height: 100%; object-fit: contain; }
 .inv-item.bloqueado .inv-icone { filter: grayscale(1); opacity: .6; }
+
+/* Área sem fundo (14/12): o verde de "concluído" continua aparecendo no hover e no foco */
+.hotspot.area.sem-fundo.visto:hover, .hotspot.area.sem-fundo.visto:focus-visible { background: rgb(47 122 69 / .25); }

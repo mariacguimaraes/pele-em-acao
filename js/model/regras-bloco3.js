@@ -149,7 +149,9 @@ PA.regrasBloco3 = (function () {
       const f = b().fase;
       if (f === "fralda") return "joa_lateral-esq-30_fralda-suja";
       if (f === "fim") return "joa_lateral-esq-30_fralda-limpa";
-      return "joa_lateral-esq-30_sem-fralda";
+      /* 14/12: higiene feita → pele limpa (ainda avermelhada); antes disso, sem fralda, suja, úmida e avermelhada */
+      if (f === "fralda-limpa") return "joa_lateral-esq-30_sem-fralda-limpa";
+      return "joa_lateral-esq-30_sem-fralda-suja";
     },
     imagemRegiao() {
       const e = b();
