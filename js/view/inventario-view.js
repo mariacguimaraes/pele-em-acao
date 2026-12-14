@@ -116,7 +116,6 @@ PA.inventarioView = function (f) {
   f.abas.forEach((a, i) => {
     const o = document.createElement(f.trocarAba ? "button" : "span");
     o.className = "inv-orelha" + (a.id === f.abaAtiva ? " ativa" : "");
-    o.style.top = (215 + i * 180) + "px";
     o.setAttribute("role", "tab");
     o.setAttribute("aria-selected", String(a.id === f.abaAtiva));
     o.textContent = a.rotulo;
@@ -144,10 +143,15 @@ PA.inventarioView = function (f) {
     if (it.selecionado) b.setAttribute("aria-pressed", "true");
     b.innerHTML = `<span class="t">${it.rotulo}</span>` + (it.bloqueado ? `<span class="cadeado" aria-hidden="true">${PA.icone("bloqueado")}</span>` : "") +
       (it.selecionado ? `<span class="em-uso" aria-hidden="true">em uso</span>` : "");
+    if (it.asset && PA.assetsView) {   /* ícone do item (inv_item_*) à esquerda do nome */
+      const ic = PA.assetsView.criar(it.asset, null, { decorativo: true });
+      ic.classList.add("inv-icone");
+      b.prepend(ic);
+    }
     if (!it.bloqueado) {
       b.addEventListener("click", it.escolher);
       /* Bloco 3: só clique (equipar); sem arrastar e sem a mãozinha */
-      if (!f.soClique) PA.arrastar.origem(b, { rotulo: it.rotulo, soltar: it.soltar });
+      if (!f.soClique) PA.arrastar.origem(b, { rotulo: it.rotulo, soltar: it.soltar, asset: it.asset });
     }
     li.append(b);
     lista.append(li);

@@ -153,7 +153,7 @@
         d.hud.inventario = {
           titulo: X.inventario, aba: X.inventario, abas: X.abas, abaAtiva: "apoios",
           itens: Object.entries(X.itens).map(([k, it]) => ({
-            id: "item-" + k, chave: k, rotulo: it.rotulo, bloqueado: !!it.bloqueado,
+            id: "item-" + k, chave: k, rotulo: it.rotulo, asset: it.asset, bloqueado: !!it.bloqueado,
             rotuloAria: it.bloqueado ? X.bloqueadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (escolhido)" : ""),
             selecionado: p.item === k,
             escolher: () => J.atualizar({ item: p.item === k ? null : k, foco: p.item === k ? "item-" + k : "b2-ponto-costas" }),

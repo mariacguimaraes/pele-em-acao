@@ -1200,3 +1200,35 @@ span.inv-orelha { cursor: default; }
 .rel-corpo { inset: 52px 56px 58px 100px; }
 .rel-linha { border: 2px dashed #b9a58c; background: rgb(255 253 248 / .9); }
 .rel-cartao-dir { background: rgb(255 253 248 / .75); border-radius: 12px; }
+
+/* ---------- TESTE 14/12 · 2ª rodada ---------- */
+:root { --papel: #fdf6ea; --papel-escuro: #f3e6cf; --papel-borda: #b9a58c; }
+/* Aba da Braden: não apaga no hover, nome em uma linha só */
+.braden-aba, .braden-aba:hover, .hud-aba, .hud-aba:hover {
+  background: url("../assets/img/ui/ui_pasta_aba.webp") center / 100% 100% no-repeat;
+  white-space: nowrap; filter: none;
+}
+.braden-aba:hover, .hud-aba:hover { filter: brightness(1.06); }
+.braden > .braden-aba { height: 440px; font-size: 20px; }
+/* Fechada: a mesma aba fica visível no mesmo lugar, para puxar e abrir de novo */
+.hud-aba {
+  top: 160px; width: 78px; height: 440px; border: 0; border-radius: 0;
+  font: 700 20px var(--fonte); color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .35);
+}
+/* Células em tom de papel (em vez de cinza) */
+.braden-cab, .braden-opcao { background: var(--papel); border-color: var(--papel-borda); }
+.braden-cab { border-style: dashed; }
+.braden-item.aberto .braden-cab, .braden-opcao:has(input:checked) { background: var(--papel-escuro); }
+.inv-item { background: var(--papel); border: 2px dashed var(--papel-borda); min-height: 72px; justify-content: flex-start; }
+.inv-item .t { flex: 1; }
+.inv-item.bloqueado { background: var(--papel-escuro); color: #6b5d4b; }
+.inv-item.bloqueado .inv-icone { opacity: .5; filter: grayscale(1); }
+.inv-icone { position: relative; flex: none; width: 56px; height: 56px; }
+.inv-icone img { width: 100%; height: 100%; object-fit: contain; }
+.inv-icone .ph { font-size: 0; }
+/* Inventário: abas como marcadores de pasta, alinhados em coluna, texto em uma linha */
+.braden.inventario { height: 660px; top: 70px; }
+.braden.inventario > .braden-aba { height: 170px; margin-top: 24px; font-size: 18px; }
+.inv-orelhas { top: 204px; bottom: auto; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.inv-orelha { position: relative; top: auto; height: auto; width: 64px; padding: 22px 0; white-space: nowrap; font-size: 15px; }
+.inv-orelha.ativa { left: -6px; width: 70px; }

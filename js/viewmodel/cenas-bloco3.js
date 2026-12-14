@@ -70,16 +70,16 @@
       ? Object.entries(X.itens).map(([k, it]) => {
           const bloq = !R3.liberado(k);
           const aria = k === "pelicula" ? X.peliculaAria : bloq ? X.travadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (em uso)" : "");
-          return { k, rotulo: it.rotulo, bloqueado: bloq, rotuloAria: aria };
+          return { k, rotulo: it.rotulo, asset: it.asset, bloqueado: bloq, rotuloAria: aria };
         })
-      : Object.entries(B2.itens).map(([k, it]) => ({ k, rotulo: it.rotulo, bloqueado: !!it.bloqueado,
+      : Object.entries(B2.itens).map(([k, it]) => ({ k, rotulo: it.rotulo, asset: it.asset, bloqueado: !!it.bloqueado,
           rotuloAria: it.bloqueado ? B2.bloqueadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (em uso)" : "") }));
     return {
       titulo: X.inventario, aba: X.inventario, abas: X.abas, abaAtiva: aba,
       soClique: true,   /* sem arrastar: clicar equipa o item (decisão de 13/12, 3ª rodada) */
       trocarAba: id => J.atualizar({ aba: id, foco: "aba-" + id }),
       itens: itens.map(it => ({
-        id: "item-" + it.k, chave: it.k, rotulo: it.rotulo, bloqueado: it.bloqueado, rotuloAria: it.rotuloAria,
+        id: "item-" + it.k, chave: it.k, rotulo: it.rotulo, asset: it.asset, bloqueado: it.bloqueado, rotuloAria: it.rotuloAria,
         selecionado: p.item === it.k,
         /* Clicar equipa o item (a ficha continua aberta; o ícone passa a seguir o cursor); clicar de novo desequipa */
         escolher: () => p.item === it.k
