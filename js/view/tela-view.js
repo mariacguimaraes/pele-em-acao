@@ -317,7 +317,8 @@ PA.telaView = (function () {
       digitoTerminado = true;
     } else digitoTerminado = false;
     if (branco) camada.append(branco);
-    camada.append(b, coluna, rot, barra);
+    /* 14/12: contador de segundos visível removido — bolinhas + anel bastam (o leitor de tela segue ouvindo a barra) */
+    camada.append(b, coluna, barra);
     pintar(0);
     return mao;   /* quem desenha põe a mão por cima de tudo (ela faz o papel do cursor) */
   }
