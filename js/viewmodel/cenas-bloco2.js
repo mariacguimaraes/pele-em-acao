@@ -151,14 +151,20 @@
       });
       if (p.inv) {
         d.hud.inventario = {
-          titulo: X.inventario, aba: X.inventario, abas: X.abas, abaAtiva: "apoios",
-          itens: Object.entries(X.itens).map(([k, it]) => ({
-            id: "item-" + k, chave: k, rotulo: it.rotulo, bloqueado: !!it.bloqueado,
+          titulo: X.inventario, aba: X.inventario, abas: PA.roteiro.bloco3.abas, abaAtiva: p.aba || "apoios",
+          /* Catálogo completo (14/12): a aba "Higiene e barreira" já aparece, com os itens travados até o Bloco 3 */
+          trocarAba: id => J.atualizar({ aba: id, foco: "aba-" + id }),
+          itens: (p.aba === "higiene"
+            ? Object.entries(PA.roteiro.bloco3.itens).map(([k, it]) => ({
+                id: "item-" + k, chave: k, rotulo: it.rotulo, asset: it.asset, bloqueado: true,
+                rotuloAria: PA.roteiro.bloco3.travadoAria(it.rotulo), selecionado: false, escolher: () => {}, soltar: () => {} }))
+            : Object.entries(X.itens).map(([k, it]) => ({
+            id: "item-" + k, chave: k, rotulo: it.rotulo, asset: it.asset, bloqueado: !!it.bloqueado,
             rotuloAria: it.bloqueado ? X.bloqueadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (escolhido)" : ""),
             selecionado: p.item === k,
             escolher: () => J.atualizar({ item: p.item === k ? null : k, foco: p.item === k ? "item-" + k : "b2-ponto-costas" }),
             soltar: destino => { if (destino && destino !== "inventario") colocar(destino, k); }
-          })),
+          }))),
           fechar: () => J.atualizar({ inv: false, item: null, foco: "b2-inventario" })
         };
       }

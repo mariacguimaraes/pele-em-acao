@@ -124,8 +124,10 @@ PA.inventarioView = function (f) {
     b.disabled = it.bloqueado;
     b.setAttribute("aria-label", it.rotuloAria);
     if (it.selecionado) b.setAttribute("aria-pressed", "true");
-    b.innerHTML = `<span class="t">${it.rotulo}</span>` + (it.bloqueado ? `<span class="cadeado" aria-hidden="true">${PA.icone("bloqueado")}</span>` : "") +
+    b.innerHTML = (it.asset ? `<span class="inv-icone" aria-hidden="true"></span>` : "") + `<span class="t">${it.rotulo}</span>` + (it.bloqueado ? `<span class="cadeado" aria-hidden="true">${PA.icone("bloqueado")}</span>` : "") +
       (it.selecionado ? `<span class="em-uso" aria-hidden="true">em uso</span>` : "");
+    /* Ícone do item (asset do manifesto; placeholder enquanto o arquivo não existe) */
+    if (it.asset && PA.assetsView) b.querySelector(".inv-icone").append(PA.assetsView.criar(it.asset, null, { decorativo: true }));
     if (!it.bloqueado) {
       b.addEventListener("click", it.escolher);
       /* Bloco 3: só clique (equipar); sem arrastar e sem a mãozinha */

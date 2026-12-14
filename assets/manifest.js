@@ -658,10 +658,16 @@ PA.assets = {
     "fin_bonus_pelicula-spray_desbloqueado": "objetos/inv_item_pelicula-spray",
     "fin_bonus_pelicula-spray_bloqueado": "objetos/inv_item_pelicula-spray"
   };
+  /* Higiene (14/12, artes em upscale): a pele evolui com o progresso de cada etapa.
+     Sacral: começa vermelha e suja (assadura-suja) → limpando (espuma/água) → secando → com creme.
+     Virilha: ainda sem arte "suja"; começa direto na limpeza. Cada etapa abre na arte final da etapa anterior. */
   ["sacral", "virilha"].forEach(r => {
-    [1, 2, 3, 4].forEach(n => mapa[`joa_higiene-${r}_limpeza_${n}`] = `personagens/joa_higiene_limpeza-${r}`);
-    [1, 2, 3].forEach(n => { mapa[`joa_higiene-${r}_secagem_${n}`] = `personagens/joa_higiene_secagem-${r}`;
-                             mapa[`joa_higiene-${r}_creme_${n}`] = `personagens/joa_higiene_creme-${r}`; });
+    const inicio = r === "sacral" ? "personagens/joa_leito_esq_assadura-suja" : `personagens/joa_higiene_limpeza-${r}`;
+    [1, 2, 3, 4].forEach(n => mapa[`joa_higiene-${r}_limpeza_${n}`] = n === 1 ? inicio : `personagens/joa_higiene_limpeza-${r}`);
+    [1, 2, 3].forEach(n => {
+      mapa[`joa_higiene-${r}_secagem_${n}`] = n === 1 ? `personagens/joa_higiene_limpeza-${r}` : `personagens/joa_higiene_secagem-${r}`;
+      mapa[`joa_higiene-${r}_creme_${n}`] = n === 1 ? `personagens/joa_higiene_secagem-${r}` : `personagens/joa_higiene_creme-${r}`;
+    });
   });
   ["olhar-de-aguia", "mao-precisa", "mestre-do-posicionamento", "especialista-em-protecao", "humaniza"].forEach(s =>
     ["conquistado", "bloqueado"].forEach(e => mapa[`fin_selo_${s}_${e}`] = `ui/fin_selo_${s}`));

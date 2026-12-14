@@ -39,9 +39,9 @@
   /* Close da região em higiene (14/12): o Sr. João na vertical (girado 90°) e com zoom grande,
      de modo que a região (sacral ou virilha) fique no centro do close. Sem lixo nesta cena.
      FOCO = onde fica a região na arte original (fração da largura e da altura) e o comprimento exibido. */
-  const FOCO = { sacral: { fx: 0.425, fy: 0.63, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.43, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
+  const FOCO = { sacral: { fx: 0.47, fy: 0.63, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.445, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
   /* Área de movimentação (esfregar): só a região, um pouco acima do cóccix até o início do glúteo */
-  const AREA_FOCO = { w: 340, h: 280 };
+  const AREA_FOCO = { w: 420, h: 360 };   /* 14/12: cobre os glúteos e a região sacral, centrada no close */
   const areaEsfregar = p => { const c = areaClose(p); return { x: c.x, y: c.y, w: AREA_FOCO.w, h: AREA_FOCO.h }; };
   function close(p) {
     const f = FOCO[M.estado.bloco3.regiao] || FOCO.sacral, alvo = areaClose(p);
@@ -70,16 +70,16 @@
       ? Object.entries(X.itens).map(([k, it]) => {
           const bloq = !R3.liberado(k);
           const aria = k === "pelicula" ? X.peliculaAria : bloq ? X.travadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (em uso)" : "");
-          return { k, rotulo: it.rotulo, bloqueado: bloq, rotuloAria: aria };
+          return { k, rotulo: it.rotulo, asset: it.asset, bloqueado: bloq, rotuloAria: aria };
         })
-      : Object.entries(B2.itens).map(([k, it]) => ({ k, rotulo: it.rotulo, bloqueado: !!it.bloqueado,
+      : Object.entries(B2.itens).map(([k, it]) => ({ k, rotulo: it.rotulo, asset: it.asset, bloqueado: !!it.bloqueado,
           rotuloAria: it.bloqueado ? B2.bloqueadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (em uso)" : "") }));
     return {
       titulo: X.inventario, aba: X.inventario, abas: X.abas, abaAtiva: aba,
       soClique: true,   /* sem arrastar: clicar equipa o item (decisão de 13/12, 3ª rodada) */
       trocarAba: id => J.atualizar({ aba: id, foco: "aba-" + id }),
       itens: itens.map(it => ({
-        id: "item-" + it.k, chave: it.k, rotulo: it.rotulo, bloqueado: it.bloqueado, rotuloAria: it.rotuloAria,
+        id: "item-" + it.k, chave: it.k, rotulo: it.rotulo, asset: it.asset, bloqueado: it.bloqueado, rotuloAria: it.rotuloAria,
         selecionado: p.item === it.k,
         /* Clicar equipa o item (a ficha continua aberta; o ícone passa a seguir o cursor); clicar de novo desequipa */
         escolher: () => p.item === it.k
@@ -214,6 +214,8 @@
         anuncio: X.anuncio(b.etapa, regiao, b.etapa === "secar" ? pct() : Math.floor(pct() / 25) * 25),
         dock: p.inv ? null : dock(p, true, "item-kit"),
         direita: { id: "b3-finalizar", rotulo: R3.ultimaEtapa() ? X.finalizarHigienizacao : X.finalizarEtapa, classe: "destaque",
+          /* 14/12: alinhado ao título (mesmo centro em x) e na parte de baixo da tela */
+          pos: { x: areaClose(p).x - 170, y: 730, w: 340, h: 56 },
           acao: finalizarEtapa }
       });
       if (p.inv) d.hud.inventario = inventario(p, soltar);
