@@ -270,7 +270,7 @@
       };
       if (e.bloco3.fase === "fralda-limpa") {
         d.hotspots = [Object.assign({ id: "b3-joao", ponto: "joao", forma: "area", rotulo: X.joaoAria,
-          acao: () => p.item ? colocar(p.item) : J.falar([X.selecioneItem], () => J.atualizar({ inv: true, foco: "item-fraldaLimpa" })) }, AREA.joao)];
+          semFundo: true, acao: () => p.item ? colocar(p.item) : J.falar([X.selecioneItem], () => J.atualizar({ inv: true, foco: "item-fraldaLimpa" })) }, AREA.joao)];
       }
       d.hud = hudBloco(X.info.fraldaLimpa, {
         dock: p.inv || e.bloco3.fase !== "fralda-limpa" ? null : dock(p, true, "item-fraldaLimpa")
