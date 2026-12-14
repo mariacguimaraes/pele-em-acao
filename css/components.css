@@ -1300,3 +1300,5 @@ span.inv-orelha { cursor: default; }
 .btn.branco.conduta:not(.sel) { --face-topo: #ffffff; --face-fim: #f6f3ee; --face-brilho: #ffffff; }
 /* 14/12: a pasta da ingesta cria a própria camada, para a aba não ficar acima da sombra da fala */
 .braden.pasta-simples { z-index: 0; }
+/* 14/12: pasta mais perto da bandeja */
+.braden.pasta-simples { right: 50px; }

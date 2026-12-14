@@ -986,7 +986,7 @@ PA.telaView = (function () {
       const grupoPausa = document.createElement("div");
       grupoPausa.className = "camada";
       grupoPausa.style.position = "absolute";
-      grupoPausa.style.zIndex = "2";   /* acima da pílula de tom (z-index 1), que fica atrás do blur */
+      grupoPausa.style.zIndex = "10";   /* acima do balão (5) e da pílula de tom (7): a pausa cobre tudo — 14/12 */
       desenharPainel(grupoPausa, d.painel);
       CAM.dialogo.append(grupoPausa);
     }

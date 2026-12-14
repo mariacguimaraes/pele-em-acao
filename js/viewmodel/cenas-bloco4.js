@@ -22,7 +22,7 @@
   const BANDEJA = { x: 393, y: 252, w: 190, h: 80 };   /* bandeja sobre a cômoda da esquerda (fundo do quarto) */
   /* Close (14/12, rev.): só a bandeja vista de cima (cen_bandeja_default_cima), sem a cômoda; 4 quadrantes.
      A ficha de ingesta fica sobreposta na pasta, colada à direita, como a Escala de Braden. */
-  const PRATO = { x: 70, y: 196, w: 660, h: 444 };
+  const PRATO = { x: 100, y: 196, w: 660, h: 444 };
   const q = (fx, fy) => ({ x: PRATO.x + fx * PRATO.w, y: PRATO.y + fy * PRATO.h, w: 0.44 * PRATO.w, h: 0.4 * PRATO.h });
   const AREAS = { carne: q(0.27, 0.26), carne2: q(0.74, 0.26), pure: q(0.27, 0.7), gelatina: q(0.74, 0.7) };
 
