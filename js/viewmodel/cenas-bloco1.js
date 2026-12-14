@@ -103,7 +103,9 @@
         const G = T().gabarito, b = e.bloco1, r = p.resultado;
         d.destaqueDuranteFala = true;   /* a fala comenta a ficha: ela fica fora da sombra */
         d.painel = {
-          tipo: "gabarito", x: 230, y: 24, w: 980, h: 560, semVeu: true,
+          tipo: "gabarito", semVeu: true,
+          /* Sem fala: ficha grande. Com a fala da Camila: tamanho padrão, com o balão na frente (14/12) */
+          ...(p.fase === "feedback" || p.fase === "fechamento" ? { x: 230, y: 24, w: 980, h: 560 } : { x: 150, y: 16, w: 1140, h: 690 }),
           titulo: G.titulo, aba: T().ficha.aba,
           colunas: [G.colunaGabarito, G.colunaJogador],
           acertos: G.acertos(r.acertos), erros: G.erros(r.erros),

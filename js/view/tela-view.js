@@ -696,7 +696,8 @@ PA.telaView = (function () {
       <div class="gab-folha">
         <h2 class="so-leitor">${p.titulo}</h2>
         ${coluna(p.colunas[0], "certo", "", p.pontos[0], false)}
-        ${coluna(p.colunas[1], "seu", `<span class="gab-pilulas" role="status"><span>${p.acertos}</span><span>${p.erros}</span></span>`, p.pontos[1], true)}
+        ${coluna(p.colunas[1], "seu", `<span class="so-leitor" role="status">${p.acertos}, ${p.erros}</span>`, p.pontos[1], true)}
+        <span class="gab-orelha" aria-hidden="true">${p.aba}</span>
       </div>`;
     if (p.yAnterior != null && p.yAnterior !== p.y && !reduzirMovimento.matches)
       el.animate([{ transform: `translateY(${p.yAnterior - p.y}px)` }, { transform: "none" }], { duration: 350, easing: "cubic-bezier(.2,.8,.3,1)" });

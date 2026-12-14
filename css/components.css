@@ -1232,3 +1232,22 @@ span.inv-orelha { cursor: default; }
 .inv-orelhas { top: 204px; bottom: auto; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .inv-orelha { position: relative; top: auto; height: auto; width: 64px; padding: 22px 0; white-space: nowrap; font-size: 15px; }
 .inv-orelha.ativa { left: -6px; width: 70px; }
+
+/* ---------- TESTE 14/12 · gabarito (3ª rodada) ---------- */
+.gabarito-ficha > .braden-aba.estatica { display: none; }
+.gab-folha { position: relative; margin-left: 0; padding: 44px 52px 46px 78px; column-gap: 40px; }
+.gab-orelha {   /* nome da ficha dentro da orelha da pasta (imagem ui_pasta_completa) */
+  position: absolute; left: 0; width: 4.2%; top: 23%; height: 57%;
+  display: grid; place-items: center; writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 700 12px var(--fonte); color: #fff; white-space: nowrap; overflow: hidden;
+}
+.gab-pontos { background: none; }
+/* Balão de fala e retrato sempre à frente da ficha */
+.gabarito-ficha { z-index: 1; }
+.camada-dialogo .dialogo, .camada-dialogo .dialogo-retrato, .camada-dialogo .dialogo-sombra ~ .dialogo { z-index: 5; }
+.gab-coluna ul { flex: 1; grid-auto-rows: 1fr; }
+.gab-orelha { font-size: 11px; overflow: visible; top: 20%; height: 62%; }
+.gabarito-ficha[style*="1140px"] .gab-coluna li { font-size: 19px; }
+.gabarito-ficha[style*="1140px"] .gab-coluna li .t { font-size: 15px; }
+.gabarito-ficha[style*="1140px"] .gab-cab h3 { font-size: 22px; }
+.gabarito-ficha[style*="1140px"] .gab-orelha { font-size: 14px; }
