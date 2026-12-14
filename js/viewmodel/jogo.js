@@ -108,7 +108,11 @@ PA.jogo = (function () {
         const linha = dialogo.linhas[dialogo.i];
         d.dialogo = Object.assign({ chave: dialogo.id + "-" + dialogo.i }, linha);
       }
-      if (pausado) { d.painel = jogo.painelPausa(); d.pausado = true; }
+      if (pausado) {
+        d.painel = jogo.painelPausa(); d.pausado = true;
+        /* Controles/Configurações dentro da pausa: some o pause (já está pausado) e o Voltar fica fora do painel, no lugar dele */
+        if (d.painel.voltarFora) d.hud = { voltar: d.painel.voltar };
+      }
       else if (consulta) { d.painel = jogo.painelConsulta(consulta); d.consulta = consulta; }
       return d;
     },
@@ -150,13 +154,13 @@ PA.jogo = (function () {
     /* Tela de Controles: lista os comandos de teclado e mouse */
     painelControles(aoVoltar) {
       const R = PA.roteiro.controles;
-      return { tipo: "simples", titulo: R.titulo, x: 220, y: 60, w: 1000, h: 690, voltar: aoVoltar, foco: "painel-voltar", grupos: R.grupos, rolagem: true };
+      return { tipo: "simples", titulo: R.titulo, x: 220, y: 60, w: 1000, h: 690, voltar: aoVoltar, voltarFora: true, foco: "hud-voltar", grupos: R.grupos, rolagem: true };
     },
 
     /* Configurações (G08): componente do sistema, aberto pela tela inicial e pela pausa */
     painelConfiguracoes(aoVoltar) {
       const R = PA.roteiro.configuracoes;
-      return { tipo: "simples", titulo: R.titulo, x: 370, y: 180, w: 700, voltar: aoVoltar, foco: "painel-voltar", aviso: R.aviso };
+      return { tipo: "simples", titulo: R.titulo, x: 370, y: 180, w: 700, voltar: aoVoltar, voltarFora: true, foco: "hud-voltar", aviso: R.aviso };
     }
   };
 

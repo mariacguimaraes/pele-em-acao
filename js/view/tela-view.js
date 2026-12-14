@@ -788,6 +788,7 @@ PA.telaView = (function () {
     el.setAttribute("aria-label", p.titulo);
     pos(el, p);
     if (p.centralizado) el.classList.add("centralizado");
+    if (p.voltarFora) el.classList.add("titulo-centro");
 
     if (p.tipo === "gabarito") {
       el.remove();
@@ -805,7 +806,7 @@ PA.telaView = (function () {
     corpo.className = "painel-corpo";
 
     /* Cabeçalho: com "voltar", o botão Voltar (G06) fica à esquerda e o título no centro */
-    if (p.voltar) {
+    if (p.voltar && !p.voltarFora) {
       const cab = document.createElement("div");
       cab.className = "painel-cabecalho";
       const espaco = document.createElement("span");
@@ -943,7 +944,9 @@ PA.telaView = (function () {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       if (!d.escolhasDuranteFala) grupo.inert = true;
     }
-    if (fixo && (sobreposto || (d.painel && !d.painel.semVeu))) fixo.inert = true;   /* com pausa, consulta ou painel modal, espera */
+    const voltarFora = d.painel && d.painel.voltarFora;
+    if (fixo && !voltarFora && (sobreposto || (d.painel && !d.painel.semVeu))) fixo.inert = true;   /* com pausa, consulta ou painel modal, espera */
+    if (fixo && voltarFora) CAM.dialogo.append(fixo);   /* Voltar fora do painel: fica por cima do véu e clicável */   /* com pausa, consulta ou painel modal, espera */
     if (pausado) {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       grupo.inert = true;

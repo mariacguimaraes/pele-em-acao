@@ -35,7 +35,7 @@
       const d = J.montarCena("inicio");
       d.hud = { voltar: () => J.ir("inicio", { foco: "sobre" }) };
       d.painel = {
-        tipo: "simples", titulo: R.sobre.titulo, x: 170, y: 60, w: 1100, h: 690, centralizado: true, foco: "hud-voltar",
+        tipo: "simples", titulo: R.sobre.titulo, x: 170, y: 60, w: 1100, h: 690, centralizado: true, voltarFora: true, foco: "hud-voltar",
         paragrafos: [
           ...R.sobre.itens.map(([rot, txt]) => `<b>${rot}:</b> ${txt}`),
           `<span class="subtitulo">${R.sobre.creditosTitulo}</span>`,
@@ -55,13 +55,13 @@
       const d = J.montarCena("inicio");
       const voltar = () => J.ir("inicio", { foco: "controles" });
       d.hud = { voltar };
-      d.painel = Object.assign(J.painelControles(voltar), { voltar: null, foco: "hud-voltar", rolagem: true });
+      d.painel = J.painelControles(voltar);
       return d;
     }
   });
 
   J.registrar("abertura-falas", {
-    grupo: "Abertura", nome: "Boas-vindas (3 falas)",
+    grupo: "Abertura", nome: "Boas-vindas",
     /* Saída: o balão desce, o fundo inicial fica 1 s à mostra e a transição bola leva à seleção */
     entrar(e, p) { J.falar(R.abertura.falas, () => sairAbertura(p)); },
     montar(e, p) {

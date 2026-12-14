@@ -995,3 +995,6 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .rel-selos { grid-template-columns: repeat(3, 1fr); gap: var(--esp-3); }
 .rel-selo { font-size: 13px; }
 .rel-selo .asset { width: 120px; height: 130px; }
+
+/* Painel com o Voltar fora (Sobre, Controles, Configurações): título centralizado */
+.painel.titulo-centro h2 { text-align: center; }
