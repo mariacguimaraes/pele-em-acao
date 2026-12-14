@@ -304,16 +304,11 @@ html.sem-placeholders .corredor-fundo,
 }
 .hud-consulta span { width: 52px; height: 52px; border-radius: 50%; background: var(--cor-pilula); display: grid; place-items: center; font-weight: 700; font-size: 20px; }
 
-.hud-contador {
-  position: absolute; left: 720px; top: 105px; transform: translate(-50%, -50%);
-  min-width: 500px; padding: var(--esp-2) var(--esp-6);
-  display: grid; place-items: center;
-  background: var(--cor-painel); border-radius: var(--raio-pilula);
-  font-weight: 700; font-size: var(--tam-titulo);
-}
+/* Investigação clínica: o "contador" é o título da cena, no mesmo banner (ui_banner_titulo), embaixo (14/12) */
+.hud-contador { }
 /* Só na Investigação clínica (14/12): título vai para a parte de baixo e o toast fica maior, acima dele */
-.tela-investigacao .hud-contador { top: auto; bottom: 28px; transform: translateX(-50%); width: 705px; font-weight: 400; }   /* largura da régua de gases, sem negrito */
-.tela-investigacao .toast { bottom: 132px; white-space: nowrap; font-size: 34px; padding: var(--esp-4) var(--esp-6); }
+.tela-investigacao .hud-contador { top: auto; bottom: 16px; }   /* banner do título embaixo, centralizado (14/12) */
+.tela-investigacao .toast { bottom: 200px; white-space: nowrap; font-size: 34px; padding: var(--esp-4) var(--esp-6); }
 
 /* Dock: barra de ferramentas inferior (fica sob a caixa de diálogo quando há fala, como numa ZStack) */
 /* Regra do jogo (13/12): os botões interativos principais ficam à DIREITA da tela */
@@ -379,12 +374,12 @@ html.sem-placeholders .corredor-fundo,
    O ViewModel posiciona o botão logo abaixo (cenas-abertura-menu.js, y = 618; lista desceu para 190 em 14/12).
    ========================================================= */
 .prior {
-  position: absolute; left: 220px; top: 190px; width: 1000px;   /* 190: abaixo do título maior (14/12) */
+  position: absolute; left: 220px; top: 268px; width: 1000px;   /* 268: abaixo do banner de status (14/12) */
   margin: 0; padding: 0; list-style: none;
-  display: grid; gap: 12px;
+  display: grid; gap: 10px;
 }
 .prior-acao {
-  width: 100%; min-height: 92px;
+  width: 100%; min-height: 80px;   /* 4 × 80 + 3 × 10 = 350 → lista termina em 618 (14/12) */
   display: flex; align-items: center; justify-content: center; gap: var(--esp-3);
   padding: var(--esp-3) var(--esp-5);
   background: var(--cor-painel); color: var(--cor-texto);

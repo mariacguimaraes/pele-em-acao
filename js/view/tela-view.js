@@ -513,10 +513,11 @@ PA.telaView = (function () {
     /* pause e voltar não ficam aqui: ver controlesFixos(), por cima da sombra da fala */
     if (hud.contador) {
       const c = document.createElement("div");
-      c.className = "hud-contador";
+      c.className = "hud-titulo hud-contador";   /* é o título da investigação: mesmo banner (14/12) */
       c.setAttribute("role", "status");
-      c.textContent = hud.contador;
+      c.innerHTML = `<span class="banner-texto">${hud.contador}</span>`;
       camada.append(c);
+      caberEmUmaLinha(c.firstChild);
     }
     if (hud.etapas) camada.append(barraEtapas(hud.etapas, hud.centroX));
     if (hud.anuncio != null && hud.anuncio !== ultimoAnuncioHud) {

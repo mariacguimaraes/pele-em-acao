@@ -230,7 +230,7 @@
         escolher: b => J.atualizar({ sel: b, foco: "acao-" + b })
       };
       d.escolhas = [{
-        id: "iniciar-acao", rotulo: P.iniciar, x: 520, y: 618, w: 400, h: 60,   /* 24 px abaixo da lista (ver .prior no CSS) */
+        id: "iniciar-acao", rotulo: P.iniciar, x: 520, y: 636, w: 400, h: 60,   /* 18 px abaixo da lista (ver .prior no CSS) */
         classe: "primario", desativado: !p.sel || e.feito[p.sel], acao: () => iniciarBloco(p.sel)
       }];
       return d;
