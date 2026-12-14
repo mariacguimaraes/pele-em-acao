@@ -142,8 +142,8 @@
 
   /* Pistas opcionais: posição dos pontos no cenário */
   const PISTAS_LEITO = [
-    { k: "bandeja", x: 393, y: 252, w: 190, h: 80 },   /* bandeja sobre a cômoda da esquerda (no fundo) */
-    { k: "fralda", x: 720, y: 506, w: 130, h: 80 },
+    { k: "bandeja", x: 395, y: 254, w: 160, h: 72 },   /* x/y = CENTRO da área: bandeja da cômoda da esquerda (14/12) */
+    { k: "fralda", x: 691, y: 520, w: 180, h: 90 },   /* x/y = CENTRO: fralda do Sr. João centralizado */
     { k: "regua", x: 688, y: 60, w: 724, h: 84 }      /* a régua de gases inteira */
   ];
 
@@ -165,6 +165,7 @@
         }
       }));
       if (!vistos.length) d.toast = I.dica;
+      d.investigacao = true;   /* layout próprio: título embaixo e toast maior (14/12) */
       d.hud = {
         pausar: true,
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
@@ -224,7 +225,7 @@
         escolher: b => J.atualizar({ sel: b, foco: "acao-" + b })
       };
       d.escolhas = [{
-        id: "iniciar-acao", rotulo: P.iniciar, x: 520, y: 589, w: 400, h: 60,   /* 24 px abaixo da lista (ver .prior no CSS) */
+        id: "iniciar-acao", rotulo: P.iniciar, x: 520, y: 618, w: 400, h: 60,   /* 24 px abaixo da lista (ver .prior no CSS) */
         classe: "primario", desativado: !p.sel || e.feito[p.sel], acao: () => iniciarBloco(p.sel)
       }];
       return d;

@@ -13,8 +13,8 @@
 
   /* Posições (px do frame 1440×810). Áreas: x,y = centro (como os hotspots). */
   const AREA = {
-    fralda: { x: 720, y: 480, w: 230, h: 170 },
-    joao: { x: 720, y: 465, w: 300, h: 640 },
+    fralda: { x: 691, y: 480, w: 230, h: 170 },
+    joao: { x: 691, y: 465, w: 300, h: 640 },
     lixo: { x: 88, y: 672, w: 128, h: 232 }   /* = obj_lixeira do quarto (canto inferior esquerdo) */
   };
   /* Close da higiene: a região ocupa a maior parte da tela (abaixo da barra de etapas, acima do dock) */
@@ -32,7 +32,7 @@
     const d = CN.leito();
     const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
     /* A arte do Bloco 3 é horizontal: gira 90° para ficar na direção da maca (cabeça na cabeceira) */
-    Object.assign(joao, { asset: R3.imagemJoao(), x: 720 - 350, y: 520 - 150, w: 700, h: 300, rotacao: 90 });
+    Object.assign(joao, { asset: R3.imagemJoao(), x: PA.cenarios.CENTRO_LEITO - 350, y: 520 - 150, w: 700, h: 300, rotacao: 90 });
     return d;
   }
 

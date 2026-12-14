@@ -12,7 +12,7 @@
 
   /* Centro de cada ponto de apoio (px do frame 1440×810) */
   /* Os dois calcanhares são UMA área só (o coxim vai entre/sob as pernas) */
-  const PONTOS = { costas: [626, 410], joelhos: [705, 590], panturrilha: [745, 720] };
+  const PONTOS = { costas: [597, 410], joelhos: [676, 590], panturrilha: [716, 720] }   /* −29: Sr. João centralizado na cama (14/12) */;
   const TAM_APOIO = { costas: [120, 80], joelhos: [90, 60], panturrilha: [110, 72] };
   const ENTRADA_AUXILIAR_MS = 700;
 

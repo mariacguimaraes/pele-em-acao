@@ -68,7 +68,9 @@
   --tam-dialogo: 22px;
   --linha-dialogo: 1.45;
   --tam-botao: 18px;
-  --tam-titulo: 22px;
+  --tam-titulo: 44px;           /* 2× (14/12) */
+  --tam-subtitulo: 28px;        /* descrição sob o título (ex.: "Escolha a ação…"), 2× */
+  --esp-subtitulo: 12px;        /* espaço título → descrição (3× o anterior) */
   --tam-texto: 17px;
   --tam-pequeno: 14px;
 

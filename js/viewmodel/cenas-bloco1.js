@@ -28,27 +28,45 @@
 
   /* ---------- Cena 1 · Escala de Braden ---------- */
   const PISTAS_BRADEN = [
-    [720, 200, 90, 90], [720, 450, 130, 80], [720, 640, 150, 150],
-    [620, 330, 90, 140], [1285, 365, 190, 90], [810, 470, 70, 70]
+    /* x/y = centro. Sr. João centralizado na cama (x 691, 14/12) */
+    [691, 245, 110, 110],                              /* rosto */
+    [691, 520, 180, 90],                               /* fralda */
+    [[541, 450, 44, 340], [842, 450, 44, 340]],        /* pernas → as duas grades laterais da maca, áreas separadas */
+    [[605, 440, 54, 260], [782, 440, 54, 260]],        /* braços */
+    [395, 254, 160, 72],                               /* bandeja de comida */
+    [800, 650, 60, 130]                                /* sacro / lençol: o lençol ao lado da perna direita */
   ];
+
+  const DESLOCA_FICHA = -180;   /* Sr. João vai de x 691 para 511; a bandeja não encosta no botão Informações */
 
   J.registrar("b1-braden", {
     grupo: "Bloco 1", nome: "Cena 1 · Escala de Braden",
     montar(e, p) {
       const b = e.bloco1, F = T().ficha;
       const d = CN.leito();
+      /* Sem o Lixo Infectante nesta cena (14/12) */
+      d.objetos = d.objetos.filter(o => o.asset !== "obj_lixeira");
+      /* Ficha aberta: o cenário inteiro desliza para a esquerda (como no inventário do Bloco 3),
+         para o Sr. João e todas as pistas ficarem livres ao lado da ficha. */
+      const DX = p.ficha ? DESLOCA_FICHA : 0;
+      const anima = p.ficha && performance.now() - (p.fichaEm || 0) < 400 ? "deslocar-ficha" : null;
+      [...d.cenario, ...d.objetos].forEach(o => { o.x += DX; o.animacao = anima; });
+      /* Pista com várias áreas (braços, grades da maca) = um alvo só: hover, foco e clique valem para as duas */
       d.hotspots = T().pistas.map((pista, i) => {
-        const [x, y, w, h] = PISTAS_BRADEN[i];
-        return {
-          id: "braden-pista-" + i, x, y, w, h, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
+        const multi = Array.isArray(PISTAS_BRADEN[i][0]);
+        const areas = (multi ? PISTAS_BRADEN[i] : [PISTAS_BRADEN[i]]).map(([x, y, w, h]) => ({ x: x + DX, y, w, h }));
+        return Object.assign(multi ? { partes: areas } : Object.assign({ forma: "area" }, areas[0]), {
+          id: "braden-pista-" + i, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
           acao: () => { if (!b.pistasVistas.includes(i)) b.pistasVistas.push(i); J.falar([pista.fala]); }
-        };
+        });
       });
       d.hud = hudBloco(T().titulo, T().infoBraden);
+      d.hud.tituloGrande = true;   /* retângulo do título maior nesta tela (referência 14/12) */
       if (p.ficha) {
         /* Ficha aberta: 6 acordeões (um aberto por vez, p.aberto). Fecha pelo nome da escala,
            arrastando para a direita ou com Esc. */
         const fechar = () => J.atualizar({ ficha: false, aberto: null, foco: "ficha-aba" });
+        d.hud.centroX = 453;   /* título entre o pause e a ficha (referência do Figma, 14/12) */
         d.hud.ficha = {
           titulo: F.titulo, aba: F.aba,
           selecione: F.selecione,
@@ -60,7 +78,7 @@
           enviar: { id: "ficha-enviar", rotulo: F.enviar, desativado: !RB.fichaCompleta(), acao: () => J.ir("b1-gabarito") }
         };
       } else {
-        d.hud.aba = { id: "ficha-aba", rotulo: F.aba, acao: () => J.atualizar({ ficha: true, foco: "braden-0" }) };
+        d.hud.aba = { id: "ficha-aba", rotulo: F.aba, acao: () => J.atualizar({ ficha: true, fichaEm: performance.now(), foco: "braden-0" }) };
       }
       return d;
     }
@@ -119,9 +137,9 @@
      hover, foco, clique e "visto" valem para os dois círculos juntos. */
   const PONTOS_INSPECAO = {
     /* Retângulos no formato do corpo do Sr. João (joa_leito_dorsal, centralizado em x 720) */
-    ombros: [[656, 300, 70, 56], [784, 300, 70, 56]],
-    calcanhares: [[692, 784, 50, 44], [748, 784, 50, 44]],
-    sacro: [[720, 470, 150, 84]]
+    ombros: [[614, 345, 64, 56], [768, 345, 64, 56]],
+    calcanhares: [[620, 788, 56, 40], [762, 788, 56, 40]],
+    sacro: [[691, 470, 150, 84]]
   };
 
   J.registrar("b1-inspecao", {
@@ -162,9 +180,9 @@
       const MANCHA = CN.MANCHA_SACRO;
       if (p.fase === "instrucao") d.spotlight = { x: MANCHA.x - 30, y: MANCHA.y - 30, w: MANCHA.w + 60, h: MANCHA.h + 60, raio: 24 };
       if (p.resultado) {
-        d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 620, y: 230, w: 200, h: 200 });
+        d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 591, y: 230, w: 200, h: 200 });
         /* Teste concluído: close na região avaliada enquanto a Enfermeira Camila explica o resultado */
-        if (!p.fase) d.spotlight = { x: 590, y: 200, w: 260, h: 260, raio: 24 };
+        if (!p.fase) d.spotlight = { x: 561, y: 200, w: 260, h: 260, raio: 24 };
       }
       /* tomEmPilula: "Atenção" e "Alerta crítico" aparecem numa pílula abaixo do título, não no nome da Camila */
       d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { consultas: [consultaPeleNegra()], tomEmPilula: true });

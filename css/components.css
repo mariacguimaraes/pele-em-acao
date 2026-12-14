@@ -194,15 +194,22 @@ html.sem-placeholders .corredor-fundo { background: none; }
 /* =========================================================
    HUD (camada 3)
    ========================================================= */
+/* Linha de cima (14/12): pause, título e "Encerrar" alinhados pelo centro em y = 105 (centro do pause) */
 .hud-titulo {
-  position: absolute; left: 438px; top: 57px; width: 564px; min-height: 52px;
-  display: grid; place-items: center; text-align: center;
-  padding: var(--esp-1) var(--esp-4);
+  position: absolute; left: 720px; top: 105px; transform: translate(-50%, -50%);
+  width: max-content; min-width: 564px; max-width: 1000px; min-height: 52px;
+  display: grid; place-items: center; text-align: center; line-height: 1.15;
+  padding: var(--esp-2) var(--esp-5);
   background: var(--cor-pilula);
   border-radius: 12px;
   font-weight: 700; font-size: var(--tam-titulo);
 }
-.hud-titulo small { display: block; font-weight: 400; font-size: var(--tam-pequeno); color: var(--cor-texto-suave); }
+/* Referência do Figma (14/12): pílula 606 × 66, texto 34 px */
+.hud-titulo.grande { width: 606px; min-width: 0; min-height: 66px; padding: var(--esp-2) var(--esp-5); border-radius: var(--raio-g); font-size: 34px; }
+@keyframes deslocar-ficha { from { transform: translateX(180px); } to { transform: none; } }
+.anima-deslocar-ficha { animation: deslocar-ficha var(--duracao, .25s) ease-out; }
+@media (prefers-reduced-motion: reduce) { .anima-deslocar-ficha { animation: none; } }
+.hud-titulo small { display: block; margin-top: var(--esp-subtitulo); font-weight: 400; font-size: var(--tam-subtitulo); color: var(--cor-texto-suave); }
 
 .hud-icone {                               /* pause */
   position: absolute; left: 37px; top: 55px; width: 100px; height: 100px;
@@ -213,8 +220,9 @@ html.sem-placeholders .corredor-fundo { background: none; }
   transition: opacity var(--duracao);
 }
 .hud-icone:hover, .hud-icone:focus-visible { opacity: 1; }
+/* Informações: à esquerda, logo abaixo do pause (14/12). Consultas extras descem a partir dela. */
 .hud-info {
-  position: absolute; left: 1330px; top: 160px; width: 96px;
+  position: absolute; left: 39px; top: 170px; width: 96px;
   display: grid; justify-items: center; gap: var(--esp-1);
   border: 0; background: none; cursor: pointer;
   font: var(--tam-pequeno) var(--fonte); color: var(--cor-texto);
@@ -222,11 +230,15 @@ html.sem-placeholders .corredor-fundo { background: none; }
 .hud-info span { width: 52px; height: 52px; border-radius: 50%; background: var(--cor-pilula); display: grid; place-items: center; font-weight: 700; font-size: 20px; }
 
 .hud-contador {
-  position: absolute; left: 470px; top: 125px; width: 500px; height: 40px;
+  position: absolute; left: 720px; top: 105px; transform: translate(-50%, -50%);
+  min-width: 500px; padding: var(--esp-2) var(--esp-6);
   display: grid; place-items: center;
   background: var(--cor-painel); border-radius: var(--raio-pilula);
-  font-weight: 600;
+  font-weight: 700; font-size: var(--tam-titulo);
 }
+/* Só na Investigação clínica (14/12): título vai para a parte de baixo e o toast fica maior, acima dele */
+.tela-investigacao .hud-contador { top: auto; bottom: 28px; transform: translateX(-50%); width: 705px; font-weight: 400; }   /* largura da régua de gases, sem negrito */
+.tela-investigacao .toast { bottom: 132px; white-space: nowrap; font-size: 34px; padding: var(--esp-4) var(--esp-6); }
 
 /* Dock: barra de ferramentas inferior (fica sob a caixa de diálogo quando há fala, como numa ZStack) */
 /* Regra do jogo (13/12): os botões interativos principais ficam à DIREITA da tela */
@@ -288,10 +300,10 @@ html.sem-placeholders .corredor-fundo { background: none; }
    Estados: padrão · hover/foco · selecionada · indisponível (ação já feita)
    Lista + botão "Iniciar procedimento" formam um bloco centralizado na tela (vertical e horizontal):
    lista 4 × 92 + 3 × 12 = 404 · espaço --esp-5 (24) · botão 60 = 488 → topo em (810 − 488) / 2 = 161.
-   O ViewModel posiciona o botão logo abaixo (cenas-abertura-menu.js, y = 589).
+   O ViewModel posiciona o botão logo abaixo (cenas-abertura-menu.js, y = 618; lista desceu para 190 em 14/12).
    ========================================================= */
 .prior {
-  position: absolute; left: 220px; top: 161px; width: 1000px;
+  position: absolute; left: 220px; top: 190px; width: 1000px;   /* 190: abaixo do título maior (14/12) */
   margin: 0; padding: 0; list-style: none;
   display: grid; gap: 12px;
 }
@@ -597,57 +609,63 @@ html.sem-placeholders .corredor-fundo { background: none; }
 .caso-cartao .caso-rotulo { font-weight: 400; color: var(--cor-texto-suave); }
 .caso-cartao .caso-valor { font-weight: 700; }
 /* ---------- Ficha da Escala de Braden (aba + folha com acordeões) ---------- */
+/* 14/12: ficha grande, cobrindo a tela inteira na vertical, colada à direita; cores do guia visual (azul/laranja) */
 .braden {
-  position: absolute; right: 0; top: 20px; width: 520px; height: 570px;
+  position: absolute; right: 0; top: 0; width: 663px; height: 810px;   /* aba 78 + folha 585 (referência) */
   display: flex; align-items: flex-start;
   touch-action: pan-y; transition: transform var(--duracao);
 }
 .braden.arrastando { transition: none; cursor: grabbing; }
 .braden-aba {
-  flex: none; margin-top: 30px; width: 52px; height: 300px;
-  background: var(--cor-pilula); border: 2px solid var(--cor-texto); border-right: 0;
+  flex: none; margin-top: 58px; width: 78px; height: 440px;
+  background: var(--azul-100); border: 2px solid var(--azul-700); border-right: 0;
   border-radius: var(--raio-m) 0 0 var(--raio-m);
   writing-mode: vertical-rl; transform: rotate(180deg);
-  font: 700 15px var(--fonte); color: var(--cor-texto); cursor: pointer; text-align: center;
+  font: 700 21px var(--fonte); color: var(--azul-900); cursor: pointer; text-align: center;   /* nome da ficha (referência 14/12) */
 }
+.braden-aba:hover { background: var(--azul-300); }
 .braden-aba.estatica { cursor: default; display: grid; place-items: center; margin: 30px 0 0; position: relative; z-index: 1; }
 .braden-folha {
   flex: 1; height: 100%;
-  display: flex; flex-direction: column; gap: var(--esp-3);
-  padding: var(--esp-5) var(--esp-5) var(--esp-4);
-  background: var(--cor-pilula); border: 2px solid var(--cor-texto); border-right: 0;
-  border-radius: var(--raio-m) 0 0 var(--raio-m);
+  display: flex; flex-direction: column; gap: var(--esp-4);
+  padding: 39px var(--esp-5) var(--esp-5);
+  background: var(--azul-100); border-left: 2px solid var(--azul-700);
+  box-shadow: -8px 0 24px var(--cor-sombra);
 }
 .braden-lista { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; display: grid; gap: var(--esp-3); align-content: start; padding: 4px; }
 .braden-cab {
-  width: 100%; min-height: 64px;
+  width: 100%; min-height: 98px;
   display: grid; grid-template-columns: 1fr 40px; grid-template-rows: auto auto; column-gap: var(--esp-3);
   align-items: center; text-align: left;
   padding: var(--esp-2) var(--esp-4);
-  background: var(--cor-painel); border: 2px solid var(--cor-texto); border-radius: var(--raio-p);
-  font: 20px var(--fonte); color: var(--cor-texto); cursor: pointer;
+  background: var(--cor-painel); border: 2px solid var(--azul-700); border-radius: var(--raio-m);
+  font: 400 27px/1.2 var(--fonte); color: var(--azul-900); cursor: pointer;   /* tamanhos da referência do Figma (14/12) */
 }
 .braden-cab .t { grid-column: 1; }
-.braden-cab .s { grid-column: 1; font-size: 15px; color: var(--cor-texto-suave); }
-.braden-item.preenchido .braden-cab .s { color: var(--cor-texto); font-weight: 700; }
-.braden-cab .chevron { grid-column: 2; grid-row: 1 / span 2; width: 34px; height: 34px; transition: transform var(--duracao); }
+.braden-cab .s { grid-column: 1; font-size: 22px; font-weight: 400; color: var(--cor-texto-suave); }
+.braden-item.preenchido .braden-cab { border-color: var(--azul-500); }
+.braden-item.preenchido .braden-cab .s { color: var(--azul-700); font-weight: 700; }
+.braden-cab .chevron { grid-column: 2; grid-row: 1 / span 2; width: 36px; height: 36px; color: var(--azul-700); transition: transform var(--duracao); }
+.braden-item.aberto .braden-cab { background: var(--azul-300); }
 .braden-item.aberto .braden-cab .chevron { transform: rotate(90deg); }   /* aberto: aponta para a esquerda */
 .braden-cab:hover { border-color: var(--cor-acao); }
 .braden-opcoes { display: grid; gap: var(--esp-2); margin: var(--esp-2) 0 0 var(--esp-4); }
 .braden-opcao {
   position: relative; display: flex; align-items: center; justify-content: space-between;
-  min-height: 56px; padding: var(--esp-2) var(--esp-4);
-  background: #a9aaad; border: 2px solid var(--cor-texto); border-radius: var(--raio-p);
-  font-size: 18px; cursor: pointer;
+  min-height: 64px; padding: var(--esp-2) var(--esp-4); gap: var(--esp-3);
+  background: var(--neutro-50); border: 2px solid var(--neutro-200); border-radius: var(--raio-p);
+  font-size: 22px; line-height: 1.2; color: var(--cor-texto); cursor: pointer;
 }
+.braden-opcao:has(input:checked) { background: var(--cor-acao-clara); border-color: var(--cor-acao); font-weight: 700; }
 .braden-opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.braden-opcao .caixa { flex: none; width: 34px; height: 34px; background: var(--cor-painel); border: 2px solid var(--cor-texto); display: grid; place-items: center; }
-.braden-opcao input:checked ~ .caixa::after { content: "✓"; font-weight: 700; font-size: 22px; }
+.braden-opcao .caixa { flex: none; width: 36px; height: 36px; background: var(--cor-painel); border: 2px solid var(--azul-700); border-radius: var(--raio-p); display: grid; place-items: center; color: var(--azul-900); }
+.braden-opcao input:checked ~ .caixa { border-color: var(--cor-acao-base); }
+.braden-opcao input:checked ~ .caixa::after { content: "✓"; font-weight: 700; font-size: 24px; }
 .braden-opcao:hover { border-color: var(--cor-acao); }
 .braden-opcao:has(input:focus-visible) { outline: 4px solid var(--cor-foco); outline-offset: 3px; }
 html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-color: transparent; }
-.btn.braden-enviar { align-self: flex-end; height: 52px; padding: 0 var(--esp-5); background: #a9aaad; border-color: transparent; }
-.btn.braden-enviar:not(:disabled) { background: var(--cor-acao-clara); border-color: var(--cor-acao); }
+.btn.braden-enviar { align-self: flex-end; width: 238px; height: 75px; padding: 0 var(--esp-5); font-size: 22px; font-weight: 700; background: var(--neutro-200); color: var(--cor-texto-suave); border-color: transparent; }
+.btn.braden-enviar:not(:disabled) { background: var(--cor-acao); color: var(--tinta); border-color: var(--cor-acao-base); }
 
 /* ---------- Ficha-gabarito (Gabarito × Avaliação clínica) ---------- */
 .gabarito-ficha { position: absolute; display: flex; align-items: flex-start; }
