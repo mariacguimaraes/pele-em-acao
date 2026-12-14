@@ -658,7 +658,7 @@ PA.assets = {
   ["olhar-de-aguia", "mao-precisa", "mestre-do-posicionamento", "especialista-em-protecao", "humaniza"].forEach(s =>
     ["conquistado", "bloqueado"].forEach(e => mapa[`fin_selo_${s}_${e}`] = `ui/fin_selo_${s}`));
   mapa["bg_higiene_close"] = "objetos/cen_cama-hospitalar_parcial";   /* lençol do close da higiene */
-  mapa["bg_sacro_close"] = "personagens/joa_leito_costas_fralda-suja";   /* fundo do dígito-pressão (14/12) */
+  mapa["bg_sacro_close"] = "personagens/joa_leito_costas_fralda-limpa_hd";   /* fundo do dígito-pressão: JOA_leito_costas_fralda-limpa (Topaz Gigapixel 2×), 14/12 */
   Object.entries(mapa).forEach(([id, arq]) => P(id, `assets/img/${arq}.webp`));
 })();
 
