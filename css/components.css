@@ -319,13 +319,14 @@ html.sem-placeholders .corredor-fundo { background: none; }
    ========================================================= */
 .hotspot {
   position: absolute; transform: translate(-50%, -50%);
-  border: 3px solid var(--cor-texto); border-radius: 50%;
-  background: rgb(255 255 255 / .4); cursor: pointer;
+  border: 3px solid transparent; border-radius: 50%;
+  background: transparent; cursor: pointer;   /* invisível: só aparece no hover/foco (investigação, 14/12) */
 }
 /* Estados: padrão · hover (laranja) · foco do teclado (o mesmo laranja + anel azul global) · visto (tracejado).
    Sem animação de piscar (revisão de 27/11). */
 .hotspot:hover, .hotspot:focus-visible { background: rgb(232 116 44 / .35); border-color: var(--cor-acao); }
-.hotspot.visto { border-style: dashed; background: rgb(47 122 69 / .2); }
+.hotspot.visto { border-color: transparent; background: transparent; }
+.hotspot.visto:hover, .hotspot.visto:focus-visible { background: rgb(47 122 69 / .25); border-color: var(--cor-ok); }
 
 /* Alvo em PAR (ombros, calcanhares): o botão é a caixa que envolve os círculos.
    Só os círculos pegam o mouse; o estado (hover, foco, visto) acende os dois juntos. */
@@ -336,12 +337,12 @@ html.sem-placeholders .corredor-fundo { background: none; }
 }
 .hotspot-grupo .hotspot-parte {
   position: absolute; pointer-events: auto;
-  border: 3px solid var(--cor-texto); border-radius: 50%;
-  background: rgb(255 255 255 / .4);
+  border: 3px solid transparent; border-radius: 14px;
+  background: transparent;
 }
 .hotspot-grupo:hover .hotspot-parte,
 .hotspot-grupo:focus-visible .hotspot-parte { background: rgb(232 116 44 / .35); border-color: var(--cor-acao); }
-.hotspot-grupo.visto .hotspot-parte { border-style: dashed; background: rgb(47 122 69 / .2); }
+.hotspot-grupo.visto .hotspot-parte { border-color: transparent; background: transparent; }
 
 /* Dígito-pressão: botão de segurar + anel de progresso */
 .digito { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 60px 60px var(--raio-m) var(--raio-m); }
@@ -728,7 +729,7 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 /* Transição "bola": um círculo cresce até cobrir o palco, a cena troca e ele diminui */
 .transicao-bola {
   position: absolute; inset: 0; z-index: 20; pointer-events: all;
-  background: var(--cor-entorno);
+  background: var(--cor-acao);
   clip-path: circle(0% at 50% 50%);
 }
 
@@ -939,3 +940,36 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 /* Assets entregues (13/12): fundos preenchem o palco; estados "bloqueado" usam o mesmo arquivo em cinza */
 .camada-cenario .asset > img { object-fit: cover; }
 .asset[data-asset$="_bloqueado"] > img { filter: grayscale(1); opacity: .45; }
+
+/* Toast de instrução (investigação): aparece no topo, some depois de alguns segundos */
+.toast {
+  position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); margin: 0;
+  padding: var(--esp-3) var(--esp-5); border-radius: var(--raio-pilula);
+  background: var(--azul-900); color: #fff; font-size: var(--tam-texto); font-weight: 600;
+  box-shadow: 0 6px 18px var(--cor-sombra); pointer-events: none;
+  animation: toast-sai 600ms ease-in 5s forwards;
+}
+@keyframes toast-sai { to { opacity: 0; transform: translate(-50%, -12px); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+
+/* Relatório (14/12): cores do guia visual, "Você tirou" fixo, colunas com rolagem, botões fixos,
+   recompensa e selos 200% maiores */
+.rel { border-color: var(--azul-900); background: var(--neutro-50); }
+.rel-aba { border-color: var(--azul-900); background: var(--azul-900); color: #fff; }
+.rel-total, .rel-parabens, .rel-h3 { color: var(--cor-titulo); }
+.rel-linha { border: 2px solid var(--azul-700); border-radius: var(--raio-m); }
+.rel-cartao-dir { border: 2px solid var(--neutro-200); border-radius: var(--raio-m); overflow: hidden; }
+.rel-rola {
+  flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--esp-3);
+  padding-right: var(--esp-2); scrollbar-color: var(--azul-700) transparent;
+}
+.rel-cartao-dir .rel-rola { gap: var(--esp-2); }
+.rel-rola:focus-visible { outline: 4px solid var(--cor-foco); outline-offset: 2px; }
+.rel-esq .rel-revisao { flex: none; overflow: visible; }
+.rel-rodape { flex: none; margin-top: var(--esp-2); }
+.rel-desfecho { background: var(--azul-100); }
+.rel-recompensa { background: var(--azul-100); font-size: 16px; }
+.rel-recompensa .asset { width: 110px; height: 110px; }
+.rel-selos { grid-template-columns: repeat(3, 1fr); gap: var(--esp-3); }
+.rel-selo { font-size: 13px; }
+.rel-selo .asset { width: 120px; height: 130px; }

@@ -16,7 +16,7 @@ PA.regrasBloco4 = (function () {
   const M = PA.modelo;
   const b = () => M.estado.bloco4;
 
-  const AREAS = ["carne", "pure", "gelatina"];
+  const AREAS = ["carne", "carne2", "pure", "gelatina"];   /* 4 quadrantes da bandeja (roteiro: carne em dois) */
   const CERTA = "insuficiente";
   /* VALIDAR com a Camila: faixa segura e passos da cabeceira (vêm do legado) */
   const CABECEIRA = { min: 0, max: 60, passo: 15, seguro: 30 };

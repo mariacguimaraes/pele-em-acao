@@ -21,7 +21,7 @@ window.PA = window.PA || {};
       J.falar(falas, () => J.ir("relatorio", { foco: "relatorio-titulo" }));
     },
     /* Figma "Relatório/ Finalização/ 1 e 2": quarto de frente + pause, falas da Camila */
-    montar() { const d = CN.quartoAbertura(); d.hud = { pausar: true }; return d; }
+    montar() { const d = ({ cenario: [CN.cheio("bg_posto")], objetos: [] }); d.hud = { pausar: true }; return d; }
   });
 
   J.registrar("relatorio", {
@@ -36,7 +36,7 @@ window.PA = window.PA || {};
     montar() {
       const X = T();
       /* Figma "Relatório/ Finalização/ Resultados": quarto de frente + pause + painel "Desempenho do plantão" */
-      const d = CN.quartoAbertura();
+      const d = ({ cenario: [CN.cheio("bg_posto")], objetos: [] });
       d.hud = { pausar: true };
       const selos = RR.selos(), bonus = RR.bonus(), desfecho = RR.desfecho();
       const reiniciar = destino => { M.reiniciar(); J.ir(destino); };

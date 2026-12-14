@@ -77,6 +77,53 @@ PA.assets = {
     placeholder: { forma: "pessoa", rotulo: "per_paciente2_leito · Paciente 2 (ref. A04)" }
   },
 
+  "per_paciente3_leito": {
+    arquivo: "assets/img/personagens/per_paciente-b.webp",
+    alt: "Outro paciente no leito.",
+    tela: "Seleção de caso (quarto 3)",
+    placeholder: { forma: "pessoa", rotulo: "per_paciente3_leito · Paciente 3" }
+  },
+  "per_joao_retrato_dor": {
+    arquivo: "assets/img/personagens/joa_busto_dor.webp",
+    alt: "Sr. João com expressão de dor.",
+    tela: "Bloco 2 (alerta crítico da fratura e falta de ajuda)",
+    placeholder: { forma: "pessoa", rotulo: "joa_busto_dor" }
+  },
+  "cen_apoio-travesseiro": {
+    arquivo: "assets/img/objetos/cen_apoio-travesseiro.webp", alt: "Travesseiro posicionado no Sr. João.", tela: "Bloco 2",
+    placeholder: { forma: "retangulo", rotulo: "cen_apoio-travesseiro" }
+  },
+  "cen_apoio-coxim": {
+    arquivo: "assets/img/objetos/cen_apoio-coxim.webp", alt: "Coxim de espuma sob a panturrilha.", tela: "Bloco 2",
+    placeholder: { forma: "retangulo", rotulo: "cen_apoio-coxim" }
+  },
+  "cen_comoda_cima": {
+    arquivo: "assets/img/objetos/cen_comoda_cima.webp", alt: "Cômoda vista de cima.", tela: "Bloco 4 · Avaliação da ingesta",
+    placeholder: { forma: "retangulo", rotulo: "cen_comoda_cima" }
+  },
+  "cen_bandeja_cima": {
+    arquivo: "assets/img/objetos/cen_bandeja_default_cima.webp",
+    alt: "Bandeja vista de cima, em 4 quadrantes: carne quase intacta nos dois de cima, purê quase todo consumido embaixo à esquerda e gelatina intacta embaixo à direita.",
+    tela: "Bloco 4 · Avaliação da ingesta",
+    placeholder: { forma: "retangulo", rotulo: "cen_bandeja_default_cima" }
+  },
+  "bg_posto": {
+    arquivo: "assets/img/cenarios/bg_posto.webp", alt: "Posto de enfermagem.", tela: "Tela Final",
+    placeholder: { forma: "fundo", rotulo: "bg_posto" }
+  },
+  "bg_inicio": {
+    arquivo: "assets/img/cenarios/bg_inicio.webp",
+    alt: "Recepção do hospital, clara, em tons de verde-água.",
+    tela: "Tela inicial, Abertura",
+    placeholder: { forma: "fundo", rotulo: "bg_inicio" }
+  },
+  "bg_corredor_vao": {
+    arquivo: "assets/img/cenarios/bg_corredor_vao.webp",
+    alt: "Parede do corredor com o vão da porta do quarto.",
+    tela: "Seleção de caso",
+    placeholder: { forma: "fundo", rotulo: "bg_corredor_vao" }
+  },
+
   /* ---------- Objetos (camada 2) ---------- */
   "obj_porta_quarto_aberta": {
     arquivo: "assets/img/objetos/obj_porta_quarto_aberta.png",
@@ -610,5 +657,7 @@ PA.assets = {
   });
   ["olhar-de-aguia", "mao-precisa", "mestre-do-posicionamento", "especialista-em-protecao", "humaniza"].forEach(s =>
     ["conquistado", "bloqueado"].forEach(e => mapa[`fin_selo_${s}_${e}`] = `ui/fin_selo_${s}`));
+  mapa["bg_higiene_close"] = "objetos/cen_cama-hospitalar_parcial";   /* lençol do close da higiene */
+  mapa["bg_sacro_close"] = "personagens/joa_leito_costas_fralda-suja";   /* fundo do dígito-pressão (14/12) */
   Object.entries(mapa).forEach(([id, arq]) => P(id, `assets/img/${arq}.webp`));
 })();

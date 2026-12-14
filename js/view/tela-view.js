@@ -54,6 +54,7 @@ PA.telaView = (function () {
         camada.append(pos(j, o));
       } else {
         const el = AV.criar(o.asset, o, { decorativo: o.decorativo });
+        if (o.rotacao) el.style.rotate = o.rotacao + "deg";     /* gira em torno do centro (compõe com as animações) */
         if (o.animacao) el.classList.add("anima-" + o.animacao);   /* ex.: "entrar-direita" (colega chamado no Bloco 2) */
         camada.append(el);
       }
@@ -147,7 +148,7 @@ PA.telaView = (function () {
   let posCursor = null;
   function itemNoCursor(c) {
     if (!c) return null;
-    const W = 84, H = 84;
+    const W = 143, H = 143;   /* +70% (14/12) */
     const el = AV.criar(c.asset, { x: 0, y: 0, w: W, h: H }, { decorativo: true });
     el.classList.add("cursor-item");
     const por = (x, y) => { el.style.left = px(x - W / 2); el.style.top = px(y - H / 2); };
@@ -865,6 +866,7 @@ PA.telaView = (function () {
     const grupo = document.createElement("div");
     grupo.className = "camada";
     grupo.style.position = "absolute";
+    if (d.toast) grupo.insertAdjacentHTML("beforeend", `<p class="toast" role="status">${d.toast}</p>`);
     if (d.transicao) grupo.insertAdjacentHTML("beforeend", `<h1 class="cartao-transicao" role="status">${d.transicao}</h1>`);
     desenharEscolhas(grupo, d.escolhas);
     desenharCaso(grupo, d.caso);

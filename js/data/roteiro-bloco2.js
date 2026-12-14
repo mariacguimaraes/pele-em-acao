@@ -23,15 +23,15 @@ PA.roteiro.bloco2 = {
   ],
 
   /* Fase A · pedir ajuda e escolher o lado */
-  infoVirar: "Peça ajuda a um colega. Use “Virar para a esquerda” e “Virar para a direita” para inclinar o Sr. João e, no ângulo que escolher, clique em “Finalizar reposição”. A fratura é no fêmur direito.",
+  infoVirar: "Peça ajuda a um colega. Use as setas para inclinar o Sr. João (cada seta gira o corpo dele para o lado em que aponta na tela) e, no ângulo que escolher, clique em “Finalizar reposição”. A fratura é no fêmur direito.",
   finalizarReposicao: "Finalizar reposição",
   /* Indicador de inclinação (HUD) */
   inclinacao: "Inclinação",
   inclinacaoValor: g => g ? `${g}°` : "De frente",
   inclinacaoAnuncio: g => g ? `Sr. João inclinado a ${g} graus para a esquerda` : "Sr. João de frente (decúbito dorsal)",
   pedirAjuda: "Pedir ajuda",
-  virarEsquerda: "Virar para a esquerda",
-  virarDireita: "Virar para a direita",
+  virarEsquerda: "Inclinar o Sr. João para a esquerda dele (direita da tela)",
+  virarDireita: "Inclinar o Sr. João para a direita dele (esquerda da tela)",
   ajudaChegou: N("Um colega da equipe de enfermagem chegou para ajudar no reposicionamento."),
   semAjuda: [
     C("O Sr. João está com muita dor no <b>fêmur direito</b> e não consegue nos ajudar.", "erro"),
@@ -72,8 +72,8 @@ PA.roteiro.bloco2 = {
   inventario: "Inventário",
   abas: [{ id: "apoios", rotulo: "Superfícies e apoios" }],
   itens: {
-    travesseiro: { rotulo: "Travesseiro", asset: "inv_travesseiro" },
-    coxim: { rotulo: "Coxim de espuma", asset: "inv_coxim-espuma" },
+    travesseiro: { rotulo: "Travesseiro", asset: "inv_travesseiro", apoio: "cen_apoio-travesseiro" },
+    coxim: { rotulo: "Coxim de espuma", asset: "inv_coxim-espuma", apoio: "cen_apoio-coxim" },
     colchao: { rotulo: "Colchão pneumático", asset: "inv_colchao-pneumatico", bloqueado: true },
     gel: { rotulo: "Coxins de gel", asset: "inv_coxins-gel", bloqueado: true }
   },

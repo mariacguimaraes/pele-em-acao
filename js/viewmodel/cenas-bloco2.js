@@ -12,9 +12,11 @@
 
   /* Centro de cada ponto de apoio (px do frame 1440×810) */
   /* Os dois calcanhares são UMA área só (o coxim vai entre/sob as pernas) */
-  const PONTOS = { costas: [640, 330], joelhos: [700, 560], panturrilha: [745, 720] };
+  const PONTOS = { costas: [626, 410], joelhos: [705, 590], panturrilha: [745, 720] };
+  const TAM_APOIO = { costas: [120, 80], joelhos: [90, 60], panturrilha: [110, 72] };
   const ENTRADA_AUXILIAR_MS = 700;
 
+  const SETA_B2 = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 24h28V10l24 22-24 22V40H6z" fill="var(--cor-acao)" stroke="var(--cor-texto)" stroke-width="3" stroke-linejoin="round"/></svg>';
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
 
   /* Leito com o Sr. João na posição atual, o colega (se chamado) e os apoios já colocados */
@@ -25,13 +27,16 @@
     if (e.bloco2.ajuda) {
       /* O colega entra pela direita só no momento em que é chamado */
       const entrando = p.auxiliarAte && performance.now() < p.auxiliarAte;
-      d.objetos.push({ asset: "per_auxiliar", x: 1040, y: 220, w: 140, h: 590, animacao: entrando ? "entrar-direita" : null });
+      d.objetos.push({ asset: "per_auxiliar", x: 990, y: 160, w: 300, h: 900, animacao: entrando ? "entrar-direita" : null });
     }
     Object.entries(e.bloco2.apoios).forEach(([k, item]) => {
       if (!item) return;
       const [x, y] = PONTOS[k];
-      d.objetos.push({ asset: T().itens[item].asset, x: x - 55, y: y - 25, w: 110, h: 50 });
+      const it = T().itens[item], [w, h] = TAM_APOIO[k];
+      d.objetos.push({ asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h });
     });
+    /* Alerta crítico (fratura) e dor: o rosto do Sr. João com dor aparece por cima da cena */
+    if (p.ladoErrado || p.dor) d.objetos.push({ asset: "per_joao_retrato_dor", x: 1010, y: 120, w: 250, h: 290, animacao: "entrar-direita" });
     return d;
   }
 
@@ -75,7 +80,7 @@
       });
       const virar = lado => {
         const r = R2.virar(lado);
-        if (r === "sem-ajuda") return J.falar(X.semAjuda, () => J.atualizar({ foco: "b2-ajuda" }));
+        if (r === "sem-ajuda") { J.atualizar({ dor: true }); return J.falar(X.semAjuda, () => J.atualizar({ dor: false, foco: "b2-ajuda" })); }
         if (r === "fratura") {
           /* Mostra o Sr. João virado para a direita durante as falas; no fim ele volta a ficar de frente */
           J.atualizar({ ladoErrado: true });
@@ -84,8 +89,10 @@
         J.atualizar({ foco: lado === "esq" ? "virar-esq" : "virar-dir" });
       };
       d.escolhas = [
-        { id: "virar-esq", rotulo: "↶<br><small>" + X.virarEsquerda + "</small>", rotuloAria: X.virarEsquerda, x: 380, y: 300, w: 150, h: 120, classe: "branco", acao: () => virar("esq") },
-        { id: "virar-dir", rotulo: "↷<br><small>" + X.virarDireita + "</small>", rotuloAria: X.virarDireita, x: 890, y: 300, w: 150, h: 120, classe: "branco", acao: () => virar("dir") }
+        /* Só setas (14/12). Visto de cima, a esquerda do paciente fica à DIREITA da tela:
+           a seta da direita inclina para a esquerda dele, e vice-versa. */
+        { id: "virar-dir", rotulo: SETA_B2, rotuloAria: X.virarDireita, x: 400, y: 330, w: 110, h: 110, classe: "seta-corredor espelhada", acao: () => virar("dir") },
+        { id: "virar-esq", rotulo: SETA_B2, rotuloAria: X.virarEsquerda, x: 930, y: 330, w: 110, h: 110, classe: "seta-corredor", acao: () => virar("esq") }
       ];
       return d;
     }

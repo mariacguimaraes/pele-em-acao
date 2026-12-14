@@ -87,6 +87,7 @@ PA.roteiro.leito = {
 PA.roteiro.investigacao = {
   encerrar: "Encerrar investigação",
   concluida: "Avaliação concluída",
+  dica: "Para investigar, deslize o mouse sobre a tela.",
   continuar: "Continuar",
   contador: () => "Investigação clínica",   /* sem a contagem de pistas: o jogador não pode saber quantas existem */
   pistas: {

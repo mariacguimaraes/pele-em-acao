@@ -77,10 +77,7 @@ PA.regrasBloco2 = (function () {
       const e = b();
       if (ladoErrado) return "joa_lateral-dir_30";
       if (!e.angulo) return "per_joao_dorsal";
-      if (e.confirmado) {
-        const com = ["costas", "joelhos", "panturrilha"].filter(k => e.apoios[k]);
-        if (com.length) return "joa_apoios_" + com.join("-");
-      }
+      /* Apoios: a mesma imagem a 30º; travesseiro e coxim entram sobrepostos (cenas-bloco2.js) */
       return "joa_lateral-esq_" + e.angulo;
     },
 

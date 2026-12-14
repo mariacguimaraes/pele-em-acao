@@ -118,9 +118,10 @@
      Cada alvo tem uma ou mais "partes" (os círculos desenhados). Um par = um alvo só:
      hover, foco, clique e "visto" valem para os dois círculos juntos. */
   const PONTOS_INSPECAO = {
-    ombros: [[660, 230, 80, 80], [780, 230, 80, 80]],
-    calcanhares: [[680, 740, 70, 70], [760, 740, 70, 70]],
-    sacro: [[720, 470, 160, 70]]
+    /* Retângulos no formato do corpo do Sr. João (joa_leito_dorsal, centralizado em x 720) */
+    ombros: [[656, 300, 70, 56], [784, 300, 70, 56]],
+    calcanhares: [[692, 784, 50, 44], [748, 784, 50, 44]],
+    sacro: [[720, 470, 150, 84]]
   };
 
   J.registrar("b1-inspecao", {
@@ -172,7 +173,7 @@
         id: "digito", alvo: MANCHA,
         /* 5 bolinhas numa linha acima da mancha, centralizadas com o título da cena */
         esferas: { x: 720 - 105, y: 168, w: 210, h: 36 },
-        mao: { w: 120, h: 220 },
+        mao: { w: 180, h: 330 },   /* 150% (14/12) */
         asset: "obj_mao_luva", rotulo: D.rotuloBotao(s), segundos: s, ciclo: M.CONFIG.cicloDigito || 3,
         variante: PA.variantes.get("esferas"),
         desativado: !!p.resultado,
