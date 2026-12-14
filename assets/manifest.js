@@ -231,6 +231,19 @@ PA.assets = {
     tela: "Abertura",
     placeholder: { forma: "texto", rotulo: "Pele em Ação" }
   },
+  /* Banners do HUD (14/12). Decorativos: o texto do título e do status é HTML por cima (alt vazio). */
+  "ui_banner_titulo": {
+    arquivo: "assets/img/ui/ui_banner_titulo.webp",
+    alt: "",
+    tela: "Todas as cenas com título (HUD)",
+    placeholder: { forma: "retangulo", rotulo: "ui_banner_titulo · Painel do título da cena" }
+  },
+  "ui_banner_status": {
+    arquivo: "assets/img/ui/ui_banner_status.webp",
+    alt: "",
+    tela: "Status abaixo do título (instrução, etapas)",
+    placeholder: { forma: "retangulo", rotulo: "ui_banner_status · Painel de status" }
+  },
   "ilu_pele_negra_comparativo": {
     arquivo: "assets/img/ilustracoes/ilu_pele_negra_comparativo.png",
     alt: "Comparação da lesão por pressão estágio 1 na pele clara e na pele escura.",

@@ -473,6 +473,19 @@ PA.telaView = (function () {
     camada.append(el);
   }
 
+  /* Diminui a fonte até o texto caber em UMA linha dentro do banner (como "auto-size" de texto no Figma).
+     Roda no próximo quadro, quando o elemento já está na tela e dá para medir. */
+  function caberEmUmaLinha(el, minimo = 18) {
+    requestAnimationFrame(() => {
+      const caixa = el.parentElement;
+      if (!caixa || !caixa.isConnected) return;
+      const cs = getComputedStyle(caixa);
+      const largura = caixa.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);   /* só a área do texto */
+      let tam = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > largura && tam > minimo) { tam -= 1; el.style.fontSize = tam + "px"; }
+    });
+  }
+
   /* ---------- Camada 3 · HUD ---------- */
   function desenharHud(camada, hud) {
     if (!hud) return;
@@ -481,10 +494,21 @@ PA.telaView = (function () {
       const t = document.createElement("h1");
       t.className = "hud-titulo" + (hud.tituloGrande ? " grande" : "");
       t.style.margin = "0";
-      t.innerHTML = hud.titulo + (hud.subtitulo ? `<small>${hud.subtitulo}</small>` : "");
+      /* Banner do título (ui_banner_titulo, 14/12): texto centralizado, sempre em uma linha só */
+      t.innerHTML = `<span class="banner-texto">${hud.titulo}</span>`;
       /* centroX: o título acompanha o conteúdo quando ele se desloca (Bloco 3, inventário aberto) */
       if (hud.centroX != null) t.style.left = px(hud.centroX);   /* centralizado por translateX(-50%) */
       camada.append(t);
+      caberEmUmaLinha(t.firstChild);
+    }
+    /* Status abaixo do título (ui_banner_status, 14/12): antes era o <small> dentro do título */
+    if (hud.subtitulo) {
+      const s = document.createElement("p");
+      s.className = "hud-status";
+      s.setAttribute("role", "status");
+      s.innerHTML = `<span class="banner-texto">${hud.subtitulo}</span>`;
+      if (hud.centroX != null) s.style.left = px(hud.centroX);
+      camada.append(s);   /* o status pode quebrar em 2 linhas; só o título é obrigatoriamente 1 linha */
     }
     /* pause e voltar não ficam aqui: ver controlesFixos(), por cima da sombra da fala */
     if (hud.contador) {

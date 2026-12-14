@@ -256,21 +256,32 @@ html.sem-placeholders .corredor-fundo,
    HUD (camada 3)
    ========================================================= */
 /* Linha de cima (14/12): pause, título e "Encerrar" alinhados pelo centro em y = 105 (centro do pause) */
+/* Título da cena no banner ui_banner_titulo (14/12).
+   O asset (1063 × 288) é mostrado a 620 × 168, sempre na mesma posição no topo.
+   A área clara do painel fica entre o clipe (em cima) e o ECG (embaixo): o padding deixa o texto
+   centralizado nela. Texto em UMA linha só; se não couber, a fonte diminui (caberEmUmaLinha). */
 .hud-titulo {
-  position: absolute; left: 720px; top: 105px; transform: translate(-50%, -50%);
-  width: max-content; min-width: 564px; max-width: 1000px; min-height: 52px;
-  display: grid; place-items: center; text-align: center; line-height: 1.15;
-  padding: var(--esp-2) var(--esp-5);
-  background: var(--cor-pilula);
-  border-radius: 12px;
-  font-weight: 700; font-size: var(--tam-titulo);
+  position: absolute; left: 720px; top: 10px; transform: translateX(-50%);
+  width: 620px; height: 168px; box-sizing: border-box;
+  padding: 72px 44px 46px;
+  display: grid; place-items: center; text-align: center; line-height: 1.1;
+  background: url("../assets/img/ui/ui_banner_titulo.webp") center / 100% 100% no-repeat;
+  font-weight: 700; font-size: 34px; color: var(--cor-texto);
 }
-/* Referência do Figma (14/12): pílula 606 × 66, texto 34 px */
-.hud-titulo.grande { width: 606px; min-width: 0; min-height: 66px; padding: var(--esp-2) var(--esp-5); border-radius: var(--raio-g); font-size: 34px; }
-@keyframes deslocar-ficha { from { transform: translateX(180px); } to { transform: none; } }
-.anima-deslocar-ficha { animation: deslocar-ficha var(--duracao, .25s) ease-out; }
-@media (prefers-reduced-motion: reduce) { .anima-deslocar-ficha { animation: none; } }
-.hud-titulo small { display: block; margin-top: var(--esp-subtitulo); font-weight: 400; font-size: var(--tam-subtitulo); color: var(--cor-texto-suave); }
+.hud-titulo.grande { font-size: 34px; }   /* mesmo banner; a classe fica para telas que pedem destaque */
+.banner-texto { display: inline-block; white-space: nowrap; }
+
+/* Status abaixo do título no banner ui_banner_status (14/12): instrução, "Selecione onde…" e etapas */
+.hud-status {
+  position: absolute; left: 720px; top: 172px; transform: translateX(-50%); margin: 0;
+  width: 564px; min-height: 81px; box-sizing: border-box;
+  padding: 10px 40px;
+  display: grid; place-items: center; text-align: center; line-height: 1.15;
+  background: url("../assets/img/ui/ui_banner_status.webp") center / 100% 100% no-repeat;
+  font-weight: 600; font-size: 22px; color: var(--cor-texto);
+}
+.hud-status .banner-texto { white-space: normal; }
+.hud-status:has(.banner-texto:empty) { display: none; }
 
 /* Pause e Informações (14/12): botão secundário bege 3D, redondo, só ícone.
    Mesma mecânica de sobreposição: ficam por cima da fala, opacidade reduzida em repouso e total em hover/foco. */
@@ -894,10 +905,10 @@ html.arrastando-item, html.arrastando-item * { cursor: grabbing !important; user
 /* ---------- Bloco 3 · higiene ---------- */
 /* Barra de etapas fixa, embaixo do título: estado em ícone + texto (não só cor) */
 .hud-etapas {
-  position: absolute; left: 438px; top: 124px; width: 564px;
-  display: grid; justify-items: center; gap: 4px;
-  padding: 6px var(--esp-4); background: var(--cor-painel);
-  border: 2px solid var(--cor-borda); border-radius: 12px;
+  position: absolute; left: 438px; top: 172px; width: 564px; min-height: 81px; box-sizing: border-box;
+  display: grid; place-content: center; justify-items: center; gap: 4px;
+  padding: 10px 40px;
+  background: url("../assets/img/ui/ui_banner_status.webp") center / 100% 100% no-repeat;   /* banner de status (14/12) */
 }
 .hud-etapas ol { display: grid; justify-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .hud-etapas li.atual { font-size: 18px; }
@@ -923,8 +934,8 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .anima-deslizar-esquerda { animation: deslizar-esquerda var(--duracao, .25s) ease-out; }
 @keyframes deslizar-esquerda { from { transform: translateX(230px) scale(1.17); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .anima-deslizar-esquerda { animation: none; } }
-.hud-titulo, .hud-etapas { transition: left var(--duracao, .25s) ease-out; }
-@media (prefers-reduced-motion: reduce) { .hud-titulo, .hud-etapas { transition: none; } }
+.hud-titulo, .hud-status, .hud-etapas { transition: left var(--duracao, .25s) ease-out; }
+@media (prefers-reduced-motion: reduce) { .hud-titulo, .hud-status, .hud-etapas { transition: none; } }
 
 /* =========================================================
    Tela Final — "Desempenho do plantão" (js/view/relatorio-view.js)
