@@ -37,9 +37,7 @@
       const it = T().itens[item], [w, h] = TAM_APOIO[k];
       d.objetos.push({ asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h });
     });
-    /* Alerta crítico (fratura): o rosto do Sr. João com dor aparece por cima da cena.
-       No erro "sem ajuda" ele NÃO aparece (14/12): só as falas da Camila. */
-    if (p.ladoErrado) d.objetos.push({ asset: "per_joao_retrato_dor", x: 1010, y: 120, w: 250, h: 290, animacao: "entrar-direita" });
+    /* O rosto com dor aparece só no retrato do balão (roteiro-bloco2.js), não solto na cena (14/12) */
     return d;
   }
 

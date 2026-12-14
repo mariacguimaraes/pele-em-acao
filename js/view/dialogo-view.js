@@ -110,8 +110,10 @@ PA.dialogoView = (function () {
       caixa.append(texto);
     } else caixa.append(texto, num, btn);
 
-    if (ehFala && falante.avatar) {
-      const retrato = PA.assetsView.criar(falante.avatar, null, { decorativo: true });
+    /* Uma fala pode trocar o retrato (ex.: Sr. João com dor) com o campo "avatar" */
+    const avatar = fala.avatar || falante.avatar;
+    if (ehFala && avatar) {
+      const retrato = PA.assetsView.criar(avatar, null, { decorativo: true });
       retrato.className = "asset dialogo-retrato";
       frag.append(retrato);
     }

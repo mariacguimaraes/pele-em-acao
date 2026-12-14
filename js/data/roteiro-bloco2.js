@@ -39,7 +39,8 @@ PA.roteiro.bloco2 = {
     C("Clique em “<b>Pedir ajuda</b>” para chamarmos o colega da equipe.")
   ],
   fratura: [
-    J("Ai! Minha <b>perna operada</b>! Não!", "crit"),
+    /* Retrato com dor no balão da fala (14/12) */
+    Object.assign(J("Ai! Minha <b>perna operada</b>! Não!", "crit"), { avatar: "per_joao_retrato_dor" }),
     C("<b>Atenção!</b> O Sr. João está em pós-operatório cirúrgico recente de fratura de <b>fêmur DIREITO</b>. Reposicioná-lo sobre o lado afetado contraria as diretrizes de segurança, causa <b>dor física</b> extrema e pode comprometer a estabilização cirúrgica do osso.", "crit"),
     C("O guideline recomenda preferencialmente o <b>decúbito lateral esquerdo</b> ou o <b>decúbito dorsal inclinado a 30º</b>. Planeje seu cuidado protegendo a região vulnerável!", "crit")
   ],
