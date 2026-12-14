@@ -117,7 +117,7 @@ PA.roteiro.priorizacao = {
 
 /* ---------- Pausa ---------- */
 PA.roteiro.pausa = {
-  titulo: "Pausado",
+  titulo: "PAUSE",
   continuar: "Continuar",
   controles: "Controles",
   configuracoes: "Configurações",

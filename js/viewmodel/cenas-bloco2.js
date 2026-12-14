@@ -73,6 +73,7 @@
         dock: dock(e, p, false),
         inclinacao: { rotulo: X.inclinacao, valor: b.angulo, texto: X.inclinacaoValor(b.angulo), anuncio: X.inclinacaoAnuncio(b.angulo), marcas: [15, 30, 90] },
         direita: { id: "b2-finalizar-reposicao", rotulo: X.finalizarReposicao, classe: "destaque", desativado: !b.angulo,
+          pos: { x: PA.cenarios.CENTRO_LEITO - 150, y: 720, w: 300, h: 60 },   /* alinhado ao corpo do Sr. João, na base da tela */
           acao: () => {
             if (R2.confirmarAngulo() === "ok")
               return J.falar(X.angulo30.concat(X.inventarioIntro), () => J.ir("b2-apoios", { foco: "b2-inventario" }));
@@ -93,7 +94,7 @@
         /* Só setas (14/12). Visto de cima, a esquerda do paciente fica à DIREITA da tela:
            a seta da direita inclina para a esquerda dele, e vice-versa. */
         { id: "virar-dir", rotulo: SETA_B2, rotuloAria: X.virarDireita, x: 400, y: 330, w: 110, h: 110, classe: "seta-corredor espelhada", acao: () => virar("dir") },
-        { id: "virar-esq", rotulo: SETA_B2, rotuloAria: X.virarEsquerda, x: 930, y: 330, w: 110, h: 110, classe: "seta-corredor", acao: () => virar("esq") }
+        { id: "virar-esq", rotulo: SETA_B2, rotuloAria: X.virarEsquerda, x: 872, y: 330, w: 110, h: 110, classe: "seta-corredor", acao: () => virar("esq") }
       ];
       return d;
     }
