@@ -45,6 +45,7 @@
   --btn3d-laranja-texto: #6B2B00;  /* laranja bem escuro: 4,8:1 sobre o fim do degradê (#FF8200) */
   --btn3d-bege-texto: #002928;
   --btn3d-base: #008E81;
+  --btn3d-base-laranja: #A34400;  /* base (sombra sólida) dos botões laranja */
   --btn3d-base-altura: 6px;
   --btn3d-base-apertado: 2px;
   --btn3d-laranja-topo: #FFC000; --btn3d-laranja-fim: #FF8200; --btn3d-laranja-brilho: #FFF500;

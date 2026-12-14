@@ -16,7 +16,7 @@
   const TAM_APOIO = { costas: [120, 80], joelhos: [90, 60], panturrilha: [110, 72] };
   const ENTRADA_AUXILIAR_MS = 700;
 
-  const SETA_B2 = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 24h28V10l24 22-24 22V40H6z" fill="var(--cor-acao)" stroke="var(--cor-texto)" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const SETA_B2 = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="seta-grad-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--btn3d-laranja-topo)"/><stop offset="1" stop-color="var(--btn3d-laranja-fim)"/></linearGradient></defs><path d="M16 8 Q12 6 12 12 V52 Q12 58 16 56 L54 35 Q58 32 54 29 Z" fill="url(#seta-grad-b2)"/><path d="M17 13 L49 31" stroke="var(--btn3d-laranja-brilho)" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>';
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
 
   /* Leito com o Sr. João na posição atual, o colega (se chamado) e os apoios já colocados */

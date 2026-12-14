@@ -29,7 +29,7 @@
 
   /* Leito com o Sr. João (imagem conforme a fase), a imagem da região em higiene e o Lixo Infectante fixo */
   function leito() {
-    const d = CN.leito();
+    const d = CN.leito({ lixeira: true });
     const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
     /* A arte do Bloco 3 é horizontal: gira 90° para ficar na direção da maca (cabeça na cabeceira) */
     Object.assign(joao, { asset: R3.imagemJoao(), x: PA.cenarios.CENTRO_LEITO - 350, y: 520 - 150, w: 700, h: 300, rotacao: 90 });

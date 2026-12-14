@@ -125,7 +125,7 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
    ========================================================= */
 .btn.primario, .btn.destaque, .btn.branco {
   --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho);
-  --base: var(--btn3d-base); --base-h: var(--btn3d-base-altura);
+  --base: var(--btn3d-base-laranja); --base-h: var(--btn3d-base-altura);
   color: var(--btn3d-laranja-texto);
   font-weight: 700;
   border: 0;
@@ -137,7 +137,7 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   transform: translateY(0);
   transition: transform .08s ease-out, box-shadow .08s ease-out, filter var(--duracao);
 }
-.btn.branco { color: var(--btn3d-bege-texto); --face-topo: var(--btn3d-bege-topo); --face-fim: var(--btn3d-bege-fim); --face-brilho: var(--btn3d-bege-brilho); }
+.btn.branco { color: var(--btn3d-bege-texto); --base: var(--btn3d-base); --face-topo: var(--btn3d-bege-topo); --face-fim: var(--btn3d-bege-fim); --face-brilho: var(--btn3d-bege-brilho); }
 
 .btn.primario:hover:not(:disabled), .btn.destaque:hover:not(:disabled), .btn.branco:hover:not(:disabled) {
   filter: brightness(1.05);
@@ -154,7 +154,7 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   outline: 3px solid var(--cor-foco, #1A5BB8); outline-offset: calc(var(--btn3d-base-altura) + 4px);
 }
 /* Selecionado (bege que vira escolha marcada) */
-.btn.branco.sel { color: var(--btn3d-laranja-texto); --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho); }
+.btn.branco.sel { color: var(--btn3d-laranja-texto); --base: var(--btn3d-base-laranja); --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho); }
 
 /* DESABILITADO: mesma forma, cinza, sem afundar. Texto 4,9:1 sobre a face. */
 .btn.primario:disabled, .btn.destaque:disabled, .btn.branco:disabled {
@@ -204,7 +204,9 @@ html.sem-placeholders .corredor-fundo,
   padding: 0; background: transparent; border: 0; border-radius: 50%;
   transition: transform var(--duracao);
 }
-.btn.seta-corredor svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .25)); }
+.btn.seta-corredor svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 0 var(--btn3d-base-laranja)); transition: filter .08s, transform .08s; }
+.btn.seta-corredor:active:not(:disabled) svg { filter: drop-shadow(0 2px 0 var(--btn3d-base-laranja)); transform: translateY(4px); }
+.btn.seta-corredor.espelhada:active:not(:disabled) svg { transform: translateY(4px) scaleX(-1); }
 .btn.seta-corredor:hover:not(:disabled) { transform: scale(1.07); box-shadow: none; }
 .btn.seta-corredor.espelhada svg { transform: scaleX(-1); }
 
@@ -491,12 +493,12 @@ html.sem-placeholders .corredor-fundo,
   padding: 0; border: 0; border-radius: var(--raio-m);
   background: var(--cor-avancar); color: var(--cor-avancar-icone);
   cursor: pointer;
-  box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 5px 0 var(--btn3d-base);
+  box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 5px 0 var(--btn3d-base-laranja);
   transition: transform var(--duracao), box-shadow var(--duracao);
 }
 .dialogo .avancar svg { width: 34px; height: 34px; }
 .dialogo .avancar:hover { filter: brightness(1.05); }
-.dialogo .avancar:active { transform: translateY(3px); box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 2px 0 var(--btn3d-base); }
+.dialogo .avancar:active { transform: translateY(3px); box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 2px 0 var(--btn3d-base-laranja); }
 
 /* Sombra da fala: camada de escurecimento entre a cena e o balão (como uma camada a mais na ZStack).
    Não pega cliques: quem pode ser clicado durante a fala fica acima dela (ex.: "Pular abertura"). */
@@ -652,10 +654,9 @@ html.sem-placeholders .corredor-fundo,
 .caso-cartao .caso-nome { padding-bottom: var(--esp-3); border-bottom: 3px solid var(--cor-texto); }
 .caso-cartao .caso-lista { gap: 0; }
 .caso-cartao .caso-lista li {
-  display: grid; grid-template-columns: 40px 150px 1fr; gap: var(--esp-3);
+  display: grid; grid-template-columns: 170px 1fr; gap: var(--esp-3); align-items: center;
   padding: var(--esp-3) 0; border-bottom: 1px solid #c9cacd; font-size: 19px;
 }
-.caso-cartao .caso-icone { width: 40px; height: 40px; }
 .caso-cartao .caso-rotulo { font-weight: 400; color: var(--cor-texto-suave); }
 .caso-cartao .caso-valor { font-weight: 700; }
 /* ---------- Ficha da Escala de Braden (aba + folha com acordeões) ---------- */

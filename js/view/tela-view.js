@@ -441,9 +441,7 @@ PA.telaView = (function () {
       ul.setAttribute("aria-label", c.rotuloLista);
       c.itens.forEach(it => {
         const li = document.createElement("li");
-        const ic = AV.criar(it.icone, null, { decorativo: true });
-        ic.className = "asset caso-icone";
-        li.append(ic);
+        /* Ícones removidos em 14/12 (pedido da Maria): a linha fica só rótulo + valor */
         li.insertAdjacentHTML("beforeend", `<span class="caso-rotulo">${it.rotulo || ""}</span><span class="caso-valor"></span>`);
         li.querySelector(".caso-valor").textContent = it.texto;
         ul.append(li);
