@@ -883,8 +883,8 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .rel-desfecho { padding: var(--esp-2) var(--esp-3); border-left: 5px solid var(--cor-ok); background: var(--cor-palco); font-size: 13px; }
 .rel-desfecho.inadequado { border-left-color: var(--cor-critico); }
 .rel-desfecho p { margin-top: 2px; }
-.rel-selos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--esp-1); }
-.rel-selo { display: grid; justify-items: center; text-align: center; gap: 2px; font-size: 11px; line-height: 1.2; }
+.rel-selos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: start; gap: var(--esp-1); }
+.rel-selo { display: grid; grid-template-rows: auto auto; align-content: start; justify-items: center; text-align: center; gap: 4px; font-size: 11px; line-height: 1.2; }   /* nomes alinhados pelo topo (13/12) */
 .rel-selo .asset { position: relative; width: 48px; height: 48px; }
 .rel-selo-nome { font-weight: 700; }
 .rel-selos .ph, .rel-recompensa .ph { font-size: 0; }   /* ícone pequeno: o rótulo do placeholder não cabe */
