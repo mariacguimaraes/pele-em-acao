@@ -7,6 +7,10 @@ window.PA = window.PA || {};
 
 PA.cenarios = {
   /* Ocupa o palco inteiro */
+  /* Centro da cama no fundo bg_quarto_com-cama (medido em 14/12). O Sr. João e todas as áreas
+     de clique no corpo dele usam este valor, em todas as cenas. */
+  CENTRO_LEITO: 691,
+
   cheio: id => ({ asset: id, x: 0, y: 0, w: 1440, h: 810 }),
 
   quartoAbertura() {
@@ -21,7 +25,7 @@ PA.cenarios = {
          Lixeira 2× no canto inferior esquerdo; o Sr. João centralizado sobre a cama do fundo. */
       objetos: [
         { asset: "obj_lixeira", x: 24, y: 556, w: 128, h: 232 },
-        { asset: "per_joao_dorsal", x: 572, y: 196, w: 296, h: 640 }
+        { asset: "per_joao_dorsal", x: PA.cenarios.CENTRO_LEITO - 148, y: 196, w: 296, h: 640 }
       ]
     };
   },

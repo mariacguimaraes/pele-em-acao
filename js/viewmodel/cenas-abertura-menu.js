@@ -134,19 +134,11 @@
     grupo: "Menu", nome: "Leito do Sr. João (4 falas)",
     entrar() { J.falar(R.leito.falas, () => J.ir("investigacao")); },
     montar() {
-      const d = leitoCentrado();
+      const d = CN.leito();
       d.hud = { pausar: true };   /* nas cenas do jogo fica só o pause (o voltar fica no menu) */
       return d;
     }
   });
-
-  /* Sr. João centralizado na cama (14/12): o centro da cama no fundo é x ≈ 691 (medido no print), não 720.
-     Só nas cenas do menu; os blocos ainda usam a posição antiga porque as pistas do corpo dependem dela. */
-  const leitoCentrado = () => {
-    const d = CN.leito(), j = d.objetos.find(o => o.asset === "per_joao_dorsal");
-    if (j) j.x = 691 - j.w / 2;
-    return d;
-  };
 
   /* Pistas opcionais: posição dos pontos no cenário */
   const PISTAS_LEITO = [
@@ -161,7 +153,7 @@
     entrar(e) { if (e.investigacao.inicio == null) e.investigacao.inicio = performance.now(); },
     montar(e) {
       const I = R.investigacao, vistos = e.investigacao.vistos;
-      const d = leitoCentrado();
+      const d = CN.leito();
       d.hotspots = PISTAS_LEITO.map(p => ({
         id: "pista-" + p.k, forma: "area", x: p.x, y: p.y, w: p.w, h: p.h,
         rotulo: I.pistas[p.k].rotulo, visto: vistos.includes(p.k),
@@ -195,7 +187,7 @@
       J.falar([{ quem: "narrador", texto: R.investigacao.concluida }], () => PA.transicao(() => J.ir("priorizacao")));
     },
     montar() {
-      const d = leitoCentrado();
+      const d = CN.leito();
       d.hud = { pausar: true };
       return d;
     }
@@ -224,7 +216,7 @@
     },
     montar(e, p) {
       const P = R.priorizacao;
-      const d = leitoCentrado();
+      const d = CN.leito();
       d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
       d.hud = { titulo: P.titulo, subtitulo: P.instrucao, pausar: true };
       d.priorizacao = {

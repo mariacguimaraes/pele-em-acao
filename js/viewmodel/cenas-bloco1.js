@@ -28,8 +28,13 @@
 
   /* ---------- Cena 1 · Escala de Braden ---------- */
   const PISTAS_BRADEN = [
-    [720, 200, 90, 90], [720, 450, 130, 80], [720, 640, 150, 150],
-    [620, 330, 90, 140], [1285, 365, 190, 90], [810, 470, 70, 70]
+    /* x/y = centro. Sr. João centralizado na cama (x 691, 14/12) */
+    [691, 245, 110, 110],                              /* rosto */
+    [691, 520, 180, 90],                               /* fralda */
+    [[541, 450, 44, 340], [842, 450, 44, 340]],        /* pernas → as duas grades laterais da maca, áreas separadas */
+    [[605, 440, 54, 260], [782, 440, 54, 260]],        /* braços */
+    [395, 254, 160, 72],                               /* bandeja de comida */
+    [800, 650, 60, 130]                                /* sacro / lençol: o lençol ao lado da perna direita */
   ];
 
   J.registrar("b1-braden", {
@@ -37,19 +42,22 @@
     montar(e, p) {
       const b = e.bloco1, F = T().ficha;
       const d = CN.leito();
-      d.hotspots = T().pistas.map((pista, i) => {
-        const [x, y, w, h] = PISTAS_BRADEN[i];
-        return {
-          id: "braden-pista-" + i, x, y, w, h, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
+      /* Uma pista pode ter várias áreas separadas (ex.: as duas grades da maca): cada uma é um botão próprio */
+      d.hotspots = T().pistas.flatMap((pista, i) => {
+        const areas = Array.isArray(PISTAS_BRADEN[i][0]) ? PISTAS_BRADEN[i] : [PISTAS_BRADEN[i]];
+        return areas.map(([x, y, w, h], k) => ({
+          id: "braden-pista-" + i + (areas.length > 1 ? "-" + k : ""), x, y, w, h, forma: "area",
+          rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
           acao: () => { if (!b.pistasVistas.includes(i)) b.pistasVistas.push(i); J.falar([pista.fala]); }
-        };
+        }));
       });
       d.hud = hudBloco(T().titulo, T().infoBraden);
+      d.hud.tituloGrande = true;   /* retângulo do título maior nesta tela (14/12) */
       if (p.ficha) {
         /* Ficha aberta: 6 acordeões (um aberto por vez, p.aberto). Fecha pelo nome da escala,
            arrastando para a direita ou com Esc. */
         const fechar = () => J.atualizar({ ficha: false, aberto: null, foco: "ficha-aba" });
-        d.hud.centroX = 475;   /* ficha ocupa 640 px à direita: título centralizado entre o pause (até 150) e a ficha (800) — 14/12 */
+        d.hud.centroX = 410;   /* ficha ocupa 760 px à direita: título centralizado entre o pause (até 150) e a ficha (680) — 14/12 */
         d.hud.ficha = {
           titulo: F.titulo, aba: F.aba,
           selecione: F.selecione,
@@ -120,9 +128,9 @@
      hover, foco, clique e "visto" valem para os dois círculos juntos. */
   const PONTOS_INSPECAO = {
     /* Retângulos no formato do corpo do Sr. João (joa_leito_dorsal, centralizado em x 720) */
-    ombros: [[656, 300, 70, 56], [784, 300, 70, 56]],
-    calcanhares: [[692, 784, 50, 44], [748, 784, 50, 44]],
-    sacro: [[720, 470, 150, 84]]
+    ombros: [[614, 345, 64, 56], [768, 345, 64, 56]],
+    calcanhares: [[620, 788, 56, 40], [762, 788, 56, 40]],
+    sacro: [[691, 470, 150, 84]]
   };
 
   J.registrar("b1-inspecao", {
@@ -163,9 +171,9 @@
       const MANCHA = CN.MANCHA_SACRO;
       if (p.fase === "instrucao") d.spotlight = { x: MANCHA.x - 30, y: MANCHA.y - 30, w: MANCHA.w + 60, h: MANCHA.h + 60, raio: 24 };
       if (p.resultado) {
-        d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 620, y: 230, w: 200, h: 200 });
+        d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 591, y: 230, w: 200, h: 200 });
         /* Teste concluído: close na região avaliada enquanto a Enfermeira Camila explica o resultado */
-        if (!p.fase) d.spotlight = { x: 590, y: 200, w: 260, h: 260, raio: 24 };
+        if (!p.fase) d.spotlight = { x: 561, y: 200, w: 260, h: 260, raio: 24 };
       }
       /* tomEmPilula: "Atenção" e "Alerta crítico" aparecem numa pílula abaixo do título, não no nome da Camila */
       d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { consultas: [consultaPeleNegra()], tomEmPilula: true });

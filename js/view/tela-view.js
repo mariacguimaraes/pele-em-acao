@@ -444,7 +444,7 @@ PA.telaView = (function () {
     const R = PA.roteiro;
     if (hud.titulo) {
       const t = document.createElement("h1");
-      t.className = "hud-titulo";
+      t.className = "hud-titulo" + (hud.tituloGrande ? " grande" : "");
       t.style.margin = "0";
       t.innerHTML = hud.titulo + (hud.subtitulo ? `<small>${hud.subtitulo}</small>` : "");
       /* centroX: o título acompanha o conteúdo quando ele se desloca (Bloco 3, inventário aberto) */

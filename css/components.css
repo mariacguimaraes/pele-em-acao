@@ -204,6 +204,7 @@ html.sem-placeholders .corredor-fundo { background: none; }
   border-radius: 12px;
   font-weight: 700; font-size: var(--tam-titulo);
 }
+.hud-titulo.grande { min-width: 0; min-height: 104px; padding: var(--esp-4) var(--esp-6); border-radius: var(--raio-g); }
 .hud-titulo small { display: block; margin-top: var(--esp-subtitulo); font-weight: 400; font-size: var(--tam-subtitulo); color: var(--cor-texto-suave); }
 
 .hud-icone {                               /* pause */
@@ -606,17 +607,17 @@ html.sem-placeholders .corredor-fundo { background: none; }
 /* ---------- Ficha da Escala de Braden (aba + folha com acordeões) ---------- */
 /* 14/12: ficha grande, cobrindo a tela inteira na vertical, colada à direita; cores do guia visual (azul/laranja) */
 .braden {
-  position: absolute; right: 0; top: 0; width: 640px; height: 810px;
+  position: absolute; right: 0; top: 0; width: 760px; height: 810px;
   display: flex; align-items: flex-start;
   touch-action: pan-y; transition: transform var(--duracao);
 }
 .braden.arrastando { transition: none; cursor: grabbing; }
 .braden-aba {
-  flex: none; margin-top: 140px; width: 56px; height: 340px;
+  flex: none; margin-top: 60px; width: 72px; height: 640px;
   background: var(--azul-100); border: 2px solid var(--azul-700); border-right: 0;
   border-radius: var(--raio-m) 0 0 var(--raio-m);
   writing-mode: vertical-rl; transform: rotate(180deg);
-  font: 700 17px var(--fonte); color: var(--azul-900); cursor: pointer; text-align: center;
+  font: 700 30px var(--fonte); color: var(--azul-900); cursor: pointer; text-align: center;   /* nome da ficha maior (14/12) */
 }
 .braden-aba:hover { background: var(--azul-300); }
 .braden-aba.estatica { cursor: default; display: grid; place-items: center; margin: 30px 0 0; position: relative; z-index: 1; }
@@ -629,37 +630,37 @@ html.sem-placeholders .corredor-fundo { background: none; }
 }
 .braden-lista { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; display: grid; gap: var(--esp-3); align-content: start; padding: 4px; }
 .braden-cab {
-  width: 100%; min-height: 72px;
-  display: grid; grid-template-columns: 1fr 40px; grid-template-rows: auto auto; column-gap: var(--esp-3);
+  width: 100%; min-height: 110px;
+  display: grid; grid-template-columns: 1fr 56px; grid-template-rows: auto auto; column-gap: var(--esp-3);
   align-items: center; text-align: left;
   padding: var(--esp-2) var(--esp-4);
   background: var(--cor-painel); border: 2px solid var(--azul-700); border-radius: var(--raio-m);
-  font: 600 21px var(--fonte); color: var(--azul-900); cursor: pointer;
+  font: 600 44px/1.15 var(--fonte); color: var(--azul-900); cursor: pointer;   /* textos da ficha 2,1× (+110%, 14/12) */
 }
 .braden-cab .t { grid-column: 1; }
-.braden-cab .s { grid-column: 1; font-size: 16px; font-weight: 400; color: var(--cor-texto-suave); }
+.braden-cab .s { grid-column: 1; font-size: 34px; font-weight: 400; color: var(--cor-texto-suave); }
 .braden-item.preenchido .braden-cab { border-color: var(--azul-500); }
 .braden-item.preenchido .braden-cab .s { color: var(--azul-700); font-weight: 700; }
-.braden-cab .chevron { grid-column: 2; grid-row: 1 / span 2; width: 34px; height: 34px; color: var(--azul-700); transition: transform var(--duracao); }
+.braden-cab .chevron { grid-column: 2; grid-row: 1 / span 2; width: 52px; height: 52px; color: var(--azul-700); transition: transform var(--duracao); }
 .braden-item.aberto .braden-cab { background: var(--azul-300); }
 .braden-item.aberto .braden-cab .chevron { transform: rotate(90deg); }   /* aberto: aponta para a esquerda */
 .braden-cab:hover { border-color: var(--cor-acao); }
 .braden-opcoes { display: grid; gap: var(--esp-2); margin: var(--esp-2) 0 0 var(--esp-4); }
 .braden-opcao {
   position: relative; display: flex; align-items: center; justify-content: space-between;
-  min-height: 56px; padding: var(--esp-2) var(--esp-4);
+  min-height: 88px; padding: var(--esp-2) var(--esp-4); gap: var(--esp-3);
   background: var(--neutro-50); border: 2px solid var(--neutro-200); border-radius: var(--raio-p);
-  font-size: 18px; color: var(--cor-texto); cursor: pointer;
+  font-size: 38px; line-height: 1.15; color: var(--cor-texto); cursor: pointer;
 }
 .braden-opcao:has(input:checked) { background: var(--cor-acao-clara); border-color: var(--cor-acao); font-weight: 700; }
 .braden-opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.braden-opcao .caixa { flex: none; width: 34px; height: 34px; background: var(--cor-painel); border: 2px solid var(--azul-700); border-radius: var(--raio-p); display: grid; place-items: center; color: var(--azul-900); }
+.braden-opcao .caixa { flex: none; width: 52px; height: 52px; background: var(--cor-painel); border: 2px solid var(--azul-700); border-radius: var(--raio-p); display: grid; place-items: center; color: var(--azul-900); }
 .braden-opcao input:checked ~ .caixa { border-color: var(--cor-acao-base); }
-.braden-opcao input:checked ~ .caixa::after { content: "✓"; font-weight: 700; font-size: 22px; }
+.braden-opcao input:checked ~ .caixa::after { content: "✓"; font-weight: 700; font-size: 36px; }
 .braden-opcao:hover { border-color: var(--cor-acao); }
 .braden-opcao:has(input:focus-visible) { outline: 4px solid var(--cor-foco); outline-offset: 3px; }
 html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-color: transparent; }
-.btn.braden-enviar { align-self: stretch; height: 60px; padding: 0 var(--esp-5); font-size: 20px; background: var(--neutro-200); color: var(--cor-texto-suave); border-color: transparent; }
+.btn.braden-enviar { align-self: stretch; height: 88px; padding: 0 var(--esp-5); font-size: 40px; background: var(--neutro-200); color: var(--cor-texto-suave); border-color: transparent; }
 .btn.braden-enviar:not(:disabled) { background: var(--cor-acao); color: var(--tinta); border-color: var(--cor-acao-base); }
 
 /* ---------- Ficha-gabarito (Gabarito × Avaliação clínica) ---------- */
