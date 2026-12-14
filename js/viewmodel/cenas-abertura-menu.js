@@ -134,16 +134,24 @@
     grupo: "Menu", nome: "Leito do Sr. João (4 falas)",
     entrar() { J.falar(R.leito.falas, () => J.ir("investigacao")); },
     montar() {
-      const d = CN.leito();
+      const d = leitoCentrado();
       d.hud = { pausar: true };   /* nas cenas do jogo fica só o pause (o voltar fica no menu) */
       return d;
     }
   });
 
+  /* Sr. João centralizado na cama (14/12): o centro da cama no fundo é x ≈ 691 (medido no print), não 720.
+     Só nas cenas do menu; os blocos ainda usam a posição antiga porque as pistas do corpo dependem dela. */
+  const leitoCentrado = () => {
+    const d = CN.leito(), j = d.objetos.find(o => o.asset === "per_joao_dorsal");
+    if (j) j.x = 691 - j.w / 2;
+    return d;
+  };
+
   /* Pistas opcionais: posição dos pontos no cenário */
   const PISTAS_LEITO = [
-    { k: "bandeja", x: 393, y: 252, w: 190, h: 80 },   /* bandeja sobre a cômoda da esquerda (no fundo) */
-    { k: "fralda", x: 720, y: 506, w: 130, h: 80 },
+    { k: "bandeja", x: 318, y: 220, w: 155, h: 68 },   /* exatamente sobre a bandeja da cômoda da esquerda (14/12) */
+    { k: "fralda", x: 626, y: 506, w: 130, h: 80 },   /* acompanha o Sr. João centralizado */
     { k: "regua", x: 688, y: 60, w: 724, h: 84 }      /* a régua de gases inteira */
   ];
 
@@ -153,7 +161,7 @@
     entrar(e) { if (e.investigacao.inicio == null) e.investigacao.inicio = performance.now(); },
     montar(e) {
       const I = R.investigacao, vistos = e.investigacao.vistos;
-      const d = CN.leito();
+      const d = leitoCentrado();
       d.hotspots = PISTAS_LEITO.map(p => ({
         id: "pista-" + p.k, forma: "area", x: p.x, y: p.y, w: p.w, h: p.h,
         rotulo: I.pistas[p.k].rotulo, visto: vistos.includes(p.k),
@@ -165,6 +173,7 @@
         }
       }));
       if (!vistos.length) d.toast = I.dica;
+      d.investigacao = true;   /* layout próprio: título embaixo e toast maior (14/12) */
       d.hud = {
         pausar: true,
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
@@ -186,7 +195,7 @@
       J.falar([{ quem: "narrador", texto: R.investigacao.concluida }], () => PA.transicao(() => J.ir("priorizacao")));
     },
     montar() {
-      const d = CN.leito();
+      const d = leitoCentrado();
       d.hud = { pausar: true };
       return d;
     }
@@ -215,7 +224,7 @@
     },
     montar(e, p) {
       const P = R.priorizacao;
-      const d = CN.leito();
+      const d = leitoCentrado();
       d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
       d.hud = { titulo: P.titulo, subtitulo: P.instrucao, pausar: true };
       d.priorizacao = {
@@ -224,7 +233,7 @@
         escolher: b => J.atualizar({ sel: b, foco: "acao-" + b })
       };
       d.escolhas = [{
-        id: "iniciar-acao", rotulo: P.iniciar, x: 520, y: 589, w: 400, h: 60,   /* 24 px abaixo da lista (ver .prior no CSS) */
+        id: "iniciar-acao", rotulo: P.iniciar, x: 520, y: 618, w: 400, h: 60,   /* 24 px abaixo da lista (ver .prior no CSS) */
         classe: "primario", desativado: !p.sel || e.feito[p.sel], acao: () => iniciarBloco(p.sel)
       }];
       return d;

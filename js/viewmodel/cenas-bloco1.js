@@ -49,6 +49,7 @@
         /* Ficha aberta: 6 acordeões (um aberto por vez, p.aberto). Fecha pelo nome da escala,
            arrastando para a direita ou com Esc. */
         const fechar = () => J.atualizar({ ficha: false, aberto: null, foco: "ficha-aba" });
+        d.hud.centroX = 475;   /* ficha ocupa 640 px à direita: título centralizado entre o pause (até 150) e a ficha (800) — 14/12 */
         d.hud.ficha = {
           titulo: F.titulo, aba: F.aba,
           selecione: F.selecione,

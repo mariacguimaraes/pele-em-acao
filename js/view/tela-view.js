@@ -448,7 +448,7 @@ PA.telaView = (function () {
       t.style.margin = "0";
       t.innerHTML = hud.titulo + (hud.subtitulo ? `<small>${hud.subtitulo}</small>` : "");
       /* centroX: o título acompanha o conteúdo quando ele se desloca (Bloco 3, inventário aberto) */
-      if (hud.centroX != null) t.style.left = px(hud.centroX - 282);
+      if (hud.centroX != null) t.style.left = px(hud.centroX);   /* centralizado por translateX(-50%) */
       camada.append(t);
     }
     /* pause e voltar não ficam aqui: ver controlesFixos(), por cima da sombra da fala */
@@ -464,7 +464,7 @@ PA.telaView = (function () {
       if (ultimoAnuncioHud !== null) document.getElementById("anuncio-palco").textContent = hud.anuncio;
       ultimoAnuncioHud = hud.anuncio;
     }
-    if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), { x: 1100, y: 40, w: 300, h: 48 }));
+    if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), { x: 1100, y: 81, w: 300, h: 48 }   /* centro em y 105, alinhado ao pause e ao título */));
     if (hud.info) {
       const b = document.createElement("button");
       b.type = "button";
@@ -861,6 +861,7 @@ PA.telaView = (function () {
     /* Dígito-pressão: a mão é o cursor no palco inteiro. Item equipado: só sobre a área (ver itemNoCursor) */
     PA.palco.elemento.classList.toggle("cursor-mao", !!mao && !(mao.dataset.sobre && mao.hidden));
     desenharHud(CAM.hud, d.hud);
+    PA.palco.elemento.classList.toggle("tela-investigacao", !!d.investigacao);
 
     /* Camada 4: escolhas e painel ficam num grupo; a caixa de diálogo vem por cima */
     const grupo = document.createElement("div");
