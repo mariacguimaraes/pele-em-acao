@@ -441,9 +441,7 @@ PA.telaView = (function () {
       ul.setAttribute("aria-label", c.rotuloLista);
       c.itens.forEach(it => {
         const li = document.createElement("li");
-        const ic = AV.criar(it.icone, null, { decorativo: true });
-        ic.className = "asset caso-icone";
-        li.append(ic);
+        /* Ícones removidos em 14/12 (pedido da Maria): a linha fica só rótulo + valor */
         li.insertAdjacentHTML("beforeend", `<span class="caso-rotulo">${it.rotulo || ""}</span><span class="caso-valor"></span>`);
         li.querySelector(".caso-valor").textContent = it.texto;
         ul.append(li);
@@ -483,7 +481,7 @@ PA.telaView = (function () {
       if (ultimoAnuncioHud !== null) document.getElementById("anuncio-palco").textContent = hud.anuncio;
       ultimoAnuncioHud = hud.anuncio;
     }
-    if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), { x: 1100, y: 81, w: 300, h: 48 }   /* centro em y 105, alinhado ao pause e ao título */));
+    if (hud.direita) camada.append(botao(Object.assign({ classe: "branco" }, hud.direita), hud.direita.pos || { x: 1100, y: 81, w: 300, h: 48 }   /* centro em y 105, alinhado ao pause e ao título */));
     if (hud.info) {
       const b = document.createElement("button");
       b.type = "button";
@@ -779,7 +777,7 @@ PA.telaView = (function () {
     if (!p) return;
     if (!p.semVeu) {
       const v = document.createElement("div");
-      v.className = "painel-veu";
+      v.className = "painel-veu" + (p.classe ? " " + p.classe : "");
       camada.append(v);
     }
     const el = document.createElement("section");
@@ -788,6 +786,7 @@ PA.telaView = (function () {
     el.setAttribute("aria-label", p.titulo);
     pos(el, p);
     if (p.centralizado) el.classList.add("centralizado");
+    if (p.classe) el.classList.add(p.classe);
     if (p.voltarFora || p.tituloCentro) el.classList.add("titulo-centro");
 
     if (p.tipo === "gabarito") {

@@ -16,7 +16,7 @@
   const TAM_APOIO = { costas: [120, 80], joelhos: [90, 60], panturrilha: [110, 72] };
   const ENTRADA_AUXILIAR_MS = 700;
 
-  const SETA_B2 = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 24h28V10l24 22-24 22V40H6z" fill="var(--cor-acao)" stroke="var(--cor-texto)" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const SETA_B2 = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="seta-grad-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--btn3d-laranja-topo)"/><stop offset="1" stop-color="var(--btn3d-laranja-fim)"/></linearGradient></defs><path d="M16 8 Q12 6 12 12 V52 Q12 58 16 56 L54 35 Q58 32 54 29 Z" fill="url(#seta-grad-b2)"/><path d="M17 13 L49 31" stroke="var(--btn3d-laranja-brilho)" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>';
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
 
   /* Leito com o Sr. João na posição atual, o colega (se chamado) e os apoios já colocados */
@@ -72,7 +72,8 @@
       d.hud = hudBloco(X.titulo, X.infoVirar, {
         dock: dock(e, p, false),
         inclinacao: { rotulo: X.inclinacao, valor: b.angulo, texto: X.inclinacaoValor(b.angulo), anuncio: X.inclinacaoAnuncio(b.angulo), marcas: [15, 30, 90] },
-        direita: { id: "b2-finalizar-reposicao", rotulo: X.finalizarReposicao, classe: "destaque", desativado: !b.angulo,
+        direita: { id: "b2-finalizar-reposicao", rotulo: X.finalizarReposicao, classe: "branco", desativado: !b.angulo,
+          pos: { x: PA.cenarios.CENTRO_LEITO - 150, y: 720, w: 300, h: 60 },   /* alinhado ao corpo do Sr. João, na base da tela */
           acao: () => {
             if (R2.confirmarAngulo() === "ok")
               return J.falar(X.angulo30.concat(X.inventarioIntro), () => J.ir("b2-apoios", { foco: "b2-inventario" }));
@@ -93,7 +94,7 @@
         /* Só setas (14/12). Visto de cima, a esquerda do paciente fica à DIREITA da tela:
            a seta da direita inclina para a esquerda dele, e vice-versa. */
         { id: "virar-dir", rotulo: SETA_B2, rotuloAria: X.virarDireita, x: 400, y: 330, w: 110, h: 110, classe: "seta-corredor espelhada", acao: () => virar("dir") },
-        { id: "virar-esq", rotulo: SETA_B2, rotuloAria: X.virarEsquerda, x: 930, y: 330, w: 110, h: 110, classe: "seta-corredor", acao: () => virar("esq") }
+        { id: "virar-esq", rotulo: SETA_B2, rotuloAria: X.virarEsquerda, x: 872, y: 330, w: 110, h: 110, classe: "seta-corredor", acao: () => virar("esq") }
       ];
       return d;
     }

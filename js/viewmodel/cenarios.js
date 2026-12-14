@@ -18,13 +18,14 @@ PA.cenarios = {
   },
 
   /* Quarto do Sr. João visto de cima, com os móveis e o paciente */
-  leito() {
+  leito(opcoes = {}) {
     return {
       cenario: [PA.cenarios.cheio("bg_quarto_cima")],
       /* bg_quarto_com-cama já traz régua, bandeja e cômodas: viram só áreas de clique (hotspots).
-         Lixeira 2× no canto inferior esquerdo; o Sr. João centralizado sobre a cama do fundo. */
+         Lixeira (lixo infectante) só quando a cena pede (Bloco 3, descarte da fralda) — decisão 14/12.
+         O Sr. João centralizado sobre a cama do fundo. */
       objetos: [
-        { asset: "obj_lixeira", x: 24, y: 556, w: 128, h: 232 },
+        ...(opcoes.lixeira ? [{ asset: "obj_lixeira", x: 24, y: 556, w: 128, h: 232 }] : []),
         { asset: "per_joao_dorsal", x: PA.cenarios.CENTRO_LEITO - 148, y: 196, w: 296, h: 640 }
       ]
     };

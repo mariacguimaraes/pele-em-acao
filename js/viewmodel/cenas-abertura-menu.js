@@ -16,12 +16,12 @@
       const base = CN.quartoAbertura();
       return {
         cenario: base.cenario,
-        objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
+        objetos: [{ asset: "ui_logo", x: 450, y: 111, w: 540, h: 354 }],
         /* Três botões empilhados no centro: o principal em destaque, os outros dois brancos */
         escolhas: [
-          { id: "iniciar", rotulo: R.inicio.iniciar, x: 570, y: 400, w: 300, h: 68, classe: "destaque", acao: () => J.ir("abertura-falas") },
-          { id: "sobre", rotulo: R.inicio.sobre, x: 570, y: 488, w: 300, h: 56, classe: "branco", acao: () => J.ir("sobre", { foco: "hud-voltar" }) },
-          { id: "controles", rotulo: R.inicio.controles, x: 570, y: 564, w: 300, h: 56, classe: "branco", acao: () => J.ir("controles", { foco: "hud-voltar" }) }
+          { id: "iniciar", rotulo: R.inicio.iniciar, x: 570, y: 509, w: 300, h: 68, classe: "destaque", acao: () => J.ir("abertura-falas") },
+          { id: "sobre", rotulo: R.inicio.sobre, x: 570, y: 597, w: 300, h: 56, classe: "branco", acao: () => J.ir("sobre", { foco: "hud-voltar" }) },
+          { id: "controles", rotulo: R.inicio.controles, x: 570, y: 673, w: 300, h: 56, classe: "branco", acao: () => J.ir("controles", { foco: "hud-voltar" }) }
         ]
       };
     }
@@ -68,7 +68,7 @@
       const base = CN.quartoAbertura();
       return {
         cenario: base.cenario,
-        objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
+        objetos: [{ asset: "ui_logo", x: 450, y: 111, w: 540, h: 354 }],
         saidaFala: p.saindo,
         escolhas: p.saindo ? [] : [{ id: "pular", rotulo: R.abertura.pular, x: 1180, y: 40, w: 220, h: 48, classe: "terciario", acao: () => { J.calar(); sairAbertura(p); } }],
         escolhasDuranteFala: true   /* "Pular abertura" funciona mesmo com a fala aberta */
@@ -99,7 +99,7 @@
       const q = Math.max(0, Math.min(n - 1, p.quarto || 0));
       const caso = casos[q];
       const irPara = (i, foco) => J.atualizar({ quarto: Math.max(0, Math.min(n - 1, i)), foco });
-      const SETA = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 24h28V10l24 22-24 22V40H6z" fill="var(--cor-acao)" stroke="var(--cor-texto)" stroke-width="3" stroke-linejoin="round"/></svg>';
+      const SETA = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="seta-grad-corredor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--btn3d-laranja-topo)"/><stop offset="1" stop-color="var(--btn3d-laranja-fim)"/></linearGradient></defs><path d="M16 8 Q12 6 12 12 V52 Q12 58 16 56 L54 35 Q58 32 54 29 Z" fill="url(#seta-grad-corredor)"/><path d="M17 13 L49 31" stroke="var(--btn3d-laranja-brilho)" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>';
 
       return {
         cenario: [],
