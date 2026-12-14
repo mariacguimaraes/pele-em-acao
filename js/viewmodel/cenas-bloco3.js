@@ -13,8 +13,8 @@
 
   /* Posições (px do frame 1440×810). Áreas: x,y = centro (como os hotspots). */
   const AREA = {
-    fralda: { x: 691, y: 480, w: 230, h: 170 },
-    joao: { x: 691, y: 465, w: 300, h: 640 },
+    fralda: { x: PA.cenarios.CENTRO_LEITO, y: 480, w: 230, h: 170 },
+    joao: { x: PA.cenarios.CENTRO_LEITO, y: 465, w: 300, h: 640 },
     lixo: { x: 88, y: 672, w: 128, h: 232 }   /* = obj_lixeira do quarto (canto inferior esquerdo) */
   };
   /* Close da higiene: a região ocupa a maior parte da tela (abaixo da barra de etapas, acima do dock) */

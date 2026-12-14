@@ -925,6 +925,8 @@ PA.telaView = (function () {
     const mao = desenharDigito(CAM.objetos, d.digito) || itemNoCursor(d.cursorItem);
     /* Dígito-pressão: a mão é o cursor no palco inteiro. Item equipado: só sobre a área (ver itemNoCursor) */
     PA.palco.elemento.classList.toggle("cursor-mao", !!mao && !(mao.dataset.sobre && mao.hidden));
+    /* Investigação: a dica (toast) vira banner de status e fica ATRÁS do banner do título → vai antes, na camada do HUD (14/12) */
+    if (d.investigacao && d.toast) CAM.hud.insertAdjacentHTML("beforeend", `<p class="toast toast-banner" role="status"><span class="banner-texto">${d.toast}</span></p>`);
     desenharHud(CAM.hud, d.hud);
     PA.palco.elemento.classList.toggle("tela-investigacao", !!d.investigacao);
 
@@ -932,7 +934,7 @@ PA.telaView = (function () {
     const grupo = document.createElement("div");
     grupo.className = "camada";
     grupo.style.position = "absolute";
-    if (d.toast) grupo.insertAdjacentHTML("beforeend", `<p class="toast" role="status">${d.toast}</p>`);
+    if (d.toast && !d.investigacao) grupo.insertAdjacentHTML("beforeend", `<p class="toast" role="status">${d.toast}</p>`);
     if (d.transicao) grupo.insertAdjacentHTML("beforeend", `<h1 class="cartao-transicao" role="status">${d.transicao}</h1>`);
     desenharEscolhas(grupo, d.escolhas);
     desenharCaso(grupo, d.caso);

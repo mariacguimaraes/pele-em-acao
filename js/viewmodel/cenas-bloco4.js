@@ -17,7 +17,7 @@
   const veu = () => ({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
 
   /* Bandeja na mesa de cabeceira direita (mesma posição de js/viewmodel/cenarios.js). x,y = centro */
-  const BANDEJA = { x: 393, y: 252, w: 190, h: 80 };   /* bandeja sobre a cômoda da esquerda (fundo do quarto) */
+  const BANDEJA = PA.cenarios.noFundo({ x: 393, y: 252, w: 190, h: 80 });   /* bandeja sobre a cômoda da esquerda (fundo do quarto) */
   /* Close (14/12): cômoda vista de cima e a bandeja (cen_bandeja_default_cima) por cima, com 4 quadrantes */
   const COMODA = { x: 110, y: 100, w: 620, h: 672 };
   const PRATO = { x: 160, y: 262, w: 520, h: 350 };

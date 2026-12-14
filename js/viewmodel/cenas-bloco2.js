@@ -29,7 +29,7 @@
     if (e.bloco2.ajuda) {
       /* O colega entra pela direita só no momento em que é chamado */
       const entrando = p.auxiliarAte && performance.now() < p.auxiliarAte;
-      d.objetos.push({ asset: "per_auxiliar", x: 990, y: 160, w: 300, h: 900, animacao: entrando ? "entrar-direita" : null });
+      d.objetos.push({ asset: "per_auxiliar", x: PA.cenarios.CENTRO_LEITO + 299, y: 160, w: 300, h: 900, animacao: entrando ? "entrar-direita" : null });
     }
     Object.entries(e.bloco2.apoios).forEach(([k, item]) => {
       if (!item) return;
@@ -93,8 +93,8 @@
       d.escolhas = [
         /* Só setas (14/12). Visto de cima, a esquerda do paciente fica à DIREITA da tela:
            a seta da direita inclina para a esquerda dele, e vice-versa. */
-        { id: "virar-dir", rotulo: SETA_B2, rotuloAria: X.virarDireita, x: 400, y: 330, w: 110, h: 110, classe: "seta-corredor espelhada", acao: () => virar("dir") },
-        { id: "virar-esq", rotulo: SETA_B2, rotuloAria: X.virarEsquerda, x: 872, y: 330, w: 110, h: 110, classe: "seta-corredor", acao: () => virar("esq") }
+        { id: "virar-dir", rotulo: SETA_B2, rotuloAria: X.virarDireita, x: PA.cenarios.CENTRO_LEITO - 291, y: 330, w: 110, h: 110, classe: "seta-corredor espelhada", acao: () => virar("dir") },
+        { id: "virar-esq", rotulo: SETA_B2, rotuloAria: X.virarEsquerda, x: PA.cenarios.CENTRO_LEITO + 181, y: 330, w: 110, h: 110, classe: "seta-corredor", acao: () => virar("esq") }
       ];
       return d;
     }
