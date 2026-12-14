@@ -900,18 +900,20 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 }
 .rel-celebra:focus { outline: none; }
 .rel-celebra-selo { display: grid; justify-items: center; gap: var(--esp-4); animation: rel-zoom 600ms cubic-bezier(.2, 1.4, .4, 1) both; }
-.rel-celebra-selo .asset { position: relative; width: 240px; height: 240px; filter: drop-shadow(0 12px 24px rgb(0 0 0 / .35)); }
-.rel-celebra-selo .ph { font-size: 14px; border-radius: 50%; background: var(--cor-painel); }
+.rel-celebra-selo .asset { position: relative; width: 480px; height: 480px;   /* dobrado em 13/12 */
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / .35)); }
+.rel-celebra-selo .ph { font-size: 18px; border-radius: 50%; background: var(--cor-painel); }
 .rel-celebra-nome {
   padding: var(--esp-2) var(--esp-5); border-radius: var(--raio-pilula);
-  background: var(--cor-painel); color: var(--cor-texto); font: 700 30px var(--fonte);
+  background: var(--cor-painel); color: var(--cor-texto); font: 700 36px var(--fonte);
   animation: rel-sobe 400ms 350ms ease-out both;
 }
 /* Raios de luz: faixas claras saindo do centro (conic-gradient), girando devagar e sumindo nas bordas */
 .rel-celebra-selo { position: relative; }
 .rel-celebra-selo > :not(.rel-celebra-raios) { position: relative; z-index: 1; }
 .rel-celebra-raios {
-  position: absolute; left: 50%; top: 120px; width: 1520px; height: 1520px; margin: -760px 0 0 -760px;   /* dobrado em 13/12: preenche a tela */
+  position: absolute; left: 50%; top: 240px; width: 1520px;   /* top = metade do selo: raios saem do centro dele */
+  height: 1520px; margin: -760px 0 0 -760px;   /* dobrado em 13/12: preenche a tela */
   background: repeating-conic-gradient(rgb(255 236 170 / .55) 0deg 9deg, transparent 9deg 24deg);
   -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%);
           mask: radial-gradient(circle, #000 18%, transparent 68%);
