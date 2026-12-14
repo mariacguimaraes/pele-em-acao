@@ -180,9 +180,9 @@
       const MANCHA = CN.MANCHA_SACRO;
       if (p.fase === "instrucao") d.spotlight = { x: MANCHA.x - 30, y: MANCHA.y - 30, w: MANCHA.w + 60, h: MANCHA.h + 60, raio: 24 };
       if (p.resultado) {
-        d.objetos.push({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1", x: 591, y: 230, w: 200, h: 200 });
-        /* Teste concluído: close na região avaliada enquanto a Enfermeira Camila explica o resultado */
-        if (!p.fase) d.spotlight = { x: 561, y: 200, w: 260, h: 260, raio: 24 };
+        d.objetos.push(Object.assign({ asset: p.resultado === "branqueia" ? "obj_sacro_mancha_branqueia" : "obj_sacro_mancha_lp1" }, MANCHA));
+        /* Teste concluído: close na região avaliada, centrado na mancha (eixo x = 720, igual ao título e à pílula) */
+        if (!p.fase) d.spotlight = { x: MANCHA.x - 30, y: MANCHA.y - 30, w: MANCHA.w + 60, h: MANCHA.h + 60, raio: 24 };
       }
       /* tomEmPilula: "Atenção" e "Alerta crítico" aparecem numa pílula abaixo do título, não no nome da Camila */
       d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { tomEmPilula: true });
@@ -190,7 +190,9 @@
         /* O alvo é a própria mancha. As 5 bolinhas ficam numa coluna à esquerda dela, da mesma altura. */
         id: "digito", alvo: MANCHA,
         /* 5 bolinhas numa linha acima da mancha, centralizadas com o título da cena */
-        esferas: { x: 720 - 105, y: 168, w: 210, h: 36 },
+        esferas: { x: 720 - 105, y: 196, w: 210, h: 36 },
+        /* Branqueamento: joa_sacral_branqueada vai aparecendo (opacidade 0 → 1) ao longo dos 15 s */
+        branqueamento: Object.assign({ asset: "obj_sacro_mancha_branqueia" }, MANCHA),
         mao: { w: 180, h: 330 },   /* 150% (14/12) */
         asset: "obj_mao_luva", rotulo: D.rotuloBotao(s), segundos: s, ciclo: M.CONFIG.cicloDigito || 3,
         variante: PA.variantes.get("esferas"),

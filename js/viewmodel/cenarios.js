@@ -63,11 +63,24 @@ PA.cenarios = {
   LARGURA_QUARTO: 1440,
 
   /* Close da região sacral (dígito-pressão). MANCHA_SACRO = onde está a mancha (o alvo do teste). */
-  MANCHA_SACRO: { x: 620, y: 230, w: 200, h: 200 },
+  /* 14/12: a mancha, o Sr. João, o título e o spotlight ficam todos no eixo central (x = 720). */
+  MANCHA_SACRO: { x: 610, y: 270, w: 220, h: 220 },
+  /* Sr. João de costas — arte em alta (Topaz Gigapixel 2×, 2244 × 4296, entregue 14/12).
+     Exibida com 1100 px de largura (um pouco mais de zoom que a versão anterior).
+     O foco é a região sacral, logo acima da fralda: da fralda aparece só a faixa da cintura.
+     SACRO_PONTO = ponto da arte (px do arquivo) que cai no centro da mancha. */
+  SACRO_ARTE: { w: 2244, h: 4296 },
+  SACRO_LARGURA: 1100,
+  SACRO_PONTO: { x: 1122, y: 1440 },
   sacro() {
+    const CN = PA.cenarios, M = CN.MANCHA_SACRO, A = CN.SACRO_ARTE, Z = CN.SACRO_LARGURA / A.w;
+    const w = Math.round(A.w * Z), h = Math.round(A.h * Z);
+    const cx = M.x + M.w / 2, cy = M.y + M.h / 2;
     return {
-      cenario: [PA.cenarios.cheio("bg_sacro_close")],
-      objetos: [Object.assign({ asset: "obj_sacro_mancha" }, PA.cenarios.MANCHA_SACRO)]
+      /* Lençol ao fundo (as laterais aparecem porque a imagem não ocupa a largura toda) */
+      cenario: [CN.cheio("bg_higiene_close"),
+                { asset: "bg_sacro_close", x: Math.round(cx - CN.SACRO_PONTO.x * Z), y: Math.round(cy - CN.SACRO_PONTO.y * Z), w, h }],
+      objetos: []   /* sem círculo de mancha: o branqueamento aparece durante o teste (tela-view → desenharDigito) */
     };
   }
 };

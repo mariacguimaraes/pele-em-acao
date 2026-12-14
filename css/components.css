@@ -774,6 +774,13 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 @keyframes piscar-3x { 0% { background: var(--cor-painel); border-color: var(--cor-acao); } 50% { background: var(--cor-acao); border-color: var(--cor-texto); } }
 @media (prefers-reduced-motion: reduce) { .esfera.piscando { animation: none; } }
 .digito-mao { pointer-events: none !important; z-index: 10; }
+/* 14/12: bolinha cheia fica toda laranja (sem contorno escuro) */
+.esfera.cheia { border-color: var(--cor-acao); }
+/* 14/12: contador acima das bolinhas, com barra linear */
+.digito-rotulo { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 12px; font-size: 16px; }
+.digito-linha { display: block; width: 100%; height: 6px; border-radius: 3px; background: rgb(0 0 0 / .12); overflow: hidden; }
+.digito-linha > i { display: block; height: 100%; width: 0; background: var(--cor-acao); }
+.digito-branqueamento { pointer-events: none; }
 .palco.cursor-mao, .palco.cursor-mao * { cursor: none !important; }
 
 /* ---------- Pílula de tom (Atenção / Alerta crítico) abaixo do título ---------- */

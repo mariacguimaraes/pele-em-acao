@@ -196,11 +196,22 @@ PA.telaView = (function () {
       coluna.append(s);
       return s;
     });
+    /* Contador de segundos ACIMA das bolinhas (14/12): texto + barra linear que cresce sem saltos */
     const rot = document.createElement("div");
     rot.className = "digito-rotulo";
     rot.setAttribute("aria-hidden", "true");
-    rot.hidden = true;
-    pos(rot, { x: d.esferas.x + d.esferas.w + 16, y: d.esferas.y + 2, w: 110 });
+    pos(rot, { x: d.esferas.x, y: d.esferas.y - 50, w: d.esferas.w });
+    const rotTexto = document.createElement("span");
+    const linha = document.createElement("span");
+    linha.className = "digito-linha";
+    const linhaCheia = document.createElement("i");
+    linha.append(linhaCheia);
+    rot.append(rotTexto, linha);
+
+    /* Branqueamento da pele: sobe junto com o tempo pressionado; volta a 0 quando solta */
+    const branco = d.branqueamento && !d.desativado
+      ? AV.criar(d.branqueamento.asset, d.branqueamento, { decorativo: true }) : null;
+    if (branco) { branco.classList.add("digito-branqueamento"); branco.style.opacity = "0"; }
 
     /* Botão = a área da mancha. O anel de progresso fica dentro dele, centralizado. */
     const b = document.createElement("button");
@@ -256,8 +267,10 @@ PA.telaView = (function () {
         if (!cheia) bola.classList.remove("cheia", "piscando");
         bola.style.setProperty("--enchimento", cheia ? "100%" : (variante === "encher" && davez ? `${f * 100}%` : "0%"));
       });
-      rot.hidden = s <= 0;
-      rot.textContent = `${Math.min(Math.floor(s), d.segundos)} s / ${d.segundos} s`;
+      const prog = Math.min(1, s / d.segundos);
+      rotTexto.textContent = `${Math.min(Math.floor(s), d.segundos)} s / ${d.segundos} s`;
+      linhaCheia.style.width = `${prog * 100}%`;
+      if (branco) branco.style.opacity = String(reduzido ? Math.floor(prog * 5) / 5 : prog);
       barra.setAttribute("aria-valuenow", String(Math.min(Math.floor(s), d.segundos)));
       const marco = feitas * CICLO;
       if (s > 0 && marco > ultimoMarco) {
@@ -300,9 +313,13 @@ PA.telaView = (function () {
       if (!digitoTerminado && !reduzirMovimento.matches) {
         coluna.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
       } else coluna.style.display = "none";
+      rot.style.display = "none";
       digitoTerminado = true;
     } else digitoTerminado = false;
-    camada.append(b, coluna, rot, barra);
+    if (branco) camada.append(branco);
+    /* 14/12: contador de segundos visível removido — bolinhas + anel bastam (o leitor de tela segue ouvindo a barra) */
+    camada.append(b, coluna, barra);
+    pintar(0);
     return mao;   /* quem desenha põe a mão por cima de tudo (ela faz o papel do cursor) */
   }
 
