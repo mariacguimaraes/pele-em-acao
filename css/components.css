@@ -935,3 +935,7 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
   .rel-celebra-selo, .rel-celebra-nome { animation: none; }
   .rel-celebra-raios { animation: none; }   /* raios parados */
 }
+
+/* Assets entregues (13/12): fundos preenchem o palco; estados "bloqueado" usam o mesmo arquivo em cinza */
+.camada-cenario .asset > img { object-fit: cover; }
+.asset[data-asset$="_bloqueado"] > img { filter: grayscale(1); opacity: .45; }
