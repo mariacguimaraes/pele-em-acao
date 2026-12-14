@@ -66,11 +66,11 @@ PA.cenarios = {
   /* 14/12: a mancha, o Sr. João, o título e o spotlight ficam todos no eixo central (x = 720). */
   MANCHA_SACRO: { x: 610, y: 270, w: 220, h: 220 },
   /* Sr. João de costas — arte em alta (Topaz Gigapixel 2×, 2244 × 4296, entregue 14/12).
-     Exibida com 950 px de largura (um pouco mais de zoom que a versão anterior).
+     Exibida com 1100 px de largura (um pouco mais de zoom que a versão anterior).
      O foco é a região sacral, logo acima da fralda: da fralda aparece só a faixa da cintura.
      SACRO_PONTO = ponto da arte (px do arquivo) que cai no centro da mancha. */
   SACRO_ARTE: { w: 2244, h: 4296 },
-  SACRO_LARGURA: 950,
+  SACRO_LARGURA: 1100,
   SACRO_PONTO: { x: 1122, y: 1440 },
   sacro() {
     const CN = PA.cenarios, M = CN.MANCHA_SACRO, A = CN.SACRO_ARTE, Z = CN.SACRO_LARGURA / A.w;
