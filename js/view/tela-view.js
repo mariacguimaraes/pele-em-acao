@@ -485,7 +485,7 @@ PA.telaView = (function () {
     if (hud.info) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "btn branco hud-redondo hud-info";   /* secundário bege, redondo, só ícone (14/12) */
+      b.className = "btn revela-bege hud-redondo hud-info";   /* só ícone; bege no hover, redondo, só ícone (14/12) */
       b.dataset.id = "hud-info";
       b.setAttribute("aria-label", R.ui.info);
       b.innerHTML = `<span aria-hidden="true">i</span>`;
@@ -622,7 +622,7 @@ PA.telaView = (function () {
     st.className = "so-leitor";
     st.setAttribute("role", "status");
     st.textContent = f.status;
-    const enviar = botao(Object.assign({ classe: "estatico braden-enviar" }, f.enviar));
+    const enviar = botao(Object.assign({ classe: "estatico primario braden-enviar" }, f.enviar));
     folha.append(lista, st, enviar);
     el.append(aba, folha);
 
@@ -693,7 +693,7 @@ PA.telaView = (function () {
     if (!hud) return null;
     if (hud.pausar) {
       const b = botao({ id: "hud-pausar", rotulo: "❚❚", rotuloAria: PA.roteiro.pausa.botao, acao: J.pausar });
-      b.className = "btn branco hud-redondo hud-icone";   /* secundário bege, redondo (14/12) */
+      b.className = "btn revela-bege hud-redondo hud-icone";   /* só ícone; bege no hover, redondo (14/12) */
       return b;
     }
     if (hud.voltar) {

@@ -91,6 +91,19 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   box-shadow: none;
 }
 
+/* Revela bege (14/12): em repouso é só o texto/ícone; no hover e no foco vira o botão secundário bege 3D.
+   Usado no "Encerrar investigação" e nos botões redondos de pause e informações. */
+.btn.revela-bege {
+  background: transparent; border-color: transparent; box-shadow: none; color: var(--btn3d-bege-texto);
+  transition: opacity var(--duracao), background var(--duracao), box-shadow var(--duracao);
+}
+.btn.revela-bege:hover:not(:disabled), .btn.revela-bege:focus-visible {
+  opacity: 1; border: 0;
+  background: linear-gradient(180deg, var(--btn3d-bege-topo) 0%, var(--btn3d-bege-fim) 100%);
+  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), inset 0 -3px 0 rgb(255 255 255 / .35), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base);
+}
+.btn.revela-bege:active:not(:disabled) { transform: translateY(calc(var(--btn3d-base-altura) - var(--btn3d-base-apertado))); box-shadow: 0 var(--btn3d-base-apertado) 0 0 var(--btn3d-base); }
+
 /* =========================================================
    Botão Voltar (G06) — componente único, usado em todas as telas
    ========================================================= */
@@ -268,7 +281,7 @@ html.sem-placeholders .corredor-fundo,
   opacity: var(--opacidade-controle-repouso);
 }
 .btn.hud-redondo:hover, .btn.hud-redondo:focus-visible { opacity: 1; }
-.hud-icone { left: 37px; top: 55px; width: 100px; height: 100px; font-size: 34px; }   /* pause */
+.hud-icone { left: 47px; top: 65px; width: 80px; height: 80px; font-size: 44px; letter-spacing: -.12em; }   /* pause: círculo menor, barras maiores (14/12) */
 /* Informações: à esquerda, logo abaixo do pause (14/12). Consultas extras descem a partir dela. */
 .btn.hud-info { left: 51px; top: 180px; width: 72px; height: 72px; font-size: 32px; font-family: Georgia, serif; font-style: italic; }
 .hud-info.hud-consulta {
@@ -321,14 +334,12 @@ html.sem-placeholders .corredor-fundo,
 /* Aba vertical da ficha (fechada) */
 .hud-aba {
   position: absolute; right: 0; top: 110px; width: 50px; height: 420px;
-  /* Escala de Braden fechada (14/12): laranja padrão dos botões */
-  background: linear-gradient(90deg, var(--btn3d-laranja-fim), var(--btn3d-laranja-topo));
-  border: 2px solid var(--btn3d-base-laranja); border-right: 0;
+  /* girada 180°: border-right do CSS aparece à ESQUERDA. Stroke voltado para a cena, sem stroke na borda da tela (14/12) */
+  background: var(--cor-pilula); border: 2px solid var(--cor-borda); border-left: 0;
   border-radius: var(--raio-m) 0 0 var(--raio-m);
   writing-mode: vertical-rl; transform: rotate(180deg);
-  font: 700 15px var(--fonte); color: var(--btn3d-laranja-texto); cursor: pointer;
+  font: 700 15px var(--fonte); color: var(--cor-texto); cursor: pointer;
 }
-.hud-aba:hover, .hud-aba:focus-visible { filter: brightness(1.05); }
 
 /* Ficha (gaveta) — termina ACIMA da caixa de diálogo, para nunca brigar com ela */
 .hud-ficha {
@@ -674,18 +685,13 @@ html.sem-placeholders .corredor-fundo,
 .braden.arrastando { transition: none; cursor: grabbing; }
 .braden-aba {
   flex: none; margin-top: 58px; width: 78px; height: 440px;
-  background: var(--azul-100); border: 2px solid var(--azul-700); border-right: 0;
+  /* girada 180°: border-left do CSS aparece à DIREITA (lado da ficha, sem stroke) — 14/12 */
+  background: var(--azul-100); border: 2px solid var(--azul-700); border-left: 0;
   border-radius: var(--raio-m) 0 0 var(--raio-m);
   writing-mode: vertical-rl; transform: rotate(180deg);
   font: 700 21px var(--fonte); color: var(--azul-900); cursor: pointer; text-align: center;   /* nome da ficha (referência 14/12) */
 }
 .braden-aba:hover { background: var(--azul-300); }
-/* Escala de Braden (14/12): aba no laranja padrão dos botões. O inventário (Bloco 2) mantém o azul. */
-.braden:not(.inventario) .braden-aba {
-  background: linear-gradient(90deg, var(--btn3d-laranja-fim), var(--btn3d-laranja-topo));
-  border-color: var(--btn3d-base-laranja); color: var(--btn3d-laranja-texto);
-}
-.braden:not(.inventario) .braden-aba:hover { background: linear-gradient(90deg, var(--btn3d-laranja-fim), var(--btn3d-laranja-topo)); filter: brightness(1.05); }
 .braden-aba.estatica { cursor: default; display: grid; place-items: center; margin: 30px 0 0; position: relative; z-index: 1; }
 .braden-folha {
   flex: 1; height: 100%;
@@ -726,8 +732,7 @@ html.sem-placeholders .corredor-fundo,
 .braden-opcao:hover { border-color: var(--cor-acao); }
 .braden-opcao:has(input:focus-visible) { outline: 4px solid var(--cor-foco); outline-offset: 3px; }
 html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-color: transparent; }
-.btn.braden-enviar { align-self: flex-end; width: 238px; height: 75px; padding: 0 var(--esp-5); font-size: 22px; font-weight: 700; background: var(--neutro-200); color: var(--cor-texto-suave); border-color: transparent; }
-.btn.braden-enviar:not(:disabled) { background: var(--cor-acao); color: var(--tinta); border-color: var(--cor-acao-base); }
+.btn.braden-enviar { align-self: flex-end; width: 238px; height: 75px; padding: 0 var(--esp-5); font-size: 22px; font-weight: 700; }   /* laranja padrão (primario) — 14/12 */
 
 /* ---------- Ficha-gabarito (Gabarito × Avaliação clínica) ---------- */
 .gabarito-ficha { position: absolute; display: flex; align-items: flex-start; }
