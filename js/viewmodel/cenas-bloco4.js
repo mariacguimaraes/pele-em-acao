@@ -127,7 +127,7 @@
       d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
           marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false },   /* não revela a faixa segura */
-        direita: { id: "b4-agua", rotulo: "💧 " + X.oferecerAgua, classe: "destaque", acao: agua }
+        direita: { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", acao: agua }
       });
       d.escolhas = [
         { id: "b4-subir", rotulo: "⬆<br><small>" + X.subir + "</small>", rotuloAria: X.subir, x: 1100, y: 250, w: 180, h: 120, classe: "branco",

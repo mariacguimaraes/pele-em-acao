@@ -1081,3 +1081,26 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .cadeado { display: inline-flex; vertical-align: middle; }
 .cadeado .ic-img { width: 1.1em; height: 1.1em; }
 .inv-item .cadeado .ic-img { width: 18px; height: 18px; }
+
+/* Dock sem painel (14/12): cada ferramenta é um botão redondo bege 3D (igual ao pause em hover), com o rótulo embaixo.
+   Rótulo 20 px com contorno branco para contrastar com qualquer fundo. */
+.hud-dock, .hud-dock.esquerda { background: none; border: 0 !important; padding: 0; gap: 18px; }
+.hud-dock button {
+  width: 120px; height: auto; padding: 0; gap: 8px;
+  border: 0; border-radius: 0; background: none;
+  font: 700 20px var(--fonte); color: var(--cor-texto);
+  -webkit-text-stroke: 4px #fff; paint-order: stroke fill;
+}
+.hud-dock button .ic {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--btn3d-bege-topo) 0%, var(--btn3d-bege-fim) 100%);
+  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), inset 0 -3px 0 rgb(255 255 255 / .35), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base);
+  transition: box-shadow var(--duracao), transform var(--duracao);
+}
+.hud-dock button .ic .ic-img { width: 52px; height: 52px; }
+.hud-dock button:hover:not(:disabled), .hud-dock button.ativo { background: none; border: 0; }
+.hud-dock button:hover:not(:disabled) .ic, .hud-dock button:focus-visible .ic, .hud-dock button.ativo .ic {
+  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base), 0 0 0 4px rgb(232 116 44 / .55);
+}
+.hud-dock button:focus-visible { outline: none; }
+.hud-dock button:active:not(:disabled) .ic { transform: translateY(calc(var(--btn3d-base-altura) - var(--btn3d-base-apertado))); box-shadow: 0 var(--btn3d-base-apertado) 0 0 var(--btn3d-base); }
