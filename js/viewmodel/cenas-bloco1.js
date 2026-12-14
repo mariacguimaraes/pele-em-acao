@@ -10,7 +10,7 @@
   /* HUD comum do bloco: título + pausa + (opcional) informações */
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info }, extra);
   /* Botão fixo de consulta "Pele negra": visível o tempo todo nas cenas de avaliação da pele */
-  const consultaPeleNegra = () => ({ id: "consulta-pele-negra", rotulo: T().peleNegra.botao, rotuloAria: T().peleNegra.botaoAria, acao: () => J.abrirConsulta("pele-negra") });
+  /* Botão "Pele negra" removido do jogo (decisão 14/12). O conteúdo continua em roteiro-bloco1.js caso volte. */
 
   /* ---------- Cena 1 · Introdução ---------- */
   J.registrar("b1-intro", {
@@ -56,7 +56,7 @@
         const multi = Array.isArray(PISTAS_BRADEN[i][0]);
         const areas = (multi ? PISTAS_BRADEN[i] : [PISTAS_BRADEN[i]]).map(([x, y, w, h]) => ({ x: x + DX, y, w, h }));
         return Object.assign(multi ? { partes: areas } : Object.assign({ forma: "area" }, areas[0]), {
-          id: "braden-pista-" + i, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
+          id: "braden-pista-" + i, semFundo: true, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
           acao: () => { if (!b.pistasVistas.includes(i)) b.pistasVistas.push(i); J.falar([pista.fala]); }
         });
       });
@@ -152,7 +152,7 @@
         rotulo: I.pontos[k].rotulo, visto: vistos.includes(k),
         acao: () => { if (!vistos.includes(k)) vistos.push(k); J.falar([I.pontos[k].fala]); }
       }));
-      d.hud = hudBloco(I.titulo, I.info, { consultas: [consultaPeleNegra()] });
+      d.hud = hudBloco(I.titulo, I.info);
       if (vistos.includes("sacro")) {
         /* A ferramenta aparece ao ver o sacro, mas só funciona depois de inspecionar TODOS os pontos */
         const tudo = Object.keys(PONTOS_INSPECAO).every(k => vistos.includes(k));
@@ -185,7 +185,7 @@
         if (!p.fase) d.spotlight = { x: 561, y: 200, w: 260, h: 260, raio: 24 };
       }
       /* tomEmPilula: "Atenção" e "Alerta crítico" aparecem numa pílula abaixo do título, não no nome da Camila */
-      d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { consultas: [consultaPeleNegra()], tomEmPilula: true });
+      d.hud = hudBloco(D.titulo, D.instrucao(s).texto, { tomEmPilula: true });
       d.digito = {
         /* O alvo é a própria mancha. As 5 bolinhas ficam numa coluna à esquerda dela, da mesma altura. */
         id: "digito", alvo: MANCHA,

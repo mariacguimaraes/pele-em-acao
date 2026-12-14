@@ -74,7 +74,7 @@ PA.telaView = (function () {
       if (h.arrastar) PA.arrastar.origem(b, h.arrastar);
       if (h.esfregar) esfregavel(b, h);
       if (!h.partes) {
-        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.esfregar ? " esfregavel" : "");
+        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.semFundo ? " sem-fundo" : "") + (h.esfregar ? " esfregavel" : "");
         camada.append(pos(b, h));
         return;
       }
@@ -485,9 +485,10 @@ PA.telaView = (function () {
     if (hud.info) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "hud-info";
+      b.className = "btn revela-bege hud-redondo hud-info";   /* só ícone; bege no hover, redondo, só ícone (14/12) */
       b.dataset.id = "hud-info";
-      b.innerHTML = `<span aria-hidden="true">i</span>${R.ui.info}`;
+      b.setAttribute("aria-label", R.ui.info);
+      b.innerHTML = `<span aria-hidden="true">i</span>`;
       b.addEventListener("click", () => J.falar([PA.fala(hud.info)]));
       camada.append(b);
     }
@@ -621,7 +622,7 @@ PA.telaView = (function () {
     st.className = "so-leitor";
     st.setAttribute("role", "status");
     st.textContent = f.status;
-    const enviar = botao(Object.assign({ classe: "estatico braden-enviar" }, f.enviar));
+    const enviar = botao(Object.assign({ classe: "estatico primario braden-enviar" }, f.enviar));
     folha.append(lista, st, enviar);
     el.append(aba, folha);
 
@@ -691,8 +692,8 @@ PA.telaView = (function () {
   function controlesFixos(hud) {
     if (!hud) return null;
     if (hud.pausar) {
-      const b = botao({ id: "hud-pausar", rotulo: "❚❚", rotuloAria: PA.roteiro.pausa.botao, acao: J.pausar });
-      b.className = "hud-icone";
+      const b = botao({ id: "hud-pausar", rotulo: `<svg class="ic-pause" viewBox="0 0 24 32" aria-hidden="true"><rect x="1" y="0" width="9" height="32" rx="2"/><rect x="14" y="0" width="9" height="32" rx="2"/></svg>`, rotuloAria: PA.roteiro.pausa.botao, acao: J.pausar });
+      b.className = "btn revela-bege hud-redondo hud-icone";   /* só ícone; bege no hover, redondo (14/12) */
       return b;
     }
     if (hud.voltar) {
