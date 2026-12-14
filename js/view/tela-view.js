@@ -161,7 +161,7 @@ PA.telaView = (function () {
       posCursor = { x: (e.clientX - r.left) / esc, y: (e.clientY - r.top) / esc };
       por(posCursor.x, posCursor.y);
       /* Só sobre a área de interação o ícone substitui a seta (na ficha e no HUD a seta volta) */
-      const dentro = !c.sobre || document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto === c.sobre);
+      const dentro = !c.sobre || document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto && (c.sobre === "*" || n.dataset.ponto === c.sobre));
       el.hidden = !dentro;
       PA.palco.elemento.classList.toggle("cursor-mao", dentro);
     };
@@ -697,7 +697,8 @@ PA.telaView = (function () {
       <div class="gab-folha">
         <h2 class="so-leitor">${p.titulo}</h2>
         ${coluna(p.colunas[0], "certo", "", p.pontos[0], false)}
-        ${coluna(p.colunas[1], "seu", `<span class="gab-pilulas" role="status"><span>${p.acertos}</span><span>${p.erros}</span></span>`, p.pontos[1], true)}
+        ${coluna(p.colunas[1], "seu", `<span class="so-leitor" role="status">${p.acertos}, ${p.erros}</span>`, p.pontos[1], true)}
+        <span class="gab-orelha" aria-hidden="true">${p.aba}</span>
       </div>`;
     if (p.yAnterior != null && p.yAnterior !== p.y && !reduzirMovimento.matches)
       el.animate([{ transform: `translateY(${p.yAnterior - p.y}px)` }, { transform: "none" }], { duration: 350, easing: "cubic-bezier(.2,.8,.3,1)" });
