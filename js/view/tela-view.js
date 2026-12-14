@@ -692,7 +692,7 @@ PA.telaView = (function () {
   function controlesFixos(hud) {
     if (!hud) return null;
     if (hud.pausar) {
-      const b = botao({ id: "hud-pausar", rotulo: "❚❚", rotuloAria: PA.roteiro.pausa.botao, acao: J.pausar });
+      const b = botao({ id: "hud-pausar", rotulo: `<svg class="ic-pause" viewBox="0 0 24 32" aria-hidden="true"><rect x="1" y="0" width="9" height="32" rx="2"/><rect x="14" y="0" width="9" height="32" rx="2"/></svg>`, rotuloAria: PA.roteiro.pausa.botao, acao: J.pausar });
       b.className = "btn revela-bege hud-redondo hud-icone";   /* só ícone; bege no hover, redondo (14/12) */
       return b;
     }
