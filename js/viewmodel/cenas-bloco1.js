@@ -137,9 +137,9 @@
      hover, foco, clique e "visto" valem para os dois círculos juntos. */
   const PONTOS_INSPECAO = {
     /* Retângulos no formato do corpo do Sr. João (joa_leito_dorsal, centralizado em x 720) */
-    ombros: [[614, 345, 64, 56], [768, 345, 64, 56]],
-    calcanhares: [[620, 788, 56, 40], [762, 788, 56, 40]],
-    sacro: [[691, 470, 150, 84]]
+    ombros: [[628, 330, 64, 56], [754, 330, 64, 56]],
+    calcanhares: [[632, 770, 56, 40], [750, 770, 56, 40]],
+    sacro: [[691, 510, 150, 108]]
   };
 
   J.registrar("b1-inspecao", {
@@ -156,7 +156,7 @@
       if (vistos.includes("sacro")) {
         /* A ferramenta aparece ao ver o sacro, mas só funciona depois de inspecionar TODOS os pontos */
         const tudo = Object.keys(PONTOS_INSPECAO).every(k => vistos.includes(k));
-        d.hud.dock = [{ id: "ferramenta-digito", icone: "☝", rotulo: I.ferramenta, desativado: !tudo, acao: () => J.ir("b1-digito") }];
+        d.hud.dock = [{ id: "ferramenta-digito", icone: PA.icone("digito-pressao"), rotulo: I.ferramenta, desativado: !tudo, acao: () => J.ir("b1-digito") }];
         d.hud.dockLado = "esquerda";   /* fora do centro, para não cobrir o paciente */
       }
       return d;

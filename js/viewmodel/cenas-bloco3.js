@@ -59,7 +59,7 @@
 
   /* Dock inferior, no centro: só o Inventário (o lixo fica fixo na tela) */
   function dock(p, ativo, foco) {
-    return [{ id: "b3-inventario", icone: "▤", rotulo: T().inventario, ativo: !!p.inv, desativado: !ativo,
+    return [{ id: "b3-inventario", icone: PA.icone("inventario"), rotulo: T().inventario, ativo: !!p.inv, desativado: !ativo,
       acao: () => J.atualizar({ inv: true, invAbriuEm: performance.now(), foco }) }];
   }
 

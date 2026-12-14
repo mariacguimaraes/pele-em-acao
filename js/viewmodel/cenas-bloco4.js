@@ -83,7 +83,7 @@
     montar(e) {
       const X = T(), b = e.bloco4, d = CN.leito();
       d.hud = hudBloco(X.tituloEscuta, X.infoEscuta, {
-        dock: [{ id: "b4-escuta-ativa", icone: "👂", rotulo: X.escutaAtiva, ativo: b.escutou, desativado: b.escutou,
+        dock: [{ id: "b4-escuta-ativa", icone: PA.icone("escuta-ativa"), rotulo: X.escutaAtiva, ativo: b.escutou, desativado: b.escutou,
           acao: () => { R4.ouvir(); J.falar(X.escuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" })); } }],
         direita: { id: "b4-ir-conduta", rotulo: X.irConduta, classe: "destaque",
           acao: () => R4.irParaConduta()
@@ -127,7 +127,7 @@
       d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
           marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false },   /* não revela a faixa segura */
-        direita: { id: "b4-agua", rotulo: "💧 " + X.oferecerAgua, classe: "destaque", acao: agua }
+        direita: { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", acao: agua }
       });
       d.escolhas = [
         { id: "b4-subir", rotulo: "⬆<br><small>" + X.subir + "</small>", rotuloAria: X.subir, x: 1100, y: 250, w: 180, h: 120, classe: "branco",
@@ -154,7 +154,7 @@
       const X = T(), d = CN.leito();
       /* Decisão de 13/12: sem janela. Clicar no ramal já registra o encaminhamento e mostra a fala de fechamento. */
       d.hud = hudBloco(X.tituloEquipe, X.infoRamal, {
-        dock: p.acionado ? null : [{ id: "b4-ramal", icone: "☎", rotulo: X.ramal, acao: () => {
+        dock: p.acionado ? null : [{ id: "b4-ramal", icone: PA.icone("ajuda-ramal"), rotulo: X.ramal, acao: () => {
           R4.encaminhar();
           J.atualizar({ acionado: true });
           J.falar(X.fim, () => { M.marcarFeito("b4"); PA.transicao(() => J.ir("priorizacao")); });

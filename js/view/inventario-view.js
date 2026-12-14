@@ -117,7 +117,7 @@ PA.inventarioView = function (f) {
     b.disabled = it.bloqueado;
     b.setAttribute("aria-label", it.rotuloAria);
     if (it.selecionado) b.setAttribute("aria-pressed", "true");
-    b.innerHTML = `<span class="t">${it.rotulo}</span>` + (it.bloqueado ? `<span class="cadeado" aria-hidden="true">🔒</span>` : "") +
+    b.innerHTML = `<span class="t">${it.rotulo}</span>` + (it.bloqueado ? `<span class="cadeado" aria-hidden="true">${PA.icone("bloqueado")}</span>` : "") +
       (it.selecionado ? `<span class="em-uso" aria-hidden="true">em uso</span>` : "");
     if (!it.bloqueado) {
       b.addEventListener("click", it.escolher);
