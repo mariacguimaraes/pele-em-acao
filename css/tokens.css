@@ -9,11 +9,25 @@
 
   /* ---------- Cores ---------- */
   --cor-entorno: #2b2d30;        /* fora do palco (as "tarjas" quando a janela não é 16:9) */
-  /* Paleta do guia visual (docs/guia-visual-cores.md v0.2) */
+  /* Paleta do guia visual (docs/guia-visual-cores.md v0.4). azul = azul hospitalar; azul-300 nunca recebe texto. */
   --azul-100: #D9F4F1; --azul-300: #81D8D0; --azul-500: #0ABAB5; --azul-700: #0B7A75; --azul-900: #0A4D4A;
   --laranja-100: #FFE8D6; --laranja-300: #FFB27A; --laranja-500: #F2843A; --laranja-700: #A8501A;
   --neutro-50: #F5F8F8; --neutro-200: #DDE4E4; --neutro-500: #7A8A8C;
   --tinta: #1F2A2E; --tinta-quente: #4A2A16;
+  --roxo-100: #ECE9FF; --roxo-300: #A99CF2; --roxo-500: #7B6BE0; --roxo-700: #5240C2; --roxo-900: #2E2373;
+  --verde-100: #DDF7E8; --verde-300: #7FDCA8; --verde-500: #3FBF7F; --verde-700: #1E7A4E; --verde-900: #134A30;
+  --amarelo-100: #FFF6D1; --amarelo-300: #FFE27A; --amarelo-500: #F5C93A; --amarelo-700: #7A5E00; /* amarelo nunca é texto sobre branco */
+
+  /* Sinalização (v0.4): sempre com ícone + título + texto e aria-live */
+  --sinal-acerto-fundo: var(--verde-100);    --sinal-acerto-borda: var(--verde-700);    --sinal-acerto-texto: var(--verde-900);
+  --sinal-alerta-fundo: var(--laranja-100);  --sinal-alerta-borda: var(--laranja-700);  --sinal-alerta-texto: var(--tinta-quente);
+  --sinal-importante-fundo: var(--roxo-100); --sinal-importante-borda: var(--roxo-700); --sinal-importante-texto: var(--roxo-900);
+  --sinal-dica-fundo: var(--amarelo-100);    --sinal-dica-borda: var(--amarelo-500);    --sinal-dica-icone: var(--amarelo-700); --sinal-dica-texto: var(--tinta);
+  --sinal-etapa-fundo: var(--azul-100);      --sinal-etapa-borda: var(--azul-700);      --sinal-etapa-texto: var(--azul-900);
+  /* Cartas de escolha (abordagem com o paciente) */
+  --carta-selecionada: var(--roxo-500); --carta-correta: var(--verde-700); --carta-revisar: var(--laranja-700);
+  /* Recompensa e progresso */
+  --cor-recompensa: var(--amarelo-500); --cor-progresso: var(--verde-500);
 
   --cor-palco: var(--neutro-50); /* fundo do palco */
   --cor-painel: #ffffff;         /* caixas, cards, painéis */
