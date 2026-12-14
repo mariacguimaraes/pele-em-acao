@@ -139,9 +139,10 @@
      hover, foco, clique e "visto" valem para os dois círculos juntos. */
   const PONTOS_INSPECAO = {
     /* Retângulos no formato do corpo do Sr. João (joa_leito_dorsal, centralizado em x 720) */
-    ombros: [[628, 330, 64, 56], [754, 330, 64, 56]],
-    calcanhares: [[632, 770, 56, 40], [750, 770, 56, 40]],
-    sacro: [[691, 510, 150, 108]]
+    /* 14/12 (2): +29 px, alinhados ao Sr. João centralizado na cama (x 720) */
+    ombros: [[657, 330, 64, 56], [783, 330, 64, 56]],
+    calcanhares: [[661, 770, 56, 40], [779, 770, 56, 40]],
+    sacro: [[720, 510, 150, 108]]
   };
 
   J.registrar("b1-inspecao", {

@@ -75,7 +75,7 @@ PA.telaView = (function () {
       if (h.arrastar) PA.arrastar.origem(b, h.arrastar);
       if (h.esfregar) esfregavel(b, h);
       if (!h.partes) {
-        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.semFundo ? " sem-fundo" : "") + (h.esfregar ? " esfregavel" : "");
+        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.semFundo ? " sem-fundo" : "") + (h.semVeu ? " sem-veu" : "") + (h.esfregar ? " esfregavel" : "");
         camada.append(pos(b, h));
         return;
       }

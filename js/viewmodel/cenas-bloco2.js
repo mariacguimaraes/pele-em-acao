@@ -15,6 +15,7 @@
   const PONTOS = { costas: [597, 410], joelhos: [676, 590], panturrilha: [716, 720] }   /* −29: Sr. João centralizado na cama (14/12) */;
   const TAM_APOIO = { costas: [120, 80], joelhos: [90, 60], panturrilha: [110, 72] };
   const ENTRADA_AUXILIAR_MS = 700;
+  const DESLOCA_INV = -180;   /* mesmo deslocamento da ficha de Braden (Bloco 1) */
 
   const SETA_B2 = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="seta-grad-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--btn3d-laranja-topo)"/><stop offset="1" stop-color="var(--btn3d-laranja-fim)"/></linearGradient></defs><path d="M16 8 Q12 6 12 12 V52 Q12 58 16 56 L54 35 Q58 32 54 29 Z" fill="url(#seta-grad-b2)"/><path d="M17 13 L49 31" stroke="var(--btn3d-laranja-brilho)" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>';
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
@@ -24,18 +25,26 @@
     const d = CN.leito();
     /* Sem o Lixo Infectante nesta cena (14/12) */
     d.objetos = d.objetos.filter(o => o.asset !== "obj_lixeira");
-    const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
+    const joao = d.objetos.find(o => o.asset.startsWith("per_joao_dorsal"));
     joao.asset = R2.imagemJoao(p.ladoErrado);
     if (e.bloco2.ajuda) {
       /* O colega entra pela direita só no momento em que é chamado */
       const entrando = p.auxiliarAte && performance.now() < p.auxiliarAte;
       d.objetos.push({ asset: "per_auxiliar", x: PA.cenarios.CENTRO_LEITO + 299, y: 160, w: 300, h: 900, animacao: entrando ? "entrar-direita" : null });
     }
-    Object.entries(e.bloco2.apoios).forEach(([k, item]) => {
+    /* 14/12 (2): travesseiro nas costas fica ATRÁS do Sr. João (entre o fundo e ele);
+       coxim nos calcanhares troca a arte do Sr. João (joa_leito_esq-30_apoio-calcanhar), sem sobrepor o coxim solto;
+       travesseiro entre os joelhos continua sobreposto (ainda não há arte do Sr. João com ele). */
+    const ap = e.bloco2.apoios;
+    if (ap.panturrilha === "coxim" && joao.asset === "joa_lateral-esq_30") joao.asset = "joa_apoios_panturrilha";
+    Object.entries(ap).forEach(([k, item]) => {
       if (!item) return;
+      if (k === "panturrilha" && item === "coxim") return;
       const [x, y] = PONTOS[k];
       const it = T().itens[item], [w, h] = TAM_APOIO[k];
-      d.objetos.push({ asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h });
+      const obj = { asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h };
+      if (k === "costas") d.objetos.splice(d.objetos.indexOf(joao), 0, obj);
+      else d.objetos.push(obj);
     });
     /* O rosto com dor aparece só no retrato do balão (roteiro-bloco2.js), não solto na cena (14/12) */
     return d;
@@ -52,7 +61,7 @@
           setTimeout(() => J.falar([X.ajudaChegou], () => J.atualizar({ foco: "virar-esq" })), ENTRADA_AUXILIAR_MS);
         } },
       { id: "b2-inventario", icone: PA.icone("inventario"), rotulo: X.inventario, ativo: !!p.inv, desativado: !inventarioAtivo,
-        acao: () => J.atualizar({ inv: true, foco: "item-travesseiro" }) }
+        acao: () => J.atualizar({ inv: true, invEm: performance.now(), foco: "item-travesseiro" }) }
     ];
   }
 
@@ -110,6 +119,10 @@
     },
     montar(e, p) {
       const d = leito(e, p), b = e.bloco2, X = T();
+      /* 14/12 (2): inventário aberto → cenário e Sr. João vão para a esquerda, como na ficha de Braden */
+      const DX = p.inv ? DESLOCA_INV : 0;
+      const anima = p.inv && performance.now() - (p.invEm || 0) < 400 ? "deslocar-ficha" : null;
+      [...d.cenario, ...d.objetos].forEach(o => { o.x += DX; if (anima) o.animacao = anima; });
 
       const colocar = (ponto, item) => {
         const r = R2.colocar(ponto, item);
@@ -121,7 +134,7 @@
       d.hotspots = Object.keys(PONTOS).map(k => {
         const [x, y] = PONTOS[k], item = b.apoios[k];
         return {
-          id: "b2-ponto-" + k, ponto: k, x, y, w: 70, h: 70,
+          id: "b2-ponto-" + k, ponto: k, x: x + DX, y, w: 70, h: 70,
           rotulo: X.pontoAria(X.pontos[k], item && X.itens[item].rotulo), visto: !!item,
           /* Teclado/clique: com item escolhido, coloca; sem item e com apoio, tira; senão, pede o item */
           acao: () => {
@@ -148,8 +161,9 @@
         subtitulo: p.item ? X.selecioneOnde : "",
         /* Com a ficha aberta o dock some (como no Figma) */
         dock: p.inv ? null : dock(e, p, true),
+        centroX: p.inv ? 453 : null,   /* título à esquerda com o inventário aberto (como na ficha de Braden) */
         direita: { id: "b2-finalizar", rotulo: X.finalizarAjustes, classe: "destaque",
-          pos: { x: 550, y: 730, w: 340, h: 56 },   /* 14/12: embaixo, como no Bloco 3 — a ficha aberta não cobre */
+          pos: { x: 550 + DX, y: 730, w: 340, h: 56 },   /* 14/12: embaixo, como no Bloco 3 — a ficha aberta não cobre */
           desativado: !Object.values(b.apoios).some(Boolean), acao: finalizar }
       });
       if (p.inv) {
