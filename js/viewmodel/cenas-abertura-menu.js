@@ -16,7 +16,7 @@
       const base = CN.quartoAbertura();
       return {
         cenario: base.cenario,
-        objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
+        objetos: [{ asset: "ui_logo", x: 450, y: 30, w: 540, h: 354 }],
         /* Três botões empilhados no centro: o principal em destaque, os outros dois brancos */
         escolhas: [
           { id: "iniciar", rotulo: R.inicio.iniciar, x: 570, y: 400, w: 300, h: 68, classe: "destaque", acao: () => J.ir("abertura-falas") },
@@ -68,7 +68,7 @@
       const base = CN.quartoAbertura();
       return {
         cenario: base.cenario,
-        objetos: [{ asset: "ui_logo", x: 370, y: 190, w: 700, h: 150 }],
+        objetos: [{ asset: "ui_logo", x: 450, y: 30, w: 540, h: 354 }],
         saidaFala: p.saindo,
         escolhas: p.saindo ? [] : [{ id: "pular", rotulo: R.abertura.pular, x: 1180, y: 40, w: 220, h: 48, classe: "terciario", acao: () => { J.calar(); sairAbertura(p); } }],
         escolhasDuranteFala: true   /* "Pular abertura" funciona mesmo com a fala aberta */

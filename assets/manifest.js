@@ -113,8 +113,8 @@ PA.assets = {
   },
   "bg_inicio": {
     arquivo: "assets/img/cenarios/bg_inicio.webp",
-    alt: "Recepção do hospital, clara, em tons de verde-água.",
-    tela: "Tela inicial, Abertura",
+    alt: "Quarto hospitalar claro, em tons de verde-água, com janela, cortina e leito.",
+    tela: "Tela inicial (menu), Sobre, Controles",
     placeholder: { forma: "fundo", rotulo: "bg_inicio" }
   },
   "bg_corredor_vao": {
@@ -218,8 +218,8 @@ PA.assets = {
 
   /* ---------- Interface e ilustrações ---------- */
   "ui_logo": {
-    arquivo: "assets/img/ui/ui_logo.png",
-    alt: "Pele em Ação",
+    arquivo: "assets/img/ui/ui_logo.webp",
+    alt: "Pele em Ação — Simulador de prevenção de lesão por pressão",
     tela: "Abertura",
     placeholder: { forma: "texto", rotulo: "Pele em Ação" }
   },

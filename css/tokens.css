@@ -38,6 +38,16 @@
   --cor-acao: var(--laranja-500);          /* laranja de ação: brilho/hover/selecionado (não usar como cor de texto) */
   --cor-acao-clara: var(--laranja-100);     /* fundo de item selecionado */
   --cor-acao-base: var(--laranja-700);      /* "base" mais escura do botão laranja (volume) */
+
+  /* Botão 3D (assets Button_01 bege e Button_02 laranja): contorno escuro, face em degradê e base verde-água.
+     A "base" é a faixa que aparece embaixo da face; ao clicar ela encolhe e a face desce (efeito de afundar). */
+  --btn3d-contorno: #002928;
+  --btn3d-base: #008E81;
+  --btn3d-base-altura: 6px;
+  --btn3d-base-apertado: 2px;
+  --btn3d-laranja-topo: #FFC000; --btn3d-laranja-fim: #FF8200; --btn3d-laranja-brilho: #FFF500;
+  --btn3d-bege-topo: #FFEECD;   --btn3d-bege-fim: #F0DBBE;   --btn3d-bege-brilho: #FFFDE7;
+  --btn3d-off-topo: #E4E9E9;    --btn3d-off-fim: #C9D2D2;    --btn3d-off-base: #9AA8A9;  --btn3d-off-texto: #4F5E60;
   --cor-titulo: var(--azul-900);  /* títulos de fichas e relatório */
   --cor-ok: #2f7a45;             /* acerto */
   --cor-alerta: #a76a00;         /* erro leve */
