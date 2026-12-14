@@ -140,7 +140,8 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
     linear-gradient(to bottom, transparent 0 74%, var(--cor-ph-linha) 74% 75%, var(--cor-ph-fundo) 75%),
     repeating-linear-gradient(90deg, var(--cor-palco) 0 236px, var(--cor-ph-fundo) 236px 240px);
 }
-html.sem-placeholders .corredor-fundo { background: none; }
+html.sem-placeholders .corredor-fundo,
+.corredor-fundo:has(.asset > img) { background: none; }   /* a arte do corredor chegou: some o desenho de placeholder */
 .corredor-arrasto {
   position: absolute; inset: 0;
   cursor: grab; touch-action: pan-y;         /* arrastar na horizontal troca de quarto */

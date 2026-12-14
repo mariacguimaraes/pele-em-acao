@@ -21,6 +21,17 @@ PA.assetsView = (function () {
   return {
     situacao,
 
+    /* Baixa todas as imagens do manifesto de uma vez, ao abrir o jogo.
+       Assim, quando uma tela abre, a imagem já está pronta. Nunca trava: erro também conta como "pronto". */
+    preCarregar() {
+      return Promise.all(Object.entries(PA.assets).map(([id, info]) => new Promise(pronto => {
+        const img = new Image();
+        img.onload = () => { situacao[id] = "ok"; pronto(); };
+        img.onerror = () => { situacao[id] = "falta"; pronto(); };
+        img.src = info.arquivo;
+      })));
+    },
+
     /* Cria o elemento. "pos" é {x,y,w,h} em px do Figma; sem pos, ocupa o pai inteiro. */
     criar(id, pos, opcoes = {}) {
       const info = PA.assets[id];
@@ -41,11 +52,13 @@ PA.assetsView = (function () {
       const img = new Image();
       img.alt = "";                     /* a descrição já está no aria-label do contêiner */
       img.decoding = "async";
-      img.onload = () => { situacao[id] = "ok"; };
-      img.onerror = () => { situacao[id] = "falta"; mostrarPlaceholder(); };
       img.src = info.arquivo;
-      if (situacao[id] === "ok") el.append(img);
-      else { mostrarPlaceholder(); img.onload = () => { situacao[id] = "ok"; el.replaceChildren(img); }; }
+      if (situacao[id] === "ok") { el.append(img); return el; }
+
+      /* Ainda carregando: o espaço fica vazio (sem placeholder piscando).
+         Chegou → entra a imagem. Deu erro (arquivo não existe) → aí sim, placeholder. */
+      img.onload = () => { situacao[id] = "ok"; el.replaceChildren(img); };
+      img.onerror = () => { situacao[id] = "falta"; mostrarPlaceholder(); };
       return el;
     }
   };
