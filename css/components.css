@@ -1266,3 +1266,4 @@ span.inv-orelha { cursor: default; }
 .inv-orelha.ativa { left: -6px; }
 .inv-orelhas { top: 210px; gap: 10px; }
 .inv-orelha, .braden-aba, .hud-aba { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1; }
+.hotspot.area.esfregavel { background: transparent; }   /* 14/12: área de higiene sem véu branco */

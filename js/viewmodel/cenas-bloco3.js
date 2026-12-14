@@ -39,7 +39,7 @@
   /* Close da região em higiene (14/12): o Sr. João na vertical (girado 90°) e com zoom grande,
      de modo que a região (sacral ou virilha) fique no centro do close. Sem lixo nesta cena.
      FOCO = onde fica a região na arte original (fração da largura e da altura) e o comprimento exibido. */
-  const FOCO = { sacral: { fx: 0.425, fy: 0.63, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.43, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
+  const FOCO = { sacral: { fx: 0.456, fy: 0.64, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.43, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
   /* Área de movimentação (esfregar): só a região, um pouco acima do cóccix até o início do glúteo */
   const AREA_FOCO = { w: 340, h: 280 };
   const areaEsfregar = p => { const c = areaClose(p); return { x: c.x, y: c.y, w: AREA_FOCO.w, h: AREA_FOCO.h }; };
