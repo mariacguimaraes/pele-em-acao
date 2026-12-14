@@ -2,7 +2,7 @@
   js/viewmodel/jogo.js — o "maestro" do ViewModel.
   Guarda em que cena estamos, qual fala está na caixa de diálogo e se há um painel aberto.
   Cada cena (nos arquivos cenas-*.js) é registrada aqui com:
-    grupo   → "Abertura", "Menu" ou "Bloco 1" (usado no menu do protótipo)
+    grupo   → "Abertura", "Menu", "Introdução ao caso" ou o nome do bloco (usado no menu do protótipo)
     nome    → nome legível
     entrar  → o que acontece ao chegar na cena (ex.: começar falas)  [opcional]
     montar  → devolve a DESCRIÇÃO da tela: o que vai em cada camada.
@@ -108,7 +108,11 @@ PA.jogo = (function () {
         const linha = dialogo.linhas[dialogo.i];
         d.dialogo = Object.assign({ chave: dialogo.id + "-" + dialogo.i }, linha);
       }
-      if (pausado) { d.painel = jogo.painelPausa(); d.pausado = true; }
+      if (pausado) {
+        d.painel = jogo.painelPausa(); d.pausado = true;
+        /* Controles/Configurações dentro da pausa: some o pause (já está pausado) e o Voltar fica fora do painel, no lugar dele */
+        if (d.painel.voltarFora) d.hud = { voltar: d.painel.voltar };
+      }
       else if (consulta) { d.painel = jogo.painelConsulta(consulta); d.consulta = consulta; }
       return d;
     },
@@ -122,7 +126,7 @@ PA.jogo = (function () {
       if (pausado === "configuracoes") return jogo.painelConfiguracoes(() => jogo.telaPausa("menu", "pausa-configuracoes"));
       const R = PA.roteiro.pausa;
       return {
-        tipo: "simples", titulo: R.titulo, x: 520, y: 140, w: 400, vertical: true, foco: focoPausa,
+        tipo: "simples", titulo: R.titulo, x: 520, y: 140, w: 400, vertical: true, tituloCentro: true, foco: focoPausa,
         acoes: [
           { id: "pausa-continuar", rotulo: R.continuar, classe: "destaque", acao: jogo.continuar },
           { id: "pausa-controles", rotulo: R.controles, classe: "branco", acao: () => jogo.telaPausa("controles") },
@@ -150,13 +154,13 @@ PA.jogo = (function () {
     /* Tela de Controles: lista os comandos de teclado e mouse */
     painelControles(aoVoltar) {
       const R = PA.roteiro.controles;
-      return { tipo: "simples", titulo: R.titulo, x: 300, y: 70, w: 840, voltar: aoVoltar, foco: "painel-voltar", grupos: R.grupos };
+      return { tipo: "simples", titulo: R.titulo, x: 220, y: 60, w: 1000, h: 690, voltar: aoVoltar, voltarFora: true, foco: "hud-voltar", grupos: R.grupos, rolagem: true };
     },
 
     /* Configurações (G08): componente do sistema, aberto pela tela inicial e pela pausa */
     painelConfiguracoes(aoVoltar) {
       const R = PA.roteiro.configuracoes;
-      return { tipo: "simples", titulo: R.titulo, x: 370, y: 180, w: 700, voltar: aoVoltar, foco: "painel-voltar", aviso: R.aviso };
+      return { tipo: "simples", titulo: R.titulo, x: 370, y: 180, w: 700, voltar: aoVoltar, voltarFora: true, foco: "hud-voltar", aviso: R.aviso };
     }
   };
 

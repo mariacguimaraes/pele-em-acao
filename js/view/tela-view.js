@@ -396,9 +396,28 @@ PA.telaView = (function () {
   let gabaritoY = null;          /* onde a ficha-gabarito estava no último desenho (para animar a subida/descida) */
   let digitoTerminado = false;   /* para o fade das bolinhas acontecer só uma vez */
 
-  /* Esc fecha a consulta aberta (o foco volta ao botão que a abriu) */
+  /* Esc é sempre "voltar" (14/12). Ordem: pausa → consulta → inventário → ficha → painel com Voltar
+     → Voltar do HUD → sem nada aberto, numa tela de jogo, abre a pausa.
+     Ficha e inventário com foco dentro já tratam o Esc sozinhos (stopPropagation), então não dobra.
+     Fala "dispensar" usa o Esc antes (preventDefault) e o menu do protótipo aberto tem prioridade. */
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && ultimaDescricao && ultimaDescricao.consulta && !document.getElementById("proto-menu").contains(e.target)) J.fecharConsulta();
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    const proto = document.getElementById("proto-menu");
+    if (!proto.hidden || proto.contains(e.target)) return;
+    const d = ultimaDescricao;
+    if (!d) return;
+    const h = d.hud || {};
+    let acao = null;
+    if (d.pausado) acao = d.painel && d.painel.voltar ? d.painel.voltar : J.continuar;
+    else if (d.consulta) acao = J.fecharConsulta;
+    else if (h.inventario && h.inventario.fechar) acao = h.inventario.fechar;
+    else if (h.ficha && h.ficha.fechar) acao = h.ficha.fechar;
+    else if (d.painel && d.painel.voltar) acao = d.painel.voltar;
+    else if (h.voltar) acao = h.voltar;
+    else if (h.pausar) acao = J.pausar;
+    if (!acao) return;
+    e.preventDefault();
+    acao();
   });
 
   /* Painel do caso (à direita da seleção): título em pílula, cartão-prontuário e "Iniciar atendimento".
@@ -768,6 +787,8 @@ PA.telaView = (function () {
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", p.titulo);
     pos(el, p);
+    if (p.centralizado) el.classList.add("centralizado");
+    if (p.voltarFora || p.tituloCentro) el.classList.add("titulo-centro");
 
     if (p.tipo === "gabarito") {
       el.remove();
@@ -785,7 +806,7 @@ PA.telaView = (function () {
     corpo.className = "painel-corpo";
 
     /* Cabeçalho: com "voltar", o botão Voltar (G06) fica à esquerda e o título no centro */
-    if (p.voltar) {
+    if (p.voltar && !p.voltarFora) {
       const cab = document.createElement("div");
       cab.className = "painel-cabecalho";
       const espaco = document.createElement("span");
@@ -805,13 +826,13 @@ PA.telaView = (function () {
       }</tbody></table>`);
     });
     if (conteudo.childElementCount) corpo.append(conteudo);
-    if (p.rolagemAutomatica) {
+    if (p.rolagemAutomatica || p.rolagem) {
       el.classList.add("com-rolagem");
       conteudo.classList.add("rolagem");
       conteudo.tabIndex = 0;                     /* dá para focar e rolar com as setas do teclado */
       conteudo.setAttribute("role", "region");
-      conteudo.setAttribute("aria-label", p.rolagemAutomatica);
-      rolagemAutomatica(conteudo);
+      conteudo.setAttribute("aria-label", p.rolagemAutomatica || p.titulo);
+      if (p.rolagemAutomatica) rolagemAutomatica(conteudo);   /* p.rolagem = só rolagem manual (Controles) */
     }
 
     if (p.acoes && p.acoes.length) {
@@ -923,7 +944,9 @@ PA.telaView = (function () {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       if (!d.escolhasDuranteFala) grupo.inert = true;
     }
-    if (fixo && (sobreposto || (d.painel && !d.painel.semVeu))) fixo.inert = true;   /* com pausa, consulta ou painel modal, espera */
+    const voltarFora = d.painel && d.painel.voltarFora;
+    if (fixo && !voltarFora && (sobreposto || (d.painel && !d.painel.semVeu))) fixo.inert = true;   /* com pausa, consulta ou painel modal, espera */
+    if (fixo && voltarFora) CAM.dialogo.append(fixo);   /* Voltar fora do painel: fica por cima do véu e clicável */   /* com pausa, consulta ou painel modal, espera */
     if (pausado) {
       CAM.cenario.inert = CAM.objetos.inert = CAM.hud.inert = true;
       grupo.inert = true;

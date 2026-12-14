@@ -523,6 +523,10 @@ html.sem-placeholders .corredor-fundo { background: none; }
 }
 .painel .rolagem:focus-visible { outline-offset: 2px; }
 .painel .subtitulo { display: block; margin-top: var(--esp-3); font-size: 20px; font-weight: 700; }
+/* Sobre o jogo (14/12): texto centralizado e "Créditos" no mesmo tamanho do título */
+.painel.centralizado, .painel.centralizado h2 { text-align: center; }
+.painel.centralizado .subtitulo { font-size: 28px; margin-top: var(--esp-4); }
+.painel.centralizado p { max-width: 900px; margin-inline: auto; }
 
 /* Lista de comandos (tela Controles) */
 .comandos { width: 100%; border-collapse: collapse; font-size: 16px; }
@@ -991,3 +995,11 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .rel-selos { grid-template-columns: repeat(3, 1fr); gap: var(--esp-3); }
 .rel-selo { font-size: 13px; }
 .rel-selo .asset { width: 120px; height: 130px; }
+
+/* Painel com o Voltar fora (Sobre, Controles, Configurações): título centralizado */
+.painel.titulo-centro h2 { text-align: center; }
+
+/* Sobre o jogo: título + texto centralizados também na vertical; se o texto crescer, a área rola */
+.painel.centralizado.com-rolagem .painel-corpo { display: flex; flex-direction: column; justify-content: safe center; }
+.painel.centralizado.com-rolagem .painel-corpo > h2 { flex: none; }
+.painel.centralizado.com-rolagem .rolagem { flex: 0 1 auto; min-height: 0; }

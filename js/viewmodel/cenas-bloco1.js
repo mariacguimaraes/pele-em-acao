@@ -14,7 +14,7 @@
 
   /* ---------- Cena 1 · Introdução ---------- */
   J.registrar("b1-intro", {
-    grupo: "Bloco 1", nome: "Cena 1 · Introdução",
+    grupo: PA.roteiro.blocos.b1, nome: "Introdução",
     entrar() {
       RB.reiniciarBloco();
       J.falar(T().intro, () => J.ir("b1-braden"));
@@ -40,7 +40,7 @@
   const DESLOCA_FICHA = -180;   /* Sr. João vai de x 691 para 511; a bandeja não encosta no botão Informações */
 
   J.registrar("b1-braden", {
-    grupo: "Bloco 1", nome: "Cena 1 · Escala de Braden",
+    grupo: PA.roteiro.blocos.b1, nome: "Escala de Braden",
     montar(e, p) {
       const b = e.bloco1, F = T().ficha;
       const d = CN.leito();
@@ -88,7 +88,7 @@
   /* Fases: intro (falas de envio) → tabela (ficha completa + "Continuar") → feedback (falas da Camila
      por cima da ficha; a linha comentada fica em destaque) → revisar (ficha + "Continuar") → fechamento → inspeção. */
   J.registrar("b1-gabarito", {
-    grupo: "Bloco 1", nome: "Cena 1.1 · Gabarito e devolutiva",
+    grupo: PA.roteiro.blocos.b1, nome: "Gabarito e devolutiva",
     entrar(e, p) {
       p.fase = "intro";
       J.falar(T().envio, () => {
@@ -143,7 +143,7 @@
   };
 
   J.registrar("b1-inspecao", {
-    grupo: "Bloco 1", nome: "Cena 2 · Inspeção da pele",
+    grupo: PA.roteiro.blocos.b1, nome: "Inspeção da pele",
     montar(e) {
       const I = T().inspecao, vistos = e.bloco1.inspecaoVistos;
       const d = CN.leito();
@@ -165,7 +165,7 @@
 
   /* ---------- Cena 2 · Dígito-pressão ---------- */
   J.registrar("b1-digito", {
-    grupo: "Bloco 1", nome: "Cena 2 · Dígito-pressão",
+    grupo: PA.roteiro.blocos.b1, nome: "Dígito-pressão",
     entrar(e, p) {
       const D = T().digito, s = M.CONFIG.segundosDigito;
       if (e.bloco1.resultadoDigito) { p.resultado = e.bloco1.resultadoDigito; p.fase = "fim"; return; }

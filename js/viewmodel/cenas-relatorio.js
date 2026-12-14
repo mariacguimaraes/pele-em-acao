@@ -12,7 +12,7 @@ window.PA = window.PA || {};
   const T = () => PA.roteiro.relatorio;
 
   J.registrar("relatorio-abertura", {
-    grupo: "Relatório final", nome: "Abertura do relatório (falas)",
+    grupo: "Relatório final", nome: "Abertura do relatório",
     entrar() {
       const X = T(), b = RR.bonus();
       const falas = [...X.abertura];
