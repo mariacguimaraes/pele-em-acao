@@ -103,6 +103,18 @@
     montar() { const d = leito(); d.hud = hudBloco(); return d; }
   });
 
+  /* Troca a imagem do Sr. João na tela sem redesenhar a cena (usado durante o arraste da fralda) */
+  function trocarJoao(de, para) {
+    const el = document.querySelector(`.asset[data-asset="${de}"]`);
+    if (!el) return;
+    const novo = PA.assetsView.criar(para, null);
+    el.dataset.asset = para;
+    if (novo.getAttribute("aria-label")) el.setAttribute("aria-label", novo.getAttribute("aria-label"));
+    el.replaceChildren(...novo.childNodes);
+    /* Se a imagem ainda estiver carregando, o "novo" recebe a imagem depois: copia quando chegar */
+    if (!el.childNodes.length) new MutationObserver((m, obs) => { if (novo.childNodes.length) { el.replaceChildren(...novo.childNodes); obs.disconnect(); } }).observe(novo, { childList: true });
+  }
+
   /* ---------- 1. Fralda suja → Lixo Infectante ---------- */
   J.registrar("b3-fralda", {
     grupo: PA.roteiro.blocos.b3, nome: "Fralda suja no lixo",
@@ -118,7 +130,11 @@
       d.hotspots = [
         Object.assign({ id: "b3-fralda-suja", forma: "area", rotulo: X.fraldaAria(p.fraldaSel), visto: !!p.fraldaSel,
           acao: () => J.atualizar({ fraldaSel: !p.fraldaSel, foco: p.fraldaSel ? "b3-fralda-suja" : "b3-lixo" }),
-          arrastar: { rotulo: X.fraldaSuja, asset: "inv_fralda-suja", soltar: destino => { if (destino === "lixo") descartar(); } } }, AREA.fralda),
+          arrastar: { rotulo: X.fraldaSuja, asset: "inv_fralda-suja",
+            /* Ao pegar a fralda, o Sr. João já aparece sem fralda e sujo; se soltar fora do lixo, volta a fralda */
+            aoIniciar: () => trocarJoao("joa_lateral-esq-30_fralda-suja", "joa_lateral-esq-30_sem-fralda-suja"),
+            aoTerminar: destino => { if (destino !== "lixo") trocarJoao("joa_lateral-esq-30_sem-fralda-suja", "joa_lateral-esq-30_fralda-suja"); },
+            soltar: destino => { if (destino === "lixo") descartar(); } } }, AREA.fralda),
         Object.assign({ id: "b3-lixo", ponto: "lixo", forma: "area", rotulo: X.lixoAria,
           acao: () => p.fraldaSel ? descartar() : J.falar([X.lixoSemFralda], () => J.atualizar({ foco: "b3-fralda-suja" })) }, AREA.lixo)
       ];

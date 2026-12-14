@@ -804,7 +804,7 @@ html[data-entrada="ponteiro"] .braden-opcao:has(input:focus-visible) { outline-c
 .gab-coluna li.em-foco { outline: 5px solid var(--cor-foco); outline-offset: 2px; z-index: 1; }
 .gabarito-ficha.com-foco li:not(.em-foco) { opacity: .55; }
 
-/* Pílula de tom sobre o balão (quando a tela tem um painel no lugar do título) */
+/* Pílula de tom sobre o balão (14/12: vale para todas as telas; a pausa, com z-index 2, fica por cima) */
 .pilula-tom.no-balao { top: calc(var(--dlg-y) - 20px); z-index: 1; left: calc(var(--dlg-x) + var(--dlg-largura) / 2); }
 
 /* Balão sem botão de avançar (some ao clicar em qualquer lugar ou apertar uma tecla) */
@@ -915,6 +915,10 @@ html.esfregando, html.esfregando * { cursor: grabbing !important; user-select: n
 button.inv-aba { cursor: pointer; font-family: inherit; color: var(--cor-texto); }
 button.inv-aba:hover { border-color: var(--cor-acao); }
 .arraste-fantasma .fantasma-asset { position: relative; width: 90px; height: 60px; margin-bottom: 4px; }
+/* Arraste com asset (14/12): só o ícone acompanha o cursor, sem a caixa de texto (o rótulo fica para leitor de tela) */
+.arraste-fantasma.so-icone { padding: 0; background: none; border: 0; box-shadow: none; filter: drop-shadow(0 4px 8px var(--cor-sombra)); }
+.arraste-fantasma.so-icone .fantasma-asset { width: 110px; height: 110px; margin: 0; }
+.arraste-fantasma.so-icone .fantasma-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .cursor-item { pointer-events: none; z-index: 50; filter: drop-shadow(0 4px 8px var(--cor-sombra)); }
 .anima-deslizar-esquerda { animation: deslizar-esquerda var(--duracao, .25s) ease-out; }
 @keyframes deslizar-esquerda { from { transform: translateX(230px) scale(1.17); } to { transform: none; } }

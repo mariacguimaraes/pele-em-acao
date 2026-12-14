@@ -19,7 +19,7 @@ PA.arrastar = (function () {
     return null;
   }
 
-  function origem(el, { rotulo, soltar, asset }) {
+  function origem(el, { rotulo, soltar, asset, aoIniciar, aoTerminar }) {
     el.classList.add("arrastavel");
     el.addEventListener("pointerdown", ev => {
       if (ev.button !== 0 || el.disabled) return;
@@ -37,15 +37,20 @@ PA.arrastar = (function () {
           fantasma = document.createElement("div");
           fantasma.className = "arraste-fantasma";
           fantasma.setAttribute("aria-hidden", "true");
-          fantasma.textContent = rotulo;
-          /* Com asset (ex.: inv_fralda-suja), a imagem acompanha o cursor junto com o rótulo */
+          const txt = document.createElement("span");
+          txt.className = "fantasma-rotulo";
+          txt.textContent = rotulo;
+          fantasma.append(txt);
+          /* Com asset (ex.: fralda), só o ícone acompanha o cursor */
           if (asset && PA.assetsView) {
             const img = PA.assetsView.criar(asset, null, { decorativo: true });
             img.classList.add("fantasma-asset");
             fantasma.prepend(img);
+            fantasma.classList.add("so-icone");
           }
           document.body.append(fantasma);
           document.documentElement.classList.add("arrastando-item");
+          if (aoIniciar) aoIniciar();
         }
         e.preventDefault();
         fantasma.style.left = e.clientX + "px";
@@ -60,9 +65,11 @@ PA.arrastar = (function () {
         fantasma.remove();
         destacar(null);
         document.documentElement.classList.remove("arrastando-item");
+        const destino = e.type === "pointercancel" ? null : destinoEm(e.clientX, e.clientY);
+        if (aoTerminar) aoTerminar(destino);
         /* O arraste não pode virar clique no elemento de origem */
         el.addEventListener("click", c => { c.stopImmediatePropagation(); c.preventDefault(); }, { capture: true, once: true });
-        soltar(e.type === "pointercancel" ? null : destinoEm(e.clientX, e.clientY));
+        soltar(destino);
       };
       window.addEventListener("pointermove", mover);
       window.addEventListener("pointerup", fim);
