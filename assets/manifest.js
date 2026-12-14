@@ -217,6 +217,14 @@ PA.assets = {
   },
 
   /* ---------- Interface e ilustrações ---------- */
+  /* TESTE 14/12 · pasta (decorativos, aplicados pelo CSS) */
+  "ui_pasta_fundo": { arquivo: "assets/img/ui/ui_pasta_fundo.webp", alt: "", tela: "Braden, Inventário (fundo da pasta, via CSS)", placeholder: { forma: "retangulo", rotulo: "ui_pasta_fundo" } },
+  "ui_pasta_fundo_escura": { arquivo: "assets/img/ui/ui_pasta_fundo_escura.webp", alt: "", tela: "Inventário (pasta de trás na troca de aba)", placeholder: { forma: "retangulo", rotulo: "ui_pasta_fundo_escura" } },
+  "ui_pasta_folhas": { arquivo: "assets/img/ui/ui_pasta_folhas.webp", alt: "", tela: "Braden, Inventário", placeholder: { forma: "retangulo", rotulo: "ui_pasta_folhas" } },
+  "ui_pasta_aba": { arquivo: "assets/img/ui/ui_pasta_aba.webp", alt: "", tela: "Braden, Inventário, Gabarito (orelha)", placeholder: { forma: "retangulo", rotulo: "ui_pasta_aba" } },
+  "ui_pasta_clipe_frente": { arquivo: "assets/img/ui/ui_pasta_clipe_frente.webp", alt: "", tela: "Braden, Inventário", placeholder: { forma: "retangulo", rotulo: "ui_pasta_clipe_frente" } },
+  "ui_pasta_clipe_tras": { arquivo: "assets/img/ui/ui_pasta_clipe_tras.webp", alt: "", tela: "reserva", placeholder: { forma: "retangulo", rotulo: "ui_pasta_clipe_tras" } },
+  "ui_pasta_completa": { arquivo: "assets/img/ui/ui_pasta_completa.webp", alt: "", tela: "Gabarito, Relatório final", placeholder: { forma: "retangulo", rotulo: "ui_pasta_completa" } },
   "ui_logo": {
     arquivo: "assets/img/ui/ui_logo.webp",
     alt: "Pele em Ação — Simulador de prevenção de lesão por pressão",

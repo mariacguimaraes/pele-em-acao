@@ -1121,3 +1121,82 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 }
 .hud-dock button:disabled .ic .ic-img { opacity: .55; }
 .hud-dock button:disabled { color: var(--btn3d-off-texto); }
+
+/* =========================================================
+   TESTE 14/12 — Pasta (assets ui_pasta_*): Braden, Inventário, Gabarito e Relatório
+   Fichas: pasta verde (9-slice) + folhas creme (9-slice) + clipe dourado + aba ui_pasta_aba.
+   Gabarito e Relatório: imagem inteira ui_pasta_completa.
+   ========================================================= */
+:root { --pasta-verde: #00837c; --pasta-verde-esc: #006b66; }
+
+/* Aba vertical (ui_pasta_aba) */
+.braden-aba {
+  background: url("../assets/img/ui/ui_pasta_aba.webp") center / 100% 100% no-repeat;
+  border: 0; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .35);
+  border-radius: 0; width: 78px; height: 300px; margin-top: 120px; margin-right: -14px;
+  position: relative; z-index: 2;
+}
+.braden-aba:hover { background-color: transparent; filter: brightness(1.08); }
+.braden-aba.estatica { margin: 120px -14px 0 0; }
+
+/* Folha: pasta verde + folhas creme por cima (9-slice para não distorcer os cantos) */
+.braden-folha {
+  position: relative; background: none; border: 0; box-shadow: none;
+  border-style: solid; border-width: 28px 28px 28px 28px;
+  border-image: url("../assets/img/ui/ui_pasta_fundo.webp") 60 fill / 28px stretch;
+  padding: 64px 34px 34px;
+  filter: drop-shadow(-8px 0 18px var(--cor-sombra));
+}
+.braden-folha::before {   /* folhas */
+  content: ""; position: absolute; inset: -6px -8px -10px -10px; z-index: 0; pointer-events: none;
+  border-style: solid; border-width: 30px;
+  border-image: url("../assets/img/ui/ui_pasta_folhas.webp") 70 fill / 30px stretch;
+}
+.braden-folha::after {    /* clipe dourado */
+  content: ""; position: absolute; left: 50%; top: -48px; width: 150px; height: 75px; transform: translateX(-50%); z-index: 3; pointer-events: none;
+  background: url("../assets/img/ui/ui_pasta_clipe_frente.webp") center / contain no-repeat;
+}
+.braden-folha > * { position: relative; z-index: 1; }
+.braden-cab { border-style: dashed; border-color: #b9a58c; background: rgb(255 253 248 / .85); }
+.braden-item.aberto .braden-cab { background: #fbefd9; }
+.braden { top: 40px; height: 760px; }
+
+/* ---------- Inventário: várias pastas empilhadas, uma por aba ---------- */
+.braden.inventario { width: 540px; height: 640px; top: 90px; }
+.braden.inventario .inv-abas { display: none; }   /* as abas viram orelhas verticais à esquerda */
+.inv-orelhas { position: absolute; left: 0; top: 0; bottom: 0; width: 78px; z-index: 4; pointer-events: none; }
+.inv-orelha {
+  pointer-events: auto; position: absolute; left: 0; width: 72px; height: 170px; border: 0; padding: 0;
+  background: url("../assets/img/ui/ui_pasta_aba.webp") center / 100% 100% no-repeat;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 700 17px var(--fonte); color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .35); cursor: pointer;
+  filter: brightness(.78); transition: filter var(--duracao), left var(--duracao);
+}
+.inv-orelha.ativa { filter: none; left: -6px; }
+.inv-orelha:hover { filter: brightness(1.05); }
+.inv-orelha:focus-visible { outline: 4px solid var(--cor-foco); outline-offset: 2px; }
+span.inv-orelha { cursor: default; }
+.braden.inventario .braden-aba { height: 170px; margin-top: 30px; }
+.braden.inventario .braden-folha { padding-top: 56px; }
+/* Troca de aba: a pasta nova desliza da direita por cima da anterior */
+.braden.inventario .braden-folha.anterior { position: absolute; left: 64px; top: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; }
+.braden.inventario .braden-folha.anterior { border-image-source: url("../assets/img/ui/ui_pasta_fundo_escura.webp"); }
+.braden.inventario .braden-folha.entrando-pasta { z-index: 1; animation: pasta-entra .45s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes pasta-entra { from { transform: translateX(105%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .braden.inventario .braden-folha.entrando-pasta { animation: none; } }
+.inv-item { border-style: dashed; border-color: #b9a58c; background: rgb(255 253 248 / .9); }
+
+/* ---------- Gabarito: imagem inteira da pasta ---------- */
+.gab-folha {
+  background: url("../assets/img/ui/ui_pasta_completa.webp") center / 100% 100% no-repeat;
+  border: 0; border-radius: 0; padding: 48px 48px 52px 88px;
+}
+.gab-coluna li { background: rgb(255 253 248 / .9); border-color: #8a7a66; }
+.gab-pontos { background: rgb(0 131 124 / .12); }
+
+/* ---------- Relatório final: imagem inteira da pasta ---------- */
+.rel { border: 0; background: url("../assets/img/ui/ui_pasta_completa.webp") center / 100% 100% no-repeat; }
+.rel-aba { background: var(--pasta-verde); color: #fff; border: 0; border-radius: 16px 16px 0 0; left: 110px; top: -46px; height: 50px; }
+.rel-corpo { inset: 52px 56px 58px 100px; }
+.rel-linha { border: 2px dashed #b9a58c; background: rgb(255 253 248 / .9); }
+.rel-cartao-dir { background: rgb(255 253 248 / .75); border-radius: 12px; }

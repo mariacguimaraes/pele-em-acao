@@ -106,6 +106,31 @@ PA.inventarioView = function (f) {
     }
     abas.append(t);
   });
+  /* TESTE 14/12: abas como orelhas verticais da pasta (ui_pasta_aba). Ao trocar, a pasta nova desliza por cima. */
+  const orelhas = document.createElement("div");
+  orelhas.className = "inv-orelhas";
+  orelhas.setAttribute("role", "tablist");
+  orelhas.setAttribute("aria-label", "Categorias");
+  abas.removeAttribute("role");
+  abas.setAttribute("aria-hidden", "true");
+  f.abas.forEach((a, i) => {
+    const o = document.createElement(f.trocarAba ? "button" : "span");
+    o.className = "inv-orelha" + (a.id === f.abaAtiva ? " ativa" : "");
+    o.style.top = (215 + i * 180) + "px";
+    o.setAttribute("role", "tab");
+    o.setAttribute("aria-selected", String(a.id === f.abaAtiva));
+    o.textContent = a.rotulo;
+    if (f.trocarAba) {
+      o.type = "button";
+      o.dataset.id = "orelha-" + a.id;
+      o.addEventListener("click", () => {
+        if (a.id === f.abaAtiva) return;
+        PA._invFolhaAnterior = folha.cloneNode(true);   /* guarda a pasta atual para ficar embaixo */
+        f.trocarAba(a.id);
+      });
+    }
+    orelhas.append(o);
+  });
   const lista = document.createElement("ul");
   lista.className = "inv-lista";
   f.itens.forEach(it => {
@@ -128,6 +153,17 @@ PA.inventarioView = function (f) {
     lista.append(li);
   });
   folha.append(abas, lista);
-  el.append(aba, folha);
+  el.append(aba, folha, orelhas);
+  const anterior = PA._invFolhaAnterior;
+  PA._invFolhaAnterior = null;
+  if (anterior) {
+    anterior.classList.add("anterior");
+    anterior.setAttribute("aria-hidden", "true");
+    anterior.querySelectorAll("button").forEach(b => { b.disabled = true; b.tabIndex = -1; });
+    el.insertBefore(anterior, folha);
+    folha.classList.add("entrando-pasta");
+    folha.addEventListener("animationend", () => { anterior.remove(); folha.classList.remove("entrando-pasta"); }, { once: true });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) anterior.remove();
+  }
   return el;
 };
