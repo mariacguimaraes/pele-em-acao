@@ -85,11 +85,12 @@
       d.hud = hudBloco(X.tituloEscuta, X.infoEscuta, {
         dock: [{ id: "b4-escuta-ativa", icone: PA.icone("escuta-ativa"), rotulo: X.escutaAtiva, ativo: b.escutou, desativado: b.escutou,
           acao: () => { R4.ouvir(); J.falar(X.escuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" })); } }],
-        direita: { id: "b4-ir-conduta", rotulo: X.irConduta, classe: "destaque",
-          acao: () => R4.irParaConduta()
-            ? J.falar(X.semEscuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }))
-            : J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }) }
       });
+      /* 14/12: "Escolher conduta" na base da tela, centralizado no corpo do Sr. João (centro x ≈ 693) */
+      d.escolhas = [{ id: "b4-ir-conduta", rotulo: X.irConduta, classe: "destaque", x: 543, y: 690, w: 300, h: 60,
+        acao: () => R4.irParaConduta()
+          ? J.falar(X.semEscuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }))
+          : J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }) }];
       return d;
     }
   });
@@ -107,8 +108,8 @@
         const c = X.condutas[k];
         return { id: "b4-conduta-" + k, classe: "branco conduta", selecionado: p.sel === k,
           rotulo: `<b>${c.titulo}</b><span>${c.texto}</span>`, rotuloAria: `${c.titulo}: ${c.texto}`,
-          x: 150 + i * 390, y: 185, w: 360, h: 330, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
-      }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 580, w: 300, h: 60,
+          x: 150 + i * 390, y: 180, w: 360, h: 400, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
+      }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 650, w: 300, h: 60,
         desativado: !p.sel, acao: () => {
           R4.escolherConduta(p.sel);
           J.falar(X.resultado[p.sel], () => J.falar(X.hidratacaoIntro, () => J.ir("b4-cabeceira", { foco: "b4-subir" })));
