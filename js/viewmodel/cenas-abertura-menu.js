@@ -175,7 +175,8 @@
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
         /* Mesmo estilo do "Pular abertura" (terciário). Some quando todas as pistas já foram vistas. */
         direita: vistos.length < PISTAS_LEITO.length
-          ? { id: "encerrar", rotulo: I.encerrar, classe: "terciario", acao: () => J.ir("investigacao-fim") } : null
+          ? { id: "encerrar", rotulo: I.encerrar, classe: "terciario", acao: () => J.ir("investigacao-fim"),
+              pos: { x: 1100, y: 721, w: 300, h: 52 } }   /* embaixo, ao lado do título, no canto direito (14/12) */ : null
       };
       return d;
     }

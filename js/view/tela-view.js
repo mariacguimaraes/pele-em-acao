@@ -74,7 +74,7 @@ PA.telaView = (function () {
       if (h.arrastar) PA.arrastar.origem(b, h.arrastar);
       if (h.esfregar) esfregavel(b, h);
       if (!h.partes) {
-        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.esfregar ? " esfregavel" : "");
+        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.semFundo ? " sem-fundo" : "") + (h.esfregar ? " esfregavel" : "");
         camada.append(pos(b, h));
         return;
       }
@@ -485,9 +485,10 @@ PA.telaView = (function () {
     if (hud.info) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "hud-info";
+      b.className = "btn branco hud-redondo hud-info";   /* secundário bege, redondo, só ícone (14/12) */
       b.dataset.id = "hud-info";
-      b.innerHTML = `<span aria-hidden="true">i</span>${R.ui.info}`;
+      b.setAttribute("aria-label", R.ui.info);
+      b.innerHTML = `<span aria-hidden="true">i</span>`;
       b.addEventListener("click", () => J.falar([PA.fala(hud.info)]));
       camada.append(b);
     }
@@ -692,7 +693,7 @@ PA.telaView = (function () {
     if (!hud) return null;
     if (hud.pausar) {
       const b = botao({ id: "hud-pausar", rotulo: "❚❚", rotuloAria: PA.roteiro.pausa.botao, acao: J.pausar });
-      b.className = "hud-icone";
+      b.className = "btn branco hud-redondo hud-icone";   /* secundário bege, redondo (14/12) */
       return b;
     }
     if (hud.voltar) {

@@ -56,7 +56,7 @@
         const multi = Array.isArray(PISTAS_BRADEN[i][0]);
         const areas = (multi ? PISTAS_BRADEN[i] : [PISTAS_BRADEN[i]]).map(([x, y, w, h]) => ({ x: x + DX, y, w, h }));
         return Object.assign(multi ? { partes: areas } : Object.assign({ forma: "area" }, areas[0]), {
-          id: "braden-pista-" + i, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
+          id: "braden-pista-" + i, semFundo: true, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
           acao: () => { if (!b.pistasVistas.includes(i)) b.pistasVistas.push(i); J.falar([pista.fala]); }
         });
       });

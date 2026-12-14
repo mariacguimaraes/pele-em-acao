@@ -77,7 +77,7 @@ PA.roteiro.leito = {
   voltar: "Voltar",
   falas: [
     PA.fala("Este é o Sr. João, de 75 anos. Ele está na nossa enfermaria em pós-operatório estável de <b>correção cirúrgica de fratura no fêmur direito.</b>"),
-    PA.fala("Possui Diabetes Mellitus e Hipertensão Arterial. Ao examiná-lo, notei que está orientado, mas bastante <b>hipoativo</b> e <b>emagrecido</b>."),
+    PA.fala("Possui Diabetes Mellitus tipo 2 e Hipertensão Arterial. Ao examiná-lo, notei que está orientado, mas bastante <b>hipoativo</b> e <b>emagrecido</b>."),
     PA.fala("Ele usa fralda por incontinência e hoje quase não aceitou a refeição, embora consiga engolir sem problemas. <b>Vamos estruturar o seu plano de cuidados?</b>"),
     PA.fala("Para evitarmos uma lesão por pressão em seu João, <b>o que faremos primeiro?</b>")
   ]
