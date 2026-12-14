@@ -30,7 +30,7 @@ window.PA = window.PA || {};
        p.celebra = índice do selo na fila; null = painel liberado. Clicar/Enter pula para o próximo. */
     entrar(e, p) {
       const fila = conquistados();
-      if (fila.length && !p.celebrado) { p.celebra = 0; agendar(); }
+      if (fila.length && !p.celebrado) { p.celebra = 0; p.foco = "relatorio-celebra"; agendar(); }
       else p.foco = p.foco || "relatorio-titulo";
     },
     montar() {
@@ -66,6 +66,7 @@ window.PA = window.PA || {};
 
   /* ---------- Sequência dos selos ---------- */
   const SEGUNDOS_SELO = 3;
+  const FADE_MS = 500;   /* mesmo valor de --rel-fade no CSS */
   let timer = null;
   const conquistados = () => { const s = RR.selos(); return Object.keys(T().selos).filter(k => s[k]); };
   function agendar() {
@@ -73,18 +74,25 @@ window.PA = window.PA || {};
     timer = setTimeout(proximo, SEGUNDOS_SELO * 1000);
   }
   function proximo() {
-    clearTimeout(timer);
     const p = J.parametros();
+    if (p.celebraSaindo) return;          /* já está no fade final: deixa terminar */
+    clearTimeout(timer);
     if (J.cenaAtual() !== "relatorio" || p.celebra == null) return;
-    if (p.celebra + 1 < conquistados().length) { J.atualizar({ celebra: p.celebra + 1 }); agendar(); }
-    else J.atualizar({ celebra: null, celebrado: true, foco: "relatorio-titulo" });
+    if (p.celebra + 1 < conquistados().length) { J.atualizar({ celebra: p.celebra + 1, foco: "relatorio-celebra" }); agendar(); }
+    else if (!p.celebraSaindo) {
+      /* Último selo: fade out antes de liberar o painel (pedido de 13/12) */
+      J.atualizar({ celebraSaindo: true, foco: "relatorio-celebra" });
+      timer = setTimeout(() => {
+        if (J.cenaAtual() === "relatorio") J.atualizar({ celebra: null, celebraSaindo: false, celebrado: true, foco: "relatorio-titulo" });
+      }, FADE_MS);
+    }
   }
   function celebracao(X) {
     const p = J.parametros();
     if (p.celebra == null) return null;
     const k = conquistados()[p.celebra];
     return {
-      chave: k, nome: X.selos[k].nome, anuncio: X.seloConquistado(X.selos[k].nome),
+      saindo: !!p.celebraSaindo, chave: k, nome: X.selos[k].nome, anuncio: X.seloConquistado(X.selos[k].nome),
       asset: `fin_selo_${ASSET_SELO[k]}_conquistado`, pular: X.pularCelebracao, acao: proximo
     };
   }

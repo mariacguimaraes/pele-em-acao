@@ -133,3 +133,4 @@ Detalhes, status e perguntas em aberto: `docs/lista-de-ajustes.md`.
 - Recompensa: só "Você desbloqueou uma nova recompensa", o item e "O item estará disponível…" embaixo. Saíram o texto explicativo do bônus e o "Jogue novamente…".
 - Selos: antes do painel, cada selo conquistado aparece com zoom + nome sobre uma sombra, 3 s cada (clique/Enter pula). No painel só aparecem os conquistados.
 - Acessibilidade: cada selo é anunciado ("Selo conquistado: …"); com movimento reduzido, aparece sem zoom.
+- (13/12, 21h) Raios de luz girando atrás de cada selo (efeito de conquista) e fade out de 0,5 s no último selo, para a entrada do painel não ficar abrupta. Com movimento reduzido, os raios ficam parados.

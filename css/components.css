@@ -907,8 +907,29 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
   background: var(--cor-painel); color: var(--cor-texto); font: 700 30px var(--fonte);
   animation: rel-sobe 400ms 350ms ease-out both;
 }
+/* Raios de luz: faixas claras saindo do centro (conic-gradient), girando devagar e sumindo nas bordas */
+.rel-celebra-selo { position: relative; }
+.rel-celebra-selo > :not(.rel-celebra-raios) { position: relative; z-index: 1; }
+.rel-celebra-raios {
+  position: absolute; left: 50%; top: 120px; width: 760px; height: 760px; margin: -380px 0 0 -380px;
+  background: repeating-conic-gradient(rgb(255 236 170 / .55) 0deg 9deg, transparent 9deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%);
+          mask: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: rel-gira 14s linear infinite, rel-aparece 600ms ease-out both;
+  pointer-events: none;
+}
+/* Fade out do último selo antes do painel */
+/* A tela é redesenhada a cada mudança, então o fade é uma animação (não transition).
+   Durante o fade, selo e nome não refazem o zoom. */
+.rel-celebra.saindo { animation: rel-some 500ms ease-in forwards; }   /* 500 ms = FADE_MS em cenas-relatorio.js */
+.rel-celebra.saindo .rel-celebra-selo, .rel-celebra.saindo .rel-celebra-nome { animation: none; }
+.rel-celebra.saindo .rel-celebra-raios { animation: rel-gira 14s linear infinite; }
+@keyframes rel-some { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rel-gira { to { transform: rotate(360deg); } }
+@keyframes rel-aparece { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rel-zoom { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes rel-sobe { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .rel-celebra-selo, .rel-celebra-nome { animation: none; }
+  .rel-celebra-raios { animation: none; }   /* raios parados */
 }

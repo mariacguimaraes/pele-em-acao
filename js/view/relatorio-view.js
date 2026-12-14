@@ -119,12 +119,16 @@ PA.relatorioView = (function () {
     const c = R.celebracao;
     if (c) {
       painel.inert = true;
-      const camadaSelo = el("button", "rel-celebra");
+      const camadaSelo = el("button", "rel-celebra" + (c.saindo ? " saindo" : ""));
       camadaSelo.type = "button";
       camadaSelo.dataset.id = "relatorio-celebra";
       camadaSelo.setAttribute("aria-label", `${c.anuncio}. ${c.pular}`);
       const selo = el("div", "rel-celebra-selo");
       selo.dataset.chave = c.chave;
+      /* Raios de luz girando atrás do selo (efeito "ganhou!"); decorativo */
+      const raios = el("div", "rel-celebra-raios");
+      raios.setAttribute("aria-hidden", "true");
+      selo.append(raios);
       selo.append(PA.assetsView.criar(c.asset, null, { decorativo: true }), el("span", "rel-celebra-nome", c.nome));
       camadaSelo.append(selo);
       camadaSelo.addEventListener("click", c.acao);
