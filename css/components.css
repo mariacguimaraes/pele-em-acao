@@ -117,7 +117,7 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 /* =========================================================
    Botões 3D (assets Button_02 laranja e Button_01 bege)
    Feito em CSS, sem imagem, para esticar em qualquer largura/altura:
-   - camada 1: contorno escuro (borda);
+   - sem contorno (decisão 14/12: o stroke pesava demais);
    - camada 2: face em degradê + brilho interno no topo (inset);
    - camada 3: base verde-água embaixo (box-shadow), contornada de escuro.
    Estado "pressionado" (:active): a face desce e a base encolhe — como trocar Default → Pressed no Figma.
@@ -126,26 +126,24 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 .btn.primario, .btn.destaque, .btn.branco {
   --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho);
   --base: var(--btn3d-base); --base-h: var(--btn3d-base-altura);
-  color: var(--btn3d-contorno);
+  color: var(--btn3d-laranja-texto);
   font-weight: 700;
-  border: 2px solid var(--btn3d-contorno);
+  border: 0;
   background: linear-gradient(180deg, var(--face-topo) 0%, var(--face-fim) 100%);
   box-shadow:
     inset 0 3px 0 var(--face-brilho),
     inset 0 -3px 0 rgb(255 255 255 / .35),
-    0 var(--base-h) 0 0 var(--base),
-    0 var(--base-h) 0 2px var(--btn3d-contorno);
+    0 var(--base-h) 0 0 var(--base);
   transform: translateY(0);
   transition: transform .08s ease-out, box-shadow .08s ease-out, filter var(--duracao);
 }
-.btn.branco { --face-topo: var(--btn3d-bege-topo); --face-fim: var(--btn3d-bege-fim); --face-brilho: var(--btn3d-bege-brilho); }
+.btn.branco { color: var(--btn3d-bege-texto); --face-topo: var(--btn3d-bege-topo); --face-fim: var(--btn3d-bege-fim); --face-brilho: var(--btn3d-bege-brilho); }
 
 .btn.primario:hover:not(:disabled), .btn.destaque:hover:not(:disabled), .btn.branco:hover:not(:disabled) {
-  border-color: var(--btn3d-contorno);
   filter: brightness(1.05);
   box-shadow:
     inset 0 3px 0 var(--face-brilho), inset 0 -3px 0 rgb(255 255 255 / .35),
-    0 var(--base-h) 0 0 var(--base), 0 var(--base-h) 0 2px var(--btn3d-contorno);
+    0 var(--base-h) 0 0 var(--base);
 }
 .btn.primario:active:not(:disabled), .btn.destaque:active:not(:disabled), .btn.branco:active:not(:disabled) {
   --base-h: var(--btn3d-base-apertado);
@@ -156,17 +154,16 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   outline: 3px solid var(--cor-foco, #1A5BB8); outline-offset: calc(var(--btn3d-base-altura) + 4px);
 }
 /* Selecionado (bege que vira escolha marcada) */
-.btn.branco.sel { --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho); }
+.btn.branco.sel { color: var(--btn3d-laranja-texto); --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho); }
 
 /* DESABILITADO: mesma forma, cinza, sem afundar. Texto 4,9:1 sobre a face. */
 .btn.primario:disabled, .btn.destaque:disabled, .btn.branco:disabled {
   --face-topo: var(--btn3d-off-topo); --face-fim: var(--btn3d-off-fim); --face-brilho: rgb(255 255 255 / .7);
   --base: var(--btn3d-off-base);
   color: var(--btn3d-off-texto);
-  border-color: var(--btn3d-off-base);
   box-shadow:
     inset 0 3px 0 var(--face-brilho),
-    0 var(--base-h) 0 0 var(--base), 0 var(--base-h) 0 2px var(--btn3d-off-base);
+    0 var(--base-h) 0 0 var(--base);
   opacity: 1; filter: none; transform: none; cursor: not-allowed;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -494,12 +491,12 @@ html.sem-placeholders .corredor-fundo,
   padding: 0; border: 0; border-radius: var(--raio-m);
   background: var(--cor-avancar); color: var(--cor-avancar-icone);
   cursor: pointer;
-  box-shadow: 0 4px 0 rgb(0 0 0 / .25);
+  box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 5px 0 var(--btn3d-base);
   transition: transform var(--duracao), box-shadow var(--duracao);
 }
 .dialogo .avancar svg { width: 34px; height: 34px; }
-.dialogo .avancar:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgb(0 0 0 / .25); }
-.dialogo .avancar:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .25); }
+.dialogo .avancar:hover { filter: brightness(1.05); }
+.dialogo .avancar:active { transform: translateY(3px); box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 2px 0 var(--btn3d-base); }
 
 /* Sombra da fala: camada de escurecimento entre a cena e o balão (como uma camada a mais na ZStack).
    Não pega cliques: quem pode ser clicado durante a fala fica acima dela (ex.: "Pular abertura"). */

@@ -42,6 +42,8 @@
   /* Botão 3D (assets Button_01 bege e Button_02 laranja): contorno escuro, face em degradê e base verde-água.
      A "base" é a faixa que aparece embaixo da face; ao clicar ela encolhe e a face desce (efeito de afundar). */
   --btn3d-contorno: #002928;
+  --btn3d-laranja-texto: #6B2B00;  /* laranja bem escuro: 4,8:1 sobre o fim do degradê (#FF8200) */
+  --btn3d-bege-texto: #002928;
   --btn3d-base: #008E81;
   --btn3d-base-altura: 6px;
   --btn3d-base-apertado: 2px;
@@ -140,8 +142,8 @@
   --cor-etiqueta-texto: #0A1F33;
   --cor-etiqueta: var(--cor-etiqueta-fundo);
   --avancar-tamanho: 64px;
-  --cor-avancar: var(--cor-acao);
-  --cor-avancar-icone: #ffffff;  /* seta branca no laranja = 3,0:1 (mínimo para ícone) */
+  --cor-avancar: linear-gradient(180deg, var(--btn3d-laranja-topo), var(--btn3d-laranja-fim));
+  --cor-avancar-icone: var(--btn3d-laranja-texto);  /* seta no laranja escuro dos botões (4,8:1) */
 
   /* ---------- Ordem das camadas (ZStack) ---------- */
   --z-cenario: 1;
