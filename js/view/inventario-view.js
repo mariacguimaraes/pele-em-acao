@@ -82,8 +82,8 @@ PA.inventarioView = function (f) {
   aba.type = "button";
   aba.className = "braden-aba";
   aba.dataset.id = "inventario-fechar";
-  aba.textContent = f.aba;
-  aba.setAttribute("aria-label", f.aba + ": fechar");
+  aba.textContent = "Fechar";   /* 14/12: a aba de cima fecha a ficha */
+  aba.setAttribute("aria-label", "Fechar " + f.aba);
   aba.setAttribute("aria-expanded", "true");
   aba.addEventListener("click", f.fechar);
 
