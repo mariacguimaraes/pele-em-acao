@@ -26,13 +26,13 @@
 
   /* ---------- Intro e bandeja ---------- */
   J.registrar("b4-intro", {
-    grupo: "Bloco 4", nome: "Intro",
+    grupo: PA.roteiro.blocos.b4, nome: "Introdução",
     entrar() { J.falar(T().intro, () => J.ir("b4-bandeja", { foco: "b4-bandeja" })); },
     montar() { const d = CN.leito(); d.hud = hudBloco(T().tituloIngesta); return d; }
   });
 
   J.registrar("b4-bandeja", {
-    grupo: "Bloco 4", nome: "Clicar na bandeja",
+    grupo: PA.roteiro.blocos.b4, nome: "Avaliação da ingesta",
     entrar(e, p) { p.foco = p.foco || "b4-bandeja"; },
     montar() {
       const X = T(), d = CN.leito();
@@ -44,7 +44,7 @@
 
   /* ---------- 1. Prato (3 áreas) + ficha de ingesta ---------- */
   J.registrar("b4-prato", {
-    grupo: "Bloco 4", nome: "Avaliar a ingesta (prato e ficha)",
+    grupo: PA.roteiro.blocos.b4, nome: "Ficha de avaliação da ingesta",
     entrar(e, p) { p.foco = p.foco || "b4-area-carne"; },
     montar(e) {
       const X = T(), b = e.bloco4, d = CN.leito();
@@ -78,7 +78,7 @@
 
   /* ---------- 2. Escuta ativa (opcional) ---------- */
   J.registrar("b4-escuta", {
-    grupo: "Bloco 4", nome: "Escuta ativa (opcional)",
+    grupo: PA.roteiro.blocos.b4, nome: "Escuta ativa",
     entrar(e, p) { p.foco = p.foco || "b4-escuta-ativa"; },
     montar(e) {
       const X = T(), b = e.bloco4, d = CN.leito();
@@ -96,7 +96,7 @@
 
   /* ---------- 2b. Intervenção direta ---------- */
   J.registrar("b4-conduta", {
-    grupo: "Bloco 4", nome: "Intervenção direta (conduta)",
+    grupo: PA.roteiro.blocos.b4, nome: "Intervenção direta",
     entrar(e, p) { p.foco = p.foco || "b4-conduta-ajuda"; },
     montar(e, p) {
       const X = T(), d = CN.leito();
@@ -119,7 +119,7 @@
 
   /* ---------- 3. Hidratação: régua da cabeceira ---------- */
   J.registrar("b4-cabeceira", {
-    grupo: "Bloco 4", nome: "Hidratação (cabeceira)",
+    grupo: PA.roteiro.blocos.b4, nome: "Hidratação",
     entrar(e, p) { p.foco = p.foco || "b4-subir"; },
     montar(e) {
       const X = T(), b = e.bloco4;
@@ -148,7 +148,7 @@
 
   /* ---------- 4. Acionar a equipe ---------- */
   J.registrar("b4-equipe", {
-    grupo: "Bloco 4", nome: "Acionar a equipe (ramal)",
+    grupo: PA.roteiro.blocos.b4, nome: "Acionar a equipe",
     entrar(e, p) { p.foco = p.foco || "b4-ramal"; },
     montar(e, p) {
       const X = T(), d = CN.leito();

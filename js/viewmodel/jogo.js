@@ -2,7 +2,7 @@
   js/viewmodel/jogo.js — o "maestro" do ViewModel.
   Guarda em que cena estamos, qual fala está na caixa de diálogo e se há um painel aberto.
   Cada cena (nos arquivos cenas-*.js) é registrada aqui com:
-    grupo   → "Abertura", "Menu" ou "Bloco 1" (usado no menu do protótipo)
+    grupo   → "Abertura", "Menu", "Introdução ao caso" ou o nome do bloco (usado no menu do protótipo)
     nome    → nome legível
     entrar  → o que acontece ao chegar na cena (ex.: começar falas)  [opcional]
     montar  → devolve a DESCRIÇÃO da tela: o que vai em cada camada.
@@ -150,7 +150,7 @@ PA.jogo = (function () {
     /* Tela de Controles: lista os comandos de teclado e mouse */
     painelControles(aoVoltar) {
       const R = PA.roteiro.controles;
-      return { tipo: "simples", titulo: R.titulo, x: 300, y: 70, w: 840, voltar: aoVoltar, foco: "painel-voltar", grupos: R.grupos };
+      return { tipo: "simples", titulo: R.titulo, x: 220, y: 60, w: 1000, h: 690, voltar: aoVoltar, foco: "painel-voltar", grupos: R.grupos, rolagem: true };
     },
 
     /* Configurações (G08): componente do sistema, aberto pela tela inicial e pela pausa */

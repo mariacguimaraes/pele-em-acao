@@ -20,20 +20,22 @@
         /* Três botões empilhados no centro: o principal em destaque, os outros dois brancos */
         escolhas: [
           { id: "iniciar", rotulo: R.inicio.iniciar, x: 570, y: 400, w: 300, h: 68, classe: "destaque", acao: () => J.ir("abertura-falas") },
-          { id: "sobre", rotulo: R.inicio.sobre, x: 570, y: 488, w: 300, h: 56, classe: "branco", acao: () => J.ir("sobre") },
-          { id: "configuracoes", rotulo: R.inicio.configuracoes, x: 570, y: 564, w: 300, h: 56, classe: "branco", acao: () => J.ir("configuracoes") }
+          { id: "sobre", rotulo: R.inicio.sobre, x: 570, y: 488, w: 300, h: 56, classe: "branco", acao: () => J.ir("sobre", { foco: "hud-voltar" }) },
+          { id: "controles", rotulo: R.inicio.controles, x: 570, y: 564, w: 300, h: 56, classe: "branco", acao: () => J.ir("controles", { foco: "hud-voltar" }) }
         ]
       };
     }
   });
 
+  /* Sobre o jogo: painel maior, texto centralizado. O Voltar fica fora do painel,
+     na mesma posição do botão de pausa (hud.voltar). Esc também volta. */
   J.registrar("sobre", {
     grupo: "Abertura", nome: "Sobre o jogo",
     montar() {
       const d = J.montarCena("inicio");
+      d.hud = { voltar: () => J.ir("inicio", { foco: "sobre" }) };
       d.painel = {
-        tipo: "simples", titulo: R.sobre.titulo, x: 220, y: 90, w: 1000, h: 500,
-        voltar: () => J.ir("inicio", { foco: "sobre" }),   /* sem "Fechar": o Voltar (G06) fica à esquerda do título */
+        tipo: "simples", titulo: R.sobre.titulo, x: 170, y: 60, w: 1100, h: 690, centralizado: true, foco: "hud-voltar",
         paragrafos: [
           ...R.sobre.itens.map(([rot, txt]) => `<b>${rot}:</b> ${txt}`),
           `<span class="subtitulo">${R.sobre.creditosTitulo}</span>`,
@@ -45,13 +47,15 @@
     }
   });
 
-  /* Configurações (G08): o painel é um componente do sistema (PA.jogo.painelConfiguracoes),
-     o mesmo que a pausa abre. Aqui ele aparece por cima da tela inicial. */
-  J.registrar("configuracoes", {
-    grupo: "Abertura", nome: "Configurações",
+  /* Controles (antes "Configurações"): o mesmo painel de controles da pausa, por cima da tela inicial.
+     O Voltar fica na posição do pause, como no Sobre. */
+  J.registrar("controles", {
+    grupo: "Abertura", nome: "Controles",
     montar() {
       const d = J.montarCena("inicio");
-      d.painel = J.painelConfiguracoes(() => J.ir("inicio", { foco: "configuracoes" }));
+      const voltar = () => J.ir("inicio", { foco: "controles" });
+      d.hud = { voltar };
+      d.painel = Object.assign(J.painelControles(voltar), { voltar: null, foco: "hud-voltar", rolagem: true });
       return d;
     }
   });
@@ -83,7 +87,7 @@
   /* Seleção de caso (L1-04/L1-05): um corredor com um quarto por caso.
      p.quarto = em que quarto a câmera está (0 = primeiro). Os dados vêm de js/data/casos.js. */
   J.registrar("selecao", {
-    grupo: "Menu", nome: "Seleção de caso (corredor)",
+    grupo: "Menu", nome: "Seleção do caso clínico",
     entrar(e, p) {
       p.quarto = p.quarto || 0;
       /* Depois da fala, o foco vai para a ação principal ("Iniciar atendimento") */
@@ -131,7 +135,7 @@
   });
 
   J.registrar("leito", {
-    grupo: "Menu", nome: "Leito do Sr. João (4 falas)",
+    grupo: "Introdução ao caso", nome: "Introdução ao paciente",
     entrar() { J.falar(R.leito.falas, () => J.ir("investigacao")); },
     montar() {
       const d = CN.leito();
@@ -148,7 +152,7 @@
   ];
 
   J.registrar("investigacao", {
-    grupo: "Menu", nome: "Investigação clínica (opcional)",
+    grupo: "Introdução ao caso", nome: "Investigação clínica",
     /* Tempo da investigação: só registro (quanto tempo a pessoa levou investigando), sem efeito no jogo (C14, 13/12) */
     entrar(e) { if (e.investigacao.inicio == null) e.investigacao.inicio = performance.now(); },
     montar(e) {
@@ -179,7 +183,7 @@
 
   /* Transição depois da investigação: cartão "Avaliação concluída" + Continuar embaixo */
   J.registrar("investigacao-fim", {
-    grupo: "Menu", nome: "Transição · Avaliação concluída",
+    grupo: "Introdução ao caso", nome: "Avaliação concluída",
     /* "Avaliação concluída" no balão de status (texto centralizado + seta de avançar) */
     entrar(e) {
       const I = e.investigacao;
@@ -209,7 +213,7 @@
   }
 
   J.registrar("priorizacao", {
-    grupo: "Menu", nome: "Priorização (lista de ações)",
+    grupo: "Introdução ao caso", nome: "Priorização das ações assistenciais",
     entrar(e, p) {
       if (M.todosFeitos()) J.ir("relatorio-abertura");   /* os 4 blocos feitos → Tela Final */
       else if (!e.ordem.length && !p.semFala) J.falar([R.priorizacao.fala]);

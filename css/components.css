@@ -523,6 +523,10 @@ html.sem-placeholders .corredor-fundo { background: none; }
 }
 .painel .rolagem:focus-visible { outline-offset: 2px; }
 .painel .subtitulo { display: block; margin-top: var(--esp-3); font-size: 20px; font-weight: 700; }
+/* Sobre o jogo (14/12): texto centralizado e "Créditos" no mesmo tamanho do título */
+.painel.centralizado, .painel.centralizado h2 { text-align: center; }
+.painel.centralizado .subtitulo { font-size: 28px; margin-top: var(--esp-4); }
+.painel.centralizado p { max-width: 900px; margin-inline: auto; }
 
 /* Lista de comandos (tela Controles) */
 .comandos { width: 100%; border-collapse: collapse; font-size: 16px; }

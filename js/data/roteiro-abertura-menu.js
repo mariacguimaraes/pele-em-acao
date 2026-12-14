@@ -26,7 +26,7 @@ PA.roteiro.falantes = {
 PA.roteiro.inicio = {
   iniciar: "Iniciar o jogo",
   sobre: "Sobre o jogo",
-  configuracoes: "Configurações"
+  controles: "Controles"
 };
 
 PA.roteiro.sobre = {
@@ -42,7 +42,7 @@ PA.roteiro.sobre = {
   creditos: [
     ["Pesquisa, roteiro e conteúdo clínico", "Camila Lemos Guimarães — Mestrado, PPG em Enfermagem, EEAN/UFRJ."],
     ["Orientação", "[a confirmar]"],
-    ["Design, ilustração e desenvolvimento", "[a confirmar]"],
+    ["Design, ilustração e desenvolvimento", "Maria Clara Guimarães, Felipe Augusto Carvalho e Yasmin Rodrigues"],
     ["Referência clínica", "Guideline Internacional de Prevenção e Tratamento de Lesões por Pressão 2026 (EPUAP, NPIAP, PPPIA)."]
   ],
   rotuloRolagem: "Informações e créditos do jogo"
@@ -125,21 +125,51 @@ PA.roteiro.pausa = {
   botao: "Pausar"
 };
 
-/* ---------- Controles (aberto pela pausa) ---------- */
+/* ---------- Controles (aberto pela tela inicial e pela pausa) ----------
+   Gerais primeiro; depois, as interações de cada cena (levantadas do código em 14/12). */
 PA.roteiro.controles = {
   titulo: "Controles",
   grupos: [
-    { titulo: "Teclado", itens: [
+    { titulo: "Teclado (em todo o jogo)", itens: [
       ["Tab / Shift + Tab", "Ir para o próximo botão / voltar ao anterior"],
       ["Enter ou Espaço", "Ativar o botão em foco e avançar a fala"],
-      ["← →", "Trocar de quarto no corredor (seleção de caso)"],
-      ["Segurar Espaço ou Enter", "Dígito-pressão: segurar pelo tempo pedido"],
+      ["Esc", "Voltar: fecha a janela, a ficha ou o inventário aberto; na tela de jogo, abre a pausa"],
       ["M", "Abrir o menu do protótipo (só nesta versão de teste)"]
     ] },
-    { titulo: "Mouse ou toque", itens: [
+    { titulo: "Mouse ou toque (em todo o jogo)", itens: [
       ["Clique", "Ativar botões e pontos do cenário"],
+      ["Clique em qualquer lugar", "Avançar a fala"]
+    ] },
+    { titulo: "Seleção do caso clínico", itens: [
       ["Arrastar para o lado", "Trocar de quarto no corredor"],
-      ["Segurar o clique", "Dígito-pressão"]
+      ["← →", "Trocar de quarto pelo teclado"]
+    ] },
+    { titulo: "Investigação clínica", itens: [
+      ["Deslizar o mouse", "Procurar pistas no cenário"],
+      ["Clique na pista", "Ver a informação da pista"]
+    ] },
+    { titulo: "Conhecer o paciente e avaliar a pele", itens: [
+      ["Clique na aba da ficha", "Abrir a Escala de Braden"],
+      ["Arrastar a ficha para a direita", "Fechar a Escala de Braden (ou clique no nome da escala)"],
+      ["Segurar o clique na mancha", "Dígito-pressão: segurar pelo tempo pedido"],
+      ["Segurar Espaço ou Enter", "Dígito-pressão pelo teclado"]
+    ] },
+    { titulo: "Mudar a posição e ajustar os apoios", itens: [
+      ["Arrastar o item até o corpo", "Colocar um apoio do inventário no ponto do corpo"],
+      ["Arrastar o item de volta", "Tirar o apoio e devolver ao inventário"]
+    ] },
+    { titulo: "Limpar e proteger a pele", itens: [
+      ["Arrastar a fralda suja", "Descartar no lixo infectante"],
+      ["Clique no item do inventário", "Equipar o item (ele passa a seguir o cursor)"],
+      ["Clicar e arrastar na área", "Limpar e aplicar o creme (movimentos suaves)"],
+      ["Clique ou arrastar a toalha", "Secar a região"],
+      ["Enter na área", "Avançar a limpeza, a secagem ou o creme pelo teclado"],
+      ["Arrastar a fralda limpa", "Colocar a fralda no Sr. João"]
+    ] },
+    { titulo: "Cuidar da alimentação e da hidratação", itens: [
+      ["Clique nas áreas do prato", "Observar o que foi consumido"],
+      ["Clique em subir / descer", "Ajustar a cabeceira da cama"],
+      ["Clique no ramal", "Acionar a equipe"]
     ] }
   ]
 };

@@ -57,14 +57,14 @@
 
   /* ---------- Intro ---------- */
   J.registrar("b2-intro", {
-    grupo: "Bloco 2", nome: "Intro",
+    grupo: PA.roteiro.blocos.b2, nome: "Introdução",
     entrar() { J.falar(T().intro, () => J.ir("b2-virar")); },
     montar(e) { const d = leito(e); d.hud = hudBloco(T().titulo); return d; }
   });
 
   /* ---------- Pedir ajuda, virar e confirmar o ângulo ---------- */
   J.registrar("b2-virar", {
-    grupo: "Bloco 2", nome: "Pedir ajuda e virar",
+    grupo: PA.roteiro.blocos.b2, nome: "Pedir ajuda e virar",
     entrar(e, p) { p.foco = e.bloco2.ajuda ? "virar-esq" : "b2-ajuda"; },
     montar(e, p) {
       const d = leito(e, p), b = e.bloco2, X = T();
@@ -100,7 +100,7 @@
 
   /* ---------- Apoios: ficha do inventário + arrastar até o corpo ---------- */
   J.registrar("b2-apoios", {
-    grupo: "Bloco 2", nome: "Ajustar apoios (inventário)",
+    grupo: PA.roteiro.blocos.b2, nome: "Ajustar apoios (inventário)",
     entrar(e, p) {
       p.foco = p.foco || "b2-inventario";
       /* Atalho do menu do protótipo: chega aqui já com 30º confirmados */

@@ -95,7 +95,7 @@
 
   /* ---------- Intro ---------- */
   J.registrar("b3-intro", {
-    grupo: "Bloco 3", nome: "Intro",
+    grupo: PA.roteiro.blocos.b3, nome: "Introdução",
     entrar() {
       const X = T();
       J.falar(R3.entrada() === "pos-bloco2" ? X.intro : X.introSemBloco2, () => J.ir("b3-fralda"));
@@ -105,7 +105,7 @@
 
   /* ---------- 1. Fralda suja → Lixo Infectante ---------- */
   J.registrar("b3-fralda", {
-    grupo: "Bloco 3", nome: "Fralda suja no lixo",
+    grupo: PA.roteiro.blocos.b3, nome: "Fralda suja no lixo",
     entrar(e, p) {
       p.foco = "b3-fralda-suja";
     },
@@ -129,7 +129,7 @@
 
   /* ---------- 2. Higiene por região: Limpar → Secar → Creme ---------- */
   J.registrar("b3-higiene", {
-    grupo: "Bloco 3", nome: "Higiene (sacral e virilha)",
+    grupo: PA.roteiro.blocos.b3, nome: "Higiene (sacral e virilha)",
     entrar(e, p) {
       p.foco = p.foco || "b3-inventario";
       p.aba = "higiene";
@@ -224,7 +224,7 @@
 
   /* ---------- 4. Fralda limpa sobre o Sr. João ---------- */
   J.registrar("b3-fralda-limpa", {
-    grupo: "Bloco 3", nome: "Fralda limpa e fechamento",
+    grupo: PA.roteiro.blocos.b3, nome: "Fralda limpa e fechamento",
     entrar(e, p) {
       p.foco = p.foco || "b3-inventario";
       p.aba = "higiene";
