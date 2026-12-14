@@ -142,23 +142,32 @@
         };
       });
 
+      /* Item escolhido (travesseiro, coxim): o ícone acompanha o cursor sobre os pontos do corpo, como a fralda no Bloco 3 */
+      if (p.item && X.itens[p.item]) d.cursorItem = { asset: X.itens[p.item].asset, alvo: { x: 720, y: 450 }, sobre: "*" };
       d.hud = hudBloco(X.tituloApoios, X.infoApoios, {
         subtitulo: p.item ? X.selecioneOnde : "",
         /* Com a ficha aberta o dock some (como no Figma) */
         dock: p.inv ? null : dock(e, p, true),
         direita: { id: "b2-finalizar", rotulo: X.finalizarAjustes, classe: "destaque",
+          pos: { x: 550, y: 730, w: 340, h: 56 },   /* 14/12: embaixo, como no Bloco 3 — a ficha aberta não cobre */
           desativado: !Object.values(b.apoios).some(Boolean), acao: finalizar }
       });
       if (p.inv) {
         d.hud.inventario = {
-          titulo: X.inventario, aba: X.inventario, abas: X.abas, abaAtiva: "apoios",
-          itens: Object.entries(X.itens).map(([k, it]) => ({
+          titulo: X.inventario, aba: X.inventario, abas: PA.roteiro.bloco3.abas, abaAtiva: p.aba || "apoios",
+          /* Catálogo completo (14/12): a aba "Higiene e barreira" já aparece, com os itens travados até o Bloco 3 */
+          trocarAba: id => J.atualizar({ aba: id, foco: "aba-" + id }),
+          itens: (p.aba === "higiene"
+            ? Object.entries(PA.roteiro.bloco3.itens).map(([k, it]) => ({
+                id: "item-" + k, chave: k, rotulo: it.rotulo, asset: it.asset, bloqueado: true,
+                rotuloAria: PA.roteiro.bloco3.travadoAria(it.rotulo), selecionado: false, escolher: () => {}, soltar: () => {} }))
+            : Object.entries(X.itens).map(([k, it]) => ({
             id: "item-" + k, chave: k, rotulo: it.rotulo, asset: it.asset, bloqueado: !!it.bloqueado,
             rotuloAria: it.bloqueado ? X.bloqueadoAria(it.rotulo) : it.rotulo + (p.item === k ? " (escolhido)" : ""),
             selecionado: p.item === k,
             escolher: () => J.atualizar({ item: p.item === k ? null : k, foco: p.item === k ? "item-" + k : "b2-ponto-costas" }),
             soltar: destino => { if (destino && destino !== "inventario") colocar(destino, k); }
-          })),
+          }))),
           fechar: () => J.atualizar({ inv: false, item: null, foco: "b2-inventario" })
         };
       }

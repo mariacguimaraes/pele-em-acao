@@ -39,9 +39,9 @@
   /* Close da região em higiene (14/12): o Sr. João na vertical (girado 90°) e com zoom grande,
      de modo que a região (sacral ou virilha) fique no centro do close. Sem lixo nesta cena.
      FOCO = onde fica a região na arte original (fração da largura e da altura) e o comprimento exibido. */
-  const FOCO = { sacral: { fx: 0.456, fy: 0.64, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.43, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
+  const FOCO = { sacral: { fx: 0.455, fy: 0.63, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.465, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
   /* Área de movimentação (esfregar): só a região, um pouco acima do cóccix até o início do glúteo */
-  const AREA_FOCO = { w: 340, h: 280 };
+  const AREA_FOCO = { w: 420, h: 360 };   /* 14/12: cobre os glúteos e a região sacral, centrada no close */
   const areaEsfregar = p => { const c = areaClose(p); return { x: c.x, y: c.y, w: AREA_FOCO.w, h: AREA_FOCO.h }; };
   function close(p) {
     const f = FOCO[M.estado.bloco3.regiao] || FOCO.sacral, alvo = areaClose(p);
@@ -50,10 +50,15 @@
     const cx = alvo.x + dy, cy = alvo.y - dx;
     return {
       cenario: [CN.cheio("bg_higiene_close")],
-      objetos: [
-        { asset: R3.imagemRegiao(), x: cx - L / 2, y: cy - H / 2, w: L, h: H, rotacao: 90,
-          animacao: p.inv && performance.now() - (p.invAbriuEm || 0) < 400 ? "deslizar-esquerda" : null }
-      ]
+      /* Duas camadas no mesmo lugar: "antes" embaixo e "depois" por cima, com opacidade = progresso da etapa */
+      objetos: (() => {
+        const c = R3.camadasRegiao(); if (!c) return [];
+        const base = { x: cx - L / 2, y: cy - H / 2, w: L, h: H, rotacao: 90,
+          animacao: p.inv && performance.now() - (p.invAbriuEm || 0) < 400 ? "deslizar-esquerda" : null };
+        const lista = [Object.assign({ asset: c.base }, base)];
+        if (c.topo) lista.push(Object.assign({ asset: c.topo, opacidade: c.opacidade, decorativo: true }, base));
+        return lista;
+      })()
     };
   }
 
@@ -103,6 +108,18 @@
     montar() { const d = leito(); d.hud = hudBloco(); return d; }
   });
 
+  /* Troca a imagem do Sr. João na tela sem redesenhar a cena (usado durante o arraste da fralda) */
+  function trocarJoao(de, para) {
+    const el = document.querySelector(`.asset[data-asset="${de}"]`);
+    if (!el) return;
+    const novo = PA.assetsView.criar(para, null);
+    el.dataset.asset = para;
+    if (novo.getAttribute("aria-label")) el.setAttribute("aria-label", novo.getAttribute("aria-label"));
+    el.replaceChildren(...novo.childNodes);
+    /* Se a imagem ainda estiver carregando, o "novo" recebe a imagem depois: copia quando chegar */
+    if (!el.childNodes.length) new MutationObserver((m, obs) => { if (novo.childNodes.length) { el.replaceChildren(...novo.childNodes); obs.disconnect(); } }).observe(novo, { childList: true });
+  }
+
   /* ---------- 1. Fralda suja → Lixo Infectante ---------- */
   J.registrar("b3-fralda", {
     grupo: PA.roteiro.blocos.b3, nome: "Fralda suja no lixo",
@@ -118,7 +135,11 @@
       d.hotspots = [
         Object.assign({ id: "b3-fralda-suja", forma: "area", rotulo: X.fraldaAria(p.fraldaSel), visto: !!p.fraldaSel,
           acao: () => J.atualizar({ fraldaSel: !p.fraldaSel, foco: p.fraldaSel ? "b3-fralda-suja" : "b3-lixo" }),
-          arrastar: { rotulo: X.fraldaSuja, asset: "inv_fralda-suja", soltar: destino => { if (destino === "lixo") descartar(); } } }, AREA.fralda),
+          arrastar: { rotulo: X.fraldaSuja, asset: "inv_fralda-suja",
+            /* Ao pegar a fralda, o Sr. João já aparece sem fralda e sujo; se soltar fora do lixo, volta a fralda */
+            aoIniciar: () => trocarJoao("joa_lateral-esq-30_fralda-suja", "joa_lateral-esq-30_sem-fralda-suja"),
+            aoTerminar: destino => { if (destino !== "lixo") trocarJoao("joa_lateral-esq-30_sem-fralda-suja", "joa_lateral-esq-30_fralda-suja"); },
+            soltar: destino => { if (destino === "lixo") descartar(); } } }, AREA.fralda),
         Object.assign({ id: "b3-lixo", ponto: "lixo", forma: "area", rotulo: X.lixoAria,
           acao: () => p.fraldaSel ? descartar() : J.falar([X.lixoSemFralda], () => J.atualizar({ foco: "b3-fralda-suja" })) }, AREA.lixo)
       ];
@@ -140,9 +161,9 @@
       const pct = () => Math.floor(b.progresso[b.regiao][b.etapa]);
       p.alvoTeclado = "b3-regiao";
 
-      /* Redesenha só quando o progresso muda de faixa (10%), não a cada movimento do mouse */
+      /* Redesenha só quando o progresso muda de faixa (5%), não a cada movimento do mouse */
       const marcar = () => {
-        const chave = `${b.regiao}-${b.etapa}-${Math.floor(pct() / 10)}-${R3.estagio()}`;
+        const chave = `${b.regiao}-${b.etapa}-${Math.floor(pct() / 5)}-${R3.estagio()}`;   /* 5%: a transição da arte acompanha */
         if (chave !== p.chaveProgresso) J.atualizar({ chaveProgresso: chave });
       };
       /* Material no lugar: "ok" | recusado (com fala). viaArraste = soltou o item sobre a pele. */
@@ -165,7 +186,7 @@
 
       const d = close(p);
       d.hotspots = [Object.assign({
-          id: "b3-regiao", ponto: "regiao", forma: "area",
+          id: "b3-regiao", ponto: "regiao", forma: "area", semFundo: true,   /* 14/12: só o contorno, sem véu branco sobre a pele */
           rotulo: X.regiaoAria(regiao, X.etapas[b.etapa], pct()) + (p.item ? ". " + X.emUso(rotuloItem(p.item)) : ""),
           visto: R3.completa(),
           /* Clique ou Enter: secagem (cada clique seca um pedaço); no teclado, limpar/creme avançam um pedaço */
@@ -198,6 +219,8 @@
         anuncio: X.anuncio(b.etapa, regiao, b.etapa === "secar" ? pct() : Math.floor(pct() / 25) * 25),
         dock: p.inv ? null : dock(p, true, "item-kit"),
         direita: { id: "b3-finalizar", rotulo: R3.ultimaEtapa() ? X.finalizarHigienizacao : X.finalizarEtapa, classe: "destaque",
+          /* 14/12: alinhado ao título (mesmo centro em x) e na parte de baixo da tela */
+          pos: { x: areaClose(p).x - 170, y: 730, w: 340, h: 56 },
           acao: finalizarEtapa }
       });
       if (p.inv) d.hud.inventario = inventario(p, soltar);
@@ -211,7 +234,7 @@
         const falas = r === "sem-creme" ? X.semCreme.slice() : [];
         if (b.fase === "fralda-limpa") {
           falas.push(...X.proxima.fraldaLimpa);
-          return J.falar(falas, () => J.ir("b3-fralda-limpa", { foco: "b3-inventario" }));
+          return J.falar(falas, () => J.ir("b3-fralda-limpa", { inv: true, invAbriuEm: performance.now(), aba: "higiene", foco: "item-fraldaLimpa" }));   /* 14/12: já abre com o inventário */
         }
         if (b.etapa === "limpar") falas.push(...X.proxima.virilha);
         else if (b.etapa === "secar") falas.push(...X.proxima.secar, ...X.dicaSecagem);   /* TXT-098 ao começar a secagem */

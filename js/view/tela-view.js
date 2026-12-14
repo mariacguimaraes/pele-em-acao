@@ -56,6 +56,7 @@ PA.telaView = (function () {
         const el = AV.criar(o.asset, o, { decorativo: o.decorativo });
         if (o.rotacao) el.style.rotate = o.rotacao + "deg";     /* gira em torno do centro (compõe com as animações) */
         if (o.animacao) el.classList.add("anima-" + o.animacao);   /* ex.: "entrar-direita" (colega chamado no Bloco 2) */
+        if (o.opacidade != null) el.style.opacity = o.opacidade;   /* transição por progresso (higiene, Bloco 3) */
         camada.append(el);
       }
     });
@@ -160,7 +161,7 @@ PA.telaView = (function () {
       posCursor = { x: (e.clientX - r.left) / esc, y: (e.clientY - r.top) / esc };
       por(posCursor.x, posCursor.y);
       /* Só sobre a área de interação o ícone substitui a seta (na ficha e no HUD a seta volta) */
-      const dentro = !c.sobre || document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto === c.sobre);
+      const dentro = !c.sobre || document.elementsFromPoint(e.clientX, e.clientY).some(n => n.dataset && n.dataset.ponto && (c.sobre === "*" || n.dataset.ponto === c.sobre));
       el.hidden = !dentro;
       PA.palco.elemento.classList.toggle("cursor-mao", dentro);
     };
@@ -931,18 +932,15 @@ PA.telaView = (function () {
     }
     const fixo = controlesFixos(d.hud);
     if (fixo) CAM.dialogo.append(fixo);
-    /* Tom em pílula (dígito-pressão): "Atenção" / "Alerta crítico" saem da etiqueta do nome
-       e viram uma pílula centralizada logo abaixo do título da tela */
-    /* Vale para todas as telas: com título visível, a pílula fica abaixo dele; com painel (ex.: gabarito), sobre o balão */
+    /* Tom em pílula (14/12): "Acerto" / "Atenção" / "Alerta crítico" saem da etiqueta do nome
+       e viram uma pílula centralizada na borda de cima do balão de fala, em todas as telas.
+       Fica abaixo da pausa: o grupo da pausa (z-index 2) cobre a pílula (z-index 1) com o blur. */
     if (d.dialogo && d.dialogo.tom && PA.roteiro.ui.tonsPilula[d.dialogo.tom]) {
       d.dialogo.semTomNaEtiqueta = true;
       const pil = document.createElement("p");
-      pil.className = "pilula-tom" + (d.hud && d.hud.titulo && !d.painel ? "" : " no-balao");
+      pil.className = "pilula-tom no-balao";
       pil.dataset.tom = d.dialogo.tom;
       pil.textContent = PA.roteiro.ui.tonsPilula[d.dialogo.tom];
-      /* Alinhada com o título do bloco (que se desloca com o inventário aberto no Bloco 3) e abaixo das etapas, se houver */
-      if (d.hud && d.hud.centroX != null) pil.style.left = px(d.hud.centroX);
-      if (d.hud && d.hud.etapas && !d.painel) pil.style.top = px(212);
       CAM.dialogo.append(pil);
     }
     const continuar = PA.dialogoView.desenhar(CAM.dialogo, d.dialogo);
@@ -952,6 +950,7 @@ PA.telaView = (function () {
       const grupoPausa = document.createElement("div");
       grupoPausa.className = "camada";
       grupoPausa.style.position = "absolute";
+      grupoPausa.style.zIndex = "2";   /* acima da pílula de tom (z-index 1), que fica atrás do blur */
       desenharPainel(grupoPausa, d.painel);
       CAM.dialogo.append(grupoPausa);
     }
