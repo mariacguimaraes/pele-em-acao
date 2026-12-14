@@ -1251,3 +1251,18 @@ span.inv-orelha { cursor: default; }
 .gabarito-ficha[style*="1140px"] .gab-coluna li .t { font-size: 15px; }
 .gabarito-ficha[style*="1140px"] .gab-cab h3 { font-size: 22px; }
 .gabarito-ficha[style*="1140px"] .gab-orelha { font-size: 14px; }
+
+/* ---------- TESTE 14/12 · 4ª rodada ---------- */
+/* Gabarito: conteúdo dentro da área das folhas do asset; células em papel */
+.gab-folha { padding: 5% 4.5% 4.5% 8.5%; }
+.gab-coluna li { background: var(--papel); border: 2px dashed var(--papel-borda); border-radius: 12px; }
+.gab-coluna li.erro { background: #fbe9e4; border: 2px solid var(--cor-critico); box-shadow: none; }
+.gab-orelha { left: 0.3%; width: 3.6%; top: 24%; height: 55%; font-size: 12px; text-align: center; }
+.gabarito-ficha[style*="1140px"] .gab-orelha { font-size: 15px; }
+/* Pílula "Atenção" na frente do balão */
+.pilula-tom, .pilula-tom.no-balao { z-index: 7; }
+/* Inventário: marcadores do mesmo tamanho da aba Inventário, texto com folga nas pontas */
+.inv-orelha, .inv-orelha.ativa { width: 74px; padding: 36px 0; font-size: 16px; left: 0; }
+.inv-orelha.ativa { left: -6px; }
+.inv-orelhas { top: 210px; gap: 10px; }
+.inv-orelha, .braden-aba, .hud-aba { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1; }
