@@ -1104,3 +1104,5 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 }
 .hud-dock button:focus-visible { outline: none; }
 .hud-dock button:active:not(:disabled) .ic { transform: translateY(calc(var(--btn3d-base-altura) - var(--btn3d-base-apertado))); box-shadow: 0 var(--btn3d-base-apertado) 0 0 var(--btn3d-base); }
+/* Ferramentas do dock sempre com opacidade 100%, mesmo desativadas (14/12) */
+.hud-dock button, .hud-dock button:disabled { opacity: 1; }
