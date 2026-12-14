@@ -39,7 +39,7 @@
   /* Close da região em higiene (14/12): o Sr. João na vertical (girado 90°) e com zoom grande,
      de modo que a região (sacral ou virilha) fique no centro do close. Sem lixo nesta cena.
      FOCO = onde fica a região na arte original (fração da largura e da altura) e o comprimento exibido. */
-  const FOCO = { sacral: { fx: 0.47, fy: 0.63, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.445, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
+  const FOCO = { sacral: { fx: 0.455, fy: 0.63, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.465, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
   /* Área de movimentação (esfregar): só a região, um pouco acima do cóccix até o início do glúteo */
   const AREA_FOCO = { w: 420, h: 360 };   /* 14/12: cobre os glúteos e a região sacral, centrada no close */
   const areaEsfregar = p => { const c = areaClose(p); return { x: c.x, y: c.y, w: AREA_FOCO.w, h: AREA_FOCO.h }; };
@@ -50,10 +50,15 @@
     const cx = alvo.x + dy, cy = alvo.y - dx;
     return {
       cenario: [CN.cheio("bg_higiene_close")],
-      objetos: [
-        { asset: R3.imagemRegiao(), x: cx - L / 2, y: cy - H / 2, w: L, h: H, rotacao: 90,
-          animacao: p.inv && performance.now() - (p.invAbriuEm || 0) < 400 ? "deslizar-esquerda" : null }
-      ]
+      /* Duas camadas no mesmo lugar: "antes" embaixo e "depois" por cima, com opacidade = progresso da etapa */
+      objetos: (() => {
+        const c = R3.camadasRegiao(); if (!c) return [];
+        const base = { x: cx - L / 2, y: cy - H / 2, w: L, h: H, rotacao: 90,
+          animacao: p.inv && performance.now() - (p.invAbriuEm || 0) < 400 ? "deslizar-esquerda" : null };
+        const lista = [Object.assign({ asset: c.base }, base)];
+        if (c.topo) lista.push(Object.assign({ asset: c.topo, opacidade: c.opacidade, decorativo: true }, base));
+        return lista;
+      })()
     };
   }
 
@@ -156,9 +161,9 @@
       const pct = () => Math.floor(b.progresso[b.regiao][b.etapa]);
       p.alvoTeclado = "b3-regiao";
 
-      /* Redesenha só quando o progresso muda de faixa (10%), não a cada movimento do mouse */
+      /* Redesenha só quando o progresso muda de faixa (5%), não a cada movimento do mouse */
       const marcar = () => {
-        const chave = `${b.regiao}-${b.etapa}-${Math.floor(pct() / 10)}-${R3.estagio()}`;
+        const chave = `${b.regiao}-${b.etapa}-${Math.floor(pct() / 5)}-${R3.estagio()}`;   /* 5%: a transição da arte acompanha */
         if (chave !== p.chaveProgresso) J.atualizar({ chaveProgresso: chave });
       };
       /* Material no lugar: "ok" | recusado (com fala). viaArraste = soltou o item sobre a pele. */

@@ -75,7 +75,7 @@ confere("Movimento rápido: não avança e não desconta", R.esfregar(500, 5) ==
 confere("Finalizar com limpeza incompleta: só pede para terminar", R.finalizarEtapa() === "incompleto" && b().etapa === "limpar" && M.estado.pontos.b3 === 100);
 completar(); R.finalizarEtapa();
 confere("Finalizar com secagem incompleta: sem desconto", R.finalizarEtapa() === "incompleto" && M.estado.pontos.b3 === 100);
-confere("Fricção na secagem (−50)", R.friccao() && M.estado.pontos.b3 === 50 && R.imagemRegiao() === "joa_higiene-sacral_escoriacao");
+confere("Fricção na secagem (−50), sem trocar a arte", R.friccao() && M.estado.pontos.b3 === 50 && !/escoriacao/.test(R.imagemRegiao()));
 confere("Fricção cobra uma vez", !R.friccao() && M.estado.pontos.b3 === 50);
 completar(); R.finalizarEtapa();
 confere("Pular o creme (−50) e o jogo segue", R.finalizarEtapa() === "sem-creme" && M.estado.pontos.b3 === 0 && b().regiao === "virilha");

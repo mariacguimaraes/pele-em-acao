@@ -625,6 +625,21 @@ PA.assets = {
    O código continua chamando o ID antigo (chave à esquerda); o arquivo agora é o entregue (nome definitivo).
    Quando um asset entregue serve para mais de um estado (ex.: estágios da higiene), todos apontam para o mesmo arquivo. */
 (function () {
+  /* Higiene em transição (14/12): cada etapa sobrepõe a arte "depois" à "antes", com opacidade = progresso.
+     suja → limpeza (limpar) · limpeza → secagem (secar) · secagem → creme (creme).
+     Virilha: ainda sem arte "suja"; usa a pele vermelha e seca (secagem) como ponto de partida. */
+  const ALT_HIG = { suja: "pele vermelha e suja", limpeza: "pele úmida, sendo limpa", secagem: "pele seca e avermelhada", creme: "pele com creme de barreira" };
+  const ARTE_HIG = {
+    sacral: { suja: "joa_leito_esq_assadura-suja", limpeza: "joa_higiene_limpeza-sacral", secagem: "joa_higiene_secagem-sacral", creme: "joa_higiene_creme-sacral" },
+    virilha: { suja: "joa_higiene_secagem-virilha", limpeza: "joa_higiene_limpeza-virilha", secagem: "joa_higiene_secagem-virilha", creme: "joa_higiene_creme-virilha" }
+  };
+  Object.entries(ARTE_HIG).forEach(([r, artes]) => Object.entries(artes).forEach(([k, arq]) => {
+    PA.assets[`joa_higiene-${r}_${k}`] = {
+      arquivo: `assets/img/personagens/${arq}.webp`, tela: "Bloco 3",
+      alt: `Close da região ${r === "sacral" ? "sacral" : "da virilha"} do Sr. João: ${ALT_HIG[k]}.`,
+      placeholder: { forma: "pele", rotulo: `joa_higiene-${r}_${k}` }
+    };
+  }));
   const P = (id, arq) => { if (PA.assets[id]) PA.assets[id].arquivo = arq; else console.warn("Mapeamento sem ID:", id); };
   const mapa = {
     "bg_quarto": "cenarios/bg_quarto_sem-cama", "bg_quarto_cima": "cenarios/bg_quarto_com-cama",

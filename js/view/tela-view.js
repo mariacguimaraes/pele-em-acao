@@ -56,6 +56,7 @@ PA.telaView = (function () {
         const el = AV.criar(o.asset, o, { decorativo: o.decorativo });
         if (o.rotacao) el.style.rotate = o.rotacao + "deg";     /* gira em torno do centro (compõe com as animações) */
         if (o.animacao) el.classList.add("anima-" + o.animacao);   /* ex.: "entrar-direita" (colega chamado no Bloco 2) */
+        if (o.opacidade != null) el.style.opacity = o.opacidade;   /* transição por progresso (higiene, Bloco 3) */
         camada.append(el);
       }
     });

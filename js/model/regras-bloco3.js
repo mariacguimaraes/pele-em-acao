@@ -155,8 +155,18 @@ PA.regrasBloco3 = (function () {
       const e = b();
       if (e.fase !== "higiene") return null;
       const nome = { limpar: "limpeza", secar: "secagem", creme: "creme" }[e.etapa];
-      if (e.etapa === "secar" && e.escoriacao[e.regiao]) return `joa_higiene-${e.regiao}_escoriacao`;
+      /* 14/12: sem arte de escoriação, a imagem não troca (a fricção continua registrada como erro) */
       return `joa_higiene-${e.regiao}_${nome}_${R.estagio()}`;
+    },
+    /* Close em transição (14/12): a arte "depois" aparece por cima da "antes", com opacidade = progresso (0 a 1).
+       Ao terminar a higiene (fase da fralda limpa), o close fica na arte final (creme). */
+    camadasRegiao() {
+      const e = b(), r = e.regiao;
+      if (e.fase === "fralda-limpa" || e.fase === "fim") return { base: `joa_higiene-${r}_creme`, topo: null, opacidade: 0 };
+      if (e.fase !== "higiene") return null;
+      const par = { limpar: ["suja", "limpeza"], secar: ["limpeza", "secagem"], creme: ["secagem", "creme"] }[e.etapa];
+      return { base: `joa_higiene-${r}_${par[0]}`, topo: `joa_higiene-${r}_${par[1]}`,
+               opacidade: Math.max(0, Math.min(1, e.progresso[r][e.etapa] / 100)) };
     },
 
     /* Bônus do relatório final: 100 pontos no bloco */
