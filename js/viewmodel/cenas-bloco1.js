@@ -137,8 +137,8 @@
      hover, foco, clique e "visto" valem para os dois círculos juntos. */
   const PONTOS_INSPECAO = {
     /* Retângulos no formato do corpo do Sr. João (joa_leito_dorsal, centralizado em x 720) */
-    ombros: [[614, 345, 64, 56], [768, 345, 64, 56]],
-    calcanhares: [[620, 788, 56, 40], [762, 788, 56, 40]],
+    ombros: [[628, 330, 64, 56], [754, 330, 64, 56]],
+    calcanhares: [[632, 770, 56, 40], [750, 770, 56, 40]],
     sacro: [[691, 470, 150, 84]]
   };
 
