@@ -53,19 +53,26 @@ PA.relatorioView = (function () {
     total.setAttribute("aria-label", `${X.voceTirou(R.ias.valor)} de ${R.ias.max}`);
     const linhas = el("ul", "rel-linhas");
     R.dominios.forEach(d => linhas.append(linhaDominio(d, X)));
-    esq.append(total, linhas);
-    if (R.dominios.some(d => d.valor < 0)) esq.append(el("p", "rel-nota", X.negativoNota));
-    esq.append(el("h2", "rel-h3", X.revisaoTitulo));
+    /* "Você tirou" fica fixo; o resto da coluna rola (14/12) */
+    const rolaEsq = el("div", "rel-rola");
+    rolaEsq.tabIndex = 0;
+    esq.append(total, rolaEsq);
+    rolaEsq.append(linhas);
+    if (R.dominios.some(d => d.valor < 0)) rolaEsq.append(el("p", "rel-nota", X.negativoNota));
+    rolaEsq.append(el("h2", "rel-h3", X.revisaoTitulo));
     if (R.revisao.length) {
       const rev = el("ol", "rel-revisao");
       rev.tabIndex = 0;
       rev.setAttribute("aria-label", X.revisaoAria);
       R.revisao.forEach(e => rev.append(itemRevisao(e, X)));
-      esq.append(rev);
-    } else esq.append(el("p", "rel-vazio", X.revisaoVazia));
+      rolaEsq.append(rev);
+    } else rolaEsq.append(el("p", "rel-vazio", X.revisaoVazia));
 
     /* Cartão direito */
-    const dir = el("div", "rel-cartao-dir");
+    const cartao = el("div", "rel-cartao-dir");
+    const dir = el("div", "rel-rola");   /* conteúdo rola; os botões ficam fixos embaixo */
+    dir.tabIndex = 0;
+    cartao.append(dir);
     const liberados = R.bonus.filter(b => b.liberado);
     if (liberados.length) {
       dir.append(el("h2", "rel-parabens", X.parabens), el("p", "rel-forte", liberados.length > 1 ? X.desbloqueouVarias : X.desbloqueouUma));
@@ -107,10 +114,10 @@ PA.relatorioView = (function () {
       b.addEventListener("click", a.acao);
       rod.append(b);
     });
-    dir.append(rod);
+    cartao.append(rod);
 
     const corpo = el("div", "rel-corpo");
-    corpo.append(esq, dir);
+    corpo.append(esq, cartao);
     painel.append(aba, corpo);
     camada.append(painel);
 

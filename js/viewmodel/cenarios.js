@@ -10,20 +10,18 @@ PA.cenarios = {
   cheio: id => ({ asset: id, x: 0, y: 0, w: 1440, h: 810 }),
 
   quartoAbertura() {
-    return { cenario: [PA.cenarios.cheio("bg_quarto")], objetos: [] };
+    return { cenario: [PA.cenarios.cheio("bg_inicio")], objetos: [] };
   },
 
   /* Quarto do Sr. João visto de cima, com os móveis e o paciente */
   leito() {
     return {
       cenario: [PA.cenarios.cheio("bg_quarto_cima")],
+      /* bg_quarto_com-cama já traz régua, bandeja e cômodas: viram só áreas de clique (hotspots).
+         Lixeira 2× no canto inferior esquerdo; o Sr. João centralizado sobre a cama do fundo. */
       objetos: [
-        { asset: "obj_regua_gases", x: 575, y: 60, w: 290, h: 46 },
-        { asset: "obj_lixeira", x: 320, y: 300, w: 56, h: 80 },
-        { asset: "obj_mesa_cabeceira_esquerda", x: 0, y: 430, w: 300, h: 180 },
-        { asset: "obj_mesa_cabeceira_direita", x: 1140, y: 430, w: 300, h: 180 },
-        { asset: "obj_bandeja_copo", x: 1170, y: 330, w: 230, h: 70 },
-        { asset: "per_joao_dorsal", x: 560, y: 120, w: 320, h: 690 }
+        { asset: "obj_lixeira", x: 24, y: 556, w: 128, h: 232 },
+        { asset: "per_joao_dorsal", x: 572, y: 196, w: 296, h: 640 }
       ]
     };
   },
@@ -36,26 +34,25 @@ PA.cenarios = {
      As posições são em px do trilho (o quarto i começa em i × 1440). */
   corredor(casos) {
     const Q = PA.cenarios.LARGURA_QUARTO, n = casos.length;
-    const V = { fundo: 0.5, portas: 1, frente: 1.4 };
+    const V = { fundo: 0.5, portas: 1 };
+    /* Arte entregue (13/12): 2160×1536 → no palco, 810 px de altura e 1139 de largura (sem zoom, proporção original).
+       bg_corredor_vao tem um vão transparente (x 285–633, y 112–810 já em escala): o paciente fica ATRÁS dele. */
+    const TW = 1139, VAO = { x: 285, y: 112, w: 348, h: 698 };
     const portas = [];
     casos.forEach((c, i) => {
-      const x0 = i * Q;
-      if (c.porta === "aberta") {
-        portas.push({ asset: "obj_porta_quarto_aberta", x: x0 + 150, y: 150, w: 340, h: 560, decorativo: true });
-        portas.push({ asset: c.paciente, x: x0 + 190, y: 290, w: 260, h: 300, decorativo: true });
-      } else {
-        portas.push({ asset: "obj_porta_quarto_fechada", x: x0 + 150, y: 150, w: 340, h: 560, decorativo: true });
-        portas.push({ asset: c.paciente, x: x0 + 220, y: 210, w: 200, h: 170, decorativo: true });
-        portas.push({ janela: true, x: x0 + 220, y: 210, w: 200, h: 170 });   /* vidro opaco por cima da paciente */
-      }
+      const tx = i * Q - 139;                        /* centro do vão em x ≈ 320 do quarto (onde ficava a porta) */
+      /* paciente um pouco maior que o vão, para não aparecer borda */
+      portas.push({ asset: c.paciente, x: tx + VAO.x - 10, y: VAO.y - 20, w: VAO.w + 20, h: VAO.h + 30, decorativo: true });
+      portas.push({ asset: "bg_corredor_vao", x: tx, y: 0, w: TW, h: 810, decorativo: true });
+      if (c.porta === "fechada")                    /* porta fechada sobreposta ao vão, mesma proporção do paciente */
+        portas.push({ asset: "obj_porta_quarto_fechada", x: tx + VAO.x - 4, y: VAO.y - 4, w: VAO.w + 8, h: VAO.h + 8, decorativo: true });
     });
-    /* Um pilar entre cada par de quartos: no meio da troca ele passa por x≈600 da tela */
-    const frente = [];
-    for (let k = 0; k < n - 1; k++) frente.push({ asset: "obj_corredor_pilar", x: 600 + (k + 0.5) * Q * V.frente, y: 0, w: 140, h: 810, decorativo: true });
+    /* Fundo: bg_corredor_parede repetida, andando na metade da velocidade (parallax) */
+    const largura = Q + (n - 1) * Q * V.fundo + TW, fundo = [];
+    for (let x = -TW / 2; x < largura; x += TW - 2) fundo.push({ asset: "bg_corredor", x, y: 0, w: TW, h: 810, decorativo: true });
     return [
-      { id: "fundo", camada: "cenario", velocidade: V.fundo, itens: [{ asset: "bg_corredor", x: 0, y: 0, w: Q + (n - 1) * Q * V.fundo, h: 810, decorativo: true }] },
-      { id: "portas", camada: "objetos", velocidade: V.portas, itens: portas },
-      { id: "frente", camada: "objetos", velocidade: V.frente, itens: frente }
+      { id: "fundo", camada: "cenario", velocidade: V.fundo, itens: fundo },
+      { id: "portas", camada: "objetos", velocidade: V.portas, itens: portas }
     ];
   },
   LARGURA_QUARTO: 1440,

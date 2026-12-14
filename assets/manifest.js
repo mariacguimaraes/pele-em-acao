@@ -77,6 +77,53 @@ PA.assets = {
     placeholder: { forma: "pessoa", rotulo: "per_paciente2_leito · Paciente 2 (ref. A04)" }
   },
 
+  "per_paciente3_leito": {
+    arquivo: "assets/img/personagens/per_paciente-b.webp",
+    alt: "Outro paciente no leito.",
+    tela: "Seleção de caso (quarto 3)",
+    placeholder: { forma: "pessoa", rotulo: "per_paciente3_leito · Paciente 3" }
+  },
+  "per_joao_retrato_dor": {
+    arquivo: "assets/img/personagens/joa_busto_dor.webp",
+    alt: "Sr. João com expressão de dor.",
+    tela: "Bloco 2 (alerta crítico da fratura e falta de ajuda)",
+    placeholder: { forma: "pessoa", rotulo: "joa_busto_dor" }
+  },
+  "cen_apoio-travesseiro": {
+    arquivo: "assets/img/objetos/cen_apoio-travesseiro.webp", alt: "Travesseiro posicionado no Sr. João.", tela: "Bloco 2",
+    placeholder: { forma: "retangulo", rotulo: "cen_apoio-travesseiro" }
+  },
+  "cen_apoio-coxim": {
+    arquivo: "assets/img/objetos/cen_apoio-coxim.webp", alt: "Coxim de espuma sob a panturrilha.", tela: "Bloco 2",
+    placeholder: { forma: "retangulo", rotulo: "cen_apoio-coxim" }
+  },
+  "cen_comoda_cima": {
+    arquivo: "assets/img/objetos/cen_comoda_cima.webp", alt: "Cômoda vista de cima.", tela: "Bloco 4 · Avaliação da ingesta",
+    placeholder: { forma: "retangulo", rotulo: "cen_comoda_cima" }
+  },
+  "cen_bandeja_cima": {
+    arquivo: "assets/img/objetos/cen_bandeja_default_cima.webp",
+    alt: "Bandeja vista de cima, em 4 quadrantes: carne quase intacta nos dois de cima, purê quase todo consumido embaixo à esquerda e gelatina intacta embaixo à direita.",
+    tela: "Bloco 4 · Avaliação da ingesta",
+    placeholder: { forma: "retangulo", rotulo: "cen_bandeja_default_cima" }
+  },
+  "bg_posto": {
+    arquivo: "assets/img/cenarios/bg_posto.webp", alt: "Posto de enfermagem.", tela: "Tela Final",
+    placeholder: { forma: "fundo", rotulo: "bg_posto" }
+  },
+  "bg_inicio": {
+    arquivo: "assets/img/cenarios/bg_inicio.webp",
+    alt: "Recepção do hospital, clara, em tons de verde-água.",
+    tela: "Tela inicial, Abertura",
+    placeholder: { forma: "fundo", rotulo: "bg_inicio" }
+  },
+  "bg_corredor_vao": {
+    arquivo: "assets/img/cenarios/bg_corredor_vao.webp",
+    alt: "Parede do corredor com o vão da porta do quarto.",
+    tela: "Seleção de caso",
+    placeholder: { forma: "fundo", rotulo: "bg_corredor_vao" }
+  },
+
   /* ---------- Objetos (camada 2) ---------- */
   "obj_porta_quarto_aberta": {
     arquivo: "assets/img/objetos/obj_porta_quarto_aberta.png",
@@ -566,4 +613,51 @@ PA.assets = {
       placeholder: { forma: "icone", rotulo: id }
     };
   }));
+})();
+
+/* ---------- Assets entregues (pasta Assets do projeto, 13/12/2026) ----------
+   O código continua chamando o ID antigo (chave à esquerda); o arquivo agora é o entregue (nome definitivo).
+   Quando um asset entregue serve para mais de um estado (ex.: estágios da higiene), todos apontam para o mesmo arquivo. */
+(function () {
+  const P = (id, arq) => { if (PA.assets[id]) PA.assets[id].arquivo = arq; else console.warn("Mapeamento sem ID:", id); };
+  const mapa = {
+    "bg_quarto": "cenarios/bg_quarto_sem-cama", "bg_quarto_cima": "cenarios/bg_quarto_com-cama",
+    "bg_corredor": "cenarios/bg_corredor_parede",
+    "per_camila_retrato": "personagens/cam_busto_sorrindo", "per_joao_retrato": "personagens/joa_busto_default",
+    "per_joao_dorsal": "personagens/joa_leito_dorsal_fralda-suja",
+    "per_joao_leito": "personagens/per_sr-joao", "per_paciente2_leito": "personagens/per_paciente-a",
+    "obj_porta_quarto_fechada": "objetos/cen_porta", "obj_regua_gases": "objetos/cen_regua_default",
+    "obj_lixeira": "objetos/cen_lixo-infectante",
+    "obj_mesa_cabeceira_esquerda": "objetos/cen_comoda_cima", "obj_mesa_cabeceira_direita": "objetos/cen_comoda_cima",
+    "obj_bandeja_copo": "objetos/cen_bandeja_default_cima",
+    "obj_sacro_mancha_branqueia": "personagens/joa_sacral_branqueada", "obj_mao_luva": "objetos/mao_indicador",
+    "joa_lateral-esq_15": "personagens/joa_leito_esq-15", "joa_lateral-esq_30": "personagens/joa_leito_esq-30",
+    "joa_lateral-esq_90": "personagens/joa_leito_esq-90", "joa_lateral-dir_30": "personagens/joa_leito_dir-30",
+    "joa_apoios_panturrilha": "personagens/joa_leito_esq-30_apoio-calcanhar",
+    "per_auxiliar": "personagens/per_enfermeiro_silhueta",
+    "inv_travesseiro": "objetos/inv_item_travesseiro", "inv_coxim-espuma": "objetos/inv_item_coxim-espuma",
+    "inv_colchao-pneumatico": "objetos/inv_item_colchao-pneumatico", "inv_coxins-gel": "objetos/inv_item_coxim-gel",
+    "inv_kit-ph-neutro": "objetos/inv_item_kit-ph-neutro", "inv_alcool-70": "objetos/inv_item_alcool-70",
+    "inv_lenco-umedecido": "objetos/inv_item_lenco-umedecido", "inv_clorexidina": "objetos/inv_item_clorexidina",
+    "inv_toalha": "objetos/inv_item_toalha", "inv_fralda-limpa": "objetos/inv_item_fralda",
+    "inv_creme-barreira": "objetos/inv_item_creme-barreira", "inv_pelicula-spray": "objetos/inv_item_pelicula-spray",
+    "joa_lateral-esq-30_fralda-suja": "personagens/joa_leito_esq_fralda-suja",
+    "joa_lateral-esq-30_sem-fralda": "personagens/joa_leito_esq_sem-fralda",
+    "joa_lateral-esq-30_fralda-limpa": "personagens/joa_leito_esq_fralda-limpa",
+    "cen_lixo-infectante": "objetos/cen_lixo-infectante",
+    "fin_bonus_colchao-pneumatico_desbloqueado": "objetos/inv_item_colchao-pneumatico",
+    "fin_bonus_colchao-pneumatico_bloqueado": "objetos/inv_item_colchao-pneumatico",
+    "fin_bonus_pelicula-spray_desbloqueado": "objetos/inv_item_pelicula-spray",
+    "fin_bonus_pelicula-spray_bloqueado": "objetos/inv_item_pelicula-spray"
+  };
+  ["sacral", "virilha"].forEach(r => {
+    [1, 2, 3, 4].forEach(n => mapa[`joa_higiene-${r}_limpeza_${n}`] = `personagens/joa_higiene_limpeza-${r}`);
+    [1, 2, 3].forEach(n => { mapa[`joa_higiene-${r}_secagem_${n}`] = `personagens/joa_higiene_secagem-${r}`;
+                             mapa[`joa_higiene-${r}_creme_${n}`] = `personagens/joa_higiene_creme-${r}`; });
+  });
+  ["olhar-de-aguia", "mao-precisa", "mestre-do-posicionamento", "especialista-em-protecao", "humaniza"].forEach(s =>
+    ["conquistado", "bloqueado"].forEach(e => mapa[`fin_selo_${s}_${e}`] = `ui/fin_selo_${s}`));
+  mapa["bg_higiene_close"] = "objetos/cen_cama-hospitalar_parcial";   /* lençol do close da higiene */
+  mapa["bg_sacro_close"] = "personagens/joa_leito_costas_fralda-suja";   /* fundo do dígito-pressão (14/12) */
+  Object.entries(mapa).forEach(([id, arq]) => P(id, `assets/img/${arq}.webp`));
 })();

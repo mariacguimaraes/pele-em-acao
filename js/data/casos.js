@@ -34,5 +34,13 @@ PA.casos = [
     porta: "fechada",
     paciente: "per_paciente2_leito",
     caracteristicas: []
+  },
+  {
+    id: "quarto3",
+    disponivel: false,
+    nome: "Quarto 3",
+    porta: "fechada",
+    paciente: "per_paciente3_leito",
+    caracteristicas: []
   }
 ];

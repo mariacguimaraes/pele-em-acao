@@ -15,7 +15,7 @@
   const AREA = {
     fralda: { x: 720, y: 480, w: 230, h: 170 },
     joao: { x: 720, y: 465, w: 300, h: 640 },
-    lixo: { x: 400, y: 660, w: 120, h: 160 }
+    lixo: { x: 88, y: 672, w: 128, h: 232 }   /* = obj_lixeira do quarto (canto inferior esquerdo) */
   };
   /* Close da higiene: a região ocupa a maior parte da tela (abaixo da barra de etapas, acima do dock) */
   const CLOSE = { x: 720, y: 470, w: 960, h: 540 };
@@ -31,19 +31,28 @@
   function leito() {
     const d = CN.leito();
     const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
-    joao.asset = R3.imagemJoao();
-    d.objetos.push(Object.assign({ asset: "cen_lixo-infectante" }, canto(AREA.lixo)));
+    /* A arte do Bloco 3 é horizontal: gira 90° para ficar na direção da maca (cabeça na cabeceira) */
+    Object.assign(joao, { asset: R3.imagemJoao(), x: 720 - 350, y: 520 - 150, w: 700, h: 300, rotacao: 90 });
     return d;
   }
 
-  /* Close da região em higiene: sem o quarto e os móveis, só a pele da região, grande.
-     O Lixo Infectante continua fixo no canto. */
+  /* Close da região em higiene (14/12): o Sr. João na vertical (girado 90°) e com zoom grande,
+     de modo que a região (sacral ou virilha) fique no centro do close. Sem lixo nesta cena.
+     FOCO = onde fica a região na arte original (fração da largura e da altura) e o comprimento exibido. */
+  const FOCO = { sacral: { fx: 0.425, fy: 0.63, L: 2600, ar: 4046 / 1161 }, virilha: { fx: 0.43, fy: 0.5, L: 2600, ar: 4043 / 1494 } };
+  /* Área de movimentação (esfregar): só a região, um pouco acima do cóccix até o início do glúteo */
+  const AREA_FOCO = { w: 340, h: 280 };
+  const areaEsfregar = p => { const c = areaClose(p); return { x: c.x, y: c.y, w: AREA_FOCO.w, h: AREA_FOCO.h }; };
   function close(p) {
+    const f = FOCO[M.estado.bloco3.regiao] || FOCO.sacral, alvo = areaClose(p);
+    const L = f.L, H = L / f.ar, dx = (f.fx - 0.5) * L, dy = (f.fy - 0.5) * H;
+    /* giro de 90° no sentido horário: (dx, dy) → (−dy, dx) */
+    const cx = alvo.x + dy, cy = alvo.y - dx;
     return {
       cenario: [CN.cheio("bg_higiene_close")],
       objetos: [
-        Object.assign({ asset: R3.imagemRegiao(), animacao: p.inv && performance.now() - (p.invAbriuEm || 0) < 400 ? "deslizar-esquerda" : null }, canto(areaClose(p))),
-        { asset: "cen_lixo-infectante", x: 60, y: 600, w: 110, h: 150 }
+        { asset: R3.imagemRegiao(), x: cx - L / 2, y: cy - H / 2, w: L, h: H, rotacao: 90,
+          animacao: p.inv && performance.now() - (p.invAbriuEm || 0) < 400 ? "deslizar-esquerda" : null }
       ]
     };
   }
@@ -178,7 +187,7 @@
             if (R3.esfregar(dist, vel) === "rapido") return J.falar(X.rapido, () => J.atualizar({ foco: "b3-regiao" }));
             marcar();
           }
-        }, areaClose(p))];
+        }, areaEsfregar(p))];
 
       const ordem = R3.ETAPAS, iAtual = ordem.indexOf(b.etapa);
       const estado = i => i < iAtual ? "feita" : i === iAtual ? "atual" : "afazer";
@@ -192,7 +201,7 @@
           acao: finalizarEtapa }
       });
       if (p.inv) d.hud.inventario = inventario(p, soltar);
-      if (p.item) d.cursorItem = { asset: (X.itens[p.item] || PA.roteiro.bloco2.itens[p.item]).asset, alvo: areaClose(p), sobre: "regiao" };
+      if (p.item) d.cursorItem = { asset: (X.itens[p.item] || PA.roteiro.bloco2.itens[p.item]).asset, alvo: areaEsfregar(p), sobre: "regiao" };
       return d;
 
       function finalizarEtapa() {

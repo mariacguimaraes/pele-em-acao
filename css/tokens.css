@@ -9,15 +9,22 @@
 
   /* ---------- Cores ---------- */
   --cor-entorno: #2b2d30;        /* fora do palco (as "tarjas" quando a janela não é 16:9) */
-  --cor-palco: #eeeeef;          /* fundo do palco */
+  /* Paleta do guia visual (docs/guia-visual-cores.md v0.2) */
+  --azul-100: #D9F4F1; --azul-300: #81D8D0; --azul-500: #0ABAB5; --azul-700: #0B7A75; --azul-900: #0A4D4A;
+  --laranja-100: #FFE8D6; --laranja-300: #FFB27A; --laranja-500: #F2843A; --laranja-700: #A8501A;
+  --neutro-50: #F5F8F8; --neutro-200: #DDE4E4; --neutro-500: #7A8A8C;
+  --tinta: #1F2A2E; --tinta-quente: #4A2A16;
+
+  --cor-palco: var(--neutro-50); /* fundo do palco */
   --cor-painel: #ffffff;         /* caixas, cards, painéis */
-  --cor-pilula: #d6d6d9;         /* botões e títulos neutros */
-  --cor-texto: #1c1d1f;          /* texto principal (16:1 no branco) */
-  --cor-texto-suave: #4f5156;    /* texto secundário (8:1 no branco, 5,8:1 no placeholder) */
-  --cor-borda: #7c7d82;          /* contorno de botões (3,9:1 — contorno, não texto) */
-  --cor-acao: #e8742c;           /* laranja de ação: brilho/hover/selecionado (não usar como cor de texto) */
-  --cor-acao-clara: #fbe3d3;     /* fundo de item selecionado */
-  --cor-acao-base: #b4561b;      /* "base" mais escura do botão laranja (volume) */
+  --cor-pilula: var(--azul-100);         /* botões e títulos neutros */
+  --cor-texto: var(--tinta);         /* texto principal (16:1 no branco) */
+  --cor-texto-suave: #3E5458;    /* texto secundário (8:1 no branco, 5,8:1 no placeholder) */
+  --cor-borda: var(--azul-700);         /* contorno de botões (3,9:1 — contorno, não texto) */
+  --cor-acao: var(--laranja-500);          /* laranja de ação: brilho/hover/selecionado (não usar como cor de texto) */
+  --cor-acao-clara: var(--laranja-100);     /* fundo de item selecionado */
+  --cor-acao-base: var(--laranja-700);      /* "base" mais escura do botão laranja (volume) */
+  --cor-titulo: var(--azul-900);  /* títulos de fichas e relatório */
   --cor-ok: #2f7a45;             /* acerto */
   --cor-alerta: #a76a00;         /* erro leve */
   --cor-critico: #b3352f;        /* erro crítico */
@@ -31,8 +38,8 @@
   --opacidade-terciario: .7;
 
   /* Botão Voltar (G06) — provisório, comparar com o DS */
-  --voltar-fundo: #87C1C0;       /* provisório, comparar com o DS */
-  --voltar-base: #569798;        /* provisório, comparar com o DS */
+  --voltar-fundo: var(--azul-300);
+  --voltar-base: var(--azul-700);
   --voltar-icone: #FFFFFF;       /* provisório, comparar com o DS */
   --voltar-tamanho: 88px;
   --voltar-altura-base: 8px;     /* a "base mais escura" que dá volume */

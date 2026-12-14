@@ -22,13 +22,15 @@ PA.roteiro.bloco4 = {
   infoBandeja: "Clique na bandeja (ou Enter) para ver o prato de perto.",
   bandejaAria: "Bandeja da refeição do Sr. João: ver o prato de perto",
   /* VALIDAR: texto da equipe, fora do roteiro */
-  infoPrato: "Clique em cada parte do prato para observar o que foi consumido. Depois marque a ficha e envie a avaliação.",
+  infoPrato: "Clique em cada quadrante da bandeja para observar o que foi consumido. Depois marque a ficha e envie a avaliação.",
   /* Falas do narrador (caixa de status) ficam sem <b>: a caixa centralizada quebra o negrito em outra linha.
      As 3 áreas do prato (asset: retângulo em cima e dois quadrados embaixo). Pistas do roteiro, adaptadas às 3 áreas. */
   areas: {
-    carne: { rotulo: "Parte de cima do prato (carne)", pista: N("A carne, a principal fonte de proteína, está quase intacta.") },
-    pure: { rotulo: "Parte de baixo, à esquerda (purê)", pista: N("O purê foi quase todo consumido.") },
-    gelatina: { rotulo: "Parte de baixo, à direita (gelatina)", pista: N("A gelatina está intacta.") }
+    /* 4 quadrantes, como no roteiro: carne em dois, purê em um, gelatina em um */
+    carne: { rotulo: "Quadrante de cima, à esquerda (carne)", pista: N("A carne, a principal fonte de proteína, está quase intacta.") },
+    carne2: { rotulo: "Quadrante de cima, à direita (carne)", pista: N("A carne, a principal fonte de proteína, está quase intacta.") },
+    pure: { rotulo: "Quadrante de baixo, à esquerda (purê)", pista: N("O purê foi quase todo consumido.") },
+    gelatina: { rotulo: "Quadrante de baixo, à direita (gelatina)", pista: N("A gelatina está intacta.") }
   },
   areaAria: (rotulo, visto) => rotulo + (visto ? " (observado)" : ": observar"),
   ficha: "Ficha de avaliação da ingesta",
@@ -37,7 +39,7 @@ PA.roteiro.bloco4 = {
   opcoes: { excelente: "Ingesta excelente", adequada: "Ingesta adequada", insuficiente: "Ingesta insuficiente" },   /* TXT-107 a 109 */
   enviar: "Enviar avaliação",
   /* VALIDAR: texto da equipe, fora do roteiro */
-  observeAntes: N("Observe as três partes do prato antes de enviar a avaliação."),
+  observeAntes: N("Observe os quatro quadrantes da bandeja antes de enviar a avaliação."),
   ingestaCerta: [   /* TXT-110 */
     C("<b>Avaliação correta!</b> O Sr. João rejeitou mais de 50% da porção proteica oferecida.", "ok"),
     C("Sem o aporte adequado de proteínas a pele perde sua capacidade de resistência e tolerância contra a pressão contínua, tornando-se mais vulnerável às lesões. Esse indicador foi encaminhado ao serviço de Nutrição para o ajuste imediato da dieta.")

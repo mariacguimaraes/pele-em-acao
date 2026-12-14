@@ -142,9 +142,9 @@
 
   /* Pistas opcionais: posição dos pontos no cenário */
   const PISTAS_LEITO = [
-    { k: "bandeja", x: 1285, y: 365, w: 190, h: 90 },
-    { k: "fralda", x: 720, y: 450, w: 130, h: 80 },
-    { k: "regua", x: 720, y: 83, w: 300, h: 60 }
+    { k: "bandeja", x: 393, y: 252, w: 190, h: 80 },   /* bandeja sobre a cômoda da esquerda (no fundo) */
+    { k: "fralda", x: 720, y: 506, w: 130, h: 80 },
+    { k: "regua", x: 688, y: 60, w: 724, h: 84 }      /* a régua de gases inteira */
   ];
 
   J.registrar("investigacao", {
@@ -155,7 +155,7 @@
       const I = R.investigacao, vistos = e.investigacao.vistos;
       const d = CN.leito();
       d.hotspots = PISTAS_LEITO.map(p => ({
-        id: "pista-" + p.k, x: p.x, y: p.y, w: p.w, h: p.h,
+        id: "pista-" + p.k, forma: "area", x: p.x, y: p.y, w: p.w, h: p.h,
         rotulo: I.pistas[p.k].rotulo, visto: vistos.includes(p.k),
         acao: () => {
           if (!vistos.includes(p.k)) vistos.push(p.k);
@@ -164,6 +164,7 @@
           J.falar([{ quem: "narrador", texto: I.pistas[p.k].texto }], todas ? () => J.ir("investigacao-fim") : undefined);
         }
       }));
+      if (!vistos.length) d.toast = I.dica;
       d.hud = {
         pausar: true,
         contador: I.contador(vistos.length, PISTAS_LEITO.length),
@@ -178,18 +179,15 @@
   /* Transição depois da investigação: cartão "Avaliação concluída" + Continuar embaixo */
   J.registrar("investigacao-fim", {
     grupo: "Menu", nome: "Transição · Avaliação concluída",
-    entrar(e, p) {
-      p.foco = "investigacao-continuar";
+    /* "Avaliação concluída" no balão de status (texto centralizado + seta de avançar) */
+    entrar(e) {
       const I = e.investigacao;
       if (I.inicio != null && I.segundos == null) I.segundos = Math.round((performance.now() - I.inicio) / 1000);
+      J.falar([{ quem: "narrador", texto: R.investigacao.concluida }], () => PA.transicao(() => J.ir("priorizacao")));
     },
     montar() {
       const d = CN.leito();
-      d.objetos.push({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
       d.hud = { pausar: true };
-      d.transicao = R.investigacao.concluida;
-      d.escolhas = [{ id: "investigacao-continuar", rotulo: R.investigacao.continuar, x: 570, y: 700, w: 300, h: 60, classe: "primario",
-        acao: () => PA.transicao(() => J.ir("priorizacao")) }];
       return d;
     }
   });
