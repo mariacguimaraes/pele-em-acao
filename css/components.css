@@ -1106,3 +1106,11 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .hud-dock button:active:not(:disabled) .ic { transform: translateY(calc(var(--btn3d-base-altura) - var(--btn3d-base-apertado))); box-shadow: 0 var(--btn3d-base-apertado) 0 0 var(--btn3d-base); }
 /* Ferramentas do dock sempre com opacidade 100%, mesmo desativadas (14/12) */
 .hud-dock button, .hud-dock button:disabled { opacity: 1; }
+/* Ferramenta bloqueada (ex.: dígito-pressão antes de concluir a investigação): mesmas cores do "Enviar avaliação" desabilitado (14/12) */
+.hud-dock button:disabled .ic {
+  background: linear-gradient(180deg, var(--btn3d-off-topo) 0%, var(--btn3d-off-fim) 100%);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .7), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-off-base);
+  transform: none;
+}
+.hud-dock button:disabled .ic .ic-img { opacity: .55; }
+.hud-dock button:disabled { color: var(--btn3d-off-texto); }
