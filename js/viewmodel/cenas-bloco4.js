@@ -14,13 +14,15 @@
   const T = () => PA.roteiro.bloco4;
 
   const hudBloco = (titulo, info, extra = {}) => Object.assign({ titulo, pausar: true, info, tomEmPilula: true }, extra);
+  /* Seta triangular laranja (mesmo desenho da seta do corredor/leito), girada: −90 = para cima, 90 = para baixo */
+  const setaV = graus => `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="seta-grad-b4-${graus}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--btn3d-laranja-topo)"/><stop offset="1" stop-color="var(--btn3d-laranja-fim)"/></linearGradient></defs><g transform="rotate(${graus} 32 32)"><path d="M16 8 Q12 6 12 12 V52 Q12 58 16 56 L54 35 Q58 32 54 29 Z" fill="url(#seta-grad-b4-${graus})"/><path d="M17 13 L49 31" stroke="var(--btn3d-laranja-brilho)" stroke-width="3" stroke-linecap="round" opacity=".9"/></g></svg>`;
   const veu = () => ({ asset: null, veu: true, x: 0, y: 0, w: 1440, h: 810 });
 
   /* Bandeja na mesa de cabeceira direita (mesma posição de js/viewmodel/cenarios.js). x,y = centro */
   const BANDEJA = PA.cenarios.noFundo({ x: 393, y: 252, w: 190, h: 80 });   /* bandeja sobre a cômoda da esquerda (fundo do quarto) */
-  /* Close (14/12): cômoda vista de cima e a bandeja (cen_bandeja_default_cima) por cima, com 4 quadrantes */
-  const COMODA = { x: 110, y: 100, w: 620, h: 672 };
-  const PRATO = { x: 160, y: 262, w: 520, h: 350 };
+  /* Close (14/12, rev.): só a bandeja vista de cima (cen_bandeja_default_cima), sem a cômoda; 4 quadrantes.
+     A ficha de ingesta fica sobreposta na pasta, colada à direita, como a Escala de Braden. */
+  const PRATO = { x: 100, y: 196, w: 660, h: 444 };
   const q = (fx, fy) => ({ x: PRATO.x + fx * PRATO.w, y: PRATO.y + fy * PRATO.h, w: 0.44 * PRATO.w, h: 0.4 * PRATO.h });
   const AREAS = { carne: q(0.27, 0.26), carne2: q(0.74, 0.26), pure: q(0.27, 0.7), gelatina: q(0.74, 0.7) };
 
@@ -48,7 +50,7 @@
     entrar(e, p) { p.foco = p.foco || "b4-area-carne"; },
     montar(e) {
       const X = T(), b = e.bloco4, d = CN.leito();
-      d.objetos.push(veu(), Object.assign({ asset: "cen_comoda_cima" }, COMODA), Object.assign({ asset: "cen_bandeja_cima" }, PRATO));
+      d.objetos.push(veu(), Object.assign({ asset: "cen_bandeja_cima" }, PRATO));
       d.hotspots = R4.AREAS.map(k => Object.assign({
         id: "b4-area-" + k, forma: "area", visto: b.observadas.includes(k),
         rotulo: X.areaAria(X.areas[k].rotulo, b.observadas.includes(k)),
@@ -56,12 +58,12 @@
       }, AREAS[k]));
       d.hud = hudBloco(X.tituloIngesta, X.infoPrato);
       d.painel = {
-        semVeu: true, titulo: X.ficha, x: 800, y: 150, w: 520, h: 520,
-        paragrafos: [X.fichaInstrucao], vertical: true,
-        acoes: Object.entries(X.opcoes).map(([k, rotulo]) => ({
-          id: "b4-op-" + k, rotulo, rotuloAria: rotulo, selecionado: b.marcada === k,
+        tipo: "pasta", semVeu: true, titulo: X.ficha, semAba: true, instrucao: X.fichaInstrucao,
+        opcoes: Object.entries(X.opcoes).map(([k, rotulo]) => ({
+          id: "b4-op-" + k, rotulo, marcada: b.marcada === k,
           acao: () => { R4.marcar(k); J.atualizar({ foco: "b4-op-" + k }); }
-        })).concat([{ id: "b4-enviar", rotulo: X.enviar, classe: "primario", desativado: !b.marcada, acao: enviar }])
+        })),
+        enviar: { id: "b4-enviar", rotulo: X.enviar, desativado: !b.marcada || R4.AREAS.some(k => !b.observadas.includes(k)), acao: enviar }
       };
       return d;
 
@@ -85,11 +87,12 @@
       d.hud = hudBloco(X.tituloEscuta, X.infoEscuta, {
         dock: [{ id: "b4-escuta-ativa", icone: PA.icone("escuta-ativa"), rotulo: X.escutaAtiva, ativo: b.escutou, desativado: b.escutou,
           acao: () => { R4.ouvir(); J.falar(X.escuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" })); } }],
-        direita: { id: "b4-ir-conduta", rotulo: X.irConduta, classe: "destaque",
-          acao: () => R4.irParaConduta()
-            ? J.falar(X.semEscuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }))
-            : J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }) }
       });
+      /* 14/12: "Escolher conduta" na base da tela, centralizado no corpo do Sr. João (Sr. João centralizado no palco, x 720) */
+      d.escolhas = [{ id: "b4-ir-conduta", rotulo: X.irConduta, classe: "destaque", x: 570, y: 690, w: 300, h: 60,
+        acao: () => R4.irParaConduta()
+          ? J.falar(X.semEscuta, () => J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }))
+          : J.ir("b4-conduta", { foco: "b4-conduta-ajuda" }) }];
       return d;
     }
   });
@@ -102,13 +105,13 @@
       const X = T(), d = CN.leito();
       d.objetos.push(veu());
       d.hud = hudBloco(X.tituloConduta, null, { subtitulo: X.instrucaoConduta });
-      /* A ordem na tela não revela a resposta: a certa fica no meio */
+      /* A ordem na tela não revela a resposta: a certa fica no meio. 14/12: 3 cards em pé, lado a lado, brancos */
       d.escolhas = ["plantao", "ajuda", "meta"].map((k, i) => {
         const c = X.condutas[k];
         return { id: "b4-conduta-" + k, classe: "branco conduta", selecionado: p.sel === k,
           rotulo: `<b>${c.titulo}</b><span>${c.texto}</span>`, rotuloAria: `${c.titulo}: ${c.texto}`,
-          x: 300, y: 170 + i * 145, w: 840, h: 125, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
-      }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 625, w: 300, h: 60,
+          x: 150 + i * 390, y: 180, w: 360, h: 400, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
+      }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 650, w: 300, h: 60,
         desativado: !p.sel, acao: () => {
           R4.escolherConduta(p.sel);
           J.falar(X.resultado[p.sel], () => J.falar(X.hidratacaoIntro, () => J.ir("b4-cabeceira", { foco: "b4-subir" })));
@@ -123,17 +126,19 @@
     entrar(e, p) { p.foco = p.foco || "b4-subir"; },
     montar(e) {
       const X = T(), b = e.bloco4;
-      const d = { cenario: [CN.cheio("bg_quarto")], objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 330, y: 190, w: 700, h: 470 }] };
+      const d = { cenario: [CN.cheio("bg_quarto")], objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 370, y: 190, w: 700, h: 470 }] };
       d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
-          marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false },   /* não revela a faixa segura */
-        direita: { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", acao: agua }
+          marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false }   /* não revela a faixa segura */
       });
       d.escolhas = [
-        { id: "b4-subir", rotulo: "⬆<br><small>" + X.subir + "</small>", rotuloAria: X.subir, x: 1100, y: 250, w: 180, h: 120, classe: "branco",
+        /* 14/12: setas triangulares (as mesmas do ângulo do leito e da seleção do caso), para cima e para baixo */
+        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1150, y: 250, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira >= R4.CABECEIRA.max, acao: () => { R4.subir(); J.atualizar({ foco: b.cabeceira >= R4.CABECEIRA.max ? "b4-descer" : "b4-subir" }); } },
-        { id: "b4-descer", rotulo: "⬇<br><small>" + X.descer + "</small>", rotuloAria: X.descer, x: 1100, y: 400, w: 180, h: 120, classe: "branco",
-          desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } }
+        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1150, y: 420, w: 110, h: 110, classe: "seta-corredor",
+          desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } },
+        /* Oferecer copo d'água: base da tela, no centro (alinhado ao Sr. João) */
+        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 570, y: 690, w: 300, h: 60, acao: agua }
       ];
       return d;
 

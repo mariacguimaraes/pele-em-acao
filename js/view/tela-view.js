@@ -699,6 +699,41 @@ PA.telaView = (function () {
     return el;
   }
 
+  /* Ficha simples na pasta (14/12): mesmo visual da Escala de Braden (aba + pasta + folhas + clipe),
+     sobreposta à direita. Usada na avaliação da ingesta (Bloco 4): instrução, opções com caixinha e "Enviar". */
+  function fichaPasta(p) {
+    const el = document.createElement("section");
+    el.className = "braden pasta-simples";
+    el.setAttribute("aria-label", p.titulo);
+    const aba = document.createElement("div");
+    aba.className = "braden-aba estatica";
+    aba.setAttribute("aria-hidden", "true");
+    aba.textContent = p.aba;
+    const folha = document.createElement("div");
+    folha.className = "braden-folha";
+    folha.insertAdjacentHTML("beforeend", `<h2 class="pasta-titulo"></h2><p class="pasta-instrucao"></p>`);
+    folha.querySelector("h2").textContent = p.titulo;
+    folha.querySelector("p").textContent = p.instrucao || "";
+    const ops = document.createElement("div");
+    ops.className = "braden-opcoes pasta-opcoes";
+    ops.setAttribute("role", "radiogroup");
+    ops.setAttribute("aria-label", p.instrucao || p.titulo);
+    p.opcoes.forEach(o => {
+      const lab = document.createElement("label");
+      lab.className = "braden-opcao";
+      const rad = document.createElement("input");
+      rad.type = "radio"; rad.name = "pasta-opcao"; rad.dataset.id = o.id; rad.checked = !!o.marcada;
+      rad.addEventListener("change", o.acao);
+      const tx = document.createElement("span"); tx.textContent = o.rotulo;
+      const caixa = document.createElement("span"); caixa.className = "caixa"; caixa.setAttribute("aria-hidden", "true");
+      lab.append(tx, rad, caixa);
+      ops.append(lab);
+    });
+    folha.append(ops, botao(Object.assign({ classe: "estatico primario braden-enviar" }, p.enviar)));
+    el.append(...(p.semAba ? [] : [aba]), folha);
+    return el;
+  }
+
   /* Ficha-gabarito (layout do Figma, 01/12): mesma aba vertical da ficha (só rótulo),
      coluna "Gabarito" e coluna "Avaliação clínica" lado a lado, com acertos/erros e os pontos de cada uma.
      Linha diferente do gabarito: borda vermelha + "✗" (não depende só da cor). */
@@ -834,6 +869,7 @@ PA.telaView = (function () {
     if (p.classe) el.classList.add(p.classe);
     if (p.voltarFora || p.tituloCentro) el.classList.add("titulo-centro");
 
+    if (p.tipo === "pasta") { el.remove(); camada.append(fichaPasta(p)); return; }
     if (p.tipo === "gabarito") {
       el.remove();
       camada.append(fichaGabarito(p, p.emFoco));
@@ -977,7 +1013,7 @@ PA.telaView = (function () {
       const grupoPausa = document.createElement("div");
       grupoPausa.className = "camada";
       grupoPausa.style.position = "absolute";
-      grupoPausa.style.zIndex = "2";   /* acima da pílula de tom (z-index 1), que fica atrás do blur */
+      grupoPausa.style.zIndex = "10";   /* acima do balão (5) e da pílula de tom (7): a pausa cobre tudo — 14/12 */
       desenharPainel(grupoPausa, d.painel);
       CAM.dialogo.append(grupoPausa);
     }
