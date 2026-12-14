@@ -22,6 +22,8 @@
   /* Leito com o Sr. João na posição atual, o colega (se chamado) e os apoios já colocados */
   function leito(e, p = {}) {
     const d = CN.leito();
+    /* Sem o Lixo Infectante nesta cena (14/12) */
+    d.objetos = d.objetos.filter(o => o.asset !== "obj_lixeira");
     const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
     joao.asset = R2.imagemJoao(p.ladoErrado);
     if (e.bloco2.ajuda) {
@@ -35,8 +37,7 @@
       const it = T().itens[item], [w, h] = TAM_APOIO[k];
       d.objetos.push({ asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h });
     });
-    /* Alerta crítico (fratura) e dor: o rosto do Sr. João com dor aparece por cima da cena */
-    if (p.ladoErrado || p.dor) d.objetos.push({ asset: "per_joao_retrato_dor", x: 1010, y: 120, w: 250, h: 290, animacao: "entrar-direita" });
+    /* O rosto com dor aparece só no retrato do balão (roteiro-bloco2.js), não solto na cena (14/12) */
     return d;
   }
 
@@ -64,7 +65,7 @@
 
   /* ---------- Pedir ajuda, virar e confirmar o ângulo ---------- */
   J.registrar("b2-virar", {
-    grupo: PA.roteiro.blocos.b2, nome: "Pedir ajuda e virar",
+    grupo: PA.roteiro.blocos.b2, nome: "Pedir ajuda e reposicionamento",
     entrar(e, p) { p.foco = e.bloco2.ajuda ? "virar-esq" : "b2-ajuda"; },
     montar(e, p) {
       const d = leito(e, p), b = e.bloco2, X = T();
@@ -80,7 +81,7 @@
       });
       const virar = lado => {
         const r = R2.virar(lado);
-        if (r === "sem-ajuda") { J.atualizar({ dor: true }); return J.falar(X.semAjuda, () => J.atualizar({ dor: false, foco: "b2-ajuda" })); }
+        if (r === "sem-ajuda") return J.falar(X.semAjuda, () => J.atualizar({ foco: "b2-ajuda" }));
         if (r === "fratura") {
           /* Mostra o Sr. João virado para a direita durante as falas; no fim ele volta a ficar de frente */
           J.atualizar({ ladoErrado: true });
@@ -100,7 +101,7 @@
 
   /* ---------- Apoios: ficha do inventário + arrastar até o corpo ---------- */
   J.registrar("b2-apoios", {
-    grupo: PA.roteiro.blocos.b2, nome: "Ajustar apoios (inventário)",
+    grupo: PA.roteiro.blocos.b2, nome: "Ajustar apoios",
     entrar(e, p) {
       p.foco = p.foco || "b2-inventario";
       /* Atalho do menu do protótipo: chega aqui já com 30º confirmados */
