@@ -1054,5 +1054,5 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 /* Pausa (14/12): sem caixa — só a cena desfocada e escurecida, título "PAUSE" em branco e botões mais espaçados */
 .painel-veu.pausa { background: rgb(0 30 30 / .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .painel.pausa { background: transparent; box-shadow: none; overflow: visible; padding: 0; }
-.painel.pausa h2 { color: #fff; font-size: 48px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 3px 12px rgb(0 0 0 / .45); }
+.painel.pausa h2 { color: #fff; font-size: 48px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 24px; }
 .painel.pausa .acoes.vertical { gap: 28px; }

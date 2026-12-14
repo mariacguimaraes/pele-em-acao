@@ -72,7 +72,7 @@
       d.hud = hudBloco(X.titulo, X.infoVirar, {
         dock: dock(e, p, false),
         inclinacao: { rotulo: X.inclinacao, valor: b.angulo, texto: X.inclinacaoValor(b.angulo), anuncio: X.inclinacaoAnuncio(b.angulo), marcas: [15, 30, 90] },
-        direita: { id: "b2-finalizar-reposicao", rotulo: X.finalizarReposicao, classe: "destaque", desativado: !b.angulo,
+        direita: { id: "b2-finalizar-reposicao", rotulo: X.finalizarReposicao, classe: "branco", desativado: !b.angulo,
           pos: { x: PA.cenarios.CENTRO_LEITO - 150, y: 720, w: 300, h: 60 },   /* alinhado ao corpo do Sr. João, na base da tela */
           acao: () => {
             if (R2.confirmarAngulo() === "ok")
