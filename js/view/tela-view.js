@@ -705,7 +705,7 @@ PA.telaView = (function () {
       ops.append(lab);
     });
     folha.append(ops, botao(Object.assign({ classe: "estatico primario braden-enviar" }, p.enviar)));
-    el.append(aba, folha);
+    el.append(...(p.semAba ? [] : [aba]), folha);
     return el;
   }
 
