@@ -37,27 +37,36 @@
     [800, 650, 60, 130]                                /* sacro / lençol: o lençol ao lado da perna direita */
   ];
 
+  const DESLOCA_FICHA = -180;   /* Sr. João vai de x 691 para 511; a bandeja não encosta no botão Informações */
+
   J.registrar("b1-braden", {
     grupo: "Bloco 1", nome: "Cena 1 · Escala de Braden",
     montar(e, p) {
       const b = e.bloco1, F = T().ficha;
       const d = CN.leito();
-      /* Uma pista pode ter várias áreas separadas (ex.: as duas grades da maca): cada uma é um botão próprio */
-      d.hotspots = T().pistas.flatMap((pista, i) => {
-        const areas = Array.isArray(PISTAS_BRADEN[i][0]) ? PISTAS_BRADEN[i] : [PISTAS_BRADEN[i]];
-        return areas.map(([x, y, w, h], k) => ({
-          id: "braden-pista-" + i + (areas.length > 1 ? "-" + k : ""), x, y, w, h, forma: "area",
-          rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
+      /* Sem o Lixo Infectante nesta cena (14/12) */
+      d.objetos = d.objetos.filter(o => o.asset !== "obj_lixeira");
+      /* Ficha aberta: o cenário inteiro desliza para a esquerda (como no inventário do Bloco 3),
+         para o Sr. João e todas as pistas ficarem livres ao lado da ficha. */
+      const DX = p.ficha ? DESLOCA_FICHA : 0;
+      const anima = p.ficha && performance.now() - (p.fichaEm || 0) < 400 ? "deslocar-ficha" : null;
+      [...d.cenario, ...d.objetos].forEach(o => { o.x += DX; o.animacao = anima; });
+      /* Pista com várias áreas (braços, grades da maca) = um alvo só: hover, foco e clique valem para as duas */
+      d.hotspots = T().pistas.map((pista, i) => {
+        const multi = Array.isArray(PISTAS_BRADEN[i][0]);
+        const areas = (multi ? PISTAS_BRADEN[i] : [PISTAS_BRADEN[i]]).map(([x, y, w, h]) => ({ x: x + DX, y, w, h }));
+        return Object.assign(multi ? { partes: areas } : Object.assign({ forma: "area" }, areas[0]), {
+          id: "braden-pista-" + i, rotulo: pista.rotulo, visto: b.pistasVistas.includes(i),
           acao: () => { if (!b.pistasVistas.includes(i)) b.pistasVistas.push(i); J.falar([pista.fala]); }
-        }));
+        });
       });
       d.hud = hudBloco(T().titulo, T().infoBraden);
-      d.hud.tituloGrande = true;   /* retângulo do título maior nesta tela (14/12) */
+      d.hud.tituloGrande = true;   /* retângulo do título maior nesta tela (referência 14/12) */
       if (p.ficha) {
         /* Ficha aberta: 6 acordeões (um aberto por vez, p.aberto). Fecha pelo nome da escala,
            arrastando para a direita ou com Esc. */
         const fechar = () => J.atualizar({ ficha: false, aberto: null, foco: "ficha-aba" });
-        d.hud.centroX = 410;   /* ficha ocupa 760 px à direita: título centralizado entre o pause (até 150) e a ficha (680) — 14/12 */
+        d.hud.centroX = 453;   /* título entre o pause e a ficha (referência do Figma, 14/12) */
         d.hud.ficha = {
           titulo: F.titulo, aba: F.aba,
           selecione: F.selecione,
@@ -69,7 +78,7 @@
           enviar: { id: "ficha-enviar", rotulo: F.enviar, desativado: !RB.fichaCompleta(), acao: () => J.ir("b1-gabarito") }
         };
       } else {
-        d.hud.aba = { id: "ficha-aba", rotulo: F.aba, acao: () => J.atualizar({ ficha: true, foco: "braden-0" }) };
+        d.hud.aba = { id: "ficha-aba", rotulo: F.aba, acao: () => J.atualizar({ ficha: true, fichaEm: performance.now(), foco: "braden-0" }) };
       }
       return d;
     }
