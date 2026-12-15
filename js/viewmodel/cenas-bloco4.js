@@ -140,12 +140,12 @@
       });
       d.escolhas = [
         /* 14/12: setas triangulares (as mesmas do ângulo do leito e da seleção do caso), para cima e para baixo */
-        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1215, y: 260, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1015, y: 260, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira >= R4.CABECEIRA.max, acao: () => { R4.subir(); J.atualizar({ foco: b.cabeceira >= R4.CABECEIRA.max ? "b4-descer" : "b4-subir" }); } },
-        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1215, y: 410, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1015, y: 410, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } },
         /* Oferecer copo d'água: coluna da direita, abaixo das setas (com o zoom, o leito ocupa a base da tela) */
-        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1140, y: 700, w: 260, h: 60,
+        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1015, y: 700, w: 260, h: 60,
           desativado: !b.cabeceiraSubiu, acao: agua }   /* 15/12: só libera depois que a cabeceira subiu ao menos uma vez; canto inferior direito */
       ];
       return d;
