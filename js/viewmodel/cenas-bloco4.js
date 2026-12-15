@@ -104,13 +104,13 @@
     montar(e, p) {
       const X = T(), d = CN.leito();
       d.objetos.push(veu());
-      d.hud = hudBloco(X.tituloConduta, null, { subtitulo: X.instrucaoConduta });
+      d.hud = hudBloco(X.tituloConduta, null, { subtitulo: X.instrucaoConduta, statusMenor: true });
       /* A ordem na tela não revela a resposta: a certa fica no meio. 14/12: 3 cards em pé, lado a lado, brancos */
       d.escolhas = ["plantao", "ajuda", "meta"].map((k, i) => {
         const c = X.condutas[k];
         return { id: "b4-conduta-" + k, classe: "branco conduta", selecionado: p.sel === k,
           rotulo: `<b>${c.titulo}</b><span>${c.texto}</span>`, rotuloAria: `${c.titulo}: ${c.texto}`,
-          x: 150 + i * 390, y: 180, w: 360, h: 400, acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
+          x: 150 + i * 390, y: 262, w: 360, h: 360,   /* 14/12 (2): abaixo do banner de status */ acao: () => J.atualizar({ sel: k, foco: "b4-escolher" }) };
       }).concat([{ id: "b4-escolher", rotulo: X.escolherAcao, classe: "primario", x: 570, y: 650, w: 300, h: 60,
         desativado: !p.sel, acao: () => {
           R4.escolherConduta(p.sel);

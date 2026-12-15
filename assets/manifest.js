@@ -64,6 +64,13 @@ PA.assets = {
     placeholder: { forma: "pessoa", rotulo: "per_joao_dorsal · Sr. João em decúbito dorsal (fralda)" }
   },
 
+  "per_joao_dorsal_fralda-limpa": {
+    arquivo: "assets/img/personagens/joa_leito_dorsal_fralda-limpa.webp",
+    alt: "Sr. João deitado de costas no leito, com fralda limpa.",
+    tela: "Leito depois do Bloco 3 (ex.: Bloco 4)",
+    placeholder: { forma: "pessoa", rotulo: "per_joao_dorsal_fralda-limpa" }
+  },
+
   "per_joao_leito": {
     arquivo: "assets/img/personagens/per_joao_leito.png",
     alt: "Sr. João deitado no leito, visto pela porta aberta.",
@@ -693,7 +700,7 @@ PA.assets = {
     "joa_lateral-esq-30_sem-fralda": "personagens/joa_leito_esq_sem-fralda",
     "joa_lateral-esq-30_sem-fralda-suja": "personagens/joa_leito_esq_assadura-suja",   /* 14/12: durante o arraste da fralda */
     "inv_fralda-suja": "objetos/inv_item_fralda",
-    "joa_lateral-esq-30_sem-fralda-limpa": "personagens/joa_leito_esq_assadura-limpa",   /* 14/12: depois da higiene */   /* 14/12: ícone da fralda no cursor ao arrastar (único ícone de fralda entregue) */
+    "joa_lateral-esq-30_sem-fralda-limpa": "personagens/joa_higiene_creme-sacral",   /* 14/12 (2): pronto para a fralda, já com creme barreira */   /* 14/12: depois da higiene */   /* 14/12: ícone da fralda no cursor ao arrastar (único ícone de fralda entregue) */
     "joa_lateral-esq-30_fralda-limpa": "personagens/joa_leito_esq_fralda-limpa",
     "cen_lixo-infectante": "objetos/cen_lixo-infectante",
     "fin_bonus_colchao-pneumatico_desbloqueado": "objetos/inv_item_colchao-pneumatico",

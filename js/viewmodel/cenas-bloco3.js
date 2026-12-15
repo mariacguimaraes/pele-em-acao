@@ -30,7 +30,7 @@
   /* Leito com o Sr. João (imagem conforme a fase), a imagem da região em higiene e o Lixo Infectante fixo */
   function leito() {
     const d = CN.leito({ lixeira: true });
-    const joao = d.objetos.find(o => o.asset === "per_joao_dorsal");
+    const joao = d.objetos.find(o => o.asset.startsWith("per_joao_dorsal"));
     /* A arte do Bloco 3 é horizontal: gira 90° para ficar na direção da maca (cabeça na cabeceira) */
     Object.assign(joao, { asset: R3.imagemJoao(), x: PA.cenarios.CENTRO_LEITO - 350, y: 520 - 150, w: 700, h: 300, rotacao: 90 });
     return d;
@@ -133,7 +133,7 @@
         J.falar(X.fraldaDescartada, () => J.ir("b3-higiene", { foco: "b3-inventario" }));
       };
       d.hotspots = [
-        Object.assign({ id: "b3-fralda-suja", forma: "area", rotulo: X.fraldaAria(p.fraldaSel), visto: !!p.fraldaSel,
+        Object.assign({ id: "b3-fralda-suja", forma: "area", semFundo: true, semVeu: true, rotulo: X.fraldaAria(p.fraldaSel), visto: !!p.fraldaSel,
           acao: () => J.atualizar({ fraldaSel: !p.fraldaSel, foco: p.fraldaSel ? "b3-fralda-suja" : "b3-lixo" }),
           arrastar: { rotulo: X.fraldaSuja, asset: "inv_fralda-suja",
             /* Ao pegar a fralda, o Sr. João já aparece sem fralda e sujo; se soltar fora do lixo, volta a fralda */

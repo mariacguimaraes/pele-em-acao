@@ -75,7 +75,7 @@ PA.telaView = (function () {
       if (h.arrastar) PA.arrastar.origem(b, h.arrastar);
       if (h.esfregar) esfregavel(b, h);
       if (!h.partes) {
-        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.semFundo ? " sem-fundo" : "") + (h.esfregar ? " esfregavel" : "");
+        b.className = "hotspot" + (h.visto ? " visto" : "") + (h.forma === "area" ? " area" : "") + (h.semFundo ? " sem-fundo" : "") + (h.semVeu ? " sem-veu" : "") + (h.esfregar ? " esfregavel" : "");
         camada.append(pos(b, h));
         return;
       }
@@ -504,7 +504,7 @@ PA.telaView = (function () {
     /* Status abaixo do título (ui_banner_status, 14/12): antes era o <small> dentro do título */
     if (hud.subtitulo) {
       const s = document.createElement("p");
-      s.className = "hud-status";
+      s.className = "hud-status" + (hud.statusMenor ? " menor" : "");
       s.setAttribute("role", "status");
       s.innerHTML = `<span class="banner-texto">${hud.subtitulo}</span>`;
       if (hud.centroX != null) s.style.left = px(hud.centroX);

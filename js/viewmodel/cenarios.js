@@ -31,7 +31,8 @@ PA.cenarios = {
          O Sr. João centralizado sobre a cama do fundo. */
       objetos: [
         ...(opcoes.lixeira ? [{ asset: "obj_lixeira", x: 24, y: 556, w: 128, h: 232 }] : []),
-        { asset: "per_joao_dorsal", x: PA.cenarios.CENTRO_LEITO - 148, y: 196, w: 296, h: 640 }
+        /* 14/12 (2): persistência — depois do Bloco 3 (fralda limpa colocada), o Sr. João fica de fralda limpa */
+        { asset: PA.modelo && PA.modelo.estado && PA.modelo.estado.bloco3 && PA.modelo.estado.bloco3.fase === "fim" ? "per_joao_dorsal_fralda-limpa" : "per_joao_dorsal", x: PA.cenarios.CENTRO_LEITO - 148, y: 196, w: 296, h: 640 }
       ]
     };
   },

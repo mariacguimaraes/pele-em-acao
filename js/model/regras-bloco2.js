@@ -76,7 +76,7 @@ PA.regrasBloco2 = (function () {
     imagemJoao(ladoErrado) {
       const e = b();
       if (ladoErrado) return "joa_lateral-dir_30";
-      if (!e.angulo) return "per_joao_dorsal";
+      if (!e.angulo) return M.estado.bloco3.fase === "fim" ? "per_joao_dorsal_fralda-limpa" : "per_joao_dorsal";
       /* Apoios: a mesma imagem a 30º; travesseiro e coxim entram sobrepostos (cenas-bloco2.js) */
       return "joa_lateral-esq_" + e.angulo;
     },
