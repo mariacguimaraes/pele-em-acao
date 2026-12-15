@@ -100,7 +100,8 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
 .btn.revela-bege:hover:not(:disabled), .btn.revela-bege:focus-visible {
   opacity: 1; border: 0;
   background: linear-gradient(180deg, var(--btn3d-bege-topo) 0%, var(--btn3d-bege-fim) 100%);
-  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), inset 0 -3px 0 rgb(255 255 255 / .35), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base);
+  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), inset 0 -3px 0 rgb(255 255 255 / .35), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base),
+    0 0 0 var(--btn3d-contorno-largura) var(--btn3d-contorno), 0 var(--btn3d-base-altura) 0 var(--btn3d-contorno-largura) var(--btn3d-contorno);
 }
 .btn.revela-bege:active:not(:disabled) { transform: translateY(calc(var(--btn3d-base-altura) - var(--btn3d-base-apertado))); box-shadow: 0 var(--btn3d-base-apertado) 0 0 var(--btn3d-base); }
 
@@ -137,8 +138,9 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
    PRIMÁRIO/DESTAQUE = laranja (Iniciar jogo e ações principais). SECUNDÁRIO = bege (classe "branco").
    ========================================================= */
 .btn.primario, .btn.destaque, .btn.branco {
+  /* v0.5 (assets Button_01/02 v2, 14/12): face em degradê, contorno escuro em volta de tudo e base verde-água nos dois */
   --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho);
-  --base: var(--btn3d-base-laranja); --base-h: var(--btn3d-base-altura);
+  --base: var(--btn3d-base); --base-h: var(--btn3d-base-altura); --contorno: var(--btn3d-contorno-largura);
   color: var(--btn3d-laranja-texto);
   font-weight: 700;
   border: 0;
@@ -146,28 +148,27 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   box-shadow:
     inset 0 3px 0 var(--face-brilho),
     inset 0 -3px 0 rgb(255 255 255 / .35),
-    0 var(--base-h) 0 0 var(--base);
+    0 var(--base-h) 0 0 var(--base),
+    0 0 0 var(--contorno) var(--btn3d-contorno),
+    0 var(--base-h) 0 var(--contorno) var(--btn3d-contorno);
   transform: translateY(0);
   transition: transform .08s ease-out, box-shadow .08s ease-out, filter var(--duracao);
 }
-.btn.branco { color: var(--btn3d-bege-texto); --base: var(--btn3d-base); --face-topo: var(--btn3d-bege-topo); --face-fim: var(--btn3d-bege-fim); --face-brilho: var(--btn3d-bege-brilho); }
+.btn.branco { color: var(--btn3d-bege-texto); --face-topo: var(--btn3d-bege-topo); --face-fim: var(--btn3d-bege-fim); --face-brilho: var(--btn3d-bege-brilho); }
 
 .btn.primario:hover:not(:disabled), .btn.destaque:hover:not(:disabled), .btn.branco:hover:not(:disabled) {
   filter: brightness(1.05);
-  box-shadow:
-    inset 0 3px 0 var(--face-brilho), inset 0 -3px 0 rgb(255 255 255 / .35),
-    0 var(--base-h) 0 0 var(--base);
 }
 .btn.primario:active:not(:disabled), .btn.destaque:active:not(:disabled), .btn.branco:active:not(:disabled) {
   --base-h: var(--btn3d-base-apertado);
   transform: translateY(calc(var(--btn3d-base-altura) - var(--btn3d-base-apertado)));
 }
-/* Foco do teclado: anel laranja por fora da base, sem mexer no desenho do botão */
+/* Foco do teclado: anel azul (--cor-foco) por fora da base, sem mexer no desenho do botão */
 .btn.primario:focus-visible, .btn.destaque:focus-visible, .btn.branco:focus-visible {
   outline: 3px solid var(--cor-foco, #1A5BB8); outline-offset: calc(var(--btn3d-base-altura) + 4px);
 }
 /* Selecionado (bege que vira escolha marcada) */
-.btn.branco.sel { color: var(--btn3d-laranja-texto); --base: var(--btn3d-base-laranja); --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho); }
+.btn.branco.sel { color: var(--btn3d-laranja-texto); --face-topo: var(--btn3d-laranja-topo); --face-fim: var(--btn3d-laranja-fim); --face-brilho: var(--btn3d-laranja-brilho); }
 
 /* DESABILITADO: mesma forma, cinza, sem afundar. Texto 4,9:1 sobre a face. */
 .btn.primario:disabled, .btn.destaque:disabled, .btn.branco:disabled {
@@ -176,7 +177,9 @@ html.sem-placeholders .ph:not([data-forma="veu"]) {
   color: var(--btn3d-off-texto);
   box-shadow:
     inset 0 3px 0 var(--face-brilho),
-    0 var(--base-h) 0 0 var(--base);
+    0 var(--base-h) 0 0 var(--base),
+    0 0 0 var(--contorno) var(--btn3d-off-base),
+    0 var(--base-h) 0 var(--contorno) var(--btn3d-off-base);
   opacity: 1; filter: none; transform: none; cursor: not-allowed;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -217,8 +220,8 @@ html.sem-placeholders .corredor-fundo,
   padding: 0; background: transparent; border: 0; border-radius: 50%;
   transition: transform var(--duracao);
 }
-.btn.seta-corredor svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 0 var(--btn3d-base-laranja)); transition: filter .08s, transform .08s; }
-.btn.seta-corredor:active:not(:disabled) svg { filter: drop-shadow(0 2px 0 var(--btn3d-base-laranja)); transform: translateY(4px); }
+.btn.seta-corredor svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 0 var(--btn3d-base)); transition: filter .08s, transform .08s; }
+.btn.seta-corredor:active:not(:disabled) svg { filter: drop-shadow(0 2px 0 var(--btn3d-base)); transform: translateY(4px); }
 .btn.seta-corredor.espelhada:active:not(:disabled) svg { transform: translateY(4px) scaleX(-1); }
 .btn.seta-corredor:hover:not(:disabled) { transform: scale(1.07); box-shadow: none; }
 .btn.seta-corredor.espelhada svg { transform: scaleX(-1); }
@@ -386,19 +389,24 @@ html.sem-placeholders .corredor-fundo,
   display: grid; gap: 10px;
 }
 .prior-acao {
-  width: 100%; min-height: 80px;   /* 4 × 80 + 3 × 10 = 350 → lista termina em 618 (14/12) */
+  width: 100%; min-height: 72px;   /* v0.5: 72 + base 7 + contorno ≈ mesma altura de antes (80) */
   display: flex; align-items: center; justify-content: center; gap: var(--esp-3);
   padding: var(--esp-3) var(--esp-5);
-  background: var(--cor-painel); color: var(--cor-texto);
-  border: 3px solid var(--cor-borda); border-radius: var(--raio-m);
+  /* v0.5: mesma família do botão secundário bege 3D (Button_01 v2) */
+  background: linear-gradient(180deg, var(--btn3d-bege-topo), var(--btn3d-bege-fim)); color: var(--btn3d-bege-texto);
+  border: 0; border-radius: var(--raio-m);
+  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base),
+    0 0 0 var(--btn3d-contorno-largura) var(--btn3d-contorno), 0 var(--btn3d-base-altura) 0 var(--btn3d-contorno-largura) var(--btn3d-contorno);
+  margin-bottom: var(--btn3d-base-altura);
   font: 700 21px var(--fonte); text-align: center; cursor: pointer;
   transition: border-color var(--duracao), background var(--duracao);
 }
-.prior-acao:hover:not(:disabled) { border-color: var(--cor-acao); }
+.prior-acao:hover:not(:disabled) { filter: brightness(1.04); }
 .prior-acao:focus-visible { outline: 4px solid var(--cor-foco); outline-offset: 3px; }
-.prior-acao[aria-pressed="true"] {
-  background: var(--cor-acao-clara); border-color: var(--cor-acao);
-  box-shadow: 0 0 0 4px rgb(232 116 44 / .35);
+.prior-acao[aria-pressed="true"] {   /* v0.5: selecionado = face laranja do primário (igual a .btn.branco.sel) */
+  background: linear-gradient(180deg, var(--btn3d-laranja-topo), var(--btn3d-laranja-fim)); color: var(--btn3d-laranja-texto);
+  box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base),
+    0 0 0 var(--btn3d-contorno-largura) var(--btn3d-contorno), 0 var(--btn3d-base-altura) 0 var(--btn3d-contorno-largura) var(--btn3d-contorno);
 }
 /* Indisponível: só apagada, sem hover e sem marcação extra */
 .prior-acao:disabled { cursor: not-allowed; color: var(--cor-texto-suave); }
@@ -523,12 +531,12 @@ html.sem-placeholders .corredor-fundo,
   padding: 0; border: 0; border-radius: var(--raio-m);
   background: var(--cor-avancar); color: var(--cor-avancar-icone);
   cursor: pointer;
-  box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 5px 0 var(--btn3d-base-laranja);
+  box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 5px 0 var(--btn3d-base), 0 0 0 var(--btn3d-contorno-largura) var(--btn3d-contorno), 0 5px 0 var(--btn3d-contorno-largura) var(--btn3d-contorno);
   transition: transform var(--duracao), box-shadow var(--duracao);
 }
 .dialogo .avancar svg { width: 34px; height: 34px; }
 .dialogo .avancar:hover { filter: brightness(1.05); }
-.dialogo .avancar:active { transform: translateY(3px); box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 2px 0 var(--btn3d-base-laranja); }
+.dialogo .avancar:active { transform: translateY(3px); box-shadow: inset 0 3px 0 var(--btn3d-laranja-brilho), 0 2px 0 var(--btn3d-base), 0 0 0 var(--btn3d-contorno-largura) var(--btn3d-contorno), 0 2px 0 var(--btn3d-contorno-largura) var(--btn3d-contorno); }
 
 /* Sombra da fala: camada de escurecimento entre a cena e o balão (como uma camada a mais na ZStack).
    Não pega cliques: quem pode ser clicado durante a fala fica acima dela (ex.: "Pular abertura"). */
@@ -1118,7 +1126,8 @@ button.inv-aba:hover { border-color: var(--cor-acao); }
 .hud-dock button .ic {
   width: 80px; height: 80px; border-radius: 50%;
   background: linear-gradient(180deg, var(--btn3d-bege-topo) 0%, var(--btn3d-bege-fim) 100%);
-  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), inset 0 -3px 0 rgb(255 255 255 / .35), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base);
+  box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), inset 0 -3px 0 rgb(255 255 255 / .35), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base),
+    0 0 0 var(--btn3d-contorno-largura) var(--btn3d-contorno), 0 var(--btn3d-base-altura) 0 var(--btn3d-contorno-largura) var(--btn3d-contorno);
   transition: box-shadow var(--duracao), transform var(--duracao);
 }
 .hud-dock button .ic .ic-img { width: 52px; height: 52px; }
@@ -1218,7 +1227,7 @@ span.inv-orelha { cursor: default; }
 .rel-cartao-dir { background: rgb(255 253 248 / .75); border-radius: 12px; }
 
 /* ---------- TESTE 14/12 · 2ª rodada ---------- */
-:root { --papel: #fdf6ea; --papel-escuro: #f3e6cf; --papel-borda: #b9a58c; }
+/* --papel, --papel-escuro e --papel-borda agora moram em tokens.css (v0.5) */
 /* Aba da Braden: não apaga no hover, nome em uma linha só */
 .braden-aba, .braden-aba:hover, .hud-aba, .hud-aba:hover {
   background: url("../assets/img/ui/ui_pasta_aba.webp") center / 100% 100% no-repeat;
@@ -1237,7 +1246,7 @@ span.inv-orelha { cursor: default; }
 .braden-item.aberto .braden-cab, .braden-opcao:has(input:checked) { background: var(--papel-escuro); }
 .inv-item { background: var(--papel); border: 2px dashed var(--papel-borda); min-height: 72px; justify-content: flex-start; }
 .inv-item .t { flex: 1; }
-.inv-item.bloqueado { background: var(--papel-escuro); color: #6b5d4b; }
+.inv-item.bloqueado { background: var(--papel-escuro); color: var(--papel-texto-bloqueado); }
 .inv-item.bloqueado .inv-icone { opacity: .5; filter: grayscale(1); }
 .inv-icone { position: relative; flex: none; width: 56px; height: 56px; }
 .inv-icone img { width: 100%; height: 100%; object-fit: contain; }

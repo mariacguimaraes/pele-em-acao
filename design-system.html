@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pele em Ação — Design System v0.5 (branch feat/design-system-v05)</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<style>
+  /* Só a moldura da página de preview. Os componentes usam o CSS real do jogo (css/). */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--fonte); color: var(--cor-texto); background: var(--neutro-50); }
+  header.topo { padding: 48px 56px 32px; background: var(--azul-900); color: #fff; }
+  header.topo h1 { margin: 0 0 8px; font-size: 40px; }
+  header.topo p { margin: 0; max-width: 820px; line-height: 1.5; color: var(--azul-100); }
+  nav.indice { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 56px; background: #fff; border-bottom: 1px solid var(--neutro-200); position: sticky; top: 0; z-index: 20; }
+  nav.indice a { color: var(--azul-900); font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: var(--azul-100); font-size: 14px; }
+  main { padding: 24px 56px 80px; max-width: 1400px; }
+  section.bloco { margin: 48px 0; }
+  section.bloco > h2 { font-size: 30px; margin: 0 0 6px; color: var(--azul-900); }
+  section.bloco > p.desc { margin: 0 0 24px; color: var(--cor-texto-suave); max-width: 860px; line-height: 1.5; }
+  h3 { font-size: 18px; margin: 32px 0 12px; }
+  .grade { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .cartao { background: #fff; border: 1px solid var(--neutro-200); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .cartao .palco-mini { min-height: 110px; display: grid; place-items: center; border-radius: 8px; background: var(--neutro-50); padding: 20px; position: relative; overflow: hidden; }
+  .cartao .palco-mini.escuro { background: #6f8f8e; }
+  .meta { font-size: 13px; line-height: 1.45; color: var(--cor-texto-suave); }
+  .meta b { color: var(--cor-texto); }
+  code { font-size: 12.5px; background: var(--neutro-50); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--neutro-200); }
+  /* Botões no fluxo (o jogo posiciona tudo em absoluto no palco 1440×810) */
+  .palco-mini .btn, .palco-mini .btn-voltar { position: relative; }
+  .palco-mini .btn.primario, .palco-mini .btn.branco, .palco-mini .btn.destaque, .palco-mini .btn.terciario, .palco-mini .btn.revela-bege { height: 60px; min-width: 200px; }
+  /* Estados forçados só para o preview (hover/ativo) */
+  .forca-hover.btn.revela-bege { opacity: 1; border: 0; background: linear-gradient(180deg, var(--btn3d-bege-topo), var(--btn3d-bege-fim)); box-shadow: inset 0 3px 0 var(--btn3d-bege-brilho), inset 0 -3px 0 rgb(255 255 255 / .35), 0 var(--btn3d-base-altura) 0 0 var(--btn3d-base); }
+  .forca-hover.btn.terciario { opacity: 1; background: var(--cor-painel); border-color: var(--cor-borda); }
+  .forca-ativo.btn { --base-h: var(--btn3d-base-apertado); transform: translateY(5px); }
+  .forca-foco { outline: 3px solid var(--cor-foco) !important; outline-offset: 10px !important; }
+  .forca-opaco { opacity: 1 !important; }
+  /* Cores */
+  .paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .cor { border-radius: 10px; overflow: hidden; border: 1px solid var(--neutro-200); background: #fff; }
+  .cor .amostra { height: 72px; }
+  .cor .rot { padding: 8px 10px; font-size: 12px; line-height: 1.4; }
+  .cor .rot b { display: block; font-size: 13px; }
+  /* Banners */
+  .banner-demo { position: relative; height: 270px; background: #8fb3b0; border-radius: 8px; overflow: hidden; }
+  .banner-demo .hud-titulo, .banner-demo .hud-status { left: 50%; }
+  .asset-solto { background: repeating-conic-gradient(#eef1f1 0 25%, #fff 0 50%) 0 0 / 16px 16px; border-radius: 8px; display: grid; place-items: center; padding: 12px; height: 160px; }
+  .asset-solto img { width: 100%; height: 100%; object-fit: contain; }
+  /* Dock */
+  .dock-demo.hud-dock { display: flex !important; flex-direction: row !important; gap: 18px; align-items: flex-start; position: relative !important; inset: auto !important; transform: none !important; }
+  .dock-demo.hud-dock { position: relative; }
+  .dock-demo button { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+  .dock-demo .ic { display: grid; place-items: center; }
+  /* Pasta / prancheta */
+  .pasta-demo { position: relative; display: flex; height: 520px; width: 560px; }
+  .pasta-demo .braden-aba { position: relative; }
+  .pasta-demo .braden-folha { border-image: url("assets/img/ui/ui_pasta_fundo.webp") 40 fill / 40px stretch; border-left: 0; box-shadow: none; background: none; }
+  .inv-demo { position: relative; width: 520px; height: 600px; display: flex; }
+  .inv-demo .braden-folha { position: relative; border-image: url("assets/img/ui/ui_pasta_fundo.webp") 40 fill / 40px stretch; background: none; box-shadow: none; border-left: 0; padding-left: 76px; padding-top: 56px; }
+  .inv-demo .inv-orelhas { top: 120px; }
+  .inv-demo .clipe { position: absolute; left: 50%; top: -18px; width: 170px; transform: translateX(-30%); z-index: 3; }
+  .avisos li { margin-bottom: 10px; line-height: 1.5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+  .tag.ok { background: var(--verde-100); color: var(--verde-900); }
+  .tag.rev { background: var(--laranja-100); color: var(--tinta-quente); }
+  .tag.dup { background: var(--roxo-100); color: var(--roxo-900); }
+  table.mapa { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  table.mapa th, table.mapa td { border: 1px solid var(--neutro-200); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.mapa th { background: var(--azul-100); color: var(--azul-900); }
+  .selos { display: flex; gap: 20px; flex-wrap: wrap; }
+  .selos figure { margin: 0; text-align: center; width: 140px; font-size: 13px; font-weight: 700; }
+  .selos img { width: 120px; height: 130px; object-fit: contain; }
+  .selos .bloq img { filter: grayscale(1); opacity: .45; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Pele em Ação · Design System v0.5</h1>
+  <p>Inventário tirado direto do código do site (<code style="color:#fff;background:transparent;border-color:#ffffff55">css/tokens.css</code>, <code style="color:#fff;background:transparent;border-color:#ffffff55">css/components.css</code> e <code style="color:#fff;background:transparent;border-color:#ffffff55">assets/manifest.js</code>, branch <b>feat/design-system-v05</b>, 15/12/2026), já com a identidade dos botões v2 do Felipe (14/12). Todos os componentes abaixo usam o CSS real do jogo; os estados de hover e pressionado foram forçados só para visualização.</p>
+</header>
+<nav class="indice" aria-label="Seções">
+  <a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#medidas">Espaço e raio</a><a href="#v2">Referência v2</a><a href="#botoes">Botões</a><a href="#hud">HUD</a><a href="#prancheta">Prancheta</a><a href="#inventario">Inventário</a><a href="#feedback">Feedback</a><a href="#selos">Selos</a><a href="docs/design-system/revisao-v05.md">Relatório da revisão</a>
+</nav>
+<main>
+
+<!-- ================= CORES ================= -->
+<section class="bloco" id="cores">
+  <h2>Cores</h2>
+  <p class="desc">Paleta do guia visual v0.4. Azul hospitalar é a família de estrutura; laranja é ação; roxo, verde e amarelo são sinalização. Azul-300 e amarelo nunca recebem texto.</p>
+  <div id="paleta"></div>
+  <h3>Botão 3D (cores próprias, fora da paleta)</h3>
+  <div class="paleta" id="paleta-btn"></div>
+  <h3>Sinalização (sempre com ícone + título + texto)</h3>
+  <div class="grade" id="sinais"></div>
+</section>
+
+<!-- ================= TIPOGRAFIA ================= -->
+<section class="bloco" id="tipo">
+  <h2>Tipografia</h2>
+  <p class="desc">Família única: <b>Inter</b> (fallback system-ui). Tamanhos pensados para o palco de 1440 × 810.</p>
+  <div class="cartao">
+    <div style="font-size:var(--tam-titulo);font-weight:700">Título 44 · Avaliação de risco</div>
+    <div style="font-size:34px;font-weight:700">Banner do título 34 · Bloco 1</div>
+    <div style="font-size:var(--tam-subtitulo)">Subtítulo 28 · Escolha a ação que vem primeiro</div>
+    <div style="font-size:var(--tam-dialogo);line-height:var(--linha-dialogo)">Diálogo 22 / 1,45 · Bom dia, Sr. João. Vou examinar sua pele agora, tudo bem?</div>
+    <div style="font-size:22px;font-weight:600">Status 22 semibold · Selecione onde a pele está avermelhada</div>
+    <div style="font-size:20px;font-weight:700">Rótulo do dock 20 bold (contorno branco 4 px)</div>
+    <div style="font-size:19px;font-weight:600">Célula do inventário 19 semibold · Coxim de espuma</div>
+    <div style="font-size:var(--tam-botao);font-weight:700">Botão 18 bold · Confirmar</div>
+    <div style="font-size:var(--tam-texto)">Texto 17 · Corpo de painéis e fichas</div>
+    <div style="font-size:var(--tam-pequeno);color:var(--cor-texto-suave)">Pequeno 14 · Referências e notas</div>
+  </div>
+</section>
+
+<!-- ================= ESPAÇO E RAIO ================= -->
+<section class="bloco" id="medidas">
+  <h2>Espaçamento e raio</h2>
+  <div class="grade" id="espacos"></div>
+</section>
+
+<section class="bloco" id="v2">
+  <h2>Referência: assets v2 × CSS do site</h2>
+  <p class="desc">Os botões do jogo continuam em CSS (texto vivo, acessível e sem pixelar), mas copiam os PNGs entregues no Drive em 14/12. Novo na v0.5: contorno escuro #002928 em volta de face + base, e base verde-água #008E81 também no laranja.</p>
+  <div class="grade">
+    <div class="cartao"><div class="asset-solto"><img src="docs/design-system/ref/Button_02_Default_v2.png" alt=""></div><div class="meta"><b>Button_02_Default_v2</b> (asset)</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn primario">Confirmar</button></div><div class="meta"><b>.btn.primario</b> (CSS v0.5)</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="docs/design-system/ref/Button_01_Default_v2.png" alt=""></div><div class="meta"><b>Button_01_Default_v2</b> (asset)</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn branco">Rever caso</button></div><div class="meta"><b>.btn.branco</b> (CSS v0.5)</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="docs/design-system/ref/Button_02_Pressed_v2.png" alt=""></div><div class="meta"><b>Button_02_Pressed_v2</b></div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn primario forca-ativo">Confirmar</button></div><div class="meta"><b>Pressionado</b> (CSS v0.5)</div></div>
+  </div>
+</section>
+
+<!-- ================= BOTÕES ================= -->
+<section class="bloco" id="botoes">
+  <h2>Botões</h2>
+  <p class="desc">Todos os botões de texto são 3D: face em degradê, brilho em cima e uma "base" sólida de 6 px que encolhe para 2 px ao clicar (o botão afunda). Foco do teclado: anel azul por fora da base.</p>
+
+  <h3>Primário · laranja (<code>.btn.primario</code> e <code>.btn.destaque</code>)</h3>
+  <div class="grade">
+    <div class="cartao"><div class="palco-mini"><button class="btn primario">Confirmar</button></div><div class="meta"><b>Padrão</b> · face #FFC000→#FF8200, base verde-água #008E81 (era #A34400), contorno #002928 2 px, texto #6B2B00 (4,8:1)</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn primario" style="filter:brightness(1.05)">Confirmar</button></div><div class="meta"><b>Hover</b> · brilho +5%</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn primario forca-ativo">Confirmar</button></div><div class="meta"><b>Pressionado</b> · base 2 px, desce 5 px</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn primario forca-foco">Confirmar</button></div><div class="meta"><b>Foco (teclado)</b> · anel #0B57D0, 3 px</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn primario" disabled>Confirmar</button></div><div class="meta"><b>Desabilitado</b> · cinza #E4E9E9→#C9D2D2, base #9AA8A9, texto 4,9:1</div></div>
+  </div>
+
+  <h3>Secundário · bege (<code>.btn.branco</code>)</h3>
+  <div class="grade">
+    <div class="cartao"><div class="palco-mini"><button class="btn branco">Rever caso</button></div><div class="meta"><b>Padrão</b> · face #FFEECD→#F0DBBE, base verde-água #008E81, texto #002928</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn branco forca-ativo">Rever caso</button></div><div class="meta"><b>Pressionado</b></div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn branco sel">Escolha marcada</button></div><div class="meta"><b>Selecionado</b> (<code>.sel</code>) · vira laranja</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn branco" disabled>Rever caso</button></div><div class="meta"><b>Desabilitado</b></div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn branco conduta" style="height:auto;min-width:0;width:100%;padding:14px 18px;font-size:18px">Mudar decúbito<span>A cada 2 horas, com coxins</span></button></div><div class="meta"><b>Variação conduta</b> (<code>.branco.conduta</code>) · título + descrição, alinhado à esquerda</div></div>
+  </div>
+
+  <h3>Revela bege (<code>.btn.revela-bege</code>)</h3>
+  <div class="grade">
+    <div class="cartao"><div class="palco-mini escuro"><button class="btn revela-bege">Encerrar investigação</button></div><div class="meta"><b>Repouso</b> · só o texto, sem fundo</div></div>
+    <div class="cartao"><div class="palco-mini escuro"><button class="btn revela-bege forca-hover">Encerrar investigação</button></div><div class="meta"><b>Hover / foco</b> · vira o secundário bege 3D</div></div>
+  </div>
+
+  <h3>Terciário (<code>.btn.terciario</code>)</h3>
+  <div class="grade">
+    <div class="cartao"><div class="palco-mini"><button class="btn terciario">Pular abertura</button></div><div class="meta"><b>Repouso</b> · transparente, opacidade 0,7 (≈5,9:1)</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn terciario forca-hover">Pular abertura</button></div><div class="meta"><b>Hover / foco</b> · fundo branco, contorno azul-700</div></div>
+  </div>
+
+  <h3>Botões de ícone</h3>
+  <div class="grade">
+    <div class="cartao"><div class="palco-mini escuro" style="gap:20px;grid-auto-flow:column">
+      <button class="btn revela-bege hud-redondo" style="width:80px;height:80px" aria-label="Pausar"><svg class="ic-pause" viewBox="0 0 24 32" style="width:24px;height:32px;fill:currentColor"><rect x="1" width="9" height="32" rx="2"/><rect x="14" width="9" height="32" rx="2"/></svg></button>
+      <button class="btn revela-bege hud-redondo forca-hover forca-opaco" style="width:80px;height:80px" aria-label="Pausar"><svg viewBox="0 0 24 32" style="width:24px;height:32px;fill:currentColor"><rect x="1" width="9" height="32" rx="2"/><rect x="14" width="9" height="32" rx="2"/></svg></button>
+      <button class="btn revela-bege hud-redondo forca-hover forca-opaco" style="width:72px;height:72px;font:italic 800 32px Georgia,serif" aria-label="Informações">i</button>
+    </div><div class="meta"><b>Pause 80 px e Informações 72 px</b> (<code>.revela-bege.hud-redondo</code>) · opacidade 0,5 em repouso, 1 no hover; bege 3D</div></div>
+    <div class="cartao"><div class="palco-mini" style="gap:20px;grid-auto-flow:column">
+      <button class="btn-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn-voltar forca-opaco" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div><div class="meta"><b>Voltar 88 px</b> (<code>.btn-voltar</code>) · azul-300 com base azul-700, ícone branco · <span class="tag rev">provisório</span> marcado no código como "comparar com o DS"</div></div>
+    <div class="cartao"><div class="palco-mini"><div class="dialogo" style="position:relative;inset:auto;width:100%;height:96px"><button class="avancar" aria-label="Avançar" style="right:16px;bottom:16px"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="meta"><b>Avançar do diálogo 64 px</b> (<code>.dialogo .avancar</code>) · quadrado arredondado, laranja 3D, base 5 px</div></div>
+    <div class="cartao"><div class="palco-mini"><button class="btn seta-corredor" aria-label="Próxima porta" style="width:96px;height:96px"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="url(#gl)"/><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC000"/><stop offset="1" stop-color="#FF8200"/></linearGradient></defs><path d="M27 20l12 12-12 12" fill="none" stroke="#6B2B00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="meta"><b>Seta do corredor</b> (<code>.seta-corredor</code>, + <code>.espelhada</code>) · drop-shadow laranja; hover aumenta 7% · desenho da seta aqui é aproximado</div></div>
+  </div>
+</section>
+
+<!-- ================= HUD ================= -->
+<section class="bloco" id="hud">
+  <h2>HUD</h2>
+  <p class="desc">Título e status ficam centralizados no topo do palco (x = 720). O status encaixa atrás do título e some quando está vazio.</p>
+  <div class="banner-demo">
+    <div class="hud-titulo"><span class="banner-texto">Avaliação Diagnóstica</span></div>
+    <p class="hud-status"><span class="banner-texto">Selecione onde a pele está avermelhada</span></p>
+  </div>
+  <div class="grade" style="margin-top:20px">
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_banner_titulo.webp" alt=""></div><div class="meta"><b>ui_banner_titulo</b> · 1063 × 288, exibido a 620 × 168 · texto em 1 linha, 34 bold; a fonte reduz se não couber</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_banner_status.webp" alt=""></div><div class="meta"><b>ui_banner_status</b> · 564 × 86 mín. · 22 semibold, pode quebrar linha</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_logo.webp" alt="Pele em Ação"></div><div class="meta"><b>ui_logo</b></div></div>
+  </div>
+
+  <h3>Dock de ferramentas (<code>.hud-dock</code>)</h3>
+  <div class="cartao">
+    <div class="palco-mini escuro" style="justify-content:start">
+      <div class="hud-dock dock-demo">
+        <button type="button"><span class="ic"><img class="ic-img" src="assets/img/ui/ui_icone_inventario.svg" alt=""></span>Inventário</button>
+        <button type="button" class="ativo"><span class="ic"><img class="ic-img" src="assets/img/ui/ui_icone_digito-pressao.svg" alt=""></span>Dígito-pressão</button>
+        <button type="button"><span class="ic"><img class="ic-img" src="assets/img/ui/ui_icone_escuta-ativa.svg" alt=""></span>Escuta ativa</button>
+        <button type="button"><span class="ic"><img class="ic-img" src="assets/img/ui/ui_icone_ajuda-ramal.svg" alt=""></span>Ramal</button>
+        <button type="button" disabled><span class="ic"><img class="ic-img" src="assets/img/ui/ui_icone_ajuda-ramal.svg" alt=""></span>Pedir ajuda</button>
+      </div>
+    </div>
+    <div class="meta">Círculo bege 3D de 80 px com ícone de 52 px; rótulo 20 bold com contorno branco. <b>Ativo/hover</b>: anel laranja de 4 px. <b>Desabilitado</b>: opacidade 0,45. O mesmo ícone <code>ui_icone_ajuda-ramal</code> serve "Pedir ajuda" (Bloco 2) e "Ramal" (Bloco 4).</div>
+  </div>
+
+  <h3>Etapas (<code>.hud-etapas</code>)</h3>
+  <div class="cartao"><div class="palco-mini"><div class="hud-etapas" style="position:relative;inset:auto"><ol>
+    <li class="feita"><span class="ic">✓</span>Higiene</li><li class="atual"><span class="ic">2</span>Hidratação</li><li class="proxima"><span class="ic">3</span>Proteção</li>
+  </ol></div></div><div class="meta">Feita: verde #2F7A45 · Atual: 18, peso 800 · Próxima: opacidade 0,4</div></div>
+</section>
+
+<!-- ================= PRANCHETA ================= -->
+<section class="bloco" id="prancheta">
+  <h2>Prancheta / pasta</h2>
+  <p class="desc">A mesma pasta serve a Escala de Braden, o Inventário, o Gabarito e o Relatório. A aba vertical (orelha) abre e fecha a ficha.</p>
+  <div class="grade">
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_pasta_fundo.webp" alt=""></div><div class="meta"><b>ui_pasta_fundo</b> · Braden, Inventário</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_pasta_fundo_escura.webp" alt=""></div><div class="meta"><b>ui_pasta_fundo_escura</b> · pasta de trás na troca de aba</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_pasta_folhas.webp" alt=""></div><div class="meta"><b>ui_pasta_folhas</b></div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_pasta_aba.webp" alt=""></div><div class="meta"><b>ui_pasta_aba</b> · orelha 72–78 px de largura, texto branco 17–20 bold vertical</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_pasta_clipe_frente.webp" alt=""></div><div class="meta"><b>ui_pasta_clipe_frente</b></div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_pasta_clipe_tras.webp" alt=""></div><div class="meta"><b>ui_pasta_clipe_tras</b> · <span class="tag rev">reserva</span> não usado em tela</div></div>
+    <div class="cartao"><div class="asset-solto"><img src="assets/img/ui/ui_pasta_completa.webp" alt=""></div><div class="meta"><b>ui_pasta_completa</b> · Gabarito e Relatório final</div></div>
+  </div>
+
+  <h3>Células da Escala de Braden</h3>
+  <div class="cartao" style="max-width:640px">
+    <div style="display:grid;gap:12px">
+      <div class="braden-item"><button class="braden-cab" type="button" style="width:100%"><span class="t">Percepção sensorial</span><span class="s">Não preenchido</span><svg class="chevron" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
+      <div class="braden-item preenchido"><button class="braden-cab" type="button" style="width:100%"><span class="t">Umidade</span><span class="s">3 · Ocasionalmente úmida</span><svg class="chevron" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></div>
+      <div class="braden-item aberto"><button class="braden-cab" type="button" style="width:100%"><span class="t">Mobilidade</span><span class="s">Escolha uma opção</span><svg class="chevron" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+        <div class="braden-opcoes">
+          <label class="braden-opcao"><input type="radio" name="m"><span class="caixa"></span>1 · Completamente imóvel</label>
+          <label class="braden-opcao"><input type="radio" name="m" checked><span class="caixa"></span>2 · Bastante limitado</label>
+        </div></div>
+    </div>
+    <div class="meta">Cabeçalho: papel #FDF6EA, borda tracejada #B9A58C · <b>preenchido</b>: borda azul-500, valor azul-700 bold · <b>aberto</b>: papel escuro #F3E6CF · opção marcada: papel escuro + ✓ · botão de enviar: primário 238 × 75</div>
+  </div>
+</section>
+
+<!-- ================= INVENTÁRIO ================= -->
+<section class="bloco" id="inventario">
+  <h2>Inventário</h2>
+  <p class="desc">Pastas empilhadas, uma por categoria (orelhas à esquerda). A pasta nova desliza da direita por cima da anterior. Item bloqueado tem cadeado + texto, não só cor.</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+    <div class="inv-demo braden inventario" style="position:relative;right:auto;top:auto">
+      <div class="inv-orelhas" style="display:flex;flex-direction:column;gap:10px">
+        <button class="inv-orelha ativa" style="position:relative">Posicionamento</button>
+        <button class="inv-orelha" style="position:relative">Higiene</button>
+      </div>
+      <div class="braden-folha">
+        <ul class="inv-lista">
+          <li><button class="inv-item"><span class="inv-icone"><img src="assets/img/objetos/inv_item_travesseiro.webp" alt=""></span><span class="t">Travesseiro</span></button></li>
+          <li><button class="inv-item sel"><span class="inv-icone"><img src="assets/img/objetos/inv_item_coxim-espuma.webp" alt=""></span><span class="t">Coxim de espuma</span><span class="em-uso">em uso</span></button></li>
+          <li><button class="inv-item"><span class="inv-icone"><img src="assets/img/objetos/inv_item_coxim-gel.webp" alt=""></span><span class="t">Coxins de gel</span></button></li>
+          <li><button class="inv-item bloqueado" disabled><span class="inv-icone"><img src="assets/img/objetos/inv_item_colchao-pneumatico.webp" alt=""></span><span class="t">Colchão pneumático</span><span class="cadeado"><img class="ic-img" src="assets/img/ui/ui_icone_bloqueado.svg" alt=""></span></button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cartao" style="flex:1;min-width:300px">
+      <div class="meta"><b>Célula (<code>.inv-item</code>)</b> · altura mín. 72 · papel #FDF6EA · tracejado 2 px #B9A58C · ícone 56 × 56 em quadrado branco · texto 19 semibold</div>
+      <div class="meta"><b>Hover</b> · borda laranja-500</div>
+      <div class="meta"><b>Selecionada / em uso</b> · fundo laranja-100, borda laranja-500 + contorno interno, pílula "em uso"</div>
+      <div class="meta"><b>Bloqueada</b> · papel escuro #F3E6CF, texto #6B5D4B, ícone cinza 50% + <code>ui_icone_bloqueado</code></div>
+      <h3 style="margin-top:8px">Ícones de item</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        <script>
+          ["travesseiro","coxim-espuma","coxim-gel","colchao-pneumatico","kit-ph-neutro","alcool-70","creme-barreira","fralda"].forEach(n=>document.write(`<figure style="margin:0;text-align:center;font-size:11px"><span class="inv-icone" style="margin:auto;display:grid"><img src="assets/img/objetos/inv_item_${n}.webp" alt=""></span>inv_item_${n}</figure>`));
+        </script>
+      </div>
+      <div class="meta">+ lenço umedecido, clorexidina, toalha, película spray, bandeja, copo (no Drive/repo, mesmo padrão <code>inv_item_*</code>).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section class="bloco" id="feedback">
+  <h2>Feedback e diálogo</h2>
+  <div class="grade">
+    <div class="cartao"><div class="palco-mini"><span class="pilula-tom" data-tom="ok" style="position:relative">Correto</span></div><div class="meta"><b>Pílula de tom · ok</b> (8,6:1)</div></div>
+    <div class="cartao"><div class="palco-mini"><span class="pilula-tom" data-tom="erro" style="position:relative">Revise</span></div><div class="meta"><b>Pílula de tom · erro leve</b> (8,1:1)</div></div>
+    <div class="cartao"><div class="palco-mini"><span class="pilula-tom" data-tom="crit" style="position:relative">Erro crítico</span></div><div class="meta"><b>Pílula de tom · crítico</b> (8,4:1)</div></div>
+    <div class="cartao"><div class="palco-mini" style="height:120px"><p class="toast" style="animation:none;bottom:40px">Item colocado na bandeja</p></div><div class="meta"><b>Toast</b> · pílula azul-900, texto branco, some após 5 s</div></div>
+    <div class="cartao"><div class="palco-mini"><span style="width:220px;height:40px;display:grid;place-items:center;border-radius:999px;background:var(--cor-etiqueta-fundo);color:var(--cor-etiqueta-texto);font-weight:700">Camila</span></div><div class="meta"><b>Etiqueta do nome</b> 220 × 40 · #CFE4F7 / #0A1F33 (12,8:1)</div></div>
+  </div>
+</section>
+
+<!-- ================= SELOS ================= -->
+<section class="bloco" id="selos">
+  <h2>Selos do relatório</h2>
+  <div class="cartao"><div class="selos">
+    <figure><img src="assets/img/ui/fin_selo_olhar-de-aguia.webp" alt=""><br>Olhar de águia</figure>
+    <figure><img src="assets/img/ui/fin_selo_mao-precisa.webp" alt=""><br>Mão precisa</figure>
+    <figure><img src="assets/img/ui/fin_selo_mestre-do-posicionamento.webp" alt=""><br>Mestre do posicionamento</figure>
+    <figure><img src="assets/img/ui/fin_selo_especialista-em-protecao.webp" alt=""><br>Especialista em proteção</figure>
+    <figure><img src="assets/img/ui/fin_selo_humaniza.webp" alt=""><br>Humaniza</figure>
+    <figure class="bloq"><img src="assets/img/ui/fin_selo_humaniza.webp" alt=""><br>Bloqueado</figure>
+  </div><div class="meta">Um arquivo por selo; o estado <b>bloqueado</b> é feito por CSS (cinza + opacidade 0,45), sem asset próprio.</div></div>
+</section>
+
+<!-- ================= REVISAR ================= -->
+<section class="bloco" id="revisar" hidden>
+  <h2>Pontos a revisar antes de atualizar o DS</h2>
+  <ul class="avisos">
+    <li><span class="tag dup">duplicado</span><code>.primario</code> e <code>.destaque</code> são visualmente idênticos (9 usos de destaque, 5 de primário). Sugestão: manter um só nome (primário) ou dar ao destaque uma diferença real.</li>
+    <li><span class="tag dup">duplicado</span>A classe do secundário se chama <code>.branco</code>, mas o botão é bege. Vale renomear para <code>.secundario</code> no código e no Figma ao mesmo tempo.</li>
+    <li><span class="tag rev">fora dos tokens</span>As cores de papel (<code>--papel</code>, <code>--papel-escuro</code>, <code>--papel-borda</code>) e <code>--pasta-verde</code> estão no meio do components.css, numa seção "TESTE 14/12", e não no tokens.css.</li>
+    <li><span class="tag rev">fora dos tokens</span>Há hex soltos no components.css (ex.: aba cinza #A9AAAD, bloqueado #D4D5D7, gabarito #F6D6D4) e três cores de estado antigas (<code>--cor-ok</code>, <code>--cor-alerta</code>, <code>--cor-critico</code>) que convivem com os tokens de sinalização v0.4.</li>
+    <li><span class="tag rev">provisório</span>Botão Voltar marcado no código como "comparar com o DS" (azul-300 + ícone branco: o ícone branco sobre azul-300 fica abaixo de 3:1).</li>
+    <li><span class="tag rev">comentário</span>O comentário do foco diz "anel laranja", mas a cor aplicada é azul #0B57D0. O azul é o que está valendo.</li>
+    <li><span class="tag ok">ok</span>Todos os pares de texto dos botões 3D passam de 4,5:1, inclusive o desabilitado (4,9:1).</li>
+  </ul>
+</section>
+
+</main>
+<script>
+  // Monta as amostras de cor lendo os valores reais do tokens.css
+  const css = getComputedStyle(document.documentElement);
+  const fam = { "Azul hospitalar": ["azul-100","azul-300","azul-500","azul-700","azul-900"], "Laranja (ação)": ["laranja-100","laranja-300","laranja-500","laranja-700"], "Neutros e tinta": ["neutro-50","neutro-200","neutro-500","tinta","tinta-quente"], "Roxo": ["roxo-100","roxo-300","roxo-500","roxo-700","roxo-900"], "Verde": ["verde-100","verde-300","verde-500","verde-700","verde-900"], "Amarelo": ["amarelo-100","amarelo-300","amarelo-500","amarelo-700"] };
+  const amostra = n => `<div class="cor"><div class="amostra" style="background:var(--${n})"></div><div class="rot"><b>--${n}</b>${css.getPropertyValue("--"+n).trim()}</div></div>`;
+  document.getElementById("paleta").innerHTML = Object.entries(fam).map(([t, l]) => `<h3>${t}</h3><div class="paleta">${l.map(amostra).join("")}</div>`).join("");
+  document.getElementById("paleta-btn").innerHTML = ["btn3d-laranja-topo","btn3d-laranja-fim","btn3d-laranja-brilho","btn3d-laranja-texto","btn3d-base-laranja","btn3d-bege-topo","btn3d-bege-fim","btn3d-bege-texto","btn3d-base","btn3d-off-topo","btn3d-off-base","btn3d-off-texto","cor-foco"].map(amostra).join("");
+  document.getElementById("sinais").innerHTML = [["acerto","Acerto","Boa escolha: a pele foi protegida."],["alerta","Alerta","Revise a posição do coxim."],["importante","Importante","Esta pista muda o risco."],["dica","Dica","Toque nas regiões com hiperemia."],["etapa","Etapa","Etapa 2 de 3 · Hidratação"]].map(([k,t,x]) => `<div style="background:var(--sinal-${k}-fundo);border:2px solid var(--sinal-${k}-borda);border-radius:10px;padding:14px 16px;color:var(--sinal-${k}-texto${k==='dica'?'':''})"><b>${t}</b><div style="margin-top:4px">${x}</div><div class="meta" style="margin-top:8px;color:inherit;opacity:.8">--sinal-${k}-*</div></div>`).join("");
+  document.getElementById("espacos").innerHTML =
+    ["esp-1","esp-2","esp-3","esp-4","esp-5","esp-6"].map(n => `<div class="cartao"><div style="height:24px;width:var(--${n});background:var(--laranja-500);border-radius:3px"></div><div class="meta"><b>--${n}</b> ${css.getPropertyValue("--"+n)}</div></div>`).join("") +
+    ["raio-p","raio-m","raio-g","raio-pilula"].map(n => `<div class="cartao"><div style="height:56px;width:120px;background:var(--azul-100);border:2px solid var(--azul-700);border-radius:var(--${n})"></div><div class="meta"><b>--${n}</b> ${css.getPropertyValue("--"+n)}</div></div>`).join("");
+</script>
+</body>
+</html>
