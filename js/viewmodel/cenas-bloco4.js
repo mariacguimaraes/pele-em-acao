@@ -135,16 +135,18 @@
           moldura: { x: 0, y: 0, w: 1011, h: 560 } }] };
       d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, { subtitulo: X.subtituloCabeceira,
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
-          marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false }   /* não revela a faixa segura */
+          marcas: R4.marcasCabeceira(), origem: "horizontal", x: 226, y: 298,   /* 15/12: perto do Sr. João, centro alinhado às setas */
+          ideal: () => false }   /* não revela a faixa segura */
       });
       d.escolhas = [
         /* 14/12: setas triangulares (as mesmas do ângulo do leito e da seleção do caso), para cima e para baixo */
-        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1215, y: 152, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1215, y: 260, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira >= R4.CABECEIRA.max, acao: () => { R4.subir(); J.atualizar({ foco: b.cabeceira >= R4.CABECEIRA.max ? "b4-descer" : "b4-subir" }); } },
-        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1215, y: 302, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1215, y: 410, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } },
         /* Oferecer copo d'água: coluna da direita, abaixo das setas (com o zoom, o leito ocupa a base da tela) */
-        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1140, y: 480, w: 260, h: 60, acao: agua }
+        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1140, y: 700, w: 260, h: 60,
+          desativado: !b.cabeceiraSubiu, acao: agua }   /* 15/12: só libera depois que a cabeceira subiu ao menos uma vez; canto inferior direito */
       ];
       return d;
 

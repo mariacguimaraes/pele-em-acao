@@ -70,6 +70,7 @@ PA.modelo = (function () {
         escutou: false,                   /* fez a escuta ativa (opcional) */
         conduta: null,                    /* "ajuda" | "plantao" | "meta" */
         cabeceira: 0,                     /* ângulo da cabeceira: 0 a 60, de 15 em 15 */
+        cabeceiraSubiu: false,            /* 15/12: vira true no 1º "subir"; libera "Oferecer copo d'água" */
         engasgou: false,
         hidratado: false,
         encaminhado: false,

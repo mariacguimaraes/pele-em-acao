@@ -801,6 +801,8 @@ PA.telaView = (function () {
   function indicadorInclinacao(i) {
     const el = document.createElement("div");
     el.className = "hud-inclinacao";
+    if (i.x != null) el.style.left = i.x + "px";   /* posição opcional por cena (padrão: CSS, x 40 / y 190) */
+    if (i.y != null) el.style.top = i.y + "px";
     /* Bloco 4 (cabeceira): origem "horizontal" → 0º = ponteiro deitado para a direita, sobe conforme a cabeceira sobe */
     const horizontal = i.origem === "horizontal";
     const R = 80, cx = horizontal ? 40 : 125, cy = 95;

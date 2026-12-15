@@ -71,7 +71,7 @@ PA.regrasBloco4 = (function () {
     },
 
     /* 3. Hidratação */
-    subir() { b().cabeceira = Math.min(CABECEIRA.max, b().cabeceira + CABECEIRA.passo); },
+    subir() { b().cabeceira = Math.min(CABECEIRA.max, b().cabeceira + CABECEIRA.passo); b().cabeceiraSubiu = true; },
     descer() { b().cabeceira = Math.max(CABECEIRA.min, b().cabeceira - CABECEIRA.passo); },
     marcasCabeceira() { const m = []; for (let g = CABECEIRA.min; g <= CABECEIRA.max; g += CABECEIRA.passo) m.push(g); return m; },
     seguro(g = b().cabeceira) { return g >= CABECEIRA.seguro; },
