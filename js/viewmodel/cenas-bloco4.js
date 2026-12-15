@@ -126,10 +126,12 @@
     entrar(e, p) { p.foco = p.foco || "b4-subir"; },
     montar(e) {
       const X = T(), b = e.bloco4;
-      /* 14/12: zoom na inclinação — fundo ampliado 1,25× e Sr. João grande, com o leito apoiado na base do palco.
-         Os 5 ângulos (joa_cabeceira_0…60) têm o mesmo enquadramento (1400×775), então a troca não "pula". */
-      const d = { cenario: [{ asset: "bg_quarto", x: -180, y: -120, w: 1800, h: 1012 }],
-        objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 40, y: 212, w: 1080, h: 598 }] };
+      /* 14/12 (rev. 2): close no busto. Área de segurança = da cabeceira até o quadril (x 0–760 da arte de 1400×775,
+         altura inteira, cobre a cabeça a 60º). O painel liso recorta o resto da imagem e fica centralizado no palco;
+         fundo simples (parede do corredor) para o foco ficar no Sr. João. */
+      const d = { cenario: [{ asset: "bg_corredor", x: 0, y: -107, w: 1440, h: 1024 }],
+        objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 420, y: 180, w: 600, h: 612,
+          moldura: { x: 0, y: 0, w: 1105, h: 612 } }] };
       d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
           marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false }   /* não revela a faixa segura */

@@ -52,6 +52,13 @@ PA.telaView = (function () {
         j.className = "corredor-janela";
         j.setAttribute("aria-hidden", "true");
         camada.append(pos(j, o));
+      } else if (o.moldura) {
+        /* Close recortado (14/12, Bloco 4 · cabeceira): painel de fundo liso que corta a imagem.
+           o = posição do painel no palco; o.moldura = posição da imagem DENTRO do painel. */
+        const m = document.createElement("div");
+        m.className = "close-moldura";
+        m.append(AV.criar(o.asset, o.moldura, { decorativo: o.decorativo }));
+        camada.append(pos(m, o));
       } else {
         const el = AV.criar(o.asset, o, { decorativo: o.decorativo });
         if (o.rotacao) el.style.rotate = o.rotacao + "deg";     /* gira em torno do centro (compõe com as animações) */
