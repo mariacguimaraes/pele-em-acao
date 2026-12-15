@@ -788,7 +788,7 @@ PA.telaView = (function () {
       return b;
     }
     if (hud.voltar) {
-      const b = PA.componentes.voltar({ id: "hud-voltar", acao: hud.voltar, x: 37, y: 50 });
+      const b = PA.componentes.voltar({ id: "hud-voltar", acao: hud.voltar, x: 47, y: 65 });
       b.classList.add("hud-voltar");
       return b;
     }
