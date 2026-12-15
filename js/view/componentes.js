@@ -26,7 +26,7 @@ PA.componentes = (function () {
   function voltar({ id = "voltar", acao, x, y } = {}) {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "btn-voltar";
+    b.className = "btn revela-bege hud-redondo btn-voltar";   /* 15/12: igual ao pause */
     b.dataset.id = id;
     b.setAttribute("aria-label", "Voltar");
     b.title = "Voltar";
