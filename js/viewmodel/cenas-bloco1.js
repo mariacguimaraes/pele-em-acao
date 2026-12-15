@@ -29,12 +29,13 @@
   /* ---------- Cena 1 · Escala de Braden ---------- */
   const PISTAS_BRADEN = [
     /* x/y = centro. Sr. João centralizado na cama (x 691, 14/12) */
-    [691, 245, 110, 110],                              /* rosto */
-    [691, 520, 180, 90],                               /* fralda */
-    [[541, 450, 44, 340], [842, 450, 44, 340]],        /* pernas → as duas grades laterais da maca, áreas separadas */
-    [[605, 440, 54, 260], [782, 440, 54, 260]],        /* braços */
+    /* 14/12 (2): +29 px — Sr. João e a cama no centro do palco (x 720) */
+    [720, 245, 110, 110],                              /* rosto */
+    [720, 520, 180, 90],                               /* fralda */
+    [[570, 450, 44, 340], [871, 450, 44, 340]],        /* pernas → as duas grades laterais da maca, áreas separadas */
+    [[634, 440, 54, 260], [811, 440, 54, 260]],        /* braços */
     [395, 254, 160, 72],                               /* bandeja de comida */
-    [800, 650, 60, 130]                                /* sacro / lençol: o lençol ao lado da perna direita */
+    [829, 650, 60, 130]                                /* sacro / lençol: o lençol ao lado da perna direita */
   ];
 
   const DESLOCA_FICHA = -180;   /* Sr. João vai de x 691 para 511; a bandeja não encosta no botão Informações */

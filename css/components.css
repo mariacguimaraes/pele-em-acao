@@ -1319,3 +1319,4 @@ span.inv-orelha { cursor: default; }
 /* 14/12 (2): fralda do Bloco 3 sem véu nenhum (nem no hover/arraste); o foco do teclado continua com o contorno */
 .hotspot.area.sem-veu, .hotspot.area.sem-veu:hover, .hotspot.area.sem-veu.alvo-soltar { background: transparent; box-shadow: none; }
 .hotspot.area.sem-veu:hover { border-color: transparent; }
+.hud-status.menor { font-size: 19px; }   /* Intervenção direta: texto um pouco menor (14/12) */

@@ -104,7 +104,7 @@
     montar(e, p) {
       const X = T(), d = CN.leito();
       d.objetos.push(veu());
-      d.hud = hudBloco(X.tituloConduta, null, { subtitulo: X.instrucaoConduta });
+      d.hud = hudBloco(X.tituloConduta, null, { subtitulo: X.instrucaoConduta, statusMenor: true });
       /* A ordem na tela não revela a resposta: a certa fica no meio. 14/12: 3 cards em pé, lado a lado, brancos */
       d.escolhas = ["plantao", "ajuda", "meta"].map((k, i) => {
         const c = X.condutas[k];

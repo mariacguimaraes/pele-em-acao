@@ -41,9 +41,11 @@
       if (!item) return;
       if (k === "panturrilha" && item === "coxim") return;
       const [x, y] = PONTOS[k];
-      const it = T().itens[item], [w, h] = TAM_APOIO[k];
+      const it = T().itens[item];
+      /* 14/12 (2): travesseiro 1,5× maior e atrás do Sr. João (costas e joelhos) */
+      const esc = item === "travesseiro" ? 1.5 : 1, [w, h] = TAM_APOIO[k].map(v => v * esc);
       const obj = { asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h };
-      if (k === "costas") d.objetos.splice(d.objetos.indexOf(joao), 0, obj);
+      if (item === "travesseiro") d.objetos.splice(d.objetos.indexOf(joao), 0, obj);
       else d.objetos.push(obj);
     });
     /* O rosto com dor aparece só no retrato do balão (roteiro-bloco2.js), não solto na cena (14/12) */

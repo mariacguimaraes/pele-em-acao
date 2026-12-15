@@ -504,7 +504,7 @@ PA.telaView = (function () {
     /* Status abaixo do título (ui_banner_status, 14/12): antes era o <small> dentro do título */
     if (hud.subtitulo) {
       const s = document.createElement("p");
-      s.className = "hud-status";
+      s.className = "hud-status" + (hud.statusMenor ? " menor" : "");
       s.setAttribute("role", "status");
       s.innerHTML = `<span class="banner-texto">${hud.subtitulo}</span>`;
       if (hud.centroX != null) s.style.left = px(hud.centroX);
