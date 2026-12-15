@@ -126,19 +126,27 @@
     entrar(e, p) { p.foco = p.foco || "b4-subir"; },
     montar(e) {
       const X = T(), b = e.bloco4;
-      const d = { cenario: [CN.cheio("bg_quarto")], objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 370, y: 190, w: 700, h: 470 }] };
-      d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
+      /* 14/12 (rev. 2): close no busto. Área de segurança = da cabeceira até o quadril (x 0–760 da arte de 1400×775,
+         altura inteira, cobre a cabeça a 60º). O painel liso recorta o resto da imagem e fica centralizado no palco;
+         fundo liso na cor da parede do corredor, recorte com a borda do painel para o foco ficar no Sr. João. */
+      const d = { cenario: [],
+        objetos: [{ cor: "#e7f1ee", x: 0, y: 0, w: 1440, h: 810 },   /* 14/12: fundo liso na cor da parede do corredor */
+          { asset: R4.imagemJoaoCabeceira(), x: 446, y: 236, w: 549, h: 560,
+          moldura: { x: 0, y: 0, w: 1011, h: 560 } }] };
+      d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, { subtitulo: X.subtituloCabeceira,
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
-          marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false }   /* não revela a faixa segura */
+          marcas: R4.marcasCabeceira(), origem: "horizontal", x: 226, y: 298,   /* 15/12: perto do Sr. João, centro alinhado às setas */
+          ideal: () => false }   /* não revela a faixa segura */
       });
       d.escolhas = [
         /* 14/12: setas triangulares (as mesmas do ângulo do leito e da seleção do caso), para cima e para baixo */
-        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1150, y: 250, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1015, y: 260, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira >= R4.CABECEIRA.max, acao: () => { R4.subir(); J.atualizar({ foco: b.cabeceira >= R4.CABECEIRA.max ? "b4-descer" : "b4-subir" }); } },
-        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1150, y: 420, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1015, y: 410, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } },
-        /* Oferecer copo d'água: base da tela, no centro (alinhado ao Sr. João) */
-        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 570, y: 690, w: 300, h: 60, acao: agua }
+        /* Oferecer copo d'água: coluna da direita, abaixo das setas (com o zoom, o leito ocupa a base da tela) */
+        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1015, y: 700, w: 260, h: 60,
+          desativado: !b.cabeceiraSubiu, acao: agua }   /* 15/12: só libera depois que a cabeceira subiu ao menos uma vez; canto inferior direito */
       ];
       return d;
 

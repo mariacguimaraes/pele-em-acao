@@ -52,6 +52,18 @@ PA.telaView = (function () {
         j.className = "corredor-janela";
         j.setAttribute("aria-hidden", "true");
         camada.append(pos(j, o));
+      } else if (o.cor) {
+        /* Fundo liso (cor sólida), ex.: close da cabeceira no Bloco 4 */
+        const f = document.createElement("div");
+        f.className = "fundo-liso"; f.setAttribute("aria-hidden", "true"); f.style.background = o.cor;
+        camada.append(pos(f, o));
+      } else if (o.moldura) {
+        /* Close recortado (14/12, Bloco 4 · cabeceira): painel de fundo liso que corta a imagem.
+           o = posição do painel no palco; o.moldura = posição da imagem DENTRO do painel. */
+        const m = document.createElement("div");
+        m.className = "close-moldura";
+        m.append(AV.criar(o.asset, o.moldura, { decorativo: o.decorativo }));
+        camada.append(pos(m, o));
       } else {
         const el = AV.criar(o.asset, o, { decorativo: o.decorativo });
         if (o.rotacao) el.style.rotate = o.rotacao + "deg";     /* gira em torno do centro (compõe com as animações) */
@@ -789,6 +801,8 @@ PA.telaView = (function () {
   function indicadorInclinacao(i) {
     const el = document.createElement("div");
     el.className = "hud-inclinacao";
+    if (i.x != null) el.style.left = i.x + "px";   /* posição opcional por cena (padrão: CSS, x 40 / y 190) */
+    if (i.y != null) el.style.top = i.y + "px";
     /* Bloco 4 (cabeceira): origem "horizontal" → 0º = ponteiro deitado para a direita, sobe conforme a cabeceira sobe */
     const horizontal = i.origem === "horizontal";
     const R = 80, cx = horizontal ? 40 : 125, cy = 95;
