@@ -126,19 +126,22 @@
     entrar(e, p) { p.foco = p.foco || "b4-subir"; },
     montar(e) {
       const X = T(), b = e.bloco4;
-      const d = { cenario: [CN.cheio("bg_quarto")], objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 370, y: 190, w: 700, h: 470 }] };
+      /* 14/12: zoom na inclinação — fundo ampliado 1,25× e Sr. João grande, com o leito apoiado na base do palco.
+         Os 5 ângulos (joa_cabeceira_0…60) têm o mesmo enquadramento (1400×775), então a troca não "pula". */
+      const d = { cenario: [{ asset: "bg_quarto", x: -180, y: -120, w: 1800, h: 1012 }],
+        objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 40, y: 212, w: 1080, h: 598 }] };
       d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
           marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false }   /* não revela a faixa segura */
       });
       d.escolhas = [
         /* 14/12: setas triangulares (as mesmas do ângulo do leito e da seleção do caso), para cima e para baixo */
-        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1150, y: 250, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1215, y: 215, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira >= R4.CABECEIRA.max, acao: () => { R4.subir(); J.atualizar({ foco: b.cabeceira >= R4.CABECEIRA.max ? "b4-descer" : "b4-subir" }); } },
-        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1150, y: 420, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1215, y: 365, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } },
-        /* Oferecer copo d'água: base da tela, no centro (alinhado ao Sr. João) */
-        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 570, y: 690, w: 300, h: 60, acao: agua }
+        /* Oferecer copo d'água: coluna da direita, abaixo das setas (com o zoom, o leito ocupa a base da tela) */
+        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1140, y: 540, w: 260, h: 60, acao: agua }
       ];
       return d;
 

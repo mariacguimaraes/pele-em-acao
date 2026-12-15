@@ -594,31 +594,31 @@ PA.assets = {
     placeholder: { forma: "retangulo", rotulo: "obj_prato_vista-cima · prato com 3 áreas (carne em cima; purê e gelatina embaixo)" }
   },
   "joa_cabeceira_0": {
-    arquivo: "assets/img/personagens/joa_cabeceira_0.png",
+    arquivo: "assets/img/personagens/joa_cabeceira_0.webp",
     alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 0 graus.",
     tela: "Bloco 4 · Hidratação",
     placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_0 · Sr. João, cabeceira a 0º (vista lateral)" }
   },
   "joa_cabeceira_15": {
-    arquivo: "assets/img/personagens/joa_cabeceira_15.png",
+    arquivo: "assets/img/personagens/joa_cabeceira_15.webp",
     alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 15 graus.",
     tela: "Bloco 4 · Hidratação",
     placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_15 · Sr. João, cabeceira a 15º (vista lateral)" }
   },
   "joa_cabeceira_30": {
-    arquivo: "assets/img/personagens/joa_cabeceira_30.png",
+    arquivo: "assets/img/personagens/joa_cabeceira_30.webp",
     alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 30 graus.",
     tela: "Bloco 4 · Hidratação",
     placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_30 · Sr. João, cabeceira a 30º (vista lateral)" }
   },
   "joa_cabeceira_45": {
-    arquivo: "assets/img/personagens/joa_cabeceira_45.png",
+    arquivo: "assets/img/personagens/joa_cabeceira_45.webp",
     alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 45 graus.",
     tela: "Bloco 4 · Hidratação",
     placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_45 · Sr. João, cabeceira a 45º (vista lateral)" }
   },
   "joa_cabeceira_60": {
-    arquivo: "assets/img/personagens/joa_cabeceira_60.png",
+    arquivo: "assets/img/personagens/joa_cabeceira_60.webp",
     alt: "Sr. João deitado, visto de lado, com a cabeceira do leito a 60 graus.",
     tela: "Bloco 4 · Hidratação",
     placeholder: { forma: "pessoa", rotulo: "joa_cabeceira_60 · Sr. João, cabeceira a 60º (vista lateral)" }
