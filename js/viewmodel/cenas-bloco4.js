@@ -128,12 +128,12 @@
       const X = T(), b = e.bloco4;
       /* 14/12 (rev. 2): close no busto. Área de segurança = da cabeceira até o quadril (x 0–760 da arte de 1400×775,
          altura inteira, cobre a cabeça a 60º). O painel liso recorta o resto da imagem e fica centralizado no palco;
-         fundo liso na cor da parede do corredor, sem borda no recorte para o foco ficar no Sr. João. */
+         fundo liso na cor da parede do corredor, recorte com a borda do painel para o foco ficar no Sr. João. */
       const d = { cenario: [],
         objetos: [{ cor: "#e7f1ee", x: 0, y: 0, w: 1440, h: 810 },   /* 14/12: fundo liso na cor da parede do corredor */
-          { asset: R4.imagemJoaoCabeceira(), x: 420, y: 180, w: 600, h: 612,
-          moldura: { x: 0, y: 0, w: 1105, h: 612 } }] };
-      d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
+          { asset: R4.imagemJoaoCabeceira(), x: 446, y: 236, w: 549, h: 560,
+          moldura: { x: 0, y: 0, w: 1011, h: 560 } }] };
+      d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, { subtitulo: X.subtituloCabeceira,
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
           marcas: R4.marcasCabeceira(), origem: "horizontal", ideal: () => false }   /* não revela a faixa segura */
       });

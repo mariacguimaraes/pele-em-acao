@@ -97,6 +97,9 @@ PA.roteiro.bloco4 = {
     C("Atualmente, ele encontra-se orientado, porém <b>hipoativo</b> e <b>restrito ao leito</b>. Considerando o item de suporte hídrico disponível, quais cuidados de segurança você deve adotar antes de oferecer a água por via oral?")
   ],
   /* VALIDAR: texto da equipe, fora do roteiro. Faixa segura 30º a 45º vem do legado; ângulos em validação com a Camila. */
+  /* 14/12: subtítulo da cena. Texto da equipe, adaptado de TXT-121 ("cuidados de segurança antes de oferecer a água");
+     não revela a faixa segura. VALIDAR com a Camila. */
+  subtituloCabeceira: "Ajuste a cabeceira do Sr. João para que ele possa beber água com segurança.",
   infoCabeceira: "Use os botões para subir ou descer a cabeceira. Quando achar seguro, ofereça o copo d'água.",
   cabeceira: "Cabeceira",
   cabeceiraValor: g => `${g}°`,
