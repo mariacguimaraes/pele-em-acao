@@ -163,9 +163,9 @@
         subtitulo: p.item ? X.selecioneOnde : "",
         /* Com a ficha aberta o dock some (como no Figma) */
         dock: p.inv ? null : dock(e, p, true),
-        centroX: p.inv ? 453 : null,   /* título à esquerda com o inventário aberto (como na ficha de Braden) */
+        centroX: p.inv ? PA.cenarios.CENTRO_LEITO + DX : null,   /* título no eixo do Sr. João e dos apoios com o inventário aberto */
         direita: { id: "b2-finalizar", rotulo: X.finalizarAjustes, classe: "destaque",
-          pos: { x: 550 + DX, y: 730, w: 340, h: 56 },   /* 14/12: embaixo, como no Bloco 3 — a ficha aberta não cobre */
+          pos: p.inv ? { x: 1000, y: 740, w: 340, h: 56 } : { x: 550, y: 730, w: 340, h: 56 },   /* inventário aberto: embaixo da ficha */   /* 14/12: embaixo, como no Bloco 3 — a ficha aberta não cobre */
           desativado: !Object.values(b.apoios).some(Boolean), acao: finalizar }
       });
       if (p.inv) {
