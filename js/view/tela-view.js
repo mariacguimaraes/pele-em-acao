@@ -52,6 +52,11 @@ PA.telaView = (function () {
         j.className = "corredor-janela";
         j.setAttribute("aria-hidden", "true");
         camada.append(pos(j, o));
+      } else if (o.cor) {
+        /* Fundo liso (cor sólida), ex.: close da cabeceira no Bloco 4 */
+        const f = document.createElement("div");
+        f.className = "fundo-liso"; f.setAttribute("aria-hidden", "true"); f.style.background = o.cor;
+        camada.append(pos(f, o));
       } else if (o.moldura) {
         /* Close recortado (14/12, Bloco 4 · cabeceira): painel de fundo liso que corta a imagem.
            o = posição do painel no palco; o.moldura = posição da imagem DENTRO do painel. */

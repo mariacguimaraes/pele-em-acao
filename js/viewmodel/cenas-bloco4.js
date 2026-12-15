@@ -128,9 +128,10 @@
       const X = T(), b = e.bloco4;
       /* 14/12 (rev. 2): close no busto. Área de segurança = da cabeceira até o quadril (x 0–760 da arte de 1400×775,
          altura inteira, cobre a cabeça a 60º). O painel liso recorta o resto da imagem e fica centralizado no palco;
-         fundo simples (parede do corredor) para o foco ficar no Sr. João. */
-      const d = { cenario: [{ asset: "bg_corredor", x: 0, y: -107, w: 1440, h: 1024 }],
-        objetos: [{ asset: R4.imagemJoaoCabeceira(), x: 420, y: 180, w: 600, h: 612,
+         fundo liso na cor da parede do corredor, sem borda no recorte para o foco ficar no Sr. João. */
+      const d = { cenario: [],
+        objetos: [{ cor: "#e7f1ee", x: 0, y: 0, w: 1440, h: 810 },   /* 14/12: fundo liso na cor da parede do corredor */
+          { asset: R4.imagemJoaoCabeceira(), x: 420, y: 180, w: 600, h: 612,
           moldura: { x: 0, y: 0, w: 1105, h: 612 } }] };
       d.hud = hudBloco(X.tituloHidratacao, X.infoCabeceira, {
         inclinacao: { rotulo: X.cabeceira, valor: b.cabeceira, texto: X.cabeceiraValor(b.cabeceira), anuncio: X.cabeceiraAnuncio(b.cabeceira),
@@ -138,12 +139,12 @@
       });
       d.escolhas = [
         /* 14/12: setas triangulares (as mesmas do ângulo do leito e da seleção do caso), para cima e para baixo */
-        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1215, y: 215, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-subir", rotulo: setaV(-90), rotuloAria: X.subir, x: 1215, y: 152, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira >= R4.CABECEIRA.max, acao: () => { R4.subir(); J.atualizar({ foco: b.cabeceira >= R4.CABECEIRA.max ? "b4-descer" : "b4-subir" }); } },
-        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1215, y: 365, w: 110, h: 110, classe: "seta-corredor",
+        { id: "b4-descer", rotulo: setaV(90), rotuloAria: X.descer, x: 1215, y: 302, w: 110, h: 110, classe: "seta-corredor",
           desativado: b.cabeceira <= R4.CABECEIRA.min, acao: () => { R4.descer(); J.atualizar({ foco: b.cabeceira <= R4.CABECEIRA.min ? "b4-subir" : "b4-descer" }); } },
         /* Oferecer copo d'água: coluna da direita, abaixo das setas (com o zoom, o leito ocupa a base da tela) */
-        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1140, y: 540, w: 260, h: 60, acao: agua }
+        { id: "b4-agua", rotulo: X.oferecerAgua, classe: "destaque", x: 1140, y: 480, w: 260, h: 60, acao: agua }
       ];
       return d;
 
