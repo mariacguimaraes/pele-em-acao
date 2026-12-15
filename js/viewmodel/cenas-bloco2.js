@@ -12,7 +12,9 @@
 
   /* Centro de cada ponto de apoio (px do frame 1440×810) */
   /* Os dois calcanhares são UMA área só (o coxim vai entre/sob as pernas) */
-  const PONTOS = { costas: [597, 410], joelhos: [676, 590], panturrilha: [716, 720] }   /* −29: Sr. João centralizado na cama (14/12) */;
+  const PONTOS = { costas: [625, 400], joelhos: [676, 590], panturrilha: [716, 720] }   /* −29: Sr. João centralizado na cama (14/12) */;
+  /* Área de soltar: nas costas é maior, cobrindo o lado das costas do tronco (14/12 (3): antes era difícil acertar) */
+  const ALVO = { costas: [130, 190], joelhos: [70, 70], panturrilha: [70, 70] };
   const TAM_APOIO = { costas: [120, 80], joelhos: [90, 60], panturrilha: [110, 72] };
   const ENTRADA_AUXILIAR_MS = 700;
   const DESLOCA_INV = -180;   /* mesmo deslocamento da ficha de Braden (Bloco 1) */
@@ -42,8 +44,8 @@
       if (k === "panturrilha" && item === "coxim") return;
       const [x, y] = PONTOS[k];
       const it = T().itens[item];
-      /* 14/12 (2): travesseiro 1,5× maior e atrás do Sr. João (costas e joelhos) */
-      const esc = item === "travesseiro" ? 1.5 : 1, [w, h] = TAM_APOIO[k].map(v => v * esc);
+      /* 14/12 (3): travesseiro 2,25× maior (1,5 × 1,5) e atrás do Sr. João (costas e joelhos) */
+      const esc = item === "travesseiro" ? 2.25 : 1, [w, h] = TAM_APOIO[k].map(v => v * esc);
       const obj = { asset: it.apoio || it.asset, x: x - w / 2, y: y - h / 2, w, h };
       if (item === "travesseiro") d.objetos.splice(d.objetos.indexOf(joao), 0, obj);
       else d.objetos.push(obj);
@@ -136,7 +138,7 @@
       d.hotspots = Object.keys(PONTOS).map(k => {
         const [x, y] = PONTOS[k], item = b.apoios[k];
         return {
-          id: "b2-ponto-" + k, ponto: k, x: x + DX, y, w: 70, h: 70,
+          id: "b2-ponto-" + k, ponto: k, x: x + DX, y, w: ALVO[k][0], h: ALVO[k][1],
           rotulo: X.pontoAria(X.pontos[k], item && X.itens[item].rotulo), visto: !!item,
           /* Teclado/clique: com item escolhido, coloca; sem item e com apoio, tira; senão, pede o item */
           acao: () => {
