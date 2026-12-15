@@ -99,7 +99,7 @@ PA.roteiro.bloco4 = {
   /* VALIDAR: texto da equipe, fora do roteiro. Faixa segura 30º a 45º vem do legado; ângulos em validação com a Camila. */
   /* 14/12: subtítulo da cena. Texto da equipe, adaptado de TXT-121 ("cuidados de segurança antes de oferecer a água");
      não revela a faixa segura. VALIDAR com a Camila. */
-  subtituloCabeceira: "Ajuste a cabeceira do Sr. João para que ele possa beber água com segurança.",
+  subtituloCabeceira: "Ajuste a cabeceira do Sr. João.",
   infoCabeceira: "Use os botões para subir ou descer a cabeceira. Quando achar seguro, ofereça o copo d'água.",
   cabeceira: "Cabeceira",
   cabeceiraValor: g => `${g}°`,
